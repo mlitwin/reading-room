@@ -30,7 +30,7 @@ popover. The mechanics live in the topic docs:
 | `--fg`, `--bg`, `--muted`, `--rule` | text, page, secondary text, hairlines |
 | `--accent` | the one interactive colour: links, the open tab, focus |
 | `--form-highlight-bg` / `-fg` | solid accent fill: *the tapped word itself* |
-| `--tap-tint` | soft accent tint: press feedback, the place-in-text bookmark |
+| `--tap-tint` | soft accent tint: press feedback |
 | `--quiet-underline` | faded dotted rule for dense tappable labels |
 
 - **Text face:** Charis (`--font-text`) for all reading text, Latin forms,
@@ -60,7 +60,7 @@ need no underline.
 
 ## Feedback and highlight
 
-Three states, from strongest to weakest — keep them distinct:
+Four states, from strongest to weakest — keep them distinct:
 
 1. **Solid accent fill — "this word".** The tapped form: its paradigm cell,
    the breadcrumb chip, every form tab whose panel holds it, and the word in
@@ -68,14 +68,17 @@ Three states, from strongest to weakest — keep them distinct:
    so they read as one.
 2. **Underline + bold — "selected".** The open tab (reading tabs, form tabs).
    A tab can be both selected and hold the form; the two marks combine.
-3. **Soft tint — "pressed" / "you were here".**
-   - Every tappable shows the tint on press (`:active`); the platform's grey
-     tap highlight is turned off.
-   - When the popover closes, the page element that opened it keeps the tint
-     (`.text-bookmark`) until the next tap on the page, so the eye finds its
-     place. Focus returns to it, without a focus ring (the tint is the mark).
+3. **Soft tint — "pressed".** Every tappable shows the tint on press
+   (`:active`); the platform's grey tap highlight is turned off.
+4. **Dot — "you were here".** When the popover closes, the solid highlight on
+   the page element that opened it fades out (½ s) and leaves a small accent
+   dot under it (`.text-bookmark`) until the next tap on the page. The fade
+   draws the eye; the dot stays quiet enough to read past. Focus returns to
+   the element, without a focus ring (the dot is the mark). A tint or pill was
+   too heavy in running text; an underline would read as a link.
 
 Highlights widen with `box-shadow`, never padding, so text doesn't reflow.
+Motion is brief and decorative only; `prefers-reduced-motion` turns it off.
 
 ## Popover chrome
 

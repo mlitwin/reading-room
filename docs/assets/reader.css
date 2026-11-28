@@ -470,15 +470,15 @@ nav.page-nav .placeholder { visibility: hidden; }
 }
 
 /* Tap feedback and the place in the text (development/ux-standards.md).
-   Box-shadow, not padding, widens the tint so nothing reflows.
+   Box-shadow, not padding, widens a highlight so nothing reflows.
    - Pressing anything tappable shows the soft tint at once.
    - The page element that opened the popover wears the form highlight while
      it is open (.text-current: the same token as the breadcrumb chip and the
-     highlighted cell), then the soft tint once it closes (.text-bookmark),
-     until the next tap on the page (cards.js). */
+     highlighted cell). When it closes (.text-bookmark) the highlight fades
+     out and leaves a small accent dot under the word — the movement draws
+     the eye, the dot stays quiet — until the next tap on the page (cards.js). */
 .latin-token:active, .note-link:active, .ag-link:active, .card-pron-help:active,
-.card-see-also-link:active, .popover-crumb:active, .body a:active,
-.text-bookmark {
+.card-see-also-link:active, .popover-crumb:active, .body a:active {
   background: var(--tap-tint);
   box-shadow: 0 0 0 2px var(--tap-tint);
   border-radius: 2px;
@@ -490,6 +490,30 @@ nav.page-nav .placeholder { visibility: hidden; }
   color: var(--form-highlight-fg);
   border-radius: 2px;
   border-bottom-color: transparent;
+}
+.text-bookmark {
+  position: relative;
+  border-radius: 2px;
+  transition: background-color 0.5s ease-out, box-shadow 0.5s ease-out, color 0.5s ease-out;
+}
+.text-bookmark::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -0.25em;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.8;
+  pointer-events: none;
+  animation: text-bookmark-in 0.5s ease-out;
+}
+@keyframes text-bookmark-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .text-bookmark { transition: none; }
+  .text-bookmark::after { animation: none; }
 }
 .popover-btn:not(:disabled):active, .card-tab:active, .form-tab:active,
 .study-button:active { background: var(--tap-tint); }
