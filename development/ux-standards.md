@@ -71,10 +71,11 @@ Four states, from strongest to weakest — keep them distinct:
 3. **Soft tint — "pressed".** Every tappable shows the tint on press
    (`:active`); the platform's grey tap highlight is turned off.
 4. **Dot — "you were here".** When the popover closes, the page element
-   that opened it gets a small accent dot under it (`.text-bookmark`), fading
-   in over 2 s so the eye is drawn to it, until the next tap on the page.
-   Focus returns to the element, without a focus ring (the dot is the mark).
-   Nothing marks the word while the popover is open. A tint, pill, or solid
+   that opened it gets a small accent dot under it (`.text-bookmark`): full
+   strength at once, so the eye lands on it, held for half a second, then
+   fading away (2.5 s in all). Focus returns to the element, without a focus
+   ring. Nothing marks the word while the popover is open. With reduced
+   motion the dot stays, unfaded, until the next tap. A tint, pill, or solid
    highlight was too heavy in running text; an underline would read as a
    link.
 

@@ -473,9 +473,9 @@ nav.page-nav .placeholder { visibility: hidden; }
    Box-shadow, not padding, widens the press tint so nothing reflows.
    - Pressing anything tappable shows the soft tint at once.
    - When the popover closes, the page element that opened it gets a small
-     accent dot under it (.text-bookmark), fading in slowly so the eye is
-     drawn to it, until the next tap on the page (cards.js). Nothing marks
-     the word while the popover is open — the breadcrumb chip names it. */
+     accent dot under it (.text-bookmark, cards.js): at full strength at once,
+     so the eye lands on it, then fading away. Nothing marks the word while
+     the popover is open — the breadcrumb chip names it. */
 .latin-token:active, .note-link:active, .ag-link:active, .card-pron-help:active,
 .card-see-also-link:active, .popover-crumb:active, .body a:active {
   background: var(--tap-tint);
@@ -493,13 +493,14 @@ nav.page-nav .placeholder { visibility: hidden; }
   margin-left: -2.5px;
   border-radius: 50%;
   background: var(--accent);
-  opacity: 0.8;
+  opacity: 0;
   pointer-events: none;
-  animation: text-bookmark-dot 2s ease-in-out;
+  animation: text-bookmark-dot 2.5s ease-in forwards;
 }
-@keyframes text-bookmark-dot { 0%, 15% { opacity: 0; } }
+@keyframes text-bookmark-dot { 0%, 20% { opacity: 1; } }
+/* Without motion: the dot stays, at rest strength, until the next tap. */
 @media (prefers-reduced-motion: reduce) {
-  .text-bookmark::after { animation: none; }
+  .text-bookmark::after { animation: none; opacity: 0.8; }
 }
 .popover-btn:not(:disabled):active, .card-tab:active, .form-tab:active,
 .study-button:active { background: var(--tap-tint); }

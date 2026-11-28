@@ -1650,10 +1650,10 @@
 
   // ── the place in the text (development/ux-standards.md)
   // When the popover closes, the page element that opened it gets a small dot
-  // (.text-bookmark), fading in, so the eye finds its place again; focus
-  // returns to it. The bookmark lasts until the next tap on the page — except
-  // the tap that light-dismissed the popover, which lands on the page just
-  // after the close.
+  // (.text-bookmark) — full at once, then fading away — so the eye finds its
+  // place again; focus returns to it. The next tap on the page clears it —
+  // except the tap that light-dismissed the popover, which lands on the page
+  // just after the close.
   var OPENER = '.latin-token, .note-link, .ag-link[data-ag], .ag-link[data-ag-toc]';
   var opener = null;
   var bookmark = null;
