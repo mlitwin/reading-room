@@ -97,7 +97,9 @@
   border: 0;
   padding: 0;
   cursor: pointer;
-  text-decoration: underline;
+  /* opens a popover entry, so dotted (a solid underline leaves the page) */
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 0.7rem;
   color: var(--accent);

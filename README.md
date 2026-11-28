@@ -71,6 +71,7 @@ the front-matter schema and directory conventions.
 | Latin content pipeline (TEI → spans → cards) | [site/latin/README.md](site/latin/README.md) |
 | iOS reader app | [development/ios-app.md](development/ios-app.md) |
 | Paradigm-grid layout pattern | [development/paradigm-grid-pattern.md](development/paradigm-grid-pattern.md) |
+| UX standards: affordances, highlights, popover chrome, tabs | [development/ux-standards.md](development/ux-standards.md) |
 | Working conventions for agents/contributors | [AGENTS.md](AGENTS.md) |
 
 ## iOS app

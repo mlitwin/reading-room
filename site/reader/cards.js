@@ -1648,6 +1648,42 @@
     }
   }, true);
 
+  // ── the place in the text (development/ux-standards.md)
+  // The page element that opened the popover wears the form highlight while
+  // the popover is open (.text-current), then a soft tint once it closes
+  // (.text-bookmark) so the eye finds its place again; focus returns to it.
+  // The bookmark lasts until the next tap on the page — except the tap that
+  // light-dismissed the popover, which lands on the page just after the close.
+  var OPENER = '.latin-token, .note-link, .ag-link[data-ag], .ag-link[data-ag-toc]';
+  var opener = null;
+  var bookmark = null;
+  var closedAt = 0;
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || e.target.closest('#popover-host')) return;
+    if (Date.now() - closedAt < 500) return;
+    if (bookmark) { bookmark.classList.remove('text-bookmark'); bookmark = null; }
+    opener = e.target.closest(OPENER);
+  }, true);
+  // beforetoggle, not toggle: a light-dismiss close is announced before the
+  // dismissing tap's click reaches the page (toggle comes after it).
+  document.addEventListener('beforetoggle', function (e) {
+    if (e.target.id !== 'popover-host' || !opener) return;
+    if (e.newState === 'open') { opener.classList.add('text-current'); return; }
+    closedAt = Date.now();
+    var el = opener;
+    opener = null;
+    el.classList.remove('text-current');
+    el.classList.add('text-bookmark');
+    bookmark = el;
+    // Focus once closed, without a ring: the tint already marks the place;
+    // keyboard users see the ring once they move.
+    setTimeout(function () {
+      try { el.focus({ preventScroll: true, focusVisible: false }); } catch (_) { /* not focusable */ }
+    }, 0);
+  }, true);
+  // iOS only applies :active (the press tint) once a touch listener exists.
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
   // Restore the popover after a Back navigation returns to this page, from a
   // shared/bookmarked #g= link, or when the hash is pasted in.
   window.addEventListener('pageshow', maybeRestore);

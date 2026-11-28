@@ -1,0 +1,130 @@
+# UX standards
+
+How the reader looks and behaves, and why. Follow these when adding UI to the
+web reader (`site/reader/`) or the iOS app, which renders the same pages and
+popover. The mechanics live in the topic docs:
+[navigation-and-popovers.md](navigation-and-popovers.md) (the popover stack),
+[latin-support.md](latin-support.md) (cards), and
+[paradigm-grid-pattern.md](paradigm-grid-pattern.md) (inflection tables).
+
+## Principles
+
+- **The reader stays in the text.** Words, notes, grammar, and the Reference
+  Grammar all open in the one popover over the page, as steps of a trail with
+  a breadcrumb. Prefer a popover step to a page navigation; leave the page only
+  for whole documents.
+- **The text is for reading.** Nothing marks the words of a passage at rest,
+  even though every word can be tapped. Marks appear in response to the
+  reader: a press, the word that is open, the place they left.
+- **Touch first.** Nothing may depend on hover — phones have none. Hover may
+  strengthen a mark; it may not be the only mark.
+- **One web UI for both front ends.** The iOS app shows the web popover; build
+  behaviour once in `site/reader/`. Native chrome (toolbar, back) stays native.
+- **Tokens, not colours.** Use the custom properties in `01-base.css`; they
+  carry dark mode. Don't hard-code a colour in a component.
+
+## Colour and type
+
+| Token | Use |
+|-------|-----|
+| `--fg`, `--bg`, `--muted`, `--rule` | text, page, secondary text, hairlines |
+| `--accent` | the one interactive colour: links, the open tab, focus |
+| `--form-highlight-bg` / `-fg` | solid accent fill: *the tapped word itself* |
+| `--tap-tint` | soft accent tint: press feedback, the place-in-text bookmark |
+| `--quiet-underline` | faded dotted rule for dense tappable labels |
+
+- **Text face:** Charis (`--font-text`) for all reading text, Latin forms,
+  paradigm cells, and IPA. **UI face:** the system sans for chrome — labels,
+  tabs, buttons, breadcrumbs, table heads.
+- Small-caps-style table and section labels are sans, uppercase, letter-spaced,
+  muted.
+
+## Tappable things: three marks
+
+Every interactive element uses one of these, chosen by what it does and how
+dense it is.
+
+| Mark | Means | Where |
+|------|-------|-------|
+| **Solid underline**, accent | goes to another page | prose links (`.body a`) |
+| **Dotted underline**, accent | opens something here (a popover step) | note links, `ag:`/`ref:` links, "guide", panel titles |
+| **Quiet dotted underline**, own colour | opens something here, in a dense place | paradigm column heads and row labels, section values (VOICE: *active*), the part-of-speech chip, principal parts, inline glosses |
+| none | Latin words in a passage | the whole passage is tappable; see the principle above |
+
+Hover brings any dotted mark to full accent. A new tappable label gets the
+quiet mark if it repeats (tables, chips), the accent mark if it stands alone in
+prose.
+
+Buttons (popover header, tabs, the Study pill) are recognisably buttons and
+need no underline.
+
+## Feedback and highlight
+
+Three states, from strongest to weakest — keep them distinct:
+
+1. **Solid accent fill — "this word".** The tapped form: its paradigm cell,
+   the breadcrumb chip, every form tab whose panel holds it, and the word in
+   the page while its popover is open (`.text-current`). All the same token,
+   so they read as one.
+2. **Underline + bold — "selected".** The open tab (reading tabs, form tabs).
+   A tab can be both selected and hold the form; the two marks combine.
+3. **Soft tint — "pressed" / "you were here".**
+   - Every tappable shows the tint on press (`:active`); the platform's grey
+     tap highlight is turned off.
+   - When the popover closes, the page element that opened it keeps the tint
+     (`.text-bookmark`) until the next tap on the page, so the eye finds its
+     place. Focus returns to it, without a focus ring (the tint is the mark).
+
+Highlights widen with `box-shadow`, never padding, so text doesn't reflow.
+
+## Popover chrome
+
+- One header row: **‹ ›** on the left (Back/Forward along the trail, where a
+  browser keeps them), the **breadcrumb** in the middle, **×** on the right.
+  Close and the arrows are never adjacent.
+- The three buttons share one style and weight — 44 px square, stroke icons
+  (`popoverIcon` in `build.js`), quiet until hovered. Close is distinguished by
+  position, not emphasis. Disabled arrows fade to 30 %.
+- Breadcrumb: the tapped form shows as the solid chip. Under 600 px only the
+  last two crumbs show; an enabled ‹ says there is more.
+- No Home button: the breadcrumb's first step is the origin.
+
+## Tabs
+
+- **Reading tabs** (homographs / candidate lemmas) sit at the top of a card,
+  sticky. The default reading carries a ✓.
+- **Form tabs** (verbs) sit under the definition, in a **fixed order**
+  (A&G's): Ind · Subj · Imp · Inf · Part · Ger · Gdv. Positions never move, so
+  readers learn them; the form highlight, not reordering, points to the
+  relevant ones. The card opens on the first tab holding the tapped form.
+- Labels are the grammars' abbreviations **without periods** (as table labels
+  are: PRES, 2 SG). The full name is the tooltip and accessible name, and
+  heads the panel, linked to its grammar note.
+- Tabs fit one row at 360 px; they wrap, never scroll sideways.
+- Keyboard: roving tabindex; arrows, Home, End move between tabs.
+
+## Sizing and layout
+
+- Touch targets ≥ 44 px in at least one dimension for controls (header
+  buttons, close); inline links follow the text.
+- Design for 360 px wide first; check 320 px doesn't break (wrapping is
+  acceptable, horizontal page scroll is not).
+- The popover body scrolls; chrome stays put. Each trail step keeps its own
+  scroll position.
+
+## Accessibility
+
+- Every icon-only control has an `aria-label`; tabs expose `role="tab"`,
+  `aria-selected`, and (form tabs) "has the tapped form" in their name.
+- Paradigm grids pair a visually hidden semantic `<table>` with an
+  `aria-hidden` visual grid; links inside the visual layer are `tabindex="-1"`.
+- Focus rings use `:focus-visible` (2 px accent outline), never removed
+  outright.
+
+## Language and typography in cards
+
+- Cards are **word-general**: passage commentary goes in the page's Notes.
+- Cards use dictionary orthography (macronized headword); the text keeps its
+  own typography.
+- Grammar terms follow Allen & Greenough; link a term to its grammar note
+  rather than explaining it inline.

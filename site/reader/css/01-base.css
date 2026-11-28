@@ -18,7 +18,20 @@
      --accent/--bg, so it adapts to dark mode with no extra override. */
   --form-highlight-bg: var(--accent);
   --form-highlight-fg: var(--bg);
+
+  /* Tap affordances (development/ux-standards.md). The soft tint is press
+     feedback and the "you were here" bookmark on the page; the quiet
+     underline marks tappable labels in dense places (paradigm heads, chips),
+     a faded dotted rule in the element's own colour (currentColor resolves
+     where the token is used). Both derive from existing colours, so dark mode
+     needs no override. */
+  --tap-tint: color-mix(in srgb, var(--accent) 18%, transparent);
+  --quiet-underline: color-mix(in srgb, currentColor 55%, transparent);
 }
+
+/* Tap feedback is ours (the soft tint on :active), not the platform's grey
+   rectangle, which is uneven across inline words. */
+html { -webkit-tap-highlight-color: transparent; }
 
 @media (prefers-color-scheme: dark) {
   :root {

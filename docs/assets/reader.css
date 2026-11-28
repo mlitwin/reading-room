@@ -60,7 +60,20 @@
      --accent/--bg, so it adapts to dark mode with no extra override. */
   --form-highlight-bg: var(--accent);
   --form-highlight-fg: var(--bg);
+
+  /* Tap affordances (development/ux-standards.md). The soft tint is press
+     feedback and the "you were here" bookmark on the page; the quiet
+     underline marks tappable labels in dense places (paradigm heads, chips),
+     a faded dotted rule in the element's own colour (currentColor resolves
+     where the token is used). Both derive from existing colours, so dark mode
+     needs no override. */
+  --tap-tint: color-mix(in srgb, var(--accent) 18%, transparent);
+  --quiet-underline: color-mix(in srgb, currentColor 55%, transparent);
 }
+
+/* Tap feedback is ours (the soft tint on :active), not the platform's grey
+   rectangle, which is uneven across inline words. */
+html { -webkit-tap-highlight-color: transparent; }
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -455,6 +468,31 @@ nav.page-nav .placeholder { visibility: hidden; }
   color: var(--accent);
   border-bottom-color: currentColor;
 }
+
+/* Tap feedback and the place in the text (development/ux-standards.md).
+   Box-shadow, not padding, widens the tint so nothing reflows.
+   - Pressing anything tappable shows the soft tint at once.
+   - The page element that opened the popover wears the form highlight while
+     it is open (.text-current: the same token as the breadcrumb chip and the
+     highlighted cell), then the soft tint once it closes (.text-bookmark),
+     until the next tap on the page (cards.js). */
+.latin-token:active, .note-link:active, .ag-link:active, .card-pron-help:active,
+.card-see-also-link:active, .popover-crumb:active, .body a:active,
+.text-bookmark {
+  background: var(--tap-tint);
+  box-shadow: 0 0 0 2px var(--tap-tint);
+  border-radius: 2px;
+}
+.text-current,
+.text-current:hover {
+  background: var(--form-highlight-bg);
+  box-shadow: 0 0 0 2px var(--form-highlight-bg);
+  color: var(--form-highlight-fg);
+  border-radius: 2px;
+  border-bottom-color: transparent;
+}
+.popover-btn:not(:disabled):active, .card-tab:active, .form-tab:active,
+.study-button:active { background: var(--tap-tint); }
 
 .card-popover {
   font-size: 0.95rem;
@@ -864,7 +902,9 @@ html:has(#popover-host:popover-open) { overflow: hidden; }
   border: 0;
   padding: 0;
   cursor: pointer;
-  text-decoration: underline;
+  /* opens a popover entry, so dotted (a solid underline leaves the page) */
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
   font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 0.7rem;
   color: var(--accent);
@@ -926,15 +966,19 @@ html:has(#popover-host:popover-open) { overflow: hidden; }
   color: var(--paradigm-label-color);
   font-weight: 500;
 }
+/* Quiet tappable (development/ux-standards.md): own colour, faded dotted
+   underline; full accent on hover. */
 .card-popover .card-paradigm .paradigm-section .note-link {
   color: inherit;
   border-bottom: 0;
   padding: 0;
+  text-decoration: underline dotted var(--quiet-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 .card-popover .card-paradigm .paradigm-section .note-link:hover {
   color: var(--accent);
-  text-decoration: underline;
-  text-decoration-style: dotted;
+  text-decoration-color: currentColor;
 }
 
 /* ── Structure: gutter + wrapping subgrid ─────────────────── */
@@ -1273,42 +1317,39 @@ html:has(#popover-host:popover-open) { overflow: hidden; }
   align-self: center;
 }
 
-/* Note-link buttons inside card popovers — they open grammar-reference
-   notes. The default `.note-link` style (accent colour + dotted underline)
-   is too loud for repeated paradigm-header use; tone it down in those
-   contexts and keep the parse-slot links emphatic. */
+/* Note-link buttons inside card popovers open grammar notes. Where they are
+   dense — paradigm column heads and row labels, the part-of-speech chip, the
+   principal parts — they are "quiet tappables" (development/ux-standards.md):
+   the label keeps its own colour and gets a faded dotted underline, so a
+   table of them reads as texture, not noise, yet a phone reader (no hover)
+   can still see they open something. Hover brings the full accent. */
 .card-popover .card-paradigm .paradigm-col-head .note-link,
-.card-popover .card-paradigm .paradigm-badge .note-link {
+.card-popover .card-paradigm .paradigm-badge .note-link,
+.card-popover .card-principal .note-link {
   color: inherit;
   border-bottom: 0;
   font: inherit;
   text-transform: inherit;
   letter-spacing: inherit;
   padding: 0;
-}
-.card-popover .card-paradigm .paradigm-col-head .note-link:hover,
-.card-popover .card-paradigm .paradigm-badge .note-link:hover {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-style: dotted;
-}
-.card-popover .card-principal .note-link {
-  color: inherit;
-  border-bottom: 1px dotted var(--muted);
-  font: inherit;
-}
-.card-popover .card-principal .note-link:hover {
-  color: var(--accent);
+  text-decoration: underline dotted var(--quiet-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 .card-pos.note-link {
   color: var(--muted);
   border-bottom: 0;
   cursor: pointer;
+  text-decoration: underline dotted var(--quiet-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
+.card-popover .card-paradigm .paradigm-col-head .note-link:hover,
+.card-popover .card-paradigm .paradigm-badge .note-link:hover,
+.card-popover .card-principal .note-link:hover,
 .card-pos.note-link:hover {
   color: var(--accent);
-  text-decoration: underline;
-  text-decoration-style: dotted;
+  text-decoration-color: currentColor;
 }
 
 /* (Old `.card-close` / `.note-close` selectors removed — the host's
@@ -1399,7 +1440,13 @@ html:has(#popover-host:popover-open) { overflow: hidden; }
 
 /* In-flow Reference Grammar links: sections (data-ag) and contents
    (data-ag-toc) open inside the popover stack, from the popover or the text. */
-.ag-link[data-ag], .ag-link[data-ag-toc] { cursor: pointer; }
+.ag-link[data-ag], .ag-link[data-ag-toc] {
+  cursor: pointer;
+  /* opens a popover step: dotted (development/ux-standards.md). Set in full —
+     other link rules' `text-decoration` shorthand would reset the style. */
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
 
 /* A section's place in the document, at its foot: ‹ previous · chapter · next ›. */
 .ref-seq {
