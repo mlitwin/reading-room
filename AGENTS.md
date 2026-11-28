@@ -12,6 +12,9 @@ Working conventions for anyone (human or agent) editing this repo. Start with
 - Read the topic doc before working in an area: `development/site-generator.md`,
   `development/navigation-and-popovers.md`, `development/latin-support.md`,
   `development/ios-app.md`, and `site/latin/README.md`.
+- UI work in `site/reader/` or the app follows `development/ux-standards.md`
+  (tappable marks, highlight states, popover chrome, tabs, sizing). Use its
+  tokens and patterns; update it when you change a convention.
 
 ## What is canonical vs. generated
 

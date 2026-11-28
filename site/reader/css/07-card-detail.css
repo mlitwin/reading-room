@@ -164,42 +164,39 @@
   align-self: center;
 }
 
-/* Note-link buttons inside card popovers — they open grammar-reference
-   notes. The default `.note-link` style (accent colour + dotted underline)
-   is too loud for repeated paradigm-header use; tone it down in those
-   contexts and keep the parse-slot links emphatic. */
+/* Note-link buttons inside card popovers open grammar notes. Where they are
+   dense — paradigm column heads and row labels, the part-of-speech chip, the
+   principal parts — they are "quiet tappables" (development/ux-standards.md):
+   the label keeps its own colour and gets a faded dotted underline, so a
+   table of them reads as texture, not noise, yet a phone reader (no hover)
+   can still see they open something. Hover brings the full accent. */
 .card-popover .card-paradigm .paradigm-col-head .note-link,
-.card-popover .card-paradigm .paradigm-badge .note-link {
+.card-popover .card-paradigm .paradigm-badge .note-link,
+.card-popover .card-principal .note-link {
   color: inherit;
   border-bottom: 0;
   font: inherit;
   text-transform: inherit;
   letter-spacing: inherit;
   padding: 0;
-}
-.card-popover .card-paradigm .paradigm-col-head .note-link:hover,
-.card-popover .card-paradigm .paradigm-badge .note-link:hover {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-style: dotted;
-}
-.card-popover .card-principal .note-link {
-  color: inherit;
-  border-bottom: 1px dotted var(--muted);
-  font: inherit;
-}
-.card-popover .card-principal .note-link:hover {
-  color: var(--accent);
+  text-decoration: underline dotted var(--quiet-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 .card-pos.note-link {
   color: var(--muted);
   border-bottom: 0;
   cursor: pointer;
+  text-decoration: underline dotted var(--quiet-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
+.card-popover .card-paradigm .paradigm-col-head .note-link:hover,
+.card-popover .card-paradigm .paradigm-badge .note-link:hover,
+.card-popover .card-principal .note-link:hover,
 .card-pos.note-link:hover {
   color: var(--accent);
-  text-decoration: underline;
-  text-decoration-style: dotted;
+  text-decoration-color: currentColor;
 }
 
 /* (Old `.card-close` / `.note-close` selectors removed — the host's

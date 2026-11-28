@@ -84,7 +84,13 @@
 
 /* In-flow Reference Grammar links: sections (data-ag) and contents
    (data-ag-toc) open inside the popover stack, from the popover or the text. */
-.ag-link[data-ag], .ag-link[data-ag-toc] { cursor: pointer; }
+.ag-link[data-ag], .ag-link[data-ag-toc] {
+  cursor: pointer;
+  /* opens a popover step: dotted (development/ux-standards.md). Set in full —
+     other link rules' `text-decoration` shorthand would reset the style. */
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
 
 /* A section's place in the document, at its foot: ‹ previous · chapter · next ›. */
 .ref-seq {

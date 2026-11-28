@@ -120,7 +120,9 @@ The stack is the trail of steps taken from the text.
 The header is one row: ‹ › on the left (where a browser keeps Back/Forward),
 the breadcrumb filling the middle, Close on the right — so the arrows and
 Close are never adjacent. There is no Home button: the breadcrumb's first step
-after the page is the origin.
+after the page is the origin. The word or link that opened the popover is
+marked while it is open and bookmarked after it closes — see
+[ux-standards.md](ux-standards.md).
 
 Following a link from an earlier step drops the old forward steps; you descend by following a link. Each stack step
 remembers its scroll offset (saved on leave, restored before paint).

@@ -73,6 +73,31 @@
   border-bottom-color: currentColor;
 }
 
+/* Tap feedback and the place in the text (development/ux-standards.md).
+   Box-shadow, not padding, widens the tint so nothing reflows.
+   - Pressing anything tappable shows the soft tint at once.
+   - The page element that opened the popover wears the form highlight while
+     it is open (.text-current: the same token as the breadcrumb chip and the
+     highlighted cell), then the soft tint once it closes (.text-bookmark),
+     until the next tap on the page (cards.js). */
+.latin-token:active, .note-link:active, .ag-link:active, .card-pron-help:active,
+.card-see-also-link:active, .popover-crumb:active, .body a:active,
+.text-bookmark {
+  background: var(--tap-tint);
+  box-shadow: 0 0 0 2px var(--tap-tint);
+  border-radius: 2px;
+}
+.text-current,
+.text-current:hover {
+  background: var(--form-highlight-bg);
+  box-shadow: 0 0 0 2px var(--form-highlight-bg);
+  color: var(--form-highlight-fg);
+  border-radius: 2px;
+  border-bottom-color: transparent;
+}
+.popover-btn:not(:disabled):active, .card-tab:active, .form-tab:active,
+.study-button:active { background: var(--tap-tint); }
+
 .card-popover {
   font-size: 0.95rem;
   line-height: 1.5;

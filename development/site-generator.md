@@ -85,7 +85,7 @@ numeric prefixes define cascade order) into a single `docs/assets/reader.css`:
 | file | scope |
 |------|-------|
 | `00-fonts.css` | `@font-face` for Charis (the text face) and the `--font-text` stack — see `site/reader/fonts/README.md` |
-| `01-base.css` | typography, layout, colour, the reading column |
+| `01-base.css` | typography, layout, colour (incl. the tap / highlight tokens — see [ux-standards.md](ux-standards.md)), the reading column |
 | `02-index.css` | the library landing page |
 | `03-navigation.css` | breadcrumb + prev/next chrome |
 | `04-popover.css` | the `#popover-host` shell + chrome (home/prev/next/close, breadcrumb row), Study button, guide lists |
