@@ -470,37 +470,19 @@ nav.page-nav .placeholder { visibility: hidden; }
 }
 
 /* Tap feedback and the place in the text (development/ux-standards.md).
-   Box-shadow, not padding, widens a highlight so nothing reflows.
+   Box-shadow, not padding, widens the press tint so nothing reflows.
    - Pressing anything tappable shows the soft tint at once.
-   - The page element that opened the popover wears the form highlight while
-     it is open (.text-current: the same token as the breadcrumb chip and the
-     highlighted cell). When it closes (.text-bookmark) the highlight holds,
-     then fades out and leaves a small accent dot under the word — the
-     movement draws the eye, the dot stays quiet — until the next tap on the
-     page (cards.js). */
+   - When the popover closes, the page element that opened it gets a small
+     accent dot under it (.text-bookmark), fading in slowly so the eye is
+     drawn to it, until the next tap on the page (cards.js). Nothing marks
+     the word while the popover is open — the breadcrumb chip names it. */
 .latin-token:active, .note-link:active, .ag-link:active, .card-pron-help:active,
 .card-see-also-link:active, .popover-crumb:active, .body a:active {
   background: var(--tap-tint);
   box-shadow: 0 0 0 2px var(--tap-tint);
   border-radius: 2px;
 }
-.text-current,
-.text-current:hover {
-  background: var(--form-highlight-bg);
-  box-shadow: 0 0 0 2px var(--form-highlight-bg);
-  color: var(--form-highlight-fg);
-  border-radius: 2px;
-  border-bottom-color: transparent;
-}
-/* On close, the solid highlight holds for a beat (the popover usually
-   covered the word, so this is the reader's first sight of it), then fades
-   slowly as the dot comes in. A keyframe animation, not a transition: it
-   doesn't depend on the browser having painted the open state. */
-.text-bookmark {
-  position: relative;
-  border-radius: 2px;
-  animation: text-bookmark-fade 1.4s ease-in;
-}
+.text-bookmark { position: relative; }
 .text-bookmark::after {
   content: '';
   position: absolute;
@@ -513,18 +495,11 @@ nav.page-nav .placeholder { visibility: hidden; }
   background: var(--accent);
   opacity: 0.8;
   pointer-events: none;
-  animation: text-bookmark-dot 1.4s ease-out;
+  animation: text-bookmark-dot 2s ease-in-out;
 }
-@keyframes text-bookmark-fade {
-  0%, 30% {
-    background-color: var(--form-highlight-bg);
-    box-shadow: 0 0 0 2px var(--form-highlight-bg);
-    color: var(--form-highlight-fg);
-  }
-}
-@keyframes text-bookmark-dot { 0%, 40% { opacity: 0; } }
+@keyframes text-bookmark-dot { 0%, 15% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .text-bookmark, .text-bookmark::after { animation: none; }
+  .text-bookmark::after { animation: none; }
 }
 .popover-btn:not(:disabled):active, .card-tab:active, .form-tab:active,
 .study-button:active { background: var(--tap-tint); }
