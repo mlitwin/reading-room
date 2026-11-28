@@ -21,7 +21,9 @@ nav.breadcrumb a {
   text-decoration: none;
 }
 
-nav.breadcrumb a:hover { color: var(--accent); }
+@media (hover: hover) {
+  nav.breadcrumb a:hover { color: var(--accent); }
+}
 
 nav.breadcrumb .sep {
   color: var(--rule);
@@ -62,7 +64,9 @@ nav.page-nav .dir {
   font-weight: 600;
 }
 
-nav.page-nav a:hover .title { color: var(--accent); }
+@media (hover: hover) {
+  nav.page-nav a:hover .title { color: var(--accent); }
+}
 
 nav.page-nav .placeholder { visibility: hidden; }
 

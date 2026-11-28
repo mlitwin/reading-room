@@ -205,7 +205,9 @@ footer.piece a {
   text-decoration: none;
 }
 
-footer.piece a:hover { color: var(--accent); }
+@media (hover: hover) {
+  footer.piece a:hover { color: var(--accent); }
+}
 
 /* Attribution footer (front-matter `attribution` / `source`) — the credit
    line licensed texts require on every page. Sits above the prev/next bar. */

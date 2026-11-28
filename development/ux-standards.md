@@ -17,7 +17,10 @@ popover. The mechanics live in the topic docs:
   even though every word can be tapped. Marks appear in response to the
   reader: a press, the word that is open, the place they left.
 - **Touch first.** Nothing may depend on hover — phones have none. Hover may
-  strengthen a mark; it may not be the only mark.
+  strengthen a mark; it may not be the only mark. Every `:hover` rule goes
+  inside `@media (hover: hover)`: touch browsers (iOS especially) apply
+  `:hover` on touch and keep it after a tap that never completes (a press that
+  turns into a scroll), which left words stuck in their hover look.
 - **One web UI for both front ends.** The iOS app shows the web popover; build
   behaviour once in `site/reader/`. Native chrome (toolbar, back) stays native.
 - **Tokens, not colours.** Use the custom properties in `01-base.css`; they
@@ -71,7 +74,8 @@ Four states, from strongest to weakest — keep them distinct:
 3. **Soft tint — "pressed".** Every tappable shows the tint on press
    (`:active`); the platform's grey tap highlight is turned off.
 4. **Dot — "you were here".** When the popover closes, the page element
-   that opened it gets a small accent dot under it (`.text-bookmark`): full
+   that opened it gets a small accent dot just under its baseline
+   (`.text-bookmark`): full
    strength at once, so the eye lands on it, held for half a second, then
    fading away (2.5 s in all). Focus returns to the element, without a focus
    ring. Nothing marks the word while the popover is open. With reduced
