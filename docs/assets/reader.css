@@ -247,7 +247,9 @@ footer.piece a {
   text-decoration: none;
 }
 
-footer.piece a:hover { color: var(--accent); }
+@media (hover: hover) {
+  footer.piece a:hover { color: var(--accent); }
+}
 
 /* Attribution footer (front-matter `attribution` / `source`) — the credit
    line licensed texts require on every page. Sits above the prev/next bar. */
@@ -291,7 +293,9 @@ li.piece h2 a {
   text-decoration: none;
 }
 
-li.piece h2 a:hover { color: var(--accent); }
+@media (hover: hover) {
+  li.piece h2 a:hover { color: var(--accent); }
+}
 
 li.piece .meta {
   color: var(--muted);
@@ -349,7 +353,9 @@ nav.breadcrumb a {
   text-decoration: none;
 }
 
-nav.breadcrumb a:hover { color: var(--accent); }
+@media (hover: hover) {
+  nav.breadcrumb a:hover { color: var(--accent); }
+}
 
 nav.breadcrumb .sep {
   color: var(--rule);
@@ -390,7 +396,9 @@ nav.page-nav .dir {
   font-weight: 600;
 }
 
-nav.page-nav a:hover .title { color: var(--accent); }
+@media (hover: hover) {
+  nav.page-nav a:hover .title { color: var(--accent); }
+}
 
 nav.page-nav .placeholder { visibility: hidden; }
 
@@ -413,7 +421,9 @@ nav.page-nav .placeholder { visibility: hidden; }
   border-bottom: 1px dotted currentColor;
   text-decoration: none;
 }
-.note-link:hover { color: var(--accent); filter: brightness(1.15); }
+@media (hover: hover) {
+  .note-link:hover { color: var(--accent); filter: brightness(1.15); }
+}
 
 /* `.note-popover` and `.card-popover` are now content-style hooks applied
    to the host's `.popover-body` — they style the inner content (paradigm
@@ -464,9 +474,11 @@ nav.page-nav .placeholder { visibility: hidden; }
   cursor: pointer;
   border-bottom: 1px dotted transparent;
 }
-.latin-token:hover {
-  color: var(--accent);
-  border-bottom-color: currentColor;
+@media (hover: hover) {
+  .latin-token:hover {
+    color: var(--accent);
+    border-bottom-color: currentColor;
+  }
 }
 
 /* Tap feedback and the place in the text (development/ux-standards.md).
@@ -487,7 +499,10 @@ nav.page-nav .placeholder { visibility: hidden; }
   content: '';
   position: absolute;
   left: 50%;
-  bottom: -0.25em;
+  /* Just under the baseline, whatever the line height: the box (the line box
+     of an inline-block word, the text area of an inline link) centres on the
+     text, and in Charis the baseline sits 0.42em below that centre. */
+  top: calc(50% + 0.52em);
   width: 5px;
   height: 5px;
   margin-left: -2.5px;
@@ -577,7 +592,9 @@ nav.page-nav .placeholder { visibility: hidden; }
   cursor: pointer;
 }
 .popover-btn svg { display: block; }
-.popover-btn:not(:disabled):hover { background: rgba(0, 0, 0, 0.06); }
+@media (hover: hover) {
+  .popover-btn:not(:disabled):hover { background: rgba(0, 0, 0, 0.06); }
+}
 .popover-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .popover-btn:disabled { opacity: 0.3; cursor: default; }
 .popover-prev { margin-right: -0.25rem; }   /* the arrows read as a pair */
@@ -611,7 +628,9 @@ nav.page-nav .placeholder { visibility: hidden; }
   flex-shrink: 1;
 }
 @media (max-width: 600px) { .popover-crumb { max-width: 7rem; } }
-.popover-crumb:hover { background: rgba(0, 0, 0, 0.06); color: var(--fg); }
+@media (hover: hover) {
+  .popover-crumb:hover { background: rgba(0, 0, 0, 0.06); color: var(--fg); }
+}
 .popover-crumb-sep, .popover-crumb-gap { color: var(--muted); opacity: 0.6; user-select: none; }
 .popover-crumb-here {
   flex-shrink: 0;
@@ -647,7 +666,9 @@ nav.page-nav .placeholder { visibility: hidden; }
   font-weight: 600;
   cursor: pointer;
 }
-.study-button:hover { border-color: var(--accent); }
+@media (hover: hover) {
+  .study-button:hover { border-color: var(--accent); }
+}
 
 /* Study hub and guide lists inside the popover. */
 .study-list, .guide-list { list-style: none; padding: 0; margin: 0.25rem 0 0; }
@@ -712,7 +733,9 @@ nav.page-nav .placeholder { visibility: hidden; }
   color: var(--fg);
   cursor: pointer;
 }
-.card-tab-step:hover { border-color: var(--accent); }
+@media (hover: hover) {
+  .card-tab-step:hover { border-color: var(--accent); }
+}
 .card-tab-count { min-width: 2.6em; text-align: center; }
 .card-tab {
   flex-shrink: 0;
@@ -748,7 +771,9 @@ nav.page-nav .placeholder { visibility: hidden; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.card-tab:hover { color: var(--fg); }
+@media (hover: hover) {
+  .card-tab:hover { color: var(--fg); }
+}
 .card-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .card-tab.active {
   color: var(--fg);
@@ -987,9 +1012,11 @@ html:has(#popover-host:popover-open) { overflow: hidden; }
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.card-popover .card-paradigm .paradigm-section .note-link:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  .card-popover .card-paradigm .paradigm-section .note-link:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
 }
 
 /* ── Structure: gutter + wrapping subgrid ─────────────────── */
@@ -1207,7 +1234,9 @@ html:has(#popover-host:popover-open) { overflow: hidden; }
   padding: 0.05rem 0.25rem;
   border-radius: 4px;
 }
-.card-popover .form-tab:hover { color: var(--fg); }
+@media (hover: hover) {
+  .card-popover .form-tab:hover { color: var(--fg); }
+}
 .card-popover .form-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .card-popover .form-tab.active {
   color: var(--fg);
@@ -1300,9 +1329,11 @@ html:has(#popover-host:popover-open) { overflow: hidden; }
   color: var(--fg);
   cursor: pointer;
 }
-.card-popover .other-lemma-chip:hover {
-  background: var(--accent);
-  color: var(--bg);
+@media (hover: hover) {
+  .card-popover .other-lemma-chip:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
 }
 
 /* Stanza independently prefers this alternative reading — tint the chip
@@ -1312,10 +1343,12 @@ html:has(#popover-host:popover-open) { overflow: hidden; }
   color: var(--accent);
   border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
 }
-.card-popover .other-lemma-chip.stanza-preferred:hover {
-  background: var(--accent);
-  color: var(--bg);
-  border-color: transparent;
+@media (hover: hover) {
+  .card-popover .other-lemma-chip.stanza-preferred:hover {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: transparent;
+  }
 }
 
 /* Stanza confirms the primary lemma — add a quiet mark after the heading. */
@@ -1355,12 +1388,14 @@ html:has(#popover-host:popover-open) { overflow: hidden; }
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.card-popover .card-paradigm .paradigm-col-head .note-link:hover,
-.card-popover .card-paradigm .paradigm-badge .note-link:hover,
-.card-popover .card-principal .note-link:hover,
-.card-pos.note-link:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  .card-popover .card-paradigm .paradigm-col-head .note-link:hover,
+  .card-popover .card-paradigm .paradigm-badge .note-link:hover,
+  .card-popover .card-principal .note-link:hover,
+  .card-pos.note-link:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
 }
 
 /* (Old `.card-close` / `.note-close` selectors removed — the host's
@@ -1379,7 +1414,9 @@ html:has(#popover-host:popover-open) { overflow: hidden; }
   margin: 1.75rem 0 0.25rem;
 }
 .ag-secnum a { color: inherit; border-bottom: 0; }
-.ag-secnum a:hover { color: var(--accent); }
+@media (hover: hover) {
+  .ag-secnum a:hover { color: var(--accent); }
+}
 
 .ag-section { scroll-margin-top: 1rem; }
 

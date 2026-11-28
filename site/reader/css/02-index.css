@@ -34,7 +34,9 @@ li.piece h2 a {
   text-decoration: none;
 }
 
-li.piece h2 a:hover { color: var(--accent); }
+@media (hover: hover) {
+  li.piece h2 a:hover { color: var(--accent); }
+}
 
 li.piece .meta {
   color: var(--muted);

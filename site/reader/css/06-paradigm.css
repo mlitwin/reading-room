@@ -65,9 +65,11 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.card-popover .card-paradigm .paradigm-section .note-link:hover {
-  color: var(--accent);
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  .card-popover .card-paradigm .paradigm-section .note-link:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
 }
 
 /* ── Structure: gutter + wrapping subgrid ─────────────────── */
