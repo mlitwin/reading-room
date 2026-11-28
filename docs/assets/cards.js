@@ -1650,8 +1650,9 @@
 
   // ── the place in the text (development/ux-standards.md)
   // The page element that opened the popover wears the form highlight while
-  // the popover is open (.text-current), then a soft tint once it closes
-  // (.text-bookmark) so the eye finds its place again; focus returns to it.
+  // the popover is open (.text-current); once it closes the highlight fades to
+  // a small dot under it (.text-bookmark) so the eye finds its place again;
+  // focus returns to it.
   // The bookmark lasts until the next tap on the page — except the tap that
   // light-dismissed the popover, which lands on the page just after the close.
   var OPENER = '.latin-token, .note-link, .ag-link[data-ag], .ag-link[data-ag-toc]';
@@ -1675,7 +1676,7 @@
     el.classList.remove('text-current');
     el.classList.add('text-bookmark');
     bookmark = el;
-    // Focus once closed, without a ring: the tint already marks the place;
+    // Focus once closed, without a ring: the dot already marks the place;
     // keyboard users see the ring once they move.
     setTimeout(function () {
       try { el.focus({ preventScroll: true, focusVisible: false }); } catch (_) { /* not focusable */ }
