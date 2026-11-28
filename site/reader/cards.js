@@ -1649,12 +1649,11 @@
   }, true);
 
   // ── the place in the text (development/ux-standards.md)
-  // The page element that opened the popover wears the form highlight while
-  // the popover is open (.text-current); once it closes the highlight fades to
-  // a small dot under it (.text-bookmark) so the eye finds its place again;
-  // focus returns to it.
-  // The bookmark lasts until the next tap on the page — except the tap that
-  // light-dismissed the popover, which lands on the page just after the close.
+  // When the popover closes, the page element that opened it gets a small dot
+  // (.text-bookmark), fading in, so the eye finds its place again; focus
+  // returns to it. The bookmark lasts until the next tap on the page — except
+  // the tap that light-dismissed the popover, which lands on the page just
+  // after the close.
   var OPENER = '.latin-token, .note-link, .ag-link[data-ag], .ag-link[data-ag-toc]';
   var opener = null;
   var bookmark = null;
@@ -1669,11 +1668,10 @@
   // dismissing tap's click reaches the page (toggle comes after it).
   document.addEventListener('beforetoggle', function (e) {
     if (e.target.id !== 'popover-host' || !opener) return;
-    if (e.newState === 'open') { opener.classList.add('text-current'); return; }
+    if (e.newState === 'open') return;
     closedAt = Date.now();
     var el = opener;
     opener = null;
-    el.classList.remove('text-current');
     el.classList.add('text-bookmark');
     bookmark = el;
     // Focus once closed, without a ring: the dot already marks the place;

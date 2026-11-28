@@ -63,20 +63,20 @@ need no underline.
 Four states, from strongest to weakest — keep them distinct:
 
 1. **Solid accent fill — "this word".** The tapped form: its paradigm cell,
-   the breadcrumb chip, every form tab whose panel holds it, and the word in
-   the page while its popover is open (`.text-current`). All the same token,
-   so they read as one.
+   the breadcrumb chip, every form tab whose panel holds it. All the same
+   token, so they read as one. It is not used in the page text — too heavy
+   for running prose.
 2. **Underline + bold — "selected".** The open tab (reading tabs, form tabs).
    A tab can be both selected and hold the form; the two marks combine.
 3. **Soft tint — "pressed".** Every tappable shows the tint on press
    (`:active`); the platform's grey tap highlight is turned off.
-4. **Dot — "you were here".** When the popover closes, the solid highlight on
-   the page element that opened it holds briefly, then fades out (1.4 s in
-   all — slow enough to see, since the popover usually covered the word) and
-   leaves a small accent dot under it (`.text-bookmark`) until the next tap on the page. The fade
-   draws the eye; the dot stays quiet enough to read past. Focus returns to
-   the element, without a focus ring (the dot is the mark). A tint or pill was
-   too heavy in running text; an underline would read as a link.
+4. **Dot — "you were here".** When the popover closes, the page element
+   that opened it gets a small accent dot under it (`.text-bookmark`), fading
+   in over 2 s so the eye is drawn to it, until the next tap on the page.
+   Focus returns to the element, without a focus ring (the dot is the mark).
+   Nothing marks the word while the popover is open. A tint, pill, or solid
+   highlight was too heavy in running text; an underline would read as a
+   link.
 
 Highlights widen with `box-shadow`, never padding, so text doesn't reflow.
 Motion is brief and decorative only; `prefers-reduced-motion` turns it off.
