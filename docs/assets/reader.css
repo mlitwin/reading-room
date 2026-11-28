@@ -474,9 +474,10 @@ nav.page-nav .placeholder { visibility: hidden; }
    - Pressing anything tappable shows the soft tint at once.
    - The page element that opened the popover wears the form highlight while
      it is open (.text-current: the same token as the breadcrumb chip and the
-     highlighted cell). When it closes (.text-bookmark) the highlight fades
-     out and leaves a small accent dot under the word — the movement draws
-     the eye, the dot stays quiet — until the next tap on the page (cards.js). */
+     highlighted cell). When it closes (.text-bookmark) the highlight holds,
+     then fades out and leaves a small accent dot under the word — the
+     movement draws the eye, the dot stays quiet — until the next tap on the
+     page (cards.js). */
 .latin-token:active, .note-link:active, .ag-link:active, .card-pron-help:active,
 .card-see-also-link:active, .popover-crumb:active, .body a:active {
   background: var(--tap-tint);
@@ -491,10 +492,14 @@ nav.page-nav .placeholder { visibility: hidden; }
   border-radius: 2px;
   border-bottom-color: transparent;
 }
+/* On close, the solid highlight holds for a beat (the popover usually
+   covered the word, so this is the reader's first sight of it), then fades
+   slowly as the dot comes in. A keyframe animation, not a transition: it
+   doesn't depend on the browser having painted the open state. */
 .text-bookmark {
   position: relative;
   border-radius: 2px;
-  transition: background-color 0.5s ease-out, box-shadow 0.5s ease-out, color 0.5s ease-out;
+  animation: text-bookmark-fade 1.4s ease-in;
 }
 .text-bookmark::after {
   content: '';
@@ -508,12 +513,18 @@ nav.page-nav .placeholder { visibility: hidden; }
   background: var(--accent);
   opacity: 0.8;
   pointer-events: none;
-  animation: text-bookmark-in 0.5s ease-out;
+  animation: text-bookmark-dot 1.4s ease-out;
 }
-@keyframes text-bookmark-in { from { opacity: 0; } }
+@keyframes text-bookmark-fade {
+  0%, 30% {
+    background-color: var(--form-highlight-bg);
+    box-shadow: 0 0 0 2px var(--form-highlight-bg);
+    color: var(--form-highlight-fg);
+  }
+}
+@keyframes text-bookmark-dot { 0%, 40% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .text-bookmark { transition: none; }
-  .text-bookmark::after { animation: none; }
+  .text-bookmark, .text-bookmark::after { animation: none; }
 }
 .popover-btn:not(:disabled):active, .card-tab:active, .form-tab:active,
 .study-button:active { background: var(--tap-tint); }
