@@ -4,12 +4,13 @@
     {
       "id": "pos",
       "label": "Part of Speech",
+      "intro": "<p>Every word belongs to a part of speech, shown as the small label after the headword in a word card (<em>adj.</em>, <em>v.</em>). Nouns, adjectives, pronouns, and verbs are inflected — their endings change; adverbs, prepositions, conjunctions, and interjections, the particles, do not.</p>",
       "values": [
         {
           "id": "noun",
           "label": "Noun",
           "abbrev": "n.",
-          "gloss": "<p>A word that names a person, place, thing, or idea. In Latin, nouns inflect for <a href=\"note:nom\">case</a> (six forms — nominative, genitive, dative, accusative, ablative, vocative) and <a href=\"note:sg\">number</a> (singular and plural). Every noun belongs to one of five <a href=\"note:declension\">declensions</a> and carries a fixed <a href=\"note:masc\">gender</a> (masculine, feminine, or neuter), shown in the dictionary entry.</p>",
+          "gloss": "<p>A word that names a person, place, thing, or idea. In Latin, nouns inflect for <a href=\"note:case\">case</a> (six of them, and a locative in a few words) and <a href=\"note:number\">number</a> (singular and plural). Every noun belongs to one of five <a href=\"note:declension\">declensions</a> and carries a fixed <a href=\"note:gender\">gender</a> (masculine, feminine, or neuter), shown in the dictionary entry.</p>",
           "agRefs": [
             "36"
           ]
@@ -18,7 +19,7 @@
           "id": "verb",
           "label": "Verb",
           "abbrev": "v.",
-          "gloss": "<p>A word that names an action or a state. A Latin verb inflects for <a href=\"note:1\">person</a>, <a href=\"note:sg\">number</a>, <a href=\"note:pres\">tense</a>, <a href=\"note:ind\">mood</a>, and <a href=\"note:act\">voice</a>. One verb has roughly 150 distinct forms; the four <a href=\"note:principal-parts\">principal parts</a> listed in the dictionary entry are enough to generate them all.</p>",
+          "gloss": "<p>A word that names an action or a state. A Latin verb inflects for <a href=\"note:person\">person</a>, <a href=\"note:number\">number</a>, <a href=\"note:tense\">tense</a>, <a href=\"note:mood\">mood</a>, and <a href=\"note:voice\">voice</a>. One verb has roughly 150 distinct forms; the four <a href=\"note:principal-parts\">principal parts</a> listed in the dictionary entry are enough to generate them all.</p>",
           "agRefs": [
             "153"
           ]
@@ -27,7 +28,7 @@
           "id": "adj",
           "label": "Adjective",
           "abbrev": "adj.",
-          "gloss": "<p>A word that modifies a noun. Latin adjectives agree with the noun they modify in <a href=\"note:nom\">case</a>, <a href=\"note:sg\">number</a>, and <a href=\"note:masc\">gender</a> — so an adjective has all three gender forms and shifts among them. The dictionary entry shows the three nominative-singular endings (e.g. <em>novus, -a, -um</em>).</p>",
+          "gloss": "<p>A word that modifies a noun. Latin adjectives agree with the noun they modify in <a href=\"note:case\">case</a>, <a href=\"note:number\">number</a>, and <a href=\"note:gender\">gender</a> — so an adjective has all three gender forms and shifts among them. The dictionary entry shows the three nominative-singular endings (e.g. <em>novus, -a, -um</em>).</p>",
           "agRefs": [
             "109"
           ]
@@ -36,7 +37,7 @@
           "id": "pron",
           "label": "Pronoun",
           "abbrev": "pron.",
-          "gloss": "<p>A word that stands in for a noun (<em>he</em>, <em>she</em>, <em>they</em>, <em>that one</em>). Latin pronouns inflect for case, number, and gender like adjectives, often with irregular forms in some slots.</p>",
+          "gloss": "<p>A word that stands in for a noun (<em>he</em>, <em>she</em>, <em>they</em>, <em>that one</em>). Latin pronouns inflect for <a href=\"note:case\">case</a>, <a href=\"note:number\">number</a>, and <a href=\"note:gender\">gender</a> like adjectives, often with irregular forms in some slots.</p>",
           "agRefs": [
             "140"
           ]
@@ -45,7 +46,7 @@
           "id": "prep",
           "label": "Preposition",
           "abbrev": "prep.",
-          "gloss": "<p>An indeclinable word that introduces a noun phrase and specifies its grammatical relationship to the rest of the sentence (<em>in urbe</em>, “in the city”). Each preposition governs a specific <a href=\"note:nom\">case</a> — usually accusative or ablative; the dictionary entry says which.</p>",
+          "gloss": "<p>An indeclinable word that introduces a noun phrase and specifies its grammatical relationship to the rest of the sentence (<em>in urbe</em>, “in the city”). Each preposition governs a specific <a href=\"note:case\">case</a> — usually accusative or ablative; the dictionary entry says which.</p>",
           "agRefs": [
             "219"
           ]
@@ -100,6 +101,10 @@
     {
       "id": "case",
       "label": "Case",
+      "intro": "<p>Case is the form a noun, adjective, or pronoun takes to show its part in the sentence — subject, object, possessor, and so on. Latin shows it by the ending, so word order is free: <em>puella puerum amat</em> and <em>puerum puella amat</em> both mean “the girl loves the boy.” There are six cases, and a seventh, the <a href=\"note:loc\">locative</a>, in a few words. The word cards list them in the order nominative, vocative, genitive, dative, accusative, ablative.</p>",
+      "agRefs": [
+        "35"
+      ],
       "values": [
         {
           "id": "nom",
@@ -169,6 +174,10 @@
     {
       "id": "number",
       "label": "Number",
+      "intro": "<p>Number tells whether one thing or more than one is meant: <a href=\"note:sg\">singular</a> or <a href=\"note:pl\">plural</a>. Nouns, adjectives, and pronouns show it, and so do verbs, whose ending gives the number of the subject.</p>",
+      "agRefs": [
+        "35"
+      ],
       "values": [
         {
           "id": "sg",
@@ -193,6 +202,10 @@
     {
       "id": "gender",
       "label": "Gender",
+      "intro": "<p>Latin has three grammatical genders: <a href=\"note:masc\">masculine</a>, <a href=\"note:fem\">feminine</a>, and <a href=\"note:neut\">neuter</a>. A noun's gender is fixed and given in its dictionary entry; it follows the sex of living beings but is otherwise a fact about the word (<em>nauta</em>, “sailor”, is masculine; <em>arbor</em>, “tree”, feminine). Adjectives and pronouns take the gender of the noun they go with — see <a href=\"note:agreement\">agreement</a>.</p>",
+      "agRefs": [
+        "29"
+      ],
       "values": [
         {
           "id": "masc",
@@ -235,6 +248,10 @@
     {
       "id": "person",
       "label": "Person",
+      "intro": "<p>Person tells who acts: the speaker (1st), the one spoken to (2nd), or someone else (3rd). Latin shows it in the verb's ending, so a pronoun subject is usually left out: <em>amo</em>, “I love”; <em>amas</em>, “you love.” In the word cards' tables person and number combine, as <em>1 sg</em>, <em>3 pl</em>.</p>",
+      "agRefs": [
+        "163"
+      ],
       "values": [
         {
           "id": "1",
@@ -268,6 +285,10 @@
     {
       "id": "tense",
       "label": "Tense",
+      "intro": "<p>Tense places the action in time — present, past, or future — and shows whether it is going on or complete. Latin has six tenses: three built on the present stem (present, imperfect, future) and three on the perfect stem (perfect, pluperfect, future perfect). The verb's <a href=\"note:principal-parts\">principal parts</a> give both stems.</p>",
+      "agRefs": [
+        "164"
+      ],
       "values": [
         {
           "id": "pres",
@@ -328,6 +349,11 @@
     {
       "id": "mood",
       "label": "Mood",
+      "intro": "<p>Mood shows how the action is put: as a fact (<a href=\"note:ind\">indicative</a>), as wished, possible, or depending on another verb (<a href=\"note:subj\">subjunctive</a>), or as a command (<a href=\"note:imp\">imperative</a>). These finite moods have endings for person and number. The verb's noun and adjective forms — the <a href=\"note:inf\">infinitive</a>, the <a href=\"note:pap\">participles</a>, the <a href=\"note:ger\">gerund</a>, and the <a href=\"note:gerundive\">gerundive</a> — have none.</p>",
+      "agRefs": [
+        "154",
+        "157"
+      ],
       "values": [
         {
           "id": "ind",
@@ -417,6 +443,10 @@
     {
       "id": "voice",
       "label": "Voice",
+      "intro": "<p>Voice tells whether the subject acts (<a href=\"note:act\">active</a>) or is acted on (<a href=\"note:pass\">passive</a>). Some verbs, the <a href=\"note:deponent\">deponents</a>, have passive forms with active meaning.</p>",
+      "agRefs": [
+        "156"
+      ],
       "values": [
         {
           "id": "act",
@@ -441,6 +471,10 @@
     {
       "id": "degree",
       "label": "Degree",
+      "intro": "<p>Degree is the comparison of adjectives and adverbs: positive (<em>altus</em>, “high”), <a href=\"note:comp\">comparative</a> (<em>altior</em>, “higher”), and <a href=\"note:superl\">superlative</a> (<em>altissimus</em>, “highest”). The positive is the plain form and has no label in the word cards.</p>",
+      "agRefs": [
+        "123"
+      ],
       "values": [
         {
           "id": "comp",
@@ -475,14 +509,6 @@
       ]
     },
     {
-      "id": "gender",
-      "label": "Gender",
-      "gloss": "<p>The three Latin grammatical genders are <a href=\"note:masculine\">masculine</a>, <a href=\"note:feminine\">feminine</a>, and <a href=\"note:neuter\">neuter</a>. Nouns have a fixed gender; adjectives shift to match the noun they modify.</p>",
-      "agRefs": [
-        "29"
-      ]
-    },
-    {
       "id": "declension",
       "label": "Declension",
       "gloss": "<p>One of five patterns of noun (and adjective) inflection in Latin, identified by the genitive singular ending. 1st declension: <code>-ae</code> (feminine, like <em>forma</em>). 2nd: <code>-i</code> (masculine and neuter). 3rd: <code>-is</code> (all three genders). 4th: <code>-us</code> (mostly masculine). 5th: <code>-ei</code> (mostly feminine).</p>",
@@ -509,7 +535,7 @@
     {
       "id": "second-principal-part",
       "label": "Second principal part",
-      "gloss": "<p>The second slot in a verb’s dictionary entry — the present active <a href=\"note:infinitive\">infinitive</a> (e.g. <em>amare</em>, “to love”). It shows which <a href=\"note:declension\">conjugation</a> the verb belongs to and how the present system inflects.</p>",
+      "gloss": "<p>The second slot in a verb’s dictionary entry — the present active <a href=\"note:infinitive\">infinitive</a> (e.g. <em>amare</em>, “to love”). It shows which <a href=\"note:conjugation\">conjugation</a> the verb belongs to and how the present system inflects.</p>",
       "agRefs": [
         "164"
       ]
@@ -528,6 +554,149 @@
       "gloss": "<p>The fourth slot in a verb’s dictionary entry — the <a href=\"note:supine\">supine</a> (e.g. <em>amatum</em>). It gives the stem for the <a href=\"note:perfect-passive-participle\">perfect passive participle</a> and the future active participle.</p>",
       "agRefs": [
         "164"
+      ]
+    },
+    {
+      "id": "conjugation",
+      "label": "Conjugation",
+      "gloss": "<p>One of four patterns of verb inflection, told apart by the vowel before <code>-re</code> in the present infinitive (the <a href=\"note:second-principal-part\">second principal part</a>): 1st <code>-āre</code> (<em>amāre</em>), 2nd <code>-ēre</code> (<em>monēre</em>), 3rd <code>-ere</code> (<em>regere</em>), 4th <code>-īre</code> (<em>audīre</em>). Third-conjugation verbs in <code>-iō</code> (<em>capiō</em>) mix the third and fourth. A few common verbs, such as <em>sum</em> and <em>eō</em>, are irregular.</p>",
+      "agRefs": [
+        "171"
+      ]
+    },
+    {
+      "id": "agreement",
+      "label": "Agreement",
+      "gloss": "<p>An adjective, pronoun, or participle takes the same <a href=\"note:case\">case</a>, <a href=\"note:number\">number</a>, and <a href=\"note:gender\">gender</a> as the noun it goes with (<em>vir fortis</em>, “a brave man”; <em>illa mulier</em>, “that woman”). The endings need not look alike: <em>nauta bonus</em>, “a good sailor.” A verb agrees with its subject in <a href=\"note:person\">person</a> and number.</p>",
+      "agRefs": [
+        "286"
+      ]
+    },
+    {
+      "id": "deponent",
+      "label": "Deponent verb",
+      "gloss": "<p>A verb with passive forms but active meaning (<em>conor</em>, “I try”; <em>loquor</em>, “I speak”). Its dictionary entry gives three principal parts, all passive in form: <em>conor, conari, conatus sum</em>. Its perfect participle is active in sense (<em>conatus</em>, “having tried”).</p>",
+      "agRefs": [
+        "190"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "words",
+      "label": "Parts of Speech",
+      "items": [
+        {
+          "category": "pos"
+        }
+      ]
+    },
+    {
+      "id": "nominal",
+      "label": "Nouns and Adjectives",
+      "intro": "<p>Nouns, adjectives, pronouns, and participles are <em>declined</em>: their endings change to show <a href=\"note:case\">case</a>, <a href=\"note:number\">number</a>, and <a href=\"note:gender\">gender</a>.</p>",
+      "items": [
+        {
+          "category": "case",
+          "values": [
+            "nom",
+            "voc",
+            "gen",
+            "dat",
+            "acc",
+            "abl",
+            "loc"
+          ]
+        },
+        {
+          "category": "number"
+        },
+        {
+          "category": "gender"
+        },
+        {
+          "term": "declension"
+        },
+        {
+          "term": "agreement"
+        },
+        {
+          "category": "degree"
+        }
+      ]
+    },
+    {
+      "id": "verbal",
+      "label": "Verbs",
+      "intro": "<p>Verbs are <em>conjugated</em>: their endings change to show <a href=\"note:person\">person</a>, <a href=\"note:number\">number</a>, <a href=\"note:tense\">tense</a>, <a href=\"note:mood\">mood</a>, and <a href=\"note:voice\">voice</a>.</p>",
+      "items": [
+        {
+          "category": "person"
+        },
+        {
+          "see": "number"
+        },
+        {
+          "category": "tense"
+        },
+        {
+          "category": "mood",
+          "values": [
+            "ind",
+            "subj",
+            "imp"
+          ]
+        },
+        {
+          "category": "voice"
+        },
+        {
+          "term": "conjugation"
+        },
+        {
+          "term": "principal-parts"
+        },
+        {
+          "term": "first-principal-part",
+          "listed": false
+        },
+        {
+          "term": "second-principal-part",
+          "listed": false
+        },
+        {
+          "term": "third-principal-part",
+          "listed": false
+        },
+        {
+          "term": "fourth-principal-part",
+          "listed": false
+        },
+        {
+          "term": "deponent"
+        }
+      ]
+    },
+    {
+      "id": "verbal-nouns",
+      "label": "Verbal Nouns and Adjectives",
+      "intro": "<p>Forms of the verb that act as nouns or adjectives. They have tense and voice but no person; the participles and the gerundive decline like adjectives and <a href=\"note:agreement\">agree</a> with a noun.</p>",
+      "items": [
+        {
+          "category": "mood",
+          "values": [
+            "inf",
+            "pap",
+            "ppp",
+            "fap",
+            "ger",
+            "gerundive"
+          ],
+          "inline": true
+        },
+        {
+          "term": "supine"
+        }
       ]
     }
   ]

@@ -1,4 +1,4 @@
-// Grammar invariants (G1–G3). See Plans/language-model-refactor.md.
+// Grammar invariants (G1–G5). See Plans/language-model-refactor.md.
 
 /** @typedef {import('../schema/language.schema.js').Grammar} Grammar */
 /** @typedef {import('./runner.js').Violation} Violation */
@@ -77,7 +77,7 @@ export const grammarInvariants = [
 
   {
     id: 'G4',
-    description: 'Grammar terms are unique, glossed, and do not collide with value note-keys',
+    description: 'Grammar terms are unique, glossed, and do not collide with category or value note-keys',
     /** @param {Grammar} g */
     check(g) {
       /** @type {Violation[]} */
@@ -90,9 +90,12 @@ export const grammarInvariants = [
         .normalize('NFKD').replace(/[̀-ͯ]/g, '')
         .replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
 
-      // Every note-key the value layer already owns (id + label slug + noteRef).
+      // Every note-key the value layer already owns (id + label slug + noteRef),
+      // and the categories' own (id + label slug), which key their intros.
       const valueKeys = new Set();
       for (const cat of g.categories) {
+        valueKeys.add(cat.id);
+        valueKeys.add(slug(cat.label));
         for (const val of cat.values) {
           valueKeys.add(val.id);
           valueKeys.add(slug(val.label));
@@ -114,10 +117,71 @@ export const grammarInvariants = [
           if (valueKeys.has(key)) {
             violations.push({
               path: `terms[${i}]`,
-              message: `term note-key "${key}" collides with a category value`,
+              message: `term note-key "${key}" collides with a category or value`,
             });
           }
         }
+      }
+      return violations;
+    },
+  },
+
+  {
+    id: 'G5',
+    description: 'Reader\'s Guide sections place every value and term exactly once',
+    /** @param {Grammar} g */
+    check(g) {
+      /** @type {Violation[]} */
+      const violations = [];
+      if (!Array.isArray(g.sections) || g.sections.length === 0) return violations;
+
+      const cats = new Map(g.categories.map((c) => [c.id, c]));
+      const termIds = new Set((g.terms ?? []).map((t) => t.id));
+      const placed = new Map();     // "cat.value" → section path, for duplicates
+      const homes = new Map();      // category id → count of home items
+      const termCount = new Map();
+      const sectionIds = new Set();
+
+      g.sections.forEach((sec, si) => {
+        if (sectionIds.has(sec.id)) violations.push({ path: `sections[${si}].id`, message: `duplicate section id "${sec.id}"` });
+        sectionIds.add(sec.id);
+        sec.items.forEach((it, ii) => {
+          const path = `sections[${si}].items[${ii}]`;
+          if (it.term) {
+            if (!termIds.has(it.term)) violations.push({ path, message: `unknown term "${it.term}"` });
+            termCount.set(it.term, (termCount.get(it.term) ?? 0) + 1);
+            return;
+          }
+          if (it.see) {
+            if (!cats.has(it.see)) violations.push({ path, message: `"see" names unknown category "${it.see}"` });
+            return;
+          }
+          const cat = cats.get(it.category);
+          if (!cat) { violations.push({ path, message: `unknown category "${it.category}"` }); return; }
+          if (!it.inline) homes.set(cat.id, (homes.get(cat.id) ?? 0) + 1);
+          const ids = it.values ?? cat.values.map((v) => v.id);
+          for (const id of ids) {
+            if (!cat.values.some((v) => v.id === id)) {
+              violations.push({ path, message: `category "${cat.id}" has no value "${id}"` });
+              continue;
+            }
+            const key = `${cat.id}.${id}`;
+            if (placed.has(key)) violations.push({ path, message: `value "${key}" is already placed at ${placed.get(key)}` });
+            else placed.set(key, path);
+          }
+        });
+      });
+
+      for (const cat of g.categories) {
+        const n = homes.get(cat.id) ?? 0;
+        if (n !== 1) violations.push({ path: `categories.${cat.id}`, message: `category needs exactly one home item in sections (has ${n})` });
+        for (const v of cat.values) {
+          if (!placed.has(`${cat.id}.${v.id}`)) violations.push({ path: `categories.${cat.id}.${v.id}`, message: 'value is not placed in any section' });
+        }
+      }
+      for (const t of g.terms ?? []) {
+        const n = termCount.get(t.id) ?? 0;
+        if (n !== 1) violations.push({ path: `terms.${t.id}`, message: `term must be placed in exactly one section (is in ${n})` });
       }
       return violations;
     },

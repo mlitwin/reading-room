@@ -247,7 +247,8 @@
 }
 
 /* Study hub and guide lists inside the popover. */
-.study-list, .guide-list { list-style: none; padding: 0; margin: 0.25rem 0 0; }
+/* ul: to outrank the prose list indent (.body ul) when a note sits in .body. */
+ul:is(.study-list, .guide-list) { list-style: none; padding: 0; margin: 0.25rem 0 0; }
 .study-list li { margin: 0 0 0.9rem; }
 .study-list .note-link, .study-list .ag-link { font-weight: 600; font-size: 1.02rem; }
 .study-desc { display: block; color: var(--muted); font-size: 0.88rem; }

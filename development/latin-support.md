@@ -315,7 +315,32 @@ ticks across regenerations).
 
 The **Latin Reader's Guide** (`_language/latin/guide/`, `build-grammar-page.js`)
 is the compact companion: the parse-code glossary (from `grammar.json`); its
-old address `_language/latin/grammar/` redirects. Pronunciation (from
+old address `_language/latin/grammar/` redirects.
+
+`grammar.json` keeps two layers apart:
+
+- **Categories** are the parse dimensions — part of speech, person, number,
+  tense, mood, voice, gender, case, degree: the nine of a standard
+  morphological tag (Perseus / AGDT), shared by Latin and Greek. Their value
+  ids are the parse-code atoms, so they change only with the data. Each
+  category may carry an `intro` (what case *is*), which becomes a note keyed
+  by the category id — glosses link `note:case`, not `note:nom`.
+- **Sections** are the reader's grouping, as school grammars arrange
+  accidence: Parts of Speech; Nouns and Adjectives (declension: case, number,
+  gender, agreement, degree); Verbs (conjugation: person, tense, the finite
+  moods, voice, principal parts); Verbal Nouns and Adjectives (infinitive,
+  participles, gerund, gerundive, supine — A&G §155, the word cards' form
+  tabs). A section item is a category's home (optionally a subset or reorder
+  of its values — the cases follow the cards' paradigm order), an `inline`
+  run of values, a `term`, or a `see` pointer (number, under Verbs).
+  `lib/grammar-guide.js` resolves them for both the page and the Study hub;
+  invariant **G5** checks every value and term is placed exactly once.
+
+A Greek grammar would reuse the same categories with its own values (dual
+number; aorist; optative; middle voice; the article among the parts of
+speech) and the same four sections; only the language's data changes. Still
+Latin-specific: the `agRefs` citation label ("Allen & Greenough") and the
+`ag:` link scheme. Pronunciation (from
 `pronunciation.md`) appears only in the texts: every page of a Latin book
 carries it, with the grammar categories, as in-page guide notes (`guide:`
 links, the Study hub).

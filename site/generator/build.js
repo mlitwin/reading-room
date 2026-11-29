@@ -13,6 +13,7 @@ import { buildConcordance } from './build-concordance.js';
 import { buildGrammarPage } from './build-grammar-page.js';
 import { buildReferenceGrammar } from './build-reference-grammar.js';
 import { indexReferenceGrammar } from './lib/reference-grammar.js';
+import { guideSections } from './lib/grammar-guide.js';
 import { emitReferenceNotes } from './build-reference-notes.js';
 import { renderPronunciationSection } from './build-pronunciation-section.js';
 
@@ -364,6 +365,18 @@ function agRefsNoteHtml(agRefs) {
   return `<p class="grammar-agref">Allen &amp; Greenough: ${links}</p>`;
 }
 
+function noteRefs(html) {
+  return [...html.matchAll(/popovertarget="note-([^"]+)"/g)].map((m) => m[1]);
+}
+
+// A category's note: its intro, then its values as links (in the guide's
+// order — the home item's values).
+function categoryNoteHtml(cat, values) {
+  const vals = values.map((v) =>
+    `<li>${noteButton(v.id, v.label)}${v.abbrev ? ` <span class="grammar-abbrev">${escapeHtml(v.abbrev)}</span>` : ''}</li>`);
+  return grammarGlossToHtml(cat.intro ?? '') + agRefsNoteHtml(cat.agRefs) + `<ul class="guide-list">${vals.join('')}</ul>`;
+}
+
 function grammarNotesDict(grammar) {
   if (!grammar || !Array.isArray(grammar.categories)) return {};
   const dict = {};
@@ -376,6 +389,20 @@ function grammarNotesDict(grammar) {
       return;
     }
     if (!dict[key]) dict[key] = entry;
+  }
+
+  // A category with an intro is a note too ("case": what case is, and its
+  // values), keyed by its id and label slug — glosses link to it.
+  const homes = new Map();
+  for (const sec of guideSections(grammar)) {
+    for (const it of sec.items) if (it.kind === 'category') homes.set(it.cat.id, it.values);
+  }
+  for (const cat of grammar.categories) {
+    if (!cat.intro) continue;
+    const html = categoryNoteHtml(cat, homes.get(cat.id) ?? cat.values);
+    const entry = { title: cat.label, html, refs: noteRefs(html), _source: `grammar.${cat.id}` };
+    add(cat.id, entry, entry._source);
+    add(slugifyHeading(cat.label), entry, entry._source);
   }
 
   for (const cat of grammar.categories) {
@@ -445,16 +472,26 @@ function guideNotesDict({ grammar, pronunciationHtml, editorialNotes, hasReferen
   // The wrapper carries 10-pronunciation.css (table, respelling, IPA fonts).
   if (pronunciationHtml) add('pronunciation', 'Pronunciation', `<div class="pronunciation-guide">${pronunciationHtml}</div>`);
   if (categories.length) {
-    const items = categories.map((c) => `<li>${noteButton(`guide-${c.id}`, c.label)}</li>`);
-    if (terms.length) items.push(`<li>${noteButton('guide-terms', 'Grammar Terms')}</li>`);
-    add('grammar', 'Grammar', `<p>The terms the word popovers use. Tap a category, then a term.</p><ul class="guide-list">${items.join('')}</ul>`);
-    for (const c of categories) {
-      const vals = c.values.map((v) =>
-        `<li>${noteButton(v.id, v.label)}${v.abbrev ? ` <span class="grammar-abbrev">${escapeHtml(v.abbrev)}</span>` : ''}</li>`);
-      add(c.id, c.label, `<ul class="guide-list">${vals.join('')}</ul>`);
+    // The hub's Grammar entry: the guide's sections, each a run of links —
+    // a category opens its guide note, a term or value its own note.
+    const sections = guideSections(grammar);
+    const link = (it) => {
+      if (it.kind === 'term') return it.listed ? [noteButton(it.term.id, it.term.label)] : [];
+      if (it.kind === 'values') return it.values.map((v) => noteButton(v.id, v.label));
+      return [noteButton(`guide-${it.cat.id}`, it.cat.label)];
+    };
+    const items = sections.map((sec) => (sec.items.length === 1 && sec.items[0].kind === 'category'
+      ? `<li>${noteButton(`guide-${sec.items[0].cat.id}`, sec.label)}</li>`
+      : `<li><span class="guide-section">${escapeHtml(sec.label)}</span> ${sec.items.flatMap(link).join(' · ')}</li>`));
+    add('grammar', 'Grammar', `<p>The terms the word popovers use, grouped as in a grammar. Tap a category or a term.</p><ul class="guide-list guide-sections">${items.join('')}</ul>`);
+    const homes = new Map();
+    for (const sec of sections) for (const it of sec.items) if (it.kind === 'category') homes.set(it.cat.id, it.values);
+    for (const c of categories) add(c.id, c.label, categoryNoteHtml(c, homes.get(c.id) ?? c.values));
+    // Without sections the terms keep their own list.
+    if (terms.length && !grammar.sections?.length) {
+      add('terms', 'Grammar Terms', `<ul class="guide-list">${terms.map((t) => `<li>${noteButton(t.id, t.label)}</li>`).join('')}</ul>`);
     }
   }
-  if (terms.length) add('terms', 'Grammar Terms', `<ul class="guide-list">${terms.map((t) => `<li>${noteButton(t.id, t.label)}</li>`).join('')}</ul>`);
   const editorial = Object.entries(editorialNotes ?? {});
   if (editorial.length) {
     add('notes', 'Notes', `<ul class="guide-list">${editorial.map(([k, n]) => `<li>${noteButton(k, n.title)}</li>`).join('')}</ul>`);

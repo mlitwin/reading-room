@@ -5,13 +5,16 @@
 // The page's old home, _language/{language}/grammar/, becomes a redirect stub.
 //
 // Per the plan: no intermediate markdown file. We render straight from the
-// structured grammar source. Each category becomes a section; each value an
-// item with its label, abbreviation, and gloss. Internal cross-references
+// structured grammar source, grouped by its `sections` (lib/grammar-guide.js):
+// each section a part of the page, each category or term within it a block,
+// each value an entry with its label, abbreviation, and gloss; an
+// abbreviation key closes the page. Internal cross-references
 // (<a href="note:X">) are rewritten to in-page anchors so the reader can
 // jump between related terms without involving the popover machinery.
 
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { guideSections } from './lib/grammar-guide.js';
 
 // Mirror the slugifier used by extractNotes()/grammarNotesDict() so an "in-page
 // id" matches the slug downstream code references.
@@ -56,71 +59,121 @@ function renderAgRefs(val) {
   return `<p class="grammar-agref">Allen &amp; Greenough: ${links.join(', ')}</p>`;
 }
 
-export function renderGrammarBody(grammar) {
-  const terms = Array.isArray(grammar.terms) ? grammar.terms : [];
+// Empty anchors for every other note-key an entry answers to, so a
+// cross-ref to either alias (`note:nom`, `note:nominative`) lands on it.
+// Not `hidden`: a browser won't scroll to an element that isn't rendered.
+function aliasAnchors(primary, keys) {
+  return [...new Set(keys.map(escapeHtml))]
+    .filter((k) => k && k !== primary)
+    .map((k) => `<span id="${k}" class="grammar-alias-anchor"></span>`)
+    .join('');
+}
 
-  const tocLink = (href, label) => `      <li><a href="${href}">${escapeHtml(label)}</a></li>`;
-  const grammarToc = grammar.categories
-    .map((c) => tocLink(`#cat-${escapeHtml(c.id)}`, c.label))
-    .concat(terms.length ? [tocLink('#cat-terms', 'Grammar Terms')] : [])
-    .join('\n');
-  const tocGroups = [`    <li><a href="#grammar">Grammar</a>
-      <ul>
-${grammarToc}
-      </ul>
-    </li>`];
-
-  const sections = grammar.categories.map((cat) => {
-    const items = cat.values.map((val) => {
-      const idShort = escapeHtml(val.id);
-      const idLong = escapeHtml(slugify(val.label));
-      const abbrev = val.abbrev ? ` <span class="grammar-abbrev">${escapeHtml(val.abbrev)}</span>` : '';
-      // Anchor under the value id; emit a second hidden anchor for the
-      // slugified label so legacy `note:nominative` cross-refs work too.
-      const aliasAnchor = idShort !== idLong
-        ? `<span id="${idLong}" class="grammar-alias-anchor" hidden></span>`
-        : '';
-      return `      <div class="grammar-value">
-        <h3 id="${idShort}" class="grammar-label">${escapeHtml(val.label)}${abbrev}</h3>
-        ${aliasAnchor}
-        <div class="grammar-gloss">${rewriteCrossRefs(val.gloss)}</div>
-        ${renderAgRefs(val)}
+function renderEntry(tag, entry, abbrev) {
+  const id = escapeHtml(entry.id);
+  const ab = abbrev ? ` <span class="grammar-abbrev">${escapeHtml(abbrev)}</span>` : '';
+  return `      <div class="grammar-value">
+        <${tag} id="${id}" class="grammar-label">${escapeHtml(entry.label)}${ab}</${tag}>${aliasAnchors(id, [slugify(entry.label)])}
+        <div class="grammar-gloss">${rewriteCrossRefs(entry.gloss)}</div>
+        ${renderAgRefs(entry)}
       </div>`;
+}
+
+// A row of the category's values as jump links, under its heading.
+function renderJumps(values) {
+  const links = values.map((v) => `<a href="#${escapeHtml(v.id)}">${escapeHtml(v.label)}</a>`);
+  return `<p class="grammar-jump">${links.join(' · ')}</p>`;
+}
+
+// One category: heading (or, alone in its section, the section's), intro, a
+// row of jump links, then its values one level down.
+function renderCategory(cat, values, { heading }) {
+  const id = `cat-${escapeHtml(cat.id)}`;
+  const head = heading
+    ? `    <h3 id="${id}">${escapeHtml(cat.label)}</h3>${aliasAnchors(id, [cat.id, slugify(cat.label)])}\n`
+    : aliasAnchors('', [id, cat.id, slugify(cat.label)]);
+  const intro = cat.intro ? `    <div class="grammar-intro">${rewriteCrossRefs(cat.intro)}</div>\n    ${renderAgRefs(cat)}\n` : '';
+  const tag = heading ? 'h4' : 'h3';
+  return `  <section class="grammar-category">
+${head}${intro}    ${renderJumps(values)}
+${values.map((v) => renderEntry(tag, v, v.abbrev)).join('\n')}
+  </section>`;
+}
+
+// The abbreviation key: every abbreviated value, alphabetically; an
+// abbreviation shared by two values (n. — noun, neuter) is one row.
+function renderAbbreviations(grammar) {
+  const byAbbrev = new Map();
+  for (const cat of grammar.categories) {
+    for (const v of cat.values) {
+      if (!v.abbrev) continue;
+      if (!byAbbrev.has(v.abbrev)) byAbbrev.set(v.abbrev, []);
+      byAbbrev.get(v.abbrev).push(v);
+    }
+  }
+  const rows = [...byAbbrev.entries()]
+    .sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))
+    .map(([ab, vals]) => `      <tr><th scope="row">${escapeHtml(ab)}</th><td>${vals.map((v) => `<a href="#${escapeHtml(v.id)}">${escapeHtml(v.label)}</a>`).join('; ')}</td></tr>`);
+  return `  <section id="abbreviations" class="grammar-section">
+    <h2>Abbreviations</h2>
+    <p>In the word cards' tables, row labels are these abbreviations in capitals without the period (NOM, 1 SG).</p>
+    <table class="grammar-abbrevs">
+      <thead><tr><th scope="col">Abbreviation</th><th scope="col">Meaning</th></tr></thead>
+      <tbody>
+${rows.join('\n')}
+      </tbody>
+    </table>
+    <p class="grammar-top"><a href="#contents"><span aria-hidden="true">↑ </span>Contents</a></p>
+  </section>`;
+}
+
+export function renderGrammarBody(grammar) {
+  const sections = guideSections(grammar);
+  const sectionLabel = new Map(sections.map((s) => [s.id, s.label]));
+  // A section holding one category is that category: one heading, not two.
+  const solo = (sec) => sec.items.length === 1 && sec.items[0].kind === 'category';
+
+  const tocItem = (it) => {
+    if (it.kind === 'term') return it.listed ? [`<a href="#${escapeHtml(it.term.id)}">${escapeHtml(it.term.label)}</a>`] : [];
+    if (it.kind === 'values') return it.values.map((v) => `<a href="#${escapeHtml(v.id)}">${escapeHtml(v.label)}</a>`);
+    return [`<a href="#cat-${escapeHtml(it.cat.id)}">${escapeHtml(it.cat.label)}</a>`];
+  };
+  const toc = sections.map((sec) => {
+    const subs = solo(sec)
+      ? sec.items[0].values.map((v) => `<a href="#${escapeHtml(v.id)}">${escapeHtml(v.label)}</a>`)
+      : sec.items.flatMap(tocItem);
+    return `    <li><a href="#sec-${escapeHtml(sec.id)}">${escapeHtml(sec.label)}</a>
+      <ul>
+${subs.map((a) => `        <li>${a}</li>`).join('\n')}
+      </ul>
+    </li>`;
+  }).concat(['    <li><a href="#abbreviations">Abbreviations</a></li>']);
+
+  const body = sections.map((sec) => {
+    const intro = sec.intro ? `\n    <div class="grammar-intro">${rewriteCrossRefs(sec.intro)}</div>` : '';
+    const items = sec.items.map((it) => {
+      if (it.kind === 'term') return renderEntry('h3', it.term);
+      if (it.kind === 'values') return it.values.map((v) => renderEntry('h3', v, v.abbrev)).join('\n');
+      if (it.kind === 'see') {
+        return `    <p class="grammar-see"><a href="#cat-${escapeHtml(it.cat.id)}">${escapeHtml(it.cat.label)}</a>: see ${escapeHtml(sectionLabel.get(it.section) ?? '')}.</p>`;
+      }
+      return renderCategory(it.cat, it.values, { heading: !solo(sec) });
     }).join('\n');
-    return `  <section id="cat-${escapeHtml(cat.id)}" class="grammar-category">
-    <h2>${escapeHtml(cat.label)}</h2>
+    return `  <section id="sec-${escapeHtml(sec.id)}" class="grammar-section">
+    <h2>${escapeHtml(sec.label)}</h2>${intro}
 ${items}
+    <p class="grammar-top"><a href="#contents"><span aria-hidden="true">↑ </span>Contents</a></p>
   </section>`;
   }).join('\n');
 
-  // Grammar-terms section — language-general vocabulary linked from the parse-
-  // code glosses (note:declension, note:principal-parts, …). Same markup as a
-  // category value so anchors and agRefs render identically.
-  const termsSection = terms.length ? `  <section id="cat-terms" class="grammar-category">
-    <h2>Grammar Terms</h2>
-${terms.map((term) => {
-    const idShort = escapeHtml(term.id);
-    const idLong = escapeHtml(slugify(term.label));
-    const aliasAnchor = idShort !== idLong
-      ? `<span id="${idLong}" class="grammar-alias-anchor" hidden></span>`
-      : '';
-    return `      <div class="grammar-value">
-        <h3 id="${idShort}" class="grammar-label">${escapeHtml(term.label)}</h3>
-        ${aliasAnchor}
-        <div class="grammar-gloss">${rewriteCrossRefs(term.gloss)}</div>
-        ${renderAgRefs(term)}
-      </div>`;
-  }).join('\n')}
-  </section>` : '';
-
-  return `<nav class="grammar-toc" aria-label="Contents">
+  return `<nav id="contents" class="grammar-toc" aria-label="Contents">
   <ul>
-${tocGroups.join('\n')}
+${toc.join('\n')}
   </ul>
 </nav>
 <div id="grammar">
-${sections}
-${termsSection}
+${body}
+${renderAbbreviations(grammar)}
 </div>
 `;
 }

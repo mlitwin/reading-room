@@ -17,6 +17,9 @@ export const GrammarValueSchema = z.object({
 export const GrammarCategorySchema = z.object({
   id: z.string().min(1),                  // "case", "number", "tense", ...
   label: z.string().min(1),
+  intro: z.string().min(1).optional(),    // HTML: what the category itself is
+                                          // (a note keyed by the category id)
+  agRefs: z.array(z.string().regex(/^\d+$/)).optional(),
   values: z.array(GrammarValueSchema).min(1),
 });
 
@@ -31,10 +34,34 @@ export const GrammarTermSchema = z.object({
   agRefs: z.array(z.string().regex(/^\d+$/)).optional(),
 });
 
+// Reader's Guide sections — the reader's grouping of the categories and terms
+// (parts of speech; nouns and adjectives; verbs; the verb's noun and adjective
+// forms). See lib/grammar-guide.js for the item kinds; invariant G5 checks
+// every value and term is placed exactly once.
+export const GuideItemSchema = z.union([
+  z.object({
+    category: z.string().min(1),
+    values: z.array(z.string().min(1)).min(1).optional(),
+    inline: z.boolean().optional(),
+  }).strict(),
+  // listed: false — a sub-entry (the four principal parts under "Principal
+  // parts"): on the page, but left out of the contents and the Study hub.
+  z.object({ term: z.string().min(1), listed: z.boolean().optional() }).strict(),
+  z.object({ see: z.string().min(1) }).strict(),
+]);
+
+export const GuideSectionSchema = z.object({
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  label: z.string().min(1),
+  intro: z.string().min(1).optional(),    // HTML, may hold note: links
+  items: z.array(GuideItemSchema).min(1),
+});
+
 export const GrammarSchema = z.object({
   language_id: z.string().min(1),
   categories: z.array(GrammarCategorySchema).min(1),
   terms: z.array(GrammarTermSchema).optional(),
+  sections: z.array(GuideSectionSchema).optional(),
 });
 
 // Paradigm cells: each cell may hold a single form or a list of alternative
