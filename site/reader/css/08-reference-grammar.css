@@ -4,14 +4,14 @@
 
 /* Canonical § number heading above each section's prose. */
 .ag-secnum {
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--muted);
   margin: 1.75rem 0 0.25rem;
 }
-.ag-secnum a { color: inherit; border-bottom: 0; }
+.ag-secnum a { color: inherit; }
 @media (hover: hover) {
   .ag-secnum a:hover { color: var(--accent); }
 }
@@ -72,7 +72,7 @@
 .grammar-lede { color: var(--muted); }
 .grammar-agref {
   margin: 0.35rem 0 0;
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.8rem;
   color: var(--muted);
 }
@@ -91,7 +91,7 @@
   /* opens a popover step: dotted (development/ux-standards.md). Set in full —
      other link rules' `text-decoration` shorthand would reset the style. */
   text-decoration: underline dotted;
-  text-underline-offset: 2px;
+  text-underline-offset: var(--underline-offset);
 }
 
 /* A section's place in the document, at its foot: ‹ previous · chapter · next ›. */
@@ -103,7 +103,7 @@
   margin-top: 1.5rem;
   padding-top: 0.6rem;
   border-top: 1px solid var(--rule);
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.8rem;
 }
 .ref-seq-chapter { text-align: center; white-space: normal; }
@@ -112,7 +112,7 @@
 
 /* Contents entries: parts → chapters, and a chapter's groups → sections. */
 .ref-toc-part {
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.85rem;
   margin: 1.1rem 0 0.4rem;
 }

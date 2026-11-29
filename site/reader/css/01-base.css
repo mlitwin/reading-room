@@ -31,6 +31,47 @@
      needs no override. */
   --tap-tint: color-mix(in srgb, var(--accent) 18%, transparent);
   --quiet-underline: color-mix(in srgb, currentColor 55%, transparent);
+  --underline-offset: 2px;
+  --quiet-underline-offset: 3px;
+
+  /* Neutral surfaces over --bg: a header band, and hover / chip fills. Mixed
+     from --fg (not a black rgba), so they stay visible in dark mode. */
+  --surface-subtle: color-mix(in srgb, var(--fg) 3%, transparent);
+  --surface-hover: color-mix(in srgb, var(--fg) 6%, transparent);
+
+  --focus-ring: 2px solid var(--accent);
+
+  /* Small-caps-style labels (development/ux-standards.md). */
+  --caps-tracking: 0.05em;
+
+  --radius-sm: 4px;     /* chips, code, small fills */
+  --radius-md: 8px;     /* buttons, code blocks */
+  --radius-lg: 10px;    /* the popover panel */
+  --radius-pill: 999px;
+
+  /* Edge padding of popover content (cards and notes alike). */
+  --popover-pad: 1.1rem 1.4rem 1.2rem;
+}
+
+/* Shared reset for the reader's text-like buttons; :where() keeps it at zero
+   specificity, so each component's own rule overrides any of it. */
+:where(.note-link, .latin-token, .popover-btn, .popover-crumb, .card-tab,
+       .card-tab-step, .form-tab, .card-see-also-link, .card-pron-help,
+       .card-pron-system, .other-lemma-chip) {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* One keyboard focus ring. Controls inside clipped containers (tab strips,
+   the popover header) inset it with a negative offset. */
+:where(a, button, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
 }
 
 /* Tap feedback is ours (the soft tint on :active), not the platform's grey
@@ -74,16 +115,16 @@ header.site {
 header.site .home {
   color: var(--muted);
   text-decoration: none;
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.85rem;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--caps-tracking);
   text-transform: uppercase;
 }
 
 header.site h1 {
   font-size: 1.6rem;
   margin: 0;
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
 }
 
 article {
@@ -98,19 +139,21 @@ article > header.piece h1 {
   margin: 0 0 0.5rem;
 }
 
-article > header.piece .meta {
+/* Date / tags row — on a piece's header and on each library entry. */
+article > header.piece .meta,
+li.piece .meta {
   color: var(--muted);
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.85rem;
-  margin-bottom: 2rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
   align-items: center;
 }
+article > header.piece .meta { margin-bottom: 2rem; }
 
 .body h1, .body h2, .body h3, .body h4 {
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   line-height: 1.25;
   margin-top: 2.25rem;
   margin-bottom: 0.75rem;
@@ -124,21 +167,21 @@ article > header.piece .meta {
 .body a {
   color: var(--accent);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: var(--underline-offset);
 }
 
 .body code {
-  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-family: var(--font-mono);
   font-size: 0.88em;
   background: var(--code-bg);
   padding: 0.1em 0.35em;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .body pre {
   background: var(--code-bg);
   padding: 1rem 1.1rem;
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   overflow-x: auto;
   font-size: 0.85rem;
   line-height: 1.5;
@@ -188,7 +231,7 @@ article > header.piece .meta {
 }
 
 .body th {
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   font-weight: 600;
 }
 
@@ -200,7 +243,7 @@ footer.piece {
   margin-top: 3rem;
   padding-top: 1rem;
   border-top: 1px solid var(--rule);
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.85rem;
 }
 
@@ -217,5 +260,5 @@ footer.piece a {
    line licensed texts require on every page. Sits above the prev/next bar. */
 footer.piece.attribution { color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
 footer.piece.attribution p { margin: 0.4rem 0; }
-footer.piece.attribution a { text-decoration: underline; text-underline-offset: 2px; }
+footer.piece.attribution a { text-decoration: underline; text-underline-offset: var(--underline-offset); }
 

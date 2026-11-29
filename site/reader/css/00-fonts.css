@@ -39,4 +39,7 @@
      "Gentium" (SIL) is the slot for Greek when it's added — Charis has no
      polytonic Greek — then the system serifs as a last resort. */
   --font-text: "Charis", "Gentium", ui-serif, "Iowan Old Style", Georgia, serif;
+  /* The UI face: chrome, labels, tabs, buttons, breadcrumbs, table heads. */
+  --font-ui: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 }

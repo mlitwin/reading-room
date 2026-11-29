@@ -21,7 +21,7 @@
   --paradigm-head-bg: color-mix(in srgb, var(--fg) 3%, var(--bg)); /* col-head + badge tint —
        opaque (not rgba) so stacked badges occlude rather than overstrike, and so the two stay
        identical in dark mode (a black rgba tint would diverge there) */
-  --paradigm-label-font: ui-sans-serif, sans-serif;                /* col-head / badge / section */
+  --paradigm-label-font: var(--font-ui);               /* col-head / badge / section */
   --paradigm-label-color: var(--muted);
   --paradigm-form-font: var(--font-text);
 
@@ -45,7 +45,7 @@
   font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--caps-tracking);
   color: var(--fg);
 }
 .card-popover .card-paradigm .paradigm-section .paradigm-section-label {
@@ -55,22 +55,7 @@
   color: var(--paradigm-label-color);
   font-weight: 500;
 }
-/* Quiet tappable (development/ux-standards.md): own colour, faded dotted
-   underline; full accent on hover. */
-.card-popover .card-paradigm .paradigm-section .note-link {
-  color: inherit;
-  border-bottom: 0;
-  padding: 0;
-  text-decoration: underline dotted var(--quiet-underline);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-@media (hover: hover) {
-  .card-popover .card-paradigm .paradigm-section .note-link:hover {
-    color: var(--accent);
-    text-decoration-color: currentColor;
-  }
-}
+/* Its value ("active") is a quiet tappable — see 07-card-detail.css. */
 
 /* ── Structure: gutter + wrapping subgrid ─────────────────── */
 /* Body: flex row of [gutter spacer | grid], and the positioning context for
@@ -137,13 +122,11 @@
   font-family: var(--paradigm-label-font);
   font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: var(--caps-tracking);
   color: var(--paradigm-label-color);
 }
 .card-popover .card-paradigm .paradigm-col-head .note-link {
   display: block;            /* stack tense / mood / voice vertically */
-  padding: 0;
-  line-height: 1.2;
 }
 
 /* Zero-width box that stretches to the cell (row) height and is a size
@@ -178,7 +161,7 @@
   font-family: var(--paradigm-label-font);
   font-size: 0.68rem;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: var(--caps-tracking);
   color: var(--paradigm-label-color);
 }
 /* All labels share one grid cell (so the badge sizes to the widest label);
@@ -238,7 +221,6 @@
   padding: 0;
   border: 0;
   overflow: hidden;
-  clip: rect(0 0 0 0);
   clip-path: inset(50%);
   white-space: nowrap;
 }

@@ -23,8 +23,10 @@ popover. The mechanics live in the topic docs:
   turns into a scroll), which left words stuck in their hover look.
 - **One web UI for both front ends.** The iOS app shows the web popover; build
   behaviour once in `site/reader/`. Native chrome (toolbar, back) stays native.
-- **Tokens, not colours.** Use the custom properties in `01-base.css`; they
-  carry dark mode. Don't hard-code a colour in a component.
+- **Tokens, not colours.** Use the custom properties in `00-fonts.css` and
+  `01-base.css`; they carry dark mode. Don't hard-code a colour, font stack,
+  or radius in a component — and never a black `rgba()` tint, which vanishes
+  on the dark background (mix from `--fg` instead, as the surface tokens do).
 
 ## Colour and type
 
@@ -35,12 +37,21 @@ popover. The mechanics live in the topic docs:
 | `--form-highlight-bg` / `-fg` | solid accent fill: *the tapped word itself* |
 | `--tap-tint` | soft accent tint: press feedback |
 | `--quiet-underline` | faded dotted rule for dense tappable labels |
+| `--surface-subtle`, `--surface-hover` | neutral fills: the popover header band; hover and chip backgrounds |
+| `--focus-ring` | the keyboard focus outline |
+| `--underline-offset`, `--quiet-underline-offset` | gap under accent and quiet underlines |
+| `--radius-sm` / `-md` / `-lg` / `-pill` | chips and code / buttons and code blocks / the popover panel / pills |
+| `--popover-pad` | edge padding of popover content |
 
 - **Text face:** Charis (`--font-text`) for all reading text, Latin forms,
-  paradigm cells, and IPA. **UI face:** the system sans for chrome — labels,
-  tabs, buttons, breadcrumbs, table heads.
-- Small-caps-style table and section labels are sans, uppercase, letter-spaced,
-  muted.
+  paradigm cells, and IPA. **UI face:** the system sans (`--font-ui`) for
+  chrome — labels, tabs, buttons, breadcrumbs, table heads. Code uses
+  `--font-mono`.
+- Small-caps-style table and section labels are sans, uppercase, letter-spaced
+  (`--caps-tracking`), muted.
+- Text-like buttons (note links, Latin words, tabs, chips) share one reset in
+  `01-base.css`, under `:where()` so a component's own rule always wins. Add a
+  new one to that list rather than repeating the reset.
 
 ## Tappable things: three marks
 
@@ -54,6 +65,8 @@ dense it is.
 | **Quiet dotted underline**, own colour | opens something here, in a dense place | paradigm column heads and row labels, section values (VOICE: *active*), the part-of-speech chip, principal parts, inline glosses |
 | none | Latin words in a passage | the whole passage is tappable; see the principle above |
 
+Dotted marks are `text-decoration` underlines, never a `border-bottom`: a
+border on an inline button makes its line 1 px taller than its neighbours.
 Hover brings any dotted mark to full accent. A new tappable label gets the
 quiet mark if it repeats (tables, chips), the accent mark if it stands alone in
 prose.
@@ -127,8 +140,10 @@ Motion is brief and decorative only; `prefers-reduced-motion` turns it off.
   `aria-selected`, and (form tabs) "has the tapped form" in their name.
 - Paradigm grids pair a visually hidden semantic `<table>` with an
   `aria-hidden` visual grid; links inside the visual layer are `tabindex="-1"`.
-- Focus rings use `:focus-visible` (2 px accent outline), never removed
-  outright.
+- Focus rings use `:focus-visible` (2 px accent outline, `--focus-ring`),
+  never removed outright. One rule in `01-base.css` covers every link and
+  button; controls inside clipped containers (tabs, the popover header) only
+  set `outline-offset: -2px` to inset it.
 
 ## Language and typography in cards
 

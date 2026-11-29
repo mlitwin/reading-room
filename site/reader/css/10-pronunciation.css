@@ -24,7 +24,7 @@
   font-weight: 400;
 }
 .pronunciation-guide .pron-respell {
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   letter-spacing: 0.02em;
 }
 .pronunciation-guide .pron-ipa {
