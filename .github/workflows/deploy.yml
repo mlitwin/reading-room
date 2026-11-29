@@ -20,20 +20,44 @@ jobs:
   validate:
     uses: ./.github/workflows/validate.yml
 
+  # Upload in its own job, alongside validate, not in the deploy job.
+  # deploy-pages looks the artifact up by name, and that listing can lag a
+  # just-finalized upload ("No artifacts named github-pages",
+  # actions/deploy-pages#451, fix pending in #455). In separate jobs the
+  # upload is finished well before the lookup, and re-running a failed deploy
+  # job doesn't upload a second artifact (which fails as "Multiple artifacts",
+  # actions/deploy-pages#338).
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
   deploy:
-    needs: validate
+    needs: [validate, upload]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment-retry.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: docs
-
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      # If the listing still lags, wait and try once more. An immediate retry
+      # reads the same stale listing; the wait is what helps. A failed lookup
+      # happens before any deployment is created, so the retry is safe.
+      - name: Wait for the artifact listing
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+
+      - name: Deploy to GitHub Pages (retry)
+        id: deployment-retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
