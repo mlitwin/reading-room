@@ -1423,16 +1423,19 @@
   }
 
   // UTF-8-safe base64url (labels carry §, macrons, etc.).
+  // JSON → UTF-8 bytes → one char per byte for btoa (and the reverse).
   function encodeState(s) {
     try {
-      return btoa(unescape(encodeURIComponent(JSON.stringify(s))))
+      var bytes = new TextEncoder().encode(JSON.stringify(s));
+      return btoa(String.fromCharCode.apply(null, bytes))
         .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     } catch (_) { return ''; }
   }
   function decodeState(str) {
     try {
-      var b = str.replace(/-/g, '+').replace(/_/g, '/');
-      return JSON.parse(decodeURIComponent(escape(atob(b))));
+      var bin = atob(str.replace(/-/g, '+').replace(/_/g, '/'));
+      var bytes = Uint8Array.from(bin, function (c) { return c.charCodeAt(0); });
+      return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
     } catch (_) { return null; }
   }
 

@@ -28,25 +28,22 @@
   border-bottom: 1px solid var(--rule);
 }
 .card-popover .form-tab {
-  background: none;
-  border: 0;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
   padding: 0.3rem 0.1rem 0.35rem;
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.8rem;
   color: var(--muted);
-  cursor: pointer;
 }
 .card-popover .form-tab-label {
   display: inline-block;
   padding: 0.05rem 0.25rem;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 @media (hover: hover) {
   .card-popover .form-tab:hover { color: var(--fg); }
 }
-.card-popover .form-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.card-popover .form-tab:focus-visible { outline-offset: -2px; }
 .card-popover .form-tab.active {
   color: var(--fg);
   font-weight: 600;
@@ -72,11 +69,11 @@
   border-top: 1px solid var(--rule);
 }
 .card-popover .card-ppp-label {
-  font-family: ui-sans-serif, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.78rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--caps-tracking);
   color: var(--muted);
   margin: 0 0 0.4rem;
 }
@@ -110,11 +107,11 @@
   display: inline-block;
   margin-left: 0.4rem;
   padding: 0.05rem 0.4rem;
-  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--muted);
-  background: rgba(0, 0, 0, 0.05);
-  border-radius: 3px;
+  background: var(--surface-hover);
+  border-radius: var(--radius-sm);
 }
 
 .card-popover .card-other-lemmas {
@@ -128,15 +125,12 @@
   margin-right: 0.3rem;
 }
 .card-popover .other-lemma-chip {
-  background: rgba(0, 0, 0, 0.06);
-  border: 0;
-  font: inherit;
+  background: var(--surface-hover);
   font-style: italic;
   padding: 0.1rem 0.5rem;
   margin-right: 0.3rem;
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   color: var(--fg);
-  cursor: pointer;
 }
 @media (hover: hover) {
   .card-popover .other-lemma-chip:hover {
@@ -164,7 +158,7 @@
 .card-popover .card-lemma.stanza-confirmed::after {
   content: '✓';
   font-size: 0.75rem;
-  font-family: ui-sans-serif, sans-serif;
+  font-family: var(--font-ui);
   font-weight: 400;
   color: color-mix(in srgb, var(--accent) 60%, transparent);
   align-self: center;
@@ -175,37 +169,28 @@
    principal parts — they are "quiet tappables" (development/ux-standards.md):
    the label keeps its own colour and gets a faded dotted underline, so a
    table of them reads as texture, not noise, yet a phone reader (no hover)
-   can still see they open something. Hover brings the full accent. */
-.card-popover .card-paradigm .paradigm-col-head .note-link,
-.card-popover .card-paradigm .paradigm-badge .note-link,
-.card-popover .card-principal .note-link {
+   can still see they open something. Hover brings the full accent.
+   The section value ("Voice: active") keeps the button's own case; the table
+   labels take their cell's small caps. */
+.card-popover :is(.paradigm-section, .paradigm-col-head, .paradigm-badge, .card-principal) .note-link,
+.card-popover .card-pos.note-link {
+  text-decoration: underline dotted var(--quiet-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: var(--quiet-underline-offset);
+}
+/* The chip is muted by its own rule (05-card-header.css); labels in a cell
+   take the cell's colour. */
+.card-popover :is(.paradigm-section, .paradigm-col-head, .paradigm-badge, .card-principal) .note-link {
   color: inherit;
-  border-bottom: 0;
-  font: inherit;
+}
+.card-popover :is(.paradigm-col-head, .paradigm-badge, .card-principal) .note-link {
   text-transform: inherit;
   letter-spacing: inherit;
-  padding: 0;
-  text-decoration: underline dotted var(--quiet-underline);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-.card-pos.note-link {
-  color: var(--muted);
-  border-bottom: 0;
-  cursor: pointer;
-  text-decoration: underline dotted var(--quiet-underline);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
 }
 @media (hover: hover) {
-  .card-popover .card-paradigm .paradigm-col-head .note-link:hover,
-  .card-popover .card-paradigm .paradigm-badge .note-link:hover,
-  .card-popover .card-principal .note-link:hover,
-  .card-pos.note-link:hover {
+  .card-popover :is(.paradigm-section, .paradigm-col-head, .paradigm-badge, .card-principal) .note-link:hover,
+  .card-popover .card-pos.note-link:hover {
     color: var(--accent);
     text-decoration-color: currentColor;
   }
 }
-
-/* (Old `.card-close` / `.note-close` selectors removed — the host's
-   chrome owns the close button now.) */

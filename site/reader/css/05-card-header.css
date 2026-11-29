@@ -16,10 +16,10 @@
   gap: 0.6rem;
 }
 .card-popover .card-pos {
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: var(--caps-tracking);
   color: var(--muted);
   font-weight: 400;
 }
@@ -41,7 +41,7 @@
   font-size: 0.9rem;
 }
 .card-popover .card-pron-respell {
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   letter-spacing: 0.02em;
 }
 .card-popover .card-pron-ipa {
@@ -60,7 +60,7 @@
   font-style: italic;
 }
 .card-popover .card-pron-label {
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.7rem;
   color: var(--muted);
 }
@@ -73,34 +73,26 @@
 .card-popover .card-pron-toggle {
   display: inline-flex;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   overflow: hidden;
 }
 .card-popover .card-pron-system {
-  font: inherit;
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.7rem;
   letter-spacing: 0.04em;
   padding: 0.15rem 0.6rem;
-  border: 0;
-  background: transparent;
   color: var(--muted);
-  cursor: pointer;
 }
 .card-popover .card-pron-system[aria-pressed="true"] {
   background: var(--tag-bg);
   color: var(--fg);
 }
 .card-popover .card-pron-help {
-  /* a button (opens the Pronunciation entry in-flow) styled as a link */
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  /* opens a popover entry, so dotted (a solid underline leaves the page) */
+  /* a button (opens the Pronunciation entry in-flow) styled as a link;
+     dotted, as it opens a popover entry (a solid underline leaves the page) */
   text-decoration: underline dotted;
-  text-underline-offset: 2px;
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  text-underline-offset: var(--underline-offset);
+  font-family: var(--font-ui);
   font-size: 0.7rem;
   color: var(--accent);
 }

@@ -7,18 +7,12 @@
    a dotted underline so the reader can tell it's a supplement rather than
    a navigation link. */
 .note-link {
-  background: none;
-  border: none;
-  padding: 0;
-  margin: 0;
-  font: inherit;
   color: var(--accent);
-  cursor: pointer;
-  border-bottom: 1px dotted currentColor;
-  text-decoration: none;
+  text-decoration: underline dotted;
+  text-underline-offset: var(--underline-offset);
 }
 @media (hover: hover) {
-  .note-link:hover { color: var(--accent); filter: brightness(1.15); }
+  .note-link:hover { filter: brightness(1.15); }
 }
 
 /* `.note-popover` and `.card-popover` are now content-style hooks applied
@@ -29,22 +23,19 @@
   line-height: 1.55;
 }
 .note-popover .note-title {
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   font-size: 1.05rem;
   margin: 0 0 0.6rem 0;
   line-height: 1.3;
 }
 .note-popover p:first-of-type { margin-top: 0; }
-.note-popover > :last-child { margin-bottom: 0; }
 
 /* Container holding all popovers — hidden from doc flow; popover API
    floats them above the page. */
 .note-popovers { display: contents; }
-.card-popovers { display: contents; }
 
-/* Card / note source elements: data-only, never displayed. innerHTML is
-   copied into the single #popover-host on each click. */
-.card-popover-source,
+/* Note source elements: data-only, never displayed. innerHTML is copied into
+   the single #popover-host on each click. */
 .note-popover-source {
   display: none !important;
 }
@@ -61,13 +52,6 @@
   border-left: 3px solid var(--rule);
 }
 .latin-token {
-  background: none;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
   border-bottom: 1px dotted transparent;
 }
 @media (hover: hover) {
@@ -135,14 +119,16 @@
    nothing. */
 #popover-host {
   position: fixed;
-  inset: 5vh auto auto 50%;
+  /* dvh, not vh: on phones vh assumes the browser toolbar is hidden, which
+     pushed the panel's foot off-screen while the toolbar showed. */
+  inset: 5dvh auto auto 50%;
   transform: translateX(-50%);
   margin: 0;
-  width: min(720px, 92vw);
-  height: min(720px, 85vh);
+  width: min(720px, 92dvw);
+  height: min(720px, 85dvh);
   padding: 0;
   border: 1px solid var(--rule);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--bg);
   color: var(--fg);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
@@ -168,7 +154,7 @@
   gap: 0.25rem;
   padding: 0.3rem;
   border-bottom: 1px solid var(--rule);
-  background: rgba(0, 0, 0, 0.02);
+  background: var(--surface-subtle);
 }
 /* The three header buttons are one control style — same 44px square, same
    quiet weight, same 20px stroke icon (build.js popoverIcon) — so they align
@@ -182,18 +168,14 @@
   justify-content: center;
   width: 2.75rem;
   height: 2.75rem;
-  padding: 0;
-  background: none;
-  border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   color: var(--fg);
-  cursor: pointer;
 }
 .popover-btn svg { display: block; }
 @media (hover: hover) {
-  .popover-btn:not(:disabled):hover { background: rgba(0, 0, 0, 0.06); }
+  .popover-btn:not(:disabled):hover { background: var(--surface-hover); }
 }
-.popover-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.popover-btn:focus-visible { outline-offset: -2px; }
 .popover-btn:disabled { opacity: 0.3; cursor: default; }
 .popover-prev { margin-right: -0.25rem; }   /* the arrows read as a pair */
 .popover-close { margin-left: auto; }
@@ -206,20 +188,16 @@
   gap: 0.2rem;
   overflow-x: auto;
   scrollbar-width: none;
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.82rem;
   line-height: 1.3;
   white-space: nowrap;
 }
 .popover-crumbs::-webkit-scrollbar { display: none; }
 .popover-crumb {
-  background: none;
-  border: 0;
   padding: 0.2rem 0.3rem;
-  border-radius: 4px;
-  font: inherit;
+  border-radius: var(--radius-sm);
   color: var(--muted);
-  cursor: pointer;
   max-width: 12rem;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -227,7 +205,7 @@
 }
 @media (max-width: 600px) { .popover-crumb { max-width: 7rem; } }
 @media (hover: hover) {
-  .popover-crumb:hover { background: rgba(0, 0, 0, 0.06); color: var(--fg); }
+  .popover-crumb:hover { background: var(--surface-hover); color: var(--fg); }
 }
 .popover-crumb-sep, .popover-crumb-gap { color: var(--muted); opacity: 0.6; user-select: none; }
 .popover-crumb-here {
@@ -246,7 +224,7 @@
   color: var(--form-highlight-fg);
   /* the text face, as the paradigm forms use */
   font-family: var(--font-text);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   padding: 0.05rem 0.35rem;
 }
 
@@ -256,10 +234,10 @@
   margin: -0.15rem 0 0.5rem 0.75rem;
   padding: 0.3rem 0.8rem;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--bg);
   color: var(--accent);
-  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
@@ -306,7 +284,6 @@
   gap: 0.2rem;
   min-width: 0;
   overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
 }
 .card-tab-nav {
@@ -320,16 +297,13 @@
   font-variant-numeric: tabular-nums;
 }
 .card-tab-step {
-  background: none;
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   width: 1.6rem;
   height: 1.6rem;
   line-height: 1;
-  font: inherit;
   font-size: 1rem;
   color: var(--fg);
-  cursor: pointer;
 }
 @media (hover: hover) {
   .card-tab-step:hover { border-color: var(--accent); }
@@ -340,29 +314,25 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  background: none;
-  border: 0;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;   /* sits on top of the border-bottom of tab-bar */
   padding: 0.3rem 0.7rem 0.4rem;
-  font: inherit;
   font-family: var(--font-text);
   font-size: 1rem;
   color: var(--muted);
-  cursor: pointer;
-  border-radius: 3px 3px 0 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
   white-space: nowrap;
   text-align: left;
 }
 .card-tab-name { font-style: italic; }
 .card-tab-pos {
   font-style: normal;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.7rem;
   letter-spacing: 0.02em;
 }
 .card-tab-gloss {
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.72rem;
   font-weight: 400;
   max-width: 11rem;
@@ -372,7 +342,7 @@
 @media (hover: hover) {
   .card-tab:hover { color: var(--fg); }
 }
-.card-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.card-tab:focus-visible { outline-offset: -2px; }
 .card-tab.active {
   color: var(--fg);
   border-bottom-color: var(--accent);
@@ -392,14 +362,9 @@
   margin: 0.4rem 0 0.8rem;
 }
 .card-see-also-link {
-  background: none;
-  border: 0;
-  padding: 0;
-  font: inherit;
   font-family: var(--font-text);
   font-style: italic;
   color: var(--accent);
-  cursor: pointer;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
 }
@@ -414,17 +379,17 @@
   color: color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
-/* Content area below the tab bar (or the full body when only one lemma). */
-.card-content {
-  padding: 1.1rem 1.4rem 1.2rem;
-}
-
-/* Note / reference content is injected straight into .popover-body, so it
-   needs the same edge padding the card gets from .card-content. */
+/* Content area: below the card's tab bar (or the full body when only one
+   lemma), and note / reference content, which is injected straight into
+   .popover-body — both get the same edge padding. (Listed, not :is(): the
+   card's own block margins must keep winning over .card-content's.) */
+.card-content,
 .popover-body.note-popover {
-  padding: 1.1rem 1.4rem 1.2rem;
+  padding: var(--popover-pad);
 }
+.card-content > :first-child,
 .popover-body.note-popover > :first-child { margin-top: 0; }
+.card-content > :last-child,
 .popover-body.note-popover > :last-child { margin-bottom: 0; }
 
 /* Modal scroll lock. When the host popover is open, freeze the page
@@ -434,6 +399,4 @@
    the page scrollbar disappears. */
 html { scrollbar-gutter: stable; }
 html:has(#popover-host:popover-open) { overflow: hidden; }
-.card-content > :first-child { margin-top: 0; }
-.card-content > :last-child { margin-bottom: 0; }
 

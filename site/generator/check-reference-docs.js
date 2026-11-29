@@ -78,7 +78,7 @@ export async function checkReferenceDocs(docsDir = DOCS) {
   const nav = JSON.parse(await readFile(join(docsDir, ...REF_DIR_REL.split('/'), 'nav.json'), 'utf8'));
   const navPaths = nav.pages.map((p) => p.html_path);
   const disk = [...html.keys()].filter((k) => k.startsWith(`${REF_DIR_REL}/`)).sort();
-  if (JSON.stringify([...navPaths].sort()) !== JSON.stringify(disk)) {
+  if (JSON.stringify(navPaths.toSorted()) !== JSON.stringify(disk)) {
     problems.push(`nav.json pages ≠ pages on disk: nav-only [${navPaths.filter((p) => !disk.includes(p))}], disk-only [${disk.filter((p) => !navPaths.includes(p))}]`);
   }
 

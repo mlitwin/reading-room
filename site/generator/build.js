@@ -526,7 +526,7 @@ async function loadSharedLexicon() {
     try {
       doc = JSON.parse(raw);
     } catch (err) {
-      throw new Error(`${CONSOLIDATED_LEXICON}: invalid JSON — ${err.message}`);
+      throw new Error(`${CONSOLIDATED_LEXICON}: invalid JSON — ${err.message}`, { cause: err });
     }
     const out = {};
     for (const lemma of doc.lemmata) {
@@ -551,7 +551,7 @@ async function loadSharedLexicon() {
     try {
       card = JSON.parse(raw);
     } catch (err) {
-      throw new Error(`_latin-lexicon/${entry.name}: invalid JSON — ${err.message}`);
+      throw new Error(`_latin-lexicon/${entry.name}: invalid JSON — ${err.message}`, { cause: err });
     }
     const key = card.id || entry.name.replace(/\.json$/, '');
     out[key] = card;
@@ -577,7 +577,7 @@ async function loadVocabulary(pieceAbsDir) {
     try {
       card = JSON.parse(raw);
     } catch (err) {
-      throw new Error(`vocabulary/${entry.name}: invalid JSON — ${err.message}`);
+      throw new Error(`vocabulary/${entry.name}: invalid JSON — ${err.message}`, { cause: err });
     }
     const key = card.id || entry.name.replace(/\.json$/, '');
     out[key] = card;
@@ -1033,7 +1033,7 @@ async function collectVocabularyOverlays(sharedLexicon) {
       try {
         card = JSON.parse(raw);
       } catch (err) {
-        throw new Error(`${rel}: invalid JSON — ${err.message}`);
+        throw new Error(`${rel}: invalid JSON — ${err.message}`, { cause: err });
       }
       const id = card.id || f.name.replace(/\.json$/, '');
       if (out[id] && JSON.stringify(out[id]) !== raw && JSON.stringify(out[id]) !== JSON.stringify(card)) {

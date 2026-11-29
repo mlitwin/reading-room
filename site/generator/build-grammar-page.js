@@ -191,6 +191,7 @@ export async function buildGrammarPage({ grammar, languageId, languageName, outD
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
 <title>${escapeHtml(title)} — Reading Room</title>
 <meta http-equiv="refresh" content="0; url=../${GUIDE_DIR}/index.html">
 <link rel="canonical" href="../${GUIDE_DIR}/index.html">
