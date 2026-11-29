@@ -4,6 +4,10 @@
    ============================================================ */
 
 :root {
+  /* Native UI (scrollbars, form controls, the pre-CSS canvas) follows the
+     same light/dark preference as the tokens below. */
+  color-scheme: light dark;
+
   --bg: #fdfdfb;
   --fg: #1c1c1a;
   --muted: #6a6a66;

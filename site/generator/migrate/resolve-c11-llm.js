@@ -126,7 +126,7 @@ async function resolveOne(client, model, record) {
 
   let parsed;
   try { parsed = JSON.parse(textBlock.text); }
-  catch (e) { throw new Error(`malformed JSON in response: ${e.message}\n${textBlock.text}`); }
+  catch (e) { throw new Error(`malformed JSON in response: ${e.message}\n${textBlock.text}`, { cause: e }); }
 
   // Server-side validation of the model's pick:
   // 1. token_ref must echo what we sent — guards against schema drift.
