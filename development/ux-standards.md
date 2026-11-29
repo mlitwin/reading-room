@@ -73,15 +73,15 @@ Four states, from strongest to weakest — keep them distinct:
    A tab can be both selected and hold the form; the two marks combine.
 3. **Soft tint — "pressed".** Every tappable shows the tint on press
    (`:active`); the platform's grey tap highlight is turned off.
-4. **Dot — "you were here".** When the popover closes, the page element
-   that opened it gets a small accent dot just under its baseline
+4. **Dash — "you were here".** When the popover closes, the page element
+   that opened it gets a short accent dash, centred just under its baseline
    (`.text-bookmark`): full
    strength at once, so the eye lands on it, held for half a second, then
    fading away (2.5 s in all). Focus returns to the element, without a focus
    ring. Nothing marks the word while the popover is open. With reduced
-   motion the dot stays, unfaded, until the next tap. A tint, pill, or solid
-   highlight was too heavy in running text; an underline would read as a
-   link.
+   motion the dash stays, unfaded, until the next tap. A tint, pill, or solid
+   highlight was too heavy in running text; a full-width underline would
+   read as a link, so the dash is much shorter than the word.
 
 Highlights widen with `box-shadow`, never padding, so text doesn't reflow.
 Motion is brief and decorative only; `prefers-reduced-motion` turns it off.

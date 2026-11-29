@@ -485,7 +485,7 @@ nav.page-nav .placeholder { visibility: hidden; }
    Box-shadow, not padding, widens the press tint so nothing reflows.
    - Pressing anything tappable shows the soft tint at once.
    - When the popover closes, the page element that opened it gets a small
-     accent dot under it (.text-bookmark, cards.js): at full strength at once,
+     accent dash under it (.text-bookmark, cards.js): at full strength at once,
      so the eye lands on it, then fading away. Nothing marks the word while
      the popover is open — the breadcrumb chip names it. */
 .latin-token:active, .note-link:active, .ag-link:active, .card-pron-help:active,
@@ -502,18 +502,20 @@ nav.page-nav .placeholder { visibility: hidden; }
   /* Just under the baseline, whatever the line height: the box (the line box
      of an inline-block word, the text area of an inline link) centres on the
      text, and in Charis the baseline sits 0.42em below that centre. */
-  top: calc(50% + 0.52em);
-  width: 5px;
-  height: 5px;
-  margin-left: -2.5px;
-  border-radius: 50%;
+  top: calc(50% + 0.6em);
+  /* A short dash, centred — much shorter than the word, so it doesn't read
+     as an underline (a link). */
+  width: 0.6em;
+  height: 2px;
+  margin-left: -0.3em;
+  border-radius: 1px;
   background: var(--accent);
   opacity: 0;
   pointer-events: none;
   animation: text-bookmark-dot 2.5s ease-in forwards;
 }
 @keyframes text-bookmark-dot { 0%, 20% { opacity: 1; } }
-/* Without motion: the dot stays, at rest strength, until the next tap. */
+/* Without motion: the dash stays, at rest strength, until the next tap. */
 @media (prefers-reduced-motion: reduce) {
   .text-bookmark::after { animation: none; opacity: 0.8; }
 }
