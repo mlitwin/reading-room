@@ -123,8 +123,9 @@
 .ref-toc-secs { display: flex; flex-wrap: wrap; gap: 0.2rem 0.7rem; }
 .ref-toc-where { color: var(--muted); font-size: 0.88rem; }
 
-/* Reader's Guide contents: two groups (Pronunciation, Grammar), each a run of
-   inline links so the list stays short on a phone. */
+/* Reader's Guide contents: its sections (Parts of Speech, Nouns and
+   Adjectives, Verbs, …), each a run of inline links so the list stays short
+   on a phone. */
 .grammar-toc > ul { list-style: none; padding: 0; margin: 1rem 0 1.5rem; }
 .grammar-toc > ul > li { margin: 0 0 0.6rem; }
 .grammar-toc > ul > li > a { font-weight: 600; }
@@ -136,4 +137,45 @@
   flex-wrap: wrap;
   gap: 0.2rem 0.9rem;
   font-size: 0.9rem;
+}
+
+/* Reader's Guide body: sections → categories and terms → values. */
+.grammar-section > h2 {
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--rule);
+}
+.grammar-reference :is(h2, h3, h4, .grammar-alias-anchor) { scroll-margin-top: 1rem; }
+.grammar-value > .grammar-label { margin: 1.6rem 0 0.3rem; }
+.grammar-gloss > p { margin: 0.3rem 0; }
+.grammar-abbrev {
+  margin-left: 0.3em;
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--muted);
+}
+/* Under a category heading: its values as jump links. */
+.grammar-jump,
+.grammar-see,
+.grammar-top {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.grammar-top { margin: 1.5rem 0 0; text-align: right; }
+.grammar-top a { color: inherit; text-decoration: none; }
+@media (hover: hover) {
+  .grammar-top a:hover { color: var(--accent); }
+}
+.grammar-abbrevs { width: auto; }
+.grammar-abbrevs th[scope="row"] { font-family: var(--font-text); font-weight: 400; white-space: nowrap; }
+
+/* The Study hub's Grammar entry: each section's label above its links. */
+.guide-sections li { margin: 0 0 0.8rem; line-height: 1.7; }
+.guide-section {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: var(--caps-tracking);
+  color: var(--muted);
 }

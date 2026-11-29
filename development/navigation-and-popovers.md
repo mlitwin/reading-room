@@ -82,8 +82,11 @@ whole contents.
 Every page of a Latin book (`language: latin` front matter, or detected from
 Latin-passage spans) carries the Reader's Guide as in-page notes, keyed
 `guide-<id>` (`guideNotesDict` in `build.js`): `pronunciation`, `grammar` (the
-categories), one per grammar category (`case`, `tense`, …), `terms`, `notes`
-(this book's editorial notes as a list), and `study` — the **Study hub**. A
+guide's sections, each a run of links — see the Reader's Guide in
+[latin-support.md](latin-support.md)), one per grammar category (`case`,
+`tense`, …: its intro and values), `notes` (this book's editorial notes as a
+list), and `study` — the **Study hub**. (`terms` exists only for a grammar
+without `sections`.) A
 **Study** button in the page header opens the hub as a fresh stack: Notes,
 Grammar, Pronunciation, Reference Grammar. `[x](guide:pronunciation)` links to
 an entry like a `note:` link; unknown ids are build errors, and `guide:` is only
