@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:32:05.423Z",
+  "generated_at": "2026-12-14T18:49:41.229Z",
   "pieces": [
     {
       "slug": "milton-history-of-britain",
@@ -175,7 +175,7 @@
     {
       "slug": "marvell-hortus",
       "title": "Marvell: Hortus / The Garden",
-      "author": "Matthew Litwin",
+      "author": "Andrew Marvell",
       "date": "2026-06-30",
       "tags": [
         "latin",
@@ -184,7 +184,7 @@
         "metaphysical",
         "parallel-text"
       ],
-      "summary": "Andrew Marvell's Latin poem \"Hortus\" set against his own English \"The Garden.\" The two are not a translation pair but independent poems on the same theme, and they diverge — Hortus expands the mythological conceits and breaks off in a lacuna where The Garden gives its famous Neoplatonic stanzas (\"a green thought in a green shade\"). The Latin carries a per-word study apparatus — tap any word for lemma, parse, paradigm, and gloss. The English runs alongside as the parallel poem, with each movement noting where the two texts meet and where they part.",
+      "summary": "Marvell's Latin poem \"Hortus\" with his English \"The Garden\" alongside — two poems on one theme, not a translation.",
       "html_path": "marvell-hortus/index.html",
       "structure": {
         "slug": "marvell-hortus",
@@ -648,7 +648,7 @@
     {
       "slug": "ovid-metamorphoses",
       "title": "Ovid's Metamorphoses",
-      "author": "Matthew Litwin",
+      "author": "Ovid",
       "date": "2026-05-23",
       "tags": [
         "latin",
@@ -656,7 +656,7 @@
         "poetry",
         "classics"
       ],
-      "summary": "Ovid's Metamorphoses Book 1 with a per-word study apparatus. Each Latin word is a tap-target; the popover gives the lemma, principal parts (or declension), full paradigm with the active form highlighted, and a short gloss list. A reader with no Latin can work through the text; a reader with some Latin uses the cards as a fast lookup.",
+      "summary": "Book 1 of Ovid's Metamorphoses, from the chaos before creation to Io, with Miller's English after each passage.",
       "html_path": "ovid-metamorphoses/index.html",
       "structure": {
         "slug": "ovid-metamorphoses",
@@ -805,7 +805,7 @@
           },
           {
             "slug": "notes",
-            "title": "Grammar reference",
+            "title": "Notes on the text",
             "html_path": "ovid-metamorphoses/notes.html"
           }
         ]

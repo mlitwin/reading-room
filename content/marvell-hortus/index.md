@@ -1,6 +1,6 @@
 ---
 title: "Marvell: Hortus / The Garden"
-author: Matthew Litwin
+author: Andrew Marvell
 date: 2026-06-30
 language: latin
 tags: [latin, marvell, poetry, metaphysical, parallel-text]
@@ -8,14 +8,10 @@ tags: [latin, marvell, poetry, metaphysical, parallel-text]
 # as may be to the Italian", and Marvell was his associate — see the guide,
 # content/_language/latin/pronunciation.md.
 latin_pronunciation: ecclesiastical
-summary: Andrew Marvell's Latin poem "Hortus" set against his own English "The Garden." The two are not a translation pair but independent poems on the same theme, and they diverge — Hortus expands the mythological conceits and breaks off in a lacuna where The Garden gives its famous Neoplatonic stanzas ("a green thought in a green shade"). The Latin carries a per-word study apparatus — tap any word for lemma, parse, paradigm, and gloss. The English runs alongside as the parallel poem, with each movement noting where the two texts meet and where they part.
+summary: Marvell's Latin poem "Hortus" with his English "The Garden" alongside — two poems on one theme, not a translation.
 ---
 
-Andrew Marvell (1621–1678) wrote two garden poems. **"The Garden"** — nine octosyllabic stanzas, published posthumously in *Miscellaneous Poems* (1681) — is one of the most celebrated lyrics in English. **"Hortus"**, printed alongside it, is a Latin poem in hexameters that reworks the same material. It is *not* a translation: Marvell recasts, expands, and reorders, and the surviving Latin breaks off in a lacuna (the printed *Desunt multa*, "many things are missing") exactly where "The Garden" delivers its most famous turn inward — the Mind that annihilates "all that's made / To a green thought in a green shade," and the Soul that glides bird-like into the boughs. Those stanzas have no Latin counterpart.
-
-This piece presents the two poems as a **parallel text**. The Latin is the study text, tokenised word-by-word: tap any word for its lemma, principal parts or declension, paradigm, and gloss. "The Garden" runs alongside each Latin movement as the facing English. Where the poems correspond, they are paired; where one goes on alone — Hortus's expanded invocation of the Muses, or the four English stanzas lost to the Latin lacuna — the notes say so.
-
-Source texts: *Miscellaneous Poems* (1681), via Wikisource (public domain). The Latin orthography is normalised from the 1681 print (ligatures expanded, printer's errors corrected); every change is logged in the project's `downloads/marvell/` normalization record.
+Marvell wrote his garden poem twice: in Latin hexameters as *Hortus*, and in English as *The Garden*. Neither translates the other. Where *Hortus* breaks off in a lacuna (*Desunt multa*, "much is missing"), *The Garden* goes on to its "green thought in a green shade." Tap any Latin word for its dictionary entry; *The Garden* runs alongside. [About this text](note:about-this-text)
 
 ## Contents
 

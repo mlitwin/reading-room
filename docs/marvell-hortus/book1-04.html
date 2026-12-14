@@ -22,7 +22,7 @@
   <header class="piece">
     <h1>Love Retreats to the Trees; Gods in Pursuit</h1>
     <div class="meta">
-      <span class="author">Matthew Litwin</span>
+      <span class="author">Andrew Marvell</span>
       <time>2026-06-30</time>
       <span class="tags"></span>
     </div>
@@ -71,37 +71,19 @@ Not as a Nymph, but for a Reed.</p>
   <h3 class="note-title">3rd person</h3>
   <p>Refers to a non-speaker, non-addressee — <em>he</em>, <em>she</em>, <em>it</em>, <em>they</em>. There's no Latin pronoun for “it” as such; <em>is, ea, id</em> or demonstrative <em>ille, illa, illud</em> fill the role.</p><p class="grammar-agref">Allen &amp; Greenough: <a class="ag-link" data-ag="163" href="../_language/latin/reference/23-personal-endings.html#sec-163">§163</a></p>
 </aside>
-<aside hidden id="note-texts-and-provenance" class="note-popover-source" data-label="Texts and provenance">
-  <h3 class="note-title">Texts and provenance</h3>
-  <ul>
-<li><strong>The Garden</strong> — 9 stanzas × 8 lines, iambic tetrameter. <em>Miscellaneous Poems</em> (1681), via Wikisource. Public domain.</li>
-<li><strong>Hortus</strong> — Latin hexameter, 58 lines (normalised), with a printed lacuna (<em>Desunt multa</em>) after line 48. Same edition/source.</li>
-<li>Raw sources and the normalization audit trail live in <code>downloads/marvell/</code> (<code>the-garden.txt</code>, <code>hortus.txt</code>, <code>hortus.normalized.txt</code>, <code>hortus.normalization-log.md</code>, <code>normalize_hortus.py</code>).</li>
-</ul>
+<aside hidden id="note-about-this-text" class="note-popover-source" data-label="About this text">
+  <h3 class="note-title">About this text</h3>
+  <p>Both poems are from Marvell’s <em>Miscellaneous Poems</em> (1681), via Wikisource (public domain). <em>The Garden</em> has 9 stanzas of 8 lines in iambic tetrameter; <em>Hortus</em> has 58 lines of Latin hexameter, with a printed lacuna (<em>Desunt multa</em>) after line 48.</p>
+<p>The Latin of the 1681 print is normalised for reading: æ/œ ligatures expanded, <code>&amp;</code> written <em>et</em>, and a short list of printer’s errors and detached enclitics corrected (<em>simplieis</em> → <em>simplicis</em>, <em>Hotrorum</em> → <em>Hortorum</em>, <em>Regum per que</em> → <em>Regumque per</em>, <em>vulner a</em> → <em>vulnera</em>, <em>temer a vero</em> → <em>temeravero</em>, <em>referuut</em> → <em>referunt</em>, <em>Ulnus</em> → <em>Ulmus</em>, and the spurious ligatures in <em>Quiætis</em> and <em>Phæbus</em>).</p>
 
 </aside>
-<aside hidden id="note-latin-normalization" class="note-popover-source" data-label="Latin normalization">
-  <h3 class="note-title">Latin normalization</h3>
-  <p>The 1681 print is normalised for the study apparatus: æ/œ ligatures expanded, <code>&amp;</code> → <code>et</code>, whitespace collapsed, and a short list of printer’s errors and detached enclitics corrected (e.g. <em>simplieis</em> → <em>simplicis</em>, <em>Hotrorum</em> → <em>Hortorum</em>, <em>Regum per que</em> → <em>Regumque per</em>, <em>vulner a</em> → <em>vulnera</em>, <em>temer a vero</em> → <em>temeravero</em>, <em>referuut</em> → <em>referunt</em>, <em>Ulnus</em> → <em>Ulmus</em>, spurious <em>Quiætis</em>/<em>Phæbus</em> ligatures → <em>Quietis</em>/<em>Phoebus</em>). Every change is logged in <code>hortus.normalization-log.md</code>.</p>
-
-</aside>
-<aside hidden id="note-correspondence-structure" class="note-popover-source" data-label="Correspondence structure">
-  <h3 class="note-title">Correspondence structure</h3>
-  <p>The two poems align movement-by-movement but with gaps on both sides — see <code>correspondences.json</code>:</p>
+<aside hidden id="note-how-the-poems-correspond" class="note-popover-source" data-label="How the poems correspond">
+  <h3 class="note-title">How the poems correspond</h3>
+  <p>The two poems align movement by movement, with gaps on both sides:</p>
 <ul>
-<li><strong>Parallel</strong>: Hortus 1–6 ↔ Garden I; 7–13 ↔ II; 20–30 ↔ III; 31–48 ↔ IV; 49–58 ↔ IX.</li>
-<li><strong>Latin-only</strong> (no English): Hortus 14–19 — the “new citizen of the grove” conceit and the invocation of the Muses and Apollo.</li>
-<li><strong>Lacuna / English-only</strong>: Garden V–VIII (lines 33–64) have no Latin. The Latin’s <em>Desunt multa</em> falls here; the famous “green thought in a green shade” (VI), the soul-as-bird (VII), and solitary Adam (VIII) are all absent from Hortus.</li>
-</ul>
-
-</aside>
-<aside hidden id="note-apparatus-status-build-state" class="note-popover-source" data-label="Apparatus status (build state)">
-  <h3 class="note-title">Apparatus status (build state)</h3>
-  <ul>
-<li>Tokenised via Morpheus (<code>build_apparatus.py</code>) with a per-text proper-noun overrides file (<code>latin-overrides.json</code>). All 384 tokens resolve to a candidate.</li>
-<li>Lemmas absent from the shared consolidated lexicon live as per-book cards under <code>vocabulary/</code>, <strong>derived</strong> from <code>lexicon-curation.json</code> by <code>site/marvell/build_manuscripts.py</code> (edit the curation source, never the cards). The curation pass has assigned correct POS (hence lemma id), gender, glosses, and dictionary heads/principal parts to all 110 cards, and corrected ~23 primary-lemma/parse-code mis-analyses via <code>surface_primary</code> (e.g. <em>Flores</em> → noun <em>flos</em>, <em>serta</em> → <em>sertum</em>, <em>opaca</em> → adj <em>opacus</em>, <em>rosae</em> → <em>rosa</em>, <em>virides</em> → <em>viridis</em>).</li>
-<li><strong>Paradigms</strong>: every declinable lemma (102/102 non-defective) carries a full declension/conjugation table. Most are generated from Whitaker’s WORDS (DICTLINE + INFLECTS) via <code>seed_vocab</code>; the ~20 that Whitaker misses (proper names, tree-nouns, <em>furor</em>-the-noun) or renders thin (3rd-declension adjectives, which its generator returns neuter-only) are hand-authored from a <code>paradigm_spec</code> (declension class + stem) in <code>lexicon-curation.json</code> and built by <code>build_manuscripts.py::manual_paradigm</code>. Compound verbs Whitaker lacks are reached via a base-lemma + prefix indirection (<em>implecto</em> ← <em>plecto</em> + “im”). <em>potis</em> is marked defective (it survives chiefly as the comparative <em>potior</em>); Greek <em>Chloe</em> is singular-only.</li>
-<li><strong>Remaining</strong>: wire <code>correspondences.json</code> into an interactive facing-alignment view (today the pairing is per movement page) — held for now, per the current design being sufficient.</li>
+<li><strong>Parallel:</strong> Hortus 1–6 ↔ Garden I; 7–13 ↔ II; 20–30 ↔ III; 31–48 ↔ IV; 49–58 ↔ IX.</li>
+<li><strong>Latin only:</strong> Hortus 14–19, the “new citizen of the grove” conceit and the invocation of the Muses and Apollo.</li>
+<li><strong>English only:</strong> Garden V–VIII, where the Latin’s lacuna falls. The “green thought in a green shade” (VI), the soul as a bird (VII), and solitary Adam (VIII) have no Latin.</li>
 </ul>
 
 </aside>
@@ -778,7 +760,7 @@ Archives, SP 18/33/152), as quoted in <a href="https://marvell.openlibhums.org/a
 </aside>
 <aside hidden id="note-guide-notes" class="note-popover-source" data-label="Notes">
   <h3 class="note-title">Notes</h3>
-  <ul class="guide-list"><li><button class="note-link" type="button" popovertarget="note-texts-and-provenance">Texts and provenance</button></li><li><button class="note-link" type="button" popovertarget="note-latin-normalization">Latin normalization</button></li><li><button class="note-link" type="button" popovertarget="note-correspondence-structure">Correspondence structure</button></li><li><button class="note-link" type="button" popovertarget="note-apparatus-status-build-state">Apparatus status (build state)</button></li></ul>
+  <ul class="guide-list"><li><button class="note-link" type="button" popovertarget="note-about-this-text">About this text</button></li><li><button class="note-link" type="button" popovertarget="note-how-the-poems-correspond">How the poems correspond</button></li></ul>
 </aside>
 <aside hidden id="note-guide-study" class="note-popover-source" data-label="Study">
   <h3 class="note-title">Study</h3>
