@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T20:21:33.539Z",
+  "generated_at": "2026-12-14T20:23:32.361Z",
   "files": [
     {
       "path": "_language/latin/grammar/index.html",
@@ -283,12 +283,12 @@
     },
     {
       "path": "assets/cards.js",
-      "sha256": "0487a5fe52108a12d1daeddee9b5d8a7ed2d8c5c953228b70b3eaf2f8c508e7e",
-      "size": 80435
+      "sha256": "e9698b5345ae59f130dc17fb6b82659b8469ef6c17eedbdaff8ebb60059685b6",
+      "size": 85904
     },
     {
       "path": "assets/concordance/marvell-hortus.json",
-      "sha256": "7f600991b090675ff7502adcc847ba07ea2ef27f3c8c985c40821911af8dca26",
+      "sha256": "9b505fdb6729108e3428a266ff61064785066e744a4296f2a627e26d0201f2ae",
       "size": 62828
     },
     {
@@ -298,7 +298,7 @@
     },
     {
       "path": "assets/concordance/ovid-metamorphoses.json",
-      "sha256": "3923d9698fc960226782ae989db6557aa28491250c45445b3611e804eccd4f98",
+      "sha256": "06451a67e8f0b3f987b1431db3bb7648708af7d580346012e3461708e3c3130f",
       "size": 1068844
     },
     {
@@ -643,7 +643,7 @@
     },
     {
       "path": "assets/latin-glossary.json",
-      "sha256": "697f1392930c80bb991757f24576f9eae13f96fa169bac8194bb6d6e46cee9aa",
+      "sha256": "432098f74278a3c814647c4ff15de755c5dc258555bbe1c4546ec9c7d2ad054e",
       "size": 10750304
     },
     {
@@ -663,32 +663,42 @@
     },
     {
       "path": "assets/latin-reference-notes.json",
-      "sha256": "502fbc32fb2dad993f3042160ebe6c78719c4c72fc7705779eba25fcf85127ab",
+      "sha256": "fcf3d8e4218164d4aee0f18d7b8c34b4a94968c553f9d8907c97ef5823dc8669",
       "size": 2404816
     },
     {
+      "path": "assets/latin-texts.js",
+      "sha256": "60d0fd5e055d19bc4bcaff97ecd05b047169d6a1fa9198b18e96d0377d31c578",
+      "size": 47335
+    },
+    {
+      "path": "assets/latin-texts.json",
+      "sha256": "ec6e2a2015d8703e1b992642796fb298f45d60ee2032d16555c8d62e463ff7d1",
+      "size": 47308
+    },
+    {
       "path": "assets/lexicon.js",
-      "sha256": "e1011a8fcbe48eed5ec6f1e3dad1f0f64ff6309bc6efe18008e98b449c72d86c",
-      "size": 5707292
+      "sha256": "54e65c83b4bad4e26f33bfdb11306d74b411f0b9a50894c31a8b5825f74e0ed7",
+      "size": 5791597
     },
     {
       "path": "assets/lexicon.json",
-      "sha256": "01072709175ecfe5e36a652331bc439c127b01dcfaa5727f42fe328c08473beb",
-      "size": 5707263
+      "sha256": "a0a768f79c5e0573dcb96057b34511019faea3798b692584335019e8c53d5c4a",
+      "size": 5791568
     },
     {
       "path": "assets/reader.css",
-      "sha256": "e5d78b8d2376a6f06a81741305cb316972707b2fa13b99f978cfaabfea061a08",
-      "size": 64374
+      "sha256": "8fbad50ac3466b8059abb0aa3db022becf7e07a7610c812d211bb5283bb51ab0",
+      "size": 65177
     },
     {
       "path": "assets/reading-room-data.js",
-      "sha256": "4c63c6198179761c31e5e9e71aa04febcb4ad4f1a7c5cf39eb361550a1ca7574",
+      "sha256": "3aad35a961c98c54d522f3cb58dcf5e13f908a2364ccd96ff73ae93055f2c90f",
       "size": 11907633
     },
     {
       "path": "assets/reading-room-data.json",
-      "sha256": "fdf0a09ecc6c21754c7492b8494f0fbcd8ebac73ef8f7baf9a4c12cd727f00a5",
+      "sha256": "223c862ad9e70db319e93f4c0786f25ee814c785ce0e2129f3d60f31a9a614e9",
       "size": 11907607
     },
     {
@@ -708,7 +718,7 @@
     },
     {
       "path": "index.json",
-      "sha256": "abcc45a625fa5995fd846afb6dad32b10f1a23793b5165b398c678c77356bbcc",
+      "sha256": "4c15d06c3d59508c4d721888fc376d712ede4b0df41fa274493517e537f606ba",
       "size": 38759
     },
     {

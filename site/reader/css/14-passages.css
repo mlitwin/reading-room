@@ -26,3 +26,29 @@ ul.echoes li { padding: 0.3rem 0; }
 @media (prefers-reduced-motion: reduce) {
   .latin-passage .verse-line:target { animation: none; background: var(--tap-tint); }
 }
+
+/* A card's "In these texts": the texts, each with its line numbers. */
+.card-occurs { margin-top: 1rem; }
+.card-occurs-work {
+  margin: 0.3rem 0;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  line-height: 1.9;
+}
+.card-occurs-name { color: var(--muted); margin-right: 0.25rem; }
+.card-occurs-line, .card-occurs-more {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--quiet-underline);
+  text-underline-offset: var(--quiet-underline-offset);
+}
+.card-occurs .card-section-label {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--caps-tracking);
+  color: var(--muted);
+  margin: 0 0 0.3rem;
+}

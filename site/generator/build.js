@@ -1409,6 +1409,59 @@ async function collectVocabularyOverlays(sharedLexicon) {
   return out;
 }
 
+// Every word token's default reading (the editor's selection, else its
+// primary lemma), by text and line: { lemma: { work: [n, …] } }. Enclitics
+// (-que, -ve) are left out: their lists would be the whole text.
+async function collectOccurrences() {
+  const out = {};
+  for (const name of (await fs.readdir(CONTENT_DIR)).sort()) {
+    const ms = path.join(CONTENT_DIR, name, 'manuscript.latin.json');
+    if (name.startsWith('_') || !(await fileExists(ms))) continue;
+    const work = deriveSlug(name);
+    for (const line of JSON.parse(await fs.readFile(ms, 'utf8')).lines) {
+      for (const t of line.tokens) {
+        if (t.kind !== 'word' || t.pos_hint === 'enclitic') continue;
+        const lemma = t.selected_lemma_id || t.lemma_id;
+        if (!lemma) continue;
+        const lines = ((out[lemma] ||= {})[work] ||= []);
+        if (lines[lines.length - 1] !== line.n) lines.push(line.n);
+      }
+    }
+  }
+  for (const byWork of Object.values(out)) for (const ns of Object.values(byWork)) ns.sort((a, b) => a - b);
+  return out;
+}
+
+// latin-texts.json (+ .js for file://): each text's name, citation pattern,
+// pages, and its lines as plain text — what a card's "In these texts" entry
+// shows for one line, with "Read in context".
+async function emitTextsAsset(pieces) {
+  const works = {};
+  for (const [slug, text] of TEXT_INDEX) {
+    const piece = pieces.find((p) => p.slug === slug);
+    const pages = text.sections.map((s) => ({
+      book: s.path.split('.')[0],
+      lines: s.line_range,
+      html_path: `${slug}/${chapterFilename(s.path).replace(/\.md$/, '.html')}`,
+    }));
+    const lines = {};
+    for (const [n, line] of text.lines) {
+      lines[n] = line.tokens.map((t) => (t.kind === 'word' ? t.surface : t.kind === 'punct' ? t.text : (t.text ?? ' ')))
+        .join('').replace(/\s+/g, ' ').trim();
+    }
+    works[slug] = {
+      title: piece?.front.title ?? slug,
+      short_title: piece?.front.short_title ?? piece?.front.title ?? slug,
+      cite: text.cite,
+      pages,
+      lines,
+    };
+  }
+  const json = JSON.stringify({ works });
+  await fs.writeFile(path.join(DOCS_DIR, 'assets', 'latin-texts.json'), json + '\n');
+  await fs.writeFile(path.join(DOCS_DIR, 'assets', 'latin-texts.js'), 'window.__readingRoomTexts=' + json + ';\n');
+}
+
 async function buildLexiconJson() {
   const shared = await loadSharedLexicon();
   const lexicon = { ...shared, ...(await collectVocabularyOverlays(shared)) };
@@ -1417,9 +1470,15 @@ async function buildLexiconJson() {
   // Runtime-only: the returned lexicon stays as authored.
   const macrons = (await fileExists(MACRONS_JSON))
     ? JSON.parse(await fs.readFile(MACRONS_JSON, 'utf8')) : {};
+  // …and where it occurs in the texts ({ work: [line, …] }), for the card's
+  // "In these texts" (B5); the lines themselves are in latin-texts.json.
+  const occurs = await collectOccurrences();
   const runtime = {};
   for (const [id, card] of Object.entries(lexicon)) {
-    runtime[id] = macrons[id] ? { ...card, macrons: macrons[id] } : card;
+    const extra = {};
+    if (macrons[id]) extra.macrons = macrons[id];
+    if (occurs[id]) extra.occurs = occurs[id];
+    runtime[id] = Object.keys(extra).length ? { ...card, ...extra } : card;
   }
   const json = JSON.stringify(runtime);
   // lexicon.json — consumed by fetch() on the web
@@ -1595,6 +1654,7 @@ export async function build() {
   const collections = await loadCollections(pieces);
   TEXT_INDEX = await loadTextIndex(pieces);
   TEXT_ECHOES = collectEchoes(pieces);
+  await emitTextsAsset(pieces);
 
   // Derive the language artifacts (glossary + per-text concordances) after
   // pieces are discovered so we know which texts have chapter-file layouts.
