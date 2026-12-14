@@ -119,6 +119,13 @@ popover is the single popup surface — there is no separate native note sheet.
   that pushes `CollectionView`; its works and study pages don't appear at the
   top level (search still finds them). Reopen-on-launch pushes the collection
   under the work, so Back lands there.
+- **A book's top bar: three controls, one question each.** The **title** (the
+  book's `short_title`) is a title menu — *where am I in the library?*: up to
+  Library or the collection, or across to the collection's other works (the
+  current one checked). It's the way out of a book: there's no back chevron
+  (and swipe turns pages); the leading chevron appears only on a link
+  excursion, as "Reading". The **contents** button — *where am I in the
+  text?* — and the **hub** button — *what can I look up?* — follow.
 - **The reading bar, natively.** The web reading bar is hidden in-app
   (`hideChromeJS`); the contents button shows the page's lines
   (`NavEntry.shortLocator`) and opens the TOC sheet, and the hub button

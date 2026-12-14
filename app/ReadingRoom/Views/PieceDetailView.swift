@@ -64,6 +64,9 @@ struct PieceDetailView: View {
     var collection: PieceCollection? = nil
     /// Replaces this piece with another work of the collection (LibraryView).
     var openWork: ((Piece) -> Void)? = nil
+    /// Leave the book for the library, or for its collection (the title menu).
+    var goToLibrary: (() -> Void)? = nil
+    var goToCollection: ((PieceCollection) -> Void)? = nil
     @Environment(SiteSync.self) private var siteSync
     @Environment(LibraryStore.self) private var library
     @Environment(\.dismiss) private var dismiss
@@ -194,11 +197,45 @@ struct PieceDetailView: View {
                     .transition(.move(edge: .top).combined(with: .opacity))
             }
         }
-        .navigationTitle(piece.title)
+        .navigationTitle(piece.isBook ? (piece.shortTitle ?? piece.title) : piece.title)
         .navigationBarTitleDisplayMode(.inline)
-        // Books use a custom context-aware leading chevron (below); hide the
-        // system one. Non-book pieces keep the system back (and its edge-swipe).
-        // Either is hidden while the popover is open, so the top bar is inert.
+        // A book's title is its place in the library, and a menu: up to the
+        // Library or its collection, or across to the collection's other works.
+        // That's the way out of a book (there's no back chevron, and swipe turns
+        // pages), so the top bar asks three questions, one control each —
+        // where in the library (title), where in the text (contents), what to
+        // look up (hub).
+        .toolbarTitleMenu {
+            if piece.isBook && !state.isPopoverOpen && !isOnReferenceExcursion {
+                Button { goToLibrary?() } label: {
+                    Label("Library", systemImage: "building.columns")
+                }
+                if let collection {
+                    Button { goToCollection?(collection) } label: {
+                        Label(collection.title, systemImage: "square.stack")
+                    }
+                    Section(collection.title) {
+                        ForEach(collection.works) { work in
+                            Button {
+                                if work.slug != piece.slug, let other = library.piece(atHtmlPath: work.htmlPath) {
+                                    openWork?(other)
+                                }
+                            } label: {
+                                if work.slug == piece.slug {
+                                    Label(work.title, systemImage: "checkmark")
+                                } else {
+                                    Text(work.title)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        // Books hide the system back: the title menu is the way out, and the
+        // leading chevron appears only on a link excursion (below). Non-book
+        // pieces keep the system back (and its edge-swipe). Either is hidden
+        // while the popover is open, so the top bar is inert.
         .navigationBarBackButtonHidden(piece.isBook || state.isPopoverOpen)
         // Freeze the page scroll behind the popover. Without this, a drag on the
         // popover — especially its non-scrolling header — bleeds through to the
@@ -208,23 +245,17 @@ struct PieceDetailView: View {
             state.webView?.scrollView.isScrollEnabled = !open
         }
         .toolbar {
-            // One back control, "up one level": on an off-book page reached
-            // by a link out of the text, it returns to the reading spot
-            // (cards.js restores the popover from #g=); on a normal book page
-            // it exits to the library. The label says where
-            // you'll land. Replaces the old dual back/forward + uturn controls.
+            // On an off-book page reached by a link out of the text, one back
+            // control returns to the reading spot (cards.js restores the popover
+            // from #g=). Otherwise the title menu is the way out of a book.
             ToolbarItem(placement: .topBarLeading) {
-                if piece.isBook && !state.isPopoverOpen {
+                if piece.isBook && !state.isPopoverOpen && isOnReferenceExcursion {
                     Button {
-                        if isOnReferenceExcursion {
-                            state.webView?.goBack()
-                        } else {
-                            dismiss()
-                        }
+                        state.webView?.goBack()
                     } label: {
                         HStack(spacing: 4) {
                             Image(systemName: "chevron.backward")
-                            Text(isOnReferenceExcursion ? "Reading" : (collection?.title ?? "Library"))
+                            Text("Reading")
                         }
                     }
                 }

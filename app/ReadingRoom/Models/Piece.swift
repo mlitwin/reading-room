@@ -11,6 +11,8 @@ struct Piece: Identifiable, Codable, Hashable {
     /// The collection this piece belongs to (a work, or a study page), if any:
     /// the library lists it under the collection instead of on its own.
     let collection: String?
+    /// The book's name where space is short (the reader's title menu).
+    let shortTitle: String?
 
     var id: String { slug }
 
@@ -22,6 +24,7 @@ struct Piece: Identifiable, Codable, Hashable {
     enum CodingKeys: String, CodingKey {
         case slug, title, author, date, tags, summary, collection
         case htmlPath = "html_path"
+        case shortTitle = "short_title"
     }
 }
 

@@ -2006,6 +2006,7 @@ export async function build() {
         date: date || null,
         tags, summary,
         html_path: htmlPathFor(piece),
+        ...(piece.front.short_title ? { short_title: piece.front.short_title } : {}),
         ...(piece.front.collection ? { collection: piece.front.collection } : {}),
         structure: structureFor(piece),
       });

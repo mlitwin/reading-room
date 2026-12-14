@@ -189,7 +189,13 @@ struct LibraryView: View {
                 PieceDetailView(
                     piece: piece,
                     collection: library.collection(of: piece),
-                    openWork: openInPlace
+                    openWork: openInPlace,
+                    goToLibrary: { path = NavigationPath() },
+                    goToCollection: { collection in
+                        var p = NavigationPath()
+                        p.append(collection)
+                        path = p
+                    }
                 )
             }
             .navigationDestination(for: PieceCollection.self) { collection in
