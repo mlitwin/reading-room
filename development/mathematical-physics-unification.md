@@ -1,6 +1,16 @@
 # Mathematical Physics: a unified collection
 
-> **STATUS 2026-12-14: proposal.** Nothing here is built yet. It extends the
+> **STATUS 2026-12-14: Phase A done** on branch `math-physics`:
+> - A1: strict KaTeX; macros in `content/_language/math/macros.json`.
+> - A2: the *Mathematical Physics* collection.
+> - A3: `conventions` front matter.
+> - A4: the index lint, as the `math` validate suite (M3–M5).
+>
+> Every formula already parsed strictly. The lint found loose spatial index
+> positions in the Newtonian limit and Newton–Cartan pages; those are fixed,
+> so M3–M5 went straight to errors. Next: Phase B (the formulary).
+>
+> **Original status: proposal.** It extends the
 > Unified Latin Reading Plan (`Plans/unified-latin-reading-plan.md`, local) to the math and
 > physics texts. It builds on the finished tensor/mechanics merge
 > ([tensor-mechanics-unification.md](tensor-mechanics-unification.md))

@@ -16,15 +16,15 @@ In Galilean coordinates $(t, x^i)$, $\tau_\mu = (1, 0, 0, 0)$ and $h^{\mu\nu} = 
 ## The gravitational connection
 
 Choose the [connection](note:affine-connection) whose only non-zero coefficients in Galilean coordinates are
-$$\Gamma^i{}_{00} = \partial_i \Phi,$$
+$$\Gamma^i{}_{00} = h^{ij}\, \partial_j \Phi,$$
 with $\Phi$ the Newtonian potential. It is torsion-free, and it is compatible with both structures, $\nabla\tens{\tau} = 0$ and $\nabla h = 0$, since every $\Gamma$ with an upper $0$ or a lower spatial index vanishes. Its geodesics, $\ddot x^\mu + \Gamma^\mu{}_{\nu\lambda}\dot x^\nu \dot x^\lambda = 0$, have $\ddot t = 0$, so $t$ is an affine parameter, and
-$$\frac{d^2 x^i}{dt^2} = -\partial_i \Phi.$$
+$$\frac{d^2 x^i}{dt^2} = -h^{ij}\, \partial_j \Phi.$$
 Free fall is geodesic motion, and all bodies fall alike because no mass appears (the equivalence principle). Gravity is no longer a force: it is the inhomogeneous, coordinate-dependent part of the connection. A freely falling frame, where $\partial_i\Phi = 0$ at a point, makes it vanish there.
 
 ## Curvature and the field equation
 
 The non-zero components of the [Riemann tensor](note:riemann-tensor), up to antisymmetry in the last pair, are
-$$R^i{}_{0j0} = \partial_j \Gamma^i{}_{00} = \partial_i \partial_j \Phi,$$
+$$R^i{}_{0j0} = \partial_j \Gamma^i{}_{00} = h^{ik}\, \partial_k \partial_j \Phi,$$
 the Newtonian tidal tensor, as in [geodesic deviation](../08-connection-and-curvature/05-geodesic-deviation.md). Its trace is the Ricci component $R_{00} = \nabla^2 \Phi$, so Poisson's equation becomes a geometric field equation:
 $$\boxed{\quad R_{\mu\nu} = 4\pi\rho\, \tau_\mu \tau_\nu. \quad}$$
 Compare the trace-reversed [Einstein equations](note:einstein-equations) for slow matter, where $R_{00} \approx 4\pi\rho$ is the only significant component. Newton–Cartan theory is the $c \to \infty$ limit of general relativity taken *exactly*. In that limit the Lorentzian metric degenerates: $g_{\mu\nu}/c^2 \to -\tau_\mu\tau_\nu$, and $g^{\mu\nu} \to h^{\mu\nu}$.

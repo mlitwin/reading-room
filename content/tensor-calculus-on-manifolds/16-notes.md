@@ -187,7 +187,7 @@ It is an involution, $(f^*)^* = f$. In mechanics the Hamiltonian is the Legendre
 
 ## Cyclic coordinate
 
-A coordinate $q^k$ is **cyclic** (or ignorable) if $\partial L / \partial q^k = 0$. Its Euler–Lagrange equation says the conjugate momentum $p_k = \partial L / \partial \dot q^k$ is conserved. This is [Noether's theorem](note:noethers-theorem) for the coordinate vector field $\tens{\xi} = \partial_k$.
+A coordinate $q^k$ is **cyclic** (or ignorable) if $\partial L / \partial q^k = 0$. Its Euler–Lagrange equation says the conjugate momentum $p_k = \partial L / \partial \dot q^k$ is conserved. This is [Noether's theorem](note:noethers-theorem) for the coordinate vector field $\tens{\xi} = \partial_k$. <!-- math-lint: off -->
 
 ## Hamilton's equations
 
@@ -228,7 +228,7 @@ Equivalently, a $C^\infty(M)$-multilinear map taking $r$ smooth $1$-forms and $s
 The convention, due to Einstein and assumed tacitly wherever it is in force: a Greek (or Latin) index appearing exactly once *up* and exactly once *down* in the same monomial is summed over its range. So
 $$v^\mu \omega_\mu := \sum_{\mu} v^\mu \omega_\mu, \qquad T^\mu{}_\nu\, S^\nu{}_\rho := \sum_{\nu} T^\mu{}_\nu\, S^\nu{}_\rho.$$
 
-Two ramifications. First, repeated indices in the same vertical position ($v^\mu \omega^\mu$, $T_{\mu\mu}$) are almost always an error — there is no canonical pairing without a metric. Second, an index used as a dummy variable is *bound* and can be renamed: $v^\mu \omega_\mu = v^\nu \omega_\nu$. Be wary of dummy collisions when chaining contractions.
+Two ramifications. First, repeated indices in the same vertical position ($v^\mu \omega^\mu$, $T_{\mu\mu}$) are almost always an error — there is no canonical pairing without a metric. Second, an index used as a dummy variable is *bound* and can be renamed: $v^\mu \omega_\mu = v^\nu \omega_\nu$. Be wary of dummy collisions when chaining contractions. <!-- math-lint: off -->
 
 ## Tensor transformation law
 

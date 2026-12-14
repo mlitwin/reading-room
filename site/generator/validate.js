@@ -33,6 +33,8 @@ import { glossaryInvariants } from './validate/glossary.invariants.js';
 import { concordanceInvariants } from './validate/concordance.invariants.js';
 import { referenceGrammarInvariants } from './validate/reference-grammar.invariants.js';
 import { vocabularyInvariants } from './validate/vocabulary.invariants.js';
+import { mathInvariants } from './validate/math.invariants.js';
+import { collectMathFormulas } from './lib/math-formulas.js';
 import { buildGlossary } from './build-glossary.js';
 import { buildConcordance } from './build-concordance.js';
 
@@ -42,7 +44,7 @@ const LANG_DIR = join(REPO_ROOT, 'content', '_language', 'latin');
 const CONTENT_DIR = join(REPO_ROOT, 'content');
 const REFERENCE_URL_BASELINE = join(__dirname, 'validate', 'reference-urls.baseline.json');
 
-const SUITE_ORDER = ['grammar', 'lexicon', 'glossary', 'concordance', 'reference', 'vocabulary'];
+const SUITE_ORDER = ['grammar', 'lexicon', 'glossary', 'concordance', 'reference', 'vocabulary', 'math'];
 
 const SUITES = {
   grammar: { invariants: grammarInvariants, needs: [] },
@@ -51,6 +53,7 @@ const SUITES = {
   concordance: { invariants: concordanceInvariants, needs: ['grammar', 'glossary', 'lexicon'] },
   reference: { invariants: referenceGrammarInvariants, needs: ['grammar'] },
   vocabulary: { invariants: vocabularyInvariants, needs: ['lexicon'] },
+  math: { invariants: mathInvariants, needs: [] },
 };
 
 // Collect per-book vocabulary/ overlay cards as Array<{ id, book, rel, card }>.
@@ -255,6 +258,8 @@ async function runOne(suiteName, values, sharedCtx) {
     ? await loadJson(values.data)
     : suiteName === 'vocabulary'
       ? await collectVocabularyOverlays()
+      : suiteName === 'math'
+        ? await collectMathFormulas(CONTENT_DIR)
       : suiteName === 'lexicon'
         ? sharedCtx.lexiconDocs.merged
         : await loadOrDerive(suiteName, textSlug, null, sharedCtx.lexicon);

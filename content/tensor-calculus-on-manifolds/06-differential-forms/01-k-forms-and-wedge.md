@@ -26,6 +26,6 @@ Properties:
 - **Associative**: $(\tens{\omega} \wedge \tens{\eta}) \wedge \tens{\zeta} = \tens{\omega} \wedge (\tens{\eta} \wedge \tens{\zeta})$.
 - **Graded-commutative**: $\tens{\omega} \wedge \tens{\eta} = (-1)^{k\ell}\, \tens{\eta} \wedge \tens{\omega}$ for $\tens{\omega} \in \Omega^k$, $\tens{\eta} \in \Omega^\ell$.
 - **Bilinear** over $\mathbb{R}$ and $C^\infty(M)$.
-- $dx^i \wedge dx^i = 0$; any wedge with repeated factors vanishes.
+- $dx^i \wedge dx^i = 0$ (no sum); any wedge with repeated factors vanishes.
 
 The total exterior algebra is $\Omega^*(M) := \bigoplus_{k=0}^n \Omega^k(M)$, a graded-commutative $C^\infty(M)$-algebra.
