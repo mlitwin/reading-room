@@ -34,7 +34,10 @@ export const SectionSchema = z.object({
   path: SectionPathSchema,
   level: z.string().min(1),                        // hierarchy id at deepest level here
   label: z.string().min(1),                        // short heading ("Chapter 01")
-  title: z.string().optional(),                    // longer title ("Proem; The Chaos …")
+  title: z.string().optional(),                    // page title: the incipit ("In nova fert")
+  // Starts a new incipit head even where the page opens mid-sentence
+  // (site/latin/incipit_titles.py): Met. 1.450, the Daphne story.
+  title_head: z.boolean().optional(),
   line_range: LineRangeSchema.optional(),          // present on leaf sections
   notes: z.string().optional(),                    // markdown commentary, not tokenized
   // English manuscript only: chapter-level prose translation before per-line
