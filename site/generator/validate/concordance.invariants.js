@@ -1,4 +1,4 @@
-// Concordance invariants (C1–C10). See Plans/language-model-refactor.md.
+// Concordance invariants (C1–C15). See Plans/language-model-refactor.md.
 //
 // Requires ctx: { grammar, glossary, sourceTokens? }.
 // sourceTokens is optional — it carries the extracted span data from the
@@ -510,6 +510,43 @@ export const concordanceInvariants = [
           violations.push({
             path: `tokens.${id}`,
             message: `"${tok.raw_surface ?? tok.surface}": parser default ${tok.selected_lemma_id}, Stanza ${tok.stanza_lemma_id}`,
+          });
+        }
+      }
+      return violations;
+    },
+  },
+  {
+    id: 'C15',
+    description: "A token's parses cover every cell of the lemma its surface fills",
+    // The converse of C3. A reading's parse list is every paradigm cell the
+    // surface could fill, not the one the passage wants (build.js,
+    // renderLatinSpans): the card highlights each listed cell, and a
+    // context-narrowed list (melioris as comp.gen.sg.fem only) leaves the
+    // other identical cells dark. Vocative-only gaps are left out — the
+    // reader falls back from voc. to nom. — as are adv./conj. cross-tags on
+    // invariant lemmata (see C3). Warning: Ovid carries a backlog.
+    severity: 'warning',
+    /** @param {Concordance} c */
+    check(c, ctx) {
+      const INVARIANT_POS_PARSES = new Set(['adv', 'prep', 'conj', 'interj', 'enclit']);
+      const ungendered = (p) => p.replace(/\.(masc|fem|neut)$/, '');
+      /** @type {Violation[]} */
+      const violations = [];
+      for (const [id, tok] of Object.entries(c.tokens)) {
+        const entry = ctx.glossary.entries[tok.surface];
+        if (!entry) continue;
+        const glossaryParses = new Map(entry.candidates.map((x) => [x.lemma_id, x.parses]));
+        for (const cand of tok.candidates) {
+          const all = glossaryParses.get(cand.lemma_id);
+          if (!all || all.includes('alt') || cand.parses.includes('alt')) continue;
+          const have = new Set(cand.parses.flatMap((p) => [p, ungendered(p)]));
+          const missing = all.filter((p) => !p.startsWith('voc.') && !INVARIANT_POS_PARSES.has(p)
+            && !have.has(p) && !have.has(ungendered(p)));
+          if (!missing.length) continue;
+          violations.push({
+            path: `tokens.${id}.candidates.${cand.lemma_id}`,
+            message: `"${tok.surface}" also fills ${missing.join(', ')}`,
           });
         }
       }

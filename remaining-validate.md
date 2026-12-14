@@ -1,17 +1,44 @@
 # Validation Backlog
 
-`make validate` as of 2026-07-02: **0 errors, 0 warnings** — all invariants
-PASS, now across **both** texts (the concordance suite iterates every text
-with a `manuscript.latin.json`; it previously validated only Ovid).
+`make validate` as of 2026-12-14: **0 errors, 132 warnings** — all from the
+new C15 (parse-list completeness); every other invariant PASSes across both
+texts.
 
 ```
 ✓ grammar (G1–G4)
 ✓ lexicon (L1–L11, L8a)   — over the merged shared+overlay lexicon
 ✓ glossary (Gl1–Gl6)      — glossary now includes overlay vocabulary
-✓ concordance/marvell-hortus (C1–C12)
-✓ concordance/ovid-metamorphoses (C1–C12)
+! concordance/marvell-hortus (C1–C14 ✓; C15: 8 warnings)
+! concordance/ovid-metamorphoses (C1–C14 ✓; C15: 124 warnings)
 ✓ vocabulary (V1–V3)      — against the shared-only lexicon (V2 shadowing)
 ```
+
+---
+
+## C15: parse lists narrowed to one reading (2026-12-14)
+
+A token's parse list must name every paradigm cell its surface fills, not the
+one the passage wants (build.js `renderLatinSpans`): the card highlights each
+listed cell. Hand retags in b099917 wrote contextual parses (*melioris* as
+`comp.gen.sg.fem` only, *lasso*/*anhelo* as `dat.sg.masc` only, …), so the
+other identical cells stayed dark. C3 only checked parses ⊆ glossary, so
+nothing caught it; C15 is the converse check (voc.-only gaps and adv./conj.
+cross-tags excluded). The 11 b099917 tokens are fixed. Same investigation:
+`macronize_forms.py` now drops `comp.`/`superl.` before the cell lookup, so
+*melioris* pronounces as *meliōris*, not the headword *bonus*.
+
+Remaining, to triage — full list from `node validate.js --max-examples 200`
+in `site/generator`:
+
+- **Hortus (8):** praecordia, implexi (ppp vs. 1sg perf.), concolor, optate
+  (ppp voc.), mugitus, potiori (dat. too), priores, otia.
+- **Ovid (124), mostly:** i-stem nouns missing the nom./acc. pl. (*moles*,
+  *ualles*, *nubes*, *proles*, *uis*); archaic acc. pl. *-īs* cells
+  (*lucis*, *militis*, *iudicis*: possibly better removed from the cards than
+  added to tokens); 4th-decl. *-us* (*lacus*); pres./perf. homographs
+  (*euoluit*, *ait*, *saeuit*) and *-ere* 3pl. perf. (*uidere*, *fugere*);
+  one-gender adjectives (*ueteris*, *uolucris*, *iustis*, *augustis*); and
+  *totidem* tagged `adv` against its declined grid.
 
 ---
 

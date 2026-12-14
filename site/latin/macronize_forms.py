@@ -31,6 +31,7 @@ from wiktionary_lookup import lookup, norm  # noqa: E402
 
 ROOT = HERE.parents[1]
 OUT = ROOT / "content" / "_language" / "latin" / "macrons.json"
+DEGREE_PREFIX = {"comp", "superl"}
 
 
 def readings(t):
@@ -70,7 +71,10 @@ def macronize(surface, parse, entry):
     found = pick(cells.get(code, []))
     if not found and code.startswith("voc."):
         found = pick(cells.get("nom." + code[4:], []))
-    if not found and "." in code and code.split(".")[0] in audit.PARTICIPLE_PREFIX:
+    # Participles and degrees (comp./superl.) decline like plain adjectives in
+    # the entry that has them (melioris under melior, not bonus): drop the
+    # marker to find the cell.
+    if not found and "." in code and code.split(".")[0] in audit.PARTICIPLE_PREFIX | DEGREE_PREFIX:
         found = pick(cells.get(code.split(".", 1)[1], []))
     if found:
         return found
