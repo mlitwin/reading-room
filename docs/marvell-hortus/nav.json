@@ -246,10 +246,10 @@
   ],
   "uses_latin": true,
   "collection": {
-    "id": "latin-poetry",
-    "title": "Latin Poetry",
-    "summary": "Latin poems read word by word, sharing one dictionary and one grammar.",
-    "intro_html": "<p>Latin poems to read in the original. Tap any word for its dictionary entry, its form, and its place in the grammar; the texts share one dictionary, so a word you learn in Ovid is the same card in Marvell.</p>",
+    "id": "latin",
+    "title": "Latin",
+    "summary": "Latin read word by word, with one dictionary and one grammar.",
+    "intro_html": "<p>Latin texts to read in the original. Tap any word for its dictionary entry, its form, and its place in the grammar; the texts share one dictionary, so a word you learn in Ovid is the same card in Marvell.</p>",
     "works": [
       {
         "slug": "ovid-metamorphoses",

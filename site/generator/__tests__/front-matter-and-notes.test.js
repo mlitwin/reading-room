@@ -29,15 +29,15 @@ test('attribution / source front matter: string + URL', () => {
 });
 
 test('collection: a book names a manifest slug; a manifest lists works', () => {
-  assert.equal(PieceSchema.safeParse({ title: 't', collection: 'latin-poetry' }).success, true);
+  assert.equal(PieceSchema.safeParse({ title: 't', collection: 'latin' }).success, true);
   assert.equal(PieceSchema.safeParse({ title: 't', collection: 'Latin Poetry' }).success, false);
-  assert.equal(CollectionSchema.safeParse({ title: 'Latin Poetry', works: ['ovid-metamorphoses'] }).success, true);
-  assert.equal(CollectionSchema.safeParse({ title: 'Latin Poetry', works: [] }).success, false);
+  assert.equal(CollectionSchema.safeParse({ title: 'Latin', works: ['ovid-metamorphoses'] }).success, true);
+  assert.equal(CollectionSchema.safeParse({ title: 'Latin', works: [] }).success, false);
   assert.equal(CollectionSchema.safeParse({ title: 'x', works: ['a'], study: [{ title: 'G' }] }).success, false);
 });
 
-test('Latin Poetry manifest validates', () => {
-  const raw = fs.readFileSync(path.join(here, '..', '..', '..', 'content', '_collections', 'latin-poetry.md'), 'utf8');
+test('Latin manifest validates', () => {
+  const raw = fs.readFileSync(path.join(here, '..', '..', '..', 'content', '_collections', 'latin.md'), 'utf8');
   const result = CollectionSchema.safeParse(matter(raw).data);
   assert.equal(result.success, true, JSON.stringify(result.error?.issues));
   assert.deepEqual(result.data.works, ['ovid-metamorphoses', 'marvell-hortus']);

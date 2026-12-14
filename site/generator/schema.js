@@ -26,7 +26,7 @@ export const PieceSchema = z.object({
   // Optional: a book with Latin-passage spans is detected as Latin anyway.
   language: z.enum(['latin']).optional(),
   // The collection this book belongs to: a manifest in content/_collections/
-  // (e.g. `latin-poetry`), which lists it among its works.
+  // (e.g. `latin`), which lists it among its works.
   collection: z.string().regex(/^[a-z0-9-]+$/, 'collection is a manifest slug').optional(),
 }).passthrough();
 
