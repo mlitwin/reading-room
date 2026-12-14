@@ -187,11 +187,18 @@ test('C15 flags a parse list narrowed to one of the cells the surface fills', ()
     .invariants.find((x) => x.id === 'C15');
   const report = inv(okConcordance);
   assert.equal(report.passed, false);
-  assert.equal(report.severity, 'warning');
+  assert.equal(report.severity, 'error');
   assert.match(report.violations[0].message, /also fills acc\.sg$/); // voc. gap tolerated
   const c = structuredClone(okConcordance);
   c.tokens['b1-01-001'].candidates[0].parses = ['nom.sg.masc', 'acc.sg.masc'];
   assert.equal(inv(c).passed, true); // gendered parse covers an ungendered cell
+});
+
+test('C15 tolerates a vocative behind a degree marker and a num cross-tag', () => {
+  const g = structuredClone(glossary);
+  g.entries.leo.candidates[0].parses = ['nom.sg', 'comp.voc.sg', 'num'];
+  const report = runSuite('concordance', concordanceInvariants, okConcordance, { grammar, glossary: g, lexicon });
+  assert.equal(report.invariants.find((x) => x.id === 'C15').passed, true);
 });
 
 test('C14 flags a parser default Stanza disagrees with, but not an editor one', () => {

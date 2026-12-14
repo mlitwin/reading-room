@@ -523,13 +523,14 @@ export const concordanceInvariants = [
     // surface could fill, not the one the passage wants (build.js,
     // renderLatinSpans): the card highlights each listed cell, and a
     // context-narrowed list (melioris as comp.gen.sg.fem only) leaves the
-    // other identical cells dark. Vocative-only gaps are left out — the
-    // reader falls back from voc. to nom. — as are adv./conj. cross-tags on
-    // invariant lemmata (see C3). Warning: Ovid carries a backlog.
-    severity: 'warning',
+    // other identical cells dark. Vocative-only gaps are left out (comp.voc.…
+    // too) — the reader falls back from voc. to nom. — as are adv./conj./num.
+    // cross-tags on invariant lemmata (see C3). An error: fix a narrowed list
+    // with site/latin/fill_parse_gaps.py, a wrong cell in the card.
     /** @param {Concordance} c */
     check(c, ctx) {
-      const INVARIANT_POS_PARSES = new Set(['adv', 'prep', 'conj', 'interj', 'enclit']);
+      const INVARIANT_POS_PARSES = new Set(['adv', 'prep', 'conj', 'interj', 'enclit', 'num']);
+      const isVoc = (p) => /^(?:[a-z]+\.)?voc\./.test(p);
       const ungendered = (p) => p.replace(/\.(masc|fem|neut)$/, '');
       /** @type {Violation[]} */
       const violations = [];
@@ -541,7 +542,7 @@ export const concordanceInvariants = [
           const all = glossaryParses.get(cand.lemma_id);
           if (!all || all.includes('alt') || cand.parses.includes('alt')) continue;
           const have = new Set(cand.parses.flatMap((p) => [p, ungendered(p)]));
-          const missing = all.filter((p) => !p.startsWith('voc.') && !INVARIANT_POS_PARSES.has(p)
+          const missing = all.filter((p) => !isVoc(p) && !INVARIANT_POS_PARSES.has(p)
             && !have.has(p) && !have.has(ungendered(p)));
           if (!missing.length) continue;
           violations.push({

@@ -418,11 +418,13 @@
           "lemma_id": "dico_v",
           "parses": [
             "2sg.pres.imp.pass",
-            "inf.pres.act"
+            "inf.pres.act",
+            "2sg.fut.ind.pass",
+            "2sg.pres.ind.pass"
           ],
           "stanza": "dico_v",
           "pos_hint": "verb",
-          "__data_matches": "dico_v:2sg.pres.imp.pass,inf.pres.act;dico2_v:2sg.pres.subj.pass",
+          "__data_matches": "dico_v:2sg.pres.imp.pass,inf.pres.act,2sg.fut.ind.pass,2sg.pres.ind.pass;dico2_v:2sg.pres.subj.pass",
           "selected_lemma_id": "dico_v",
           "selected_by": "parser"
         },
@@ -1143,7 +1145,11 @@
           "surface": "moles",
           "lemma_id": "moles_n",
           "parses": [
-            "nom.sg.fem"
+            "nom.sg.fem",
+            "acc.pl.fem",
+            "nom.pl.fem",
+            "voc.pl.fem",
+            "voc.sg.fem"
           ],
           "stanza": "moles_n",
           "pos_hint": "noun"
@@ -2909,7 +2915,8 @@
           "surface": "evolvit",
           "lemma_id": "evolvo_v",
           "parses": [
-            "3sg.pres.ind.act"
+            "3sg.pres.ind.act",
+            "3sg.perf.ind.act"
           ],
           "stanza": "evoleevo",
           "pos_hint": "verb"
@@ -4458,7 +4465,12 @@
           "surface": "lacus",
           "lemma_id": "lacus_n",
           "parses": [
-            "nom.sg.masc"
+            "nom.sg.masc",
+            "acc.pl.masc",
+            "gen.sg.masc",
+            "nom.pl.masc",
+            "voc.pl.masc",
+            "voc.sg.masc"
           ],
           "pos_hint": "noun"
         },
@@ -4979,7 +4991,11 @@
           "surface": "valles",
           "lemma_id": "valles_n",
           "parses": [
-            "nom.sg.fem"
+            "nom.sg.fem",
+            "acc.pl.fem",
+            "nom.pl.fem",
+            "voc.pl.fem",
+            "voc.sg.fem"
           ],
           "stanza": "vallis",
           "pos_hint": "noun"
@@ -5165,7 +5181,24 @@
           "surface": "totidem",
           "lemma_id": "totidem_adj",
           "parses": [
-            "adv"
+            "abl.pl.fem",
+            "abl.pl.masc",
+            "abl.pl.neut",
+            "acc.pl.fem",
+            "acc.pl.masc",
+            "acc.pl.neut",
+            "dat.pl.fem",
+            "dat.pl.masc",
+            "dat.pl.neut",
+            "gen.pl.fem",
+            "gen.pl.masc",
+            "gen.pl.neut",
+            "nom.pl.fem",
+            "nom.pl.masc",
+            "nom.pl.neut",
+            "voc.pl.fem",
+            "voc.pl.masc",
+            "voc.pl.neut"
           ],
           "pos_hint": "adj"
         },
@@ -5465,7 +5498,24 @@
           "surface": "totidem",
           "lemma_id": "totidem_adj",
           "parses": [
-            "adv"
+            "abl.pl.fem",
+            "abl.pl.masc",
+            "abl.pl.neut",
+            "acc.pl.fem",
+            "acc.pl.masc",
+            "acc.pl.neut",
+            "dat.pl.fem",
+            "dat.pl.masc",
+            "dat.pl.neut",
+            "gen.pl.fem",
+            "gen.pl.masc",
+            "gen.pl.neut",
+            "nom.pl.fem",
+            "nom.pl.masc",
+            "nom.pl.neut",
+            "voc.pl.fem",
+            "voc.pl.masc",
+            "voc.pl.neut"
           ],
           "pos_hint": "adj"
         },
@@ -5756,7 +5806,24 @@
           "surface": "totidem",
           "lemma_id": "totidem_adj",
           "parses": [
-            "adv"
+            "abl.pl.fem",
+            "abl.pl.masc",
+            "abl.pl.neut",
+            "acc.pl.fem",
+            "acc.pl.masc",
+            "acc.pl.neut",
+            "dat.pl.fem",
+            "dat.pl.masc",
+            "dat.pl.neut",
+            "gen.pl.fem",
+            "gen.pl.masc",
+            "gen.pl.neut",
+            "nom.pl.fem",
+            "nom.pl.masc",
+            "nom.pl.neut",
+            "voc.pl.fem",
+            "voc.pl.masc",
+            "voc.pl.neut"
           ],
           "stanza": "totidem_adj",
           "pos_hint": "adj"
@@ -6253,7 +6320,11 @@
           "surface": "nubes",
           "lemma_id": "nubes_n",
           "parses": [
-            "nom.sg.fem"
+            "nom.sg.fem",
+            "acc.pl.fem",
+            "nom.pl.fem",
+            "voc.pl.fem",
+            "voc.sg.fem"
           ],
           "stanza": "nubes_n",
           "pos_hint": "noun"
@@ -9570,7 +9641,8 @@
           "parses": [
             "2sg.pres.imp.pass",
             "2sg.pres.ind.pass",
-            "inf.pres.act"
+            "inf.pres.act",
+            "3pl.perf.ind.act"
           ],
           "stanza": "vido",
           "pos_hint": "verb"
@@ -9891,11 +9963,16 @@
           "surface": "conversa",
           "lemma_id": "converto_v",
           "parses": [
-            "ppp.nom.sg.fem"
+            "ppp.nom.sg.fem",
+            "ppp.abl.sg.fem",
+            "ppp.acc.pl.neut",
+            "ppp.nom.pl.neut",
+            "ppp.voc.pl.neut",
+            "ppp.voc.sg.fem"
           ],
           "stanza": "converdo",
           "pos_hint": "verb",
-          "__data_matches": "converto_v:ppp.nom.sg.fem;converro_v:ppp.nom.sg.fem,ppp.voc.sg.fem,ppp.abl.sg.fem,ppp.nom.pl.neut,ppp.voc.pl.neut,ppp.acc.pl.neut",
+          "__data_matches": "converto_v:ppp.nom.sg.fem,ppp.abl.sg.fem,ppp.acc.pl.neut,ppp.nom.pl.neut,ppp.voc.pl.neut,ppp.voc.sg.fem;converro_v:ppp.nom.sg.fem,ppp.voc.sg.fem,ppp.abl.sg.fem,ppp.nom.pl.neut,ppp.voc.pl.neut,ppp.acc.pl.neut",
           "selected_lemma_id": "converto_v",
           "selected_by": "editor"
         },
@@ -12207,7 +12284,8 @@
           "lemma_id": "frux_n",
           "parses": [
             "nom.pl.fem",
-            "voc.pl.fem"
+            "voc.pl.fem",
+            "acc.pl.fem"
           ],
           "stanza": "frus",
           "pos_hint": "noun"
@@ -12783,7 +12861,11 @@
           "surface": "proles",
           "lemma_id": "proles_n",
           "parses": [
-            "nom.sg.fem"
+            "nom.sg.fem",
+            "acc.pl.fem",
+            "nom.pl.fem",
+            "voc.pl.fem",
+            "voc.sg.fem"
           ],
           "stanza": "proles_n",
           "pos_hint": "noun"
@@ -13532,7 +13614,8 @@
           "lemma_id": "frutex_n",
           "parses": [
             "nom.pl.masc",
-            "voc.pl.masc"
+            "voc.pl.masc",
+            "acc.pl.masc"
           ],
           "stanza": "frutix",
           "pos_hint": "noun"
@@ -13823,11 +13906,16 @@
           "surface": "Tertia",
           "lemma_id": "tertius_adj",
           "parses": [
-            "nom.sg.fem"
+            "nom.sg.fem",
+            "abl.sg.fem",
+            "acc.pl.neut",
+            "nom.pl.neut",
+            "voc.pl.neut",
+            "voc.sg.fem"
           ],
           "stanza": "tertius",
           "pos_hint": "adj",
-          "__data_matches": "tertius_adj:nom.sg.fem"
+          "__data_matches": "tertius_adj:nom.sg.fem,abl.sg.fem,acc.pl.neut,nom.pl.neut,voc.pl.neut,voc.sg.fem"
         },
         {
           "kind": "ws",
@@ -13899,7 +13987,11 @@
           "surface": "proles",
           "lemma_id": "proles_n",
           "parses": [
-            "nom.sg.fem"
+            "nom.sg.fem",
+            "acc.pl.fem",
+            "nom.pl.fem",
+            "voc.pl.fem",
+            "voc.sg.fem"
           ],
           "stanza": "proles_n",
           "pos_hint": "noun"
@@ -14302,11 +14394,12 @@
             "2sg.pres.imp.pass",
             "2sg.pres.ind.pass",
             "inf.pres.act",
-            "2sg.pres.subj.pass"
+            "2sg.pres.subj.pass",
+            "3pl.perf.ind.act"
           ],
           "stanza": "fugio_v",
           "pos_hint": "verb",
-          "__data_matches": "fugio_v:2sg.pres.imp.pass,2sg.pres.ind.pass,inf.pres.act;fugo_v:2sg.pres.subj.pass",
+          "__data_matches": "fugio_v:2sg.pres.imp.pass,2sg.pres.ind.pass,inf.pres.act,3pl.perf.ind.act;fugo_v:2sg.pres.subj.pass",
           "selected_lemma_id": "fugio_v",
           "selected_by": "parser"
         },
@@ -15180,7 +15273,8 @@
           "lemma_id": "seges_n",
           "parses": [
             "nom.pl.fem",
-            "voc.pl.fem"
+            "voc.pl.fem",
+            "acc.pl.fem"
           ],
           "stanza": "seges_n",
           "pos_hint": "noun"
@@ -15487,7 +15581,8 @@
           "lemma_id": "ops_n",
           "parses": [
             "nom.pl.fem",
-            "voc.pl.fem"
+            "voc.pl.fem",
+            "acc.pl.fem"
           ],
           "stanza": "opis",
           "pos_hint": "noun"
@@ -17701,7 +17796,7 @@
           ],
           "stanza": "caedus",
           "pos_hint": "verb",
-          "__data_matches": "caedo_v:2sg.pres.ind.act;caedes_n:gen.sg.fem",
+          "__data_matches": "caedo_v:2sg.pres.ind.act;caedes_n:gen.sg.fem,acc.pl.fem",
           "selected_lemma_id": "caedes_n",
           "selected_by": "parser"
         }
@@ -19412,7 +19507,8 @@
           "parses": [
             "2sg.pres.imp.pass",
             "2sg.pres.ind.pass",
-            "inf.pres.act"
+            "inf.pres.act",
+            "3pl.perf.ind.act"
           ],
           "stanza": "sedeo_v",
           "pos_hint": "verb"
@@ -21965,7 +22061,8 @@
           "surface": "saevit",
           "lemma_id": "saevio_v",
           "parses": [
-            "3sg.pres.ind.act"
+            "3sg.pres.ind.act",
+            "3sg.perf.ind.act"
           ],
           "stanza": "samco",
           "pos_hint": "verb"
@@ -24179,7 +24276,8 @@
           "surface": "ait",
           "lemma_id": "aio_v",
           "parses": [
-            "3sg.pres.ind.act"
+            "3sg.pres.ind.act",
+            "3sg.perf.ind.act"
           ],
           "stanza": "aio_v",
           "pos_hint": "verb"
@@ -25521,7 +25619,7 @@
           ],
           "stanza": "caedus",
           "pos_hint": "verb",
-          "__data_matches": "caedo_v:2sg.pres.ind.act;caedes_n:gen.sg.fem",
+          "__data_matches": "caedo_v:2sg.pres.ind.act;caedes_n:gen.sg.fem,acc.pl.fem",
           "selected_lemma_id": "caedes_n",
           "selected_by": "parser"
         }
@@ -26230,7 +26328,9 @@
           "surface": "perire",
           "lemma_id": "pereo_v",
           "parses": [
-            "inf.pres.act"
+            "inf.pres.act",
+            "2sg.pres.imp.pass",
+            "2sg.pres.ind.pass"
           ],
           "stanza": "pereo_v",
           "pos_hint": "verb"
@@ -27787,7 +27887,24 @@
           "surface": "tot",
           "lemma_id": "tot_adj",
           "parses": [
-            "adv"
+            "abl.pl.fem",
+            "abl.pl.masc",
+            "abl.pl.neut",
+            "acc.pl.fem",
+            "acc.pl.masc",
+            "acc.pl.neut",
+            "dat.pl.fem",
+            "dat.pl.masc",
+            "dat.pl.neut",
+            "gen.pl.fem",
+            "gen.pl.masc",
+            "gen.pl.neut",
+            "nom.pl.fem",
+            "nom.pl.masc",
+            "nom.pl.neut",
+            "voc.pl.fem",
+            "voc.pl.masc",
+            "voc.pl.neut"
           ],
           "stanza": "tot_adj",
           "pos_hint": "adj"
@@ -28222,7 +28339,11 @@
           "surface": "moles",
           "lemma_id": "moles_n",
           "parses": [
-            "nom.sg.fem"
+            "nom.sg.fem",
+            "acc.pl.fem",
+            "nom.pl.fem",
+            "voc.pl.fem",
+            "voc.sg.fem"
           ],
           "stanza": "moles_n",
           "pos_hint": "noun"
@@ -28763,7 +28884,11 @@
           "surface": "nubes",
           "lemma_id": "nubes_n",
           "parses": [
-            "nom.sg.fem"
+            "nom.sg.fem",
+            "acc.pl.fem",
+            "nom.pl.fem",
+            "voc.pl.fem",
+            "voc.sg.fem"
           ],
           "stanza": "nubes_n",
           "pos_hint": "noun"
@@ -29168,7 +29293,12 @@
           "surface": "sinus",
           "lemma_id": "sinus_n",
           "parses": [
-            "nom.sg.masc"
+            "nom.sg.masc",
+            "acc.pl.masc",
+            "gen.sg.masc",
+            "nom.pl.masc",
+            "voc.pl.masc",
+            "voc.sg.masc"
           ],
           "pos_hint": "noun"
         },
@@ -29631,7 +29761,8 @@
           "lemma_id": "seges_n",
           "parses": [
             "nom.pl.fem",
-            "voc.pl.fem"
+            "voc.pl.fem",
+            "acc.pl.fem"
           ],
           "stanza": "seges_n",
           "pos_hint": "noun"
@@ -30297,7 +30428,8 @@
           "surface": "ait",
           "lemma_id": "aio_v",
           "parses": [
-            "3sg.pres.ind.act"
+            "3sg.pres.ind.act",
+            "3sg.perf.ind.act"
           ],
           "stanza": "aio_v",
           "pos_hint": "verb"
@@ -32142,7 +32274,8 @@
           "lemma_id": "seges_n",
           "parses": [
             "nom.pl.fem",
-            "voc.pl.fem"
+            "voc.pl.fem",
+            "acc.pl.fem"
           ],
           "stanza": "seges_n",
           "pos_hint": "noun"
@@ -33215,7 +33348,8 @@
           "lemma_id": "leo_n",
           "parses": [
             "nom.pl.masc",
-            "voc.pl.masc"
+            "voc.pl.masc",
+            "acc.pl.masc"
           ],
           "stanza": "leor",
           "pos_hint": "noun"
@@ -33746,18 +33880,17 @@
         {
           "kind": "word",
           "surface": "ponti",
-          "lemma_id": "pons_n",
+          "lemma_id": "pontus_n",
           "parses": [
-            "dat.sg.masc",
+            "gen.sg.masc",
             "nom.pl.masc",
-            "voc.pl.masc",
-            "gen.sg.masc"
+            "voc.pl.masc"
           ],
           "stanza": "pons_n",
           "pos_hint": "noun",
-          "__data_matches": "pons_n:dat.sg.masc;pontus_n:nom.pl.masc,voc.pl.masc,gen.sg.masc",
-          "selected_lemma_id": "pons_n",
-          "selected_by": "parser"
+          "__data_matches": "pontus_n:gen.sg.masc,nom.pl.masc,voc.pl.masc;pons_n:dat.sg.masc",
+          "selected_lemma_id": "pontus_n",
+          "selected_by": "editor"
         },
         {
           "kind": "punct",
@@ -34058,7 +34191,10 @@
           "lemma_id": "inops_adj",
           "parses": [
             "dat.sg.masc",
-            "dat.sg.fem"
+            "dat.sg.fem",
+            "abl.sg.fem",
+            "abl.sg.masc",
+            "abl.sg.neut"
           ],
           "stanza": "inopus",
           "pos_hint": "adj"
@@ -34627,7 +34763,11 @@
           "surface": "nubes",
           "lemma_id": "nubes_n",
           "parses": [
-            "nom.sg.fem"
+            "nom.sg.fem",
+            "acc.pl.fem",
+            "nom.pl.fem",
+            "voc.pl.fem",
+            "voc.sg.fem"
           ],
           "stanza": "nubes_n",
           "pos_hint": "noun"
@@ -35460,7 +35600,24 @@
           "surface": "tot",
           "lemma_id": "tot_adj",
           "parses": [
-            "adv"
+            "abl.pl.fem",
+            "abl.pl.masc",
+            "abl.pl.neut",
+            "acc.pl.fem",
+            "acc.pl.masc",
+            "acc.pl.neut",
+            "dat.pl.fem",
+            "dat.pl.masc",
+            "dat.pl.neut",
+            "gen.pl.fem",
+            "gen.pl.masc",
+            "gen.pl.neut",
+            "nom.pl.fem",
+            "nom.pl.masc",
+            "nom.pl.neut",
+            "voc.pl.fem",
+            "voc.pl.masc",
+            "voc.pl.neut"
           ],
           "stanza": "tot_adj",
           "pos_hint": "adj"
@@ -35491,7 +35648,8 @@
           "surface": "milibus",
           "lemma_id": "mille_num",
           "parses": [
-            "abl.pl"
+            "abl.pl",
+            "dat.pl"
           ],
           "stanza": "milis",
           "pos_hint": "num"
@@ -35583,7 +35741,24 @@
           "surface": "tot",
           "lemma_id": "tot_adj",
           "parses": [
-            "adv"
+            "abl.pl.fem",
+            "abl.pl.masc",
+            "abl.pl.neut",
+            "acc.pl.fem",
+            "acc.pl.masc",
+            "acc.pl.neut",
+            "dat.pl.fem",
+            "dat.pl.masc",
+            "dat.pl.neut",
+            "gen.pl.fem",
+            "gen.pl.masc",
+            "gen.pl.neut",
+            "nom.pl.fem",
+            "nom.pl.masc",
+            "nom.pl.neut",
+            "voc.pl.fem",
+            "voc.pl.masc",
+            "voc.pl.neut"
           ],
           "stanza": "tot_adj",
           "pos_hint": "adj"
@@ -35614,7 +35789,8 @@
           "surface": "milibus",
           "lemma_id": "mille_num",
           "parses": [
-            "abl.pl"
+            "abl.pl",
+            "dat.pl"
           ],
           "stanza": "milis",
           "pos_hint": "num"
@@ -36312,7 +36488,10 @@
           "parses": [
             "pap.dat.sg.masc",
             "pap.dat.sg.fem",
-            "pap.dat.sg.neut"
+            "pap.dat.sg.neut",
+            "pap.abl.sg.fem",
+            "pap.abl.sg.masc",
+            "pap.abl.sg.neut"
           ],
           "stanza": "sono_v",
           "pos_hint": "verb"
@@ -37587,7 +37766,9 @@
           "surface": "exire",
           "lemma_id": "exeo_v",
           "parses": [
-            "inf.pres.act"
+            "inf.pres.act",
+            "2sg.pres.imp.pass",
+            "2sg.pres.ind.pass"
           ],
           "stanza": "exeo_v",
           "pos_hint": "verb"
@@ -37912,7 +38093,7 @@
           ],
           "stanza": "relinquo_v",
           "pos_hint": "verb",
-          "__data_matches": "relinquo_v:ppp.acc.sg.masc,ppp.nom.sg.neut,ppp.voc.sg.neut,ppp.acc.sg.neut;relictus_adj:acc.sg.masc",
+          "__data_matches": "relinquo_v:ppp.acc.sg.masc,ppp.nom.sg.neut,ppp.voc.sg.neut,ppp.acc.sg.neut;relictus_adj:acc.sg.masc,nom.sg.neut,voc.sg.neut",
           "selected_lemma_id": "relinquo_v",
           "selected_by": "parser"
         },
@@ -38719,7 +38900,11 @@
           "lemma_id": "duo_num",
           "parses": [
             "nom.pl.masc",
-            "nom.pl.neut"
+            "nom.pl.neut",
+            "acc.pl.masc",
+            "acc.pl.neut",
+            "voc.pl.masc",
+            "voc.pl.neut"
           ],
           "stanza": "duo_num",
           "pos_hint": "num"
@@ -39324,7 +39509,8 @@
           "surface": "ferre",
           "lemma_id": "fero_v",
           "parses": [
-            "inf.pres.act"
+            "inf.pres.act",
+            "2sg.pres.ind.pass"
           ],
           "stanza": "fero_v",
           "pos_hint": "verb"
@@ -42094,7 +42280,9 @@
           "surface": "Pyrrha",
           "lemma_id": "pyrrha_n",
           "parses": [
-            "nom.sg.fem"
+            "nom.sg.fem",
+            "abl.sg.fem",
+            "voc.sg.fem"
           ],
           "stanza": "Pyrrha",
           "pos_hint": "noun"
@@ -42249,11 +42437,12 @@
           "lemma_id": "venio_v",
           "parses": [
             "1sg.pres.subj.act",
-            "acc.sg.fem"
+            "acc.sg.fem",
+            "1sg.fut.ind.act"
           ],
           "stanza": "venias",
           "pos_hint": "verb",
-          "__data_matches": "venio_v:1sg.pres.subj.act;venia_n:acc.sg.fem",
+          "__data_matches": "venio_v:1sg.pres.subj.act,1sg.fut.ind.act;venia_n:acc.sg.fem",
           "selected_lemma_id": "venia_n",
           "selected_by": "parser"
         },
@@ -42780,7 +42969,8 @@
           "surface": "ait",
           "lemma_id": "aio_v",
           "parses": [
-            "3sg.pres.ind.act"
+            "3sg.pres.ind.act",
+            "3sg.perf.ind.act"
           ],
           "stanza": "aio_v",
           "pos_hint": "verb"
@@ -46588,7 +46778,7 @@
           ],
           "stanza": "sidus_n",
           "pos_hint": "noun",
-          "__data_matches": "sidus_n:abl.sg.neut;sido_v:2sg.fut.ind.pass,2sg.pres.imp.pass,2sg.pres.ind.pass,inf.pres.act",
+          "__data_matches": "sidus_n:abl.sg.neut;sido_v:2sg.fut.ind.pass,2sg.pres.imp.pass,2sg.pres.ind.pass,inf.pres.act,3pl.perf.ind.act",
           "selected_lemma_id": "sidus_n",
           "selected_by": "editor"
         },
@@ -48721,7 +48911,13 @@
           "surface": "mille",
           "lemma_id": "mille_num",
           "parses": [
-            "num"
+            "num",
+            "abl.sg",
+            "acc.sg",
+            "dat.sg",
+            "gen.sg",
+            "nom.sg",
+            "voc.sg"
           ],
           "stanza": "mille_num",
           "pos_hint": "num"
@@ -49336,7 +49532,8 @@
           "surface": "frondis",
           "lemma_id": "frons_n",
           "parses": [
-            "gen.sg.fem"
+            "gen.sg.fem",
+            "acc.pl.fem"
           ],
           "stanza": "frons_n",
           "pos_hint": "noun"
@@ -50417,7 +50614,24 @@
           "surface": "tot",
           "lemma_id": "tot_adj",
           "parses": [
-            "adv"
+            "abl.pl.fem",
+            "abl.pl.masc",
+            "abl.pl.neut",
+            "acc.pl.fem",
+            "acc.pl.masc",
+            "acc.pl.neut",
+            "dat.pl.fem",
+            "dat.pl.masc",
+            "dat.pl.neut",
+            "gen.pl.fem",
+            "gen.pl.masc",
+            "gen.pl.neut",
+            "nom.pl.fem",
+            "nom.pl.masc",
+            "nom.pl.neut",
+            "voc.pl.fem",
+            "voc.pl.masc",
+            "voc.pl.neut"
           ],
           "stanza": "tot_adj",
           "pos_hint": "adj"
@@ -50958,7 +51172,8 @@
           "surface": "ait",
           "lemma_id": "aio_v",
           "parses": [
-            "3sg.pres.ind.act"
+            "3sg.pres.ind.act",
+            "3sg.perf.ind.act"
           ],
           "stanza": "aio_v",
           "pos_hint": "verb"
@@ -51412,7 +51627,11 @@
           "lemma_id": "duo_num",
           "parses": [
             "nom.pl.masc",
-            "nom.pl.neut"
+            "nom.pl.neut",
+            "acc.pl.masc",
+            "acc.pl.neut",
+            "voc.pl.masc",
+            "voc.pl.neut"
           ],
           "stanza": "duo_num",
           "pos_hint": "num"
@@ -53033,7 +53252,9 @@
             "nom.pl.masc",
             "nom.pl.fem",
             "voc.pl.masc",
-            "voc.pl.fem"
+            "voc.pl.fem",
+            "acc.pl.fem",
+            "acc.pl.masc"
           ],
           "stanza": "nepoto",
           "pos_hint": "noun"
@@ -54221,7 +54442,11 @@
           "surface": "saepes",
           "lemma_id": "saepes_n",
           "parses": [
-            "nom.sg.fem"
+            "nom.sg.fem",
+            "acc.pl.fem",
+            "nom.pl.fem",
+            "voc.pl.fem",
+            "voc.sg.fem"
           ],
           "stanza": "saepes_n",
           "pos_hint": "noun"
@@ -54777,7 +55002,8 @@
           "surface": "ait",
           "lemma_id": "aio_v",
           "parses": [
-            "3sg.pres.ind.act"
+            "3sg.pres.ind.act",
+            "3sg.perf.ind.act"
           ],
           "stanza": "aio_v",
           "pos_hint": "verb"
@@ -56621,7 +56847,7 @@
             "voc.pl.masc"
           ],
           "pos_hint": "verb",
-          "__data_matches": "grego_v:2sg.pres.subj.act;grex_n:nom.pl.masc,voc.pl.masc",
+          "__data_matches": "grego_v:2sg.pres.subj.act;grex_n:nom.pl.masc,voc.pl.masc,acc.pl.fem,acc.pl.masc",
           "selected_lemma_id": "grex_n",
           "selected_by": "parser"
         },
@@ -60229,7 +60455,8 @@
           "surface": "inquit",
           "lemma_id": "inquam_v",
           "parses": [
-            "3sg.pres.ind.act"
+            "3sg.pres.ind.act",
+            "3sg.perf.ind.act"
           ],
           "stanza": "inquam_v",
           "pos_hint": "verb"
@@ -61774,11 +62001,13 @@
           "surface": "coma",
           "lemma_id": "coma_n",
           "parses": [
-            "nom.sg.fem"
+            "nom.sg.fem",
+            "abl.sg.fem",
+            "voc.sg.fem"
           ],
           "stanza": "coma_n",
           "pos_hint": "noun",
-          "__data_matches": "coma_n:nom.sg.fem;como_v:2sg.pres.imp.act",
+          "__data_matches": "coma_n:nom.sg.fem,abl.sg.fem,voc.sg.fem;como_v:2sg.pres.imp.act",
           "selected_lemma_id": "coma_n",
           "selected_by": "editor"
         },
@@ -62509,7 +62738,8 @@
           "surface": "frondis",
           "lemma_id": "frons_n",
           "parses": [
-            "gen.sg.fem"
+            "gen.sg.fem",
+            "acc.pl.fem"
           ],
           "stanza": "frons_n",
           "pos_hint": "noun"
@@ -64053,11 +64283,16 @@
           "surface": "lenis",
           "lemma_id": "lenis_adj",
           "parses": [
-            "nom.sg.masc"
+            "nom.sg.masc",
+            "gen.sg.fem",
+            "gen.sg.masc",
+            "gen.sg.neut",
+            "voc.sg.fem",
+            "voc.sg.masc"
           ],
           "pos_hint": "adj",
           "stanza": "lenis_adj",
-          "__data_matches": "lenis_adj:nom.sg.masc;lena_n:abl.pl.fem,dat.pl.fem;lenio_v:2sg.pres.ind.act",
+          "__data_matches": "lenis_adj:nom.sg.masc,gen.sg.fem,gen.sg.masc,gen.sg.neut,voc.sg.fem,voc.sg.masc;lena_n:abl.pl.fem,dat.pl.fem;lenio_v:2sg.pres.ind.act",
           "selected_lemma_id": "lenis_adj",
           "selected_by": "editor"
         },
@@ -64545,7 +64780,11 @@
           "surface": "Io",
           "lemma_id": "io_n",
           "parses": [
-            "nom.sg.fem"
+            "nom.sg.fem",
+            "abl.sg.fem",
+            "acc.sg.fem",
+            "dat.sg.fem",
+            "voc.sg.fem"
           ],
           "stanza": "Io",
           "pos_hint": "noun"
@@ -67154,7 +67393,8 @@
           "surface": "ait",
           "lemma_id": "aio_v",
           "parses": [
-            "3sg.pres.ind.act"
+            "3sg.pres.ind.act",
+            "3sg.perf.ind.act"
           ],
           "stanza": "aio_v",
           "pos_hint": "verb"
@@ -69345,7 +69585,11 @@
           "surface": "Io",
           "lemma_id": "io_n",
           "parses": [
-            "nom.sg.fem"
+            "nom.sg.fem",
+            "abl.sg.fem",
+            "acc.sg.fem",
+            "dat.sg.fem",
+            "voc.sg.fem"
           ],
           "stanza": "Io",
           "pos_hint": "noun"
@@ -69393,7 +69637,11 @@
           "surface": "Io",
           "lemma_id": "io_n",
           "parses": [
-            "nom.sg.fem"
+            "nom.sg.fem",
+            "abl.sg.fem",
+            "acc.sg.fem",
+            "dat.sg.fem",
+            "voc.sg.fem"
           ],
           "stanza": "Io",
           "pos_hint": "noun"
@@ -71022,7 +71270,8 @@
           "lemma_id": "soror_n",
           "parses": [
             "nom.pl.fem",
-            "voc.pl.fem"
+            "voc.pl.fem",
+            "acc.pl.fem"
           ],
           "stanza": "soror_n",
           "pos_hint": "noun"
@@ -72861,11 +73110,16 @@
           "surface": "secunda",
           "lemma_id": "secundus_adj",
           "parses": [
-            "nom.sg.fem"
+            "nom.sg.fem",
+            "abl.sg.fem",
+            "acc.pl.neut",
+            "nom.pl.neut",
+            "voc.pl.neut",
+            "voc.sg.fem"
           ],
           "stanza": "secundus",
           "pos_hint": "adj",
-          "__data_matches": "secundus_adj:nom.sg.fem;secunda_n:acc.pl.neut,nom.pl.neut,voc.pl.neut",
+          "__data_matches": "secundus_adj:nom.sg.fem,abl.sg.fem,acc.pl.neut,nom.pl.neut,voc.pl.neut,voc.sg.fem;secunda_n:acc.pl.neut,nom.pl.neut,voc.pl.neut",
           "selected_lemma_id": "secundus_adj",
           "selected_by": "editor"
         },
@@ -73065,7 +73319,9 @@
           "surface": "finire",
           "lemma_id": "finio_v",
           "parses": [
-            "inf.pres.act"
+            "inf.pres.act",
+            "2sg.pres.imp.pass",
+            "2sg.pres.ind.pass"
           ],
           "stanza": "finio_v",
           "pos_hint": "verb"
@@ -73892,7 +74148,8 @@
           "surface": "ferre",
           "lemma_id": "fero_v",
           "parses": [
-            "inf.pres.act"
+            "inf.pres.act",
+            "2sg.pres.ind.pass"
           ],
           "stanza": "fero_v",
           "pos_hint": "verb"
@@ -73920,10 +74177,12 @@
           "surface": "natum",
           "lemma_id": "nascor_v",
           "parses": [
-            "ppp.acc.sg.masc"
+            "ppp.acc.sg.masc",
+            "ppp.nom.sg.neut",
+            "ppp.voc.sg.neut"
           ],
           "pos_hint": "verb",
-          "__data_matches": "nascor_v:ppp.acc.sg.masc;natus_n:acc.sg.masc",
+          "__data_matches": "nascor_v:ppp.acc.sg.masc,ppp.nom.sg.neut,ppp.voc.sg.neut;natus_n:acc.sg.masc",
           "selected_lemma_id": "nascor_v",
           "selected_by": "parser"
         },
@@ -73997,11 +74256,12 @@
           "surface": "partu",
           "lemma_id": "partus_n",
           "parses": [
-            "abl.sg.masc"
+            "abl.sg.masc",
+            "dat.sg.masc"
           ],
           "stanza": "pars_n",
           "pos_hint": "noun",
-          "__data_matches": "partus_n:abl.sg.masc"
+          "__data_matches": "partus_n:abl.sg.masc,dat.sg.masc"
         }
       ]
     },
@@ -75195,7 +75455,8 @@
           "surface": "ait",
           "lemma_id": "aio_v",
           "parses": [
-            "3sg.pres.ind.act"
+            "3sg.pres.ind.act",
+            "3sg.perf.ind.act"
           ],
           "stanza": "aio_v",
           "pos_hint": "verb"
@@ -76255,7 +76516,8 @@
           "surface": "inquit",
           "lemma_id": "inquam_v",
           "parses": [
-            "3sg.pres.ind.act"
+            "3sg.pres.ind.act",
+            "3sg.perf.ind.act"
           ],
           "stanza": "inquam_v",
           "pos_hint": "verb"
@@ -77787,7 +78049,8 @@
           "lemma_id": "soror_n",
           "parses": [
             "nom.pl.fem",
-            "voc.pl.fem"
+            "voc.pl.fem",
+            "acc.pl.fem"
           ],
           "stanza": "soror_n",
           "pos_hint": "noun"
@@ -79365,7 +79628,24 @@
           "surface": "tot",
           "lemma_id": "tot_adj",
           "parses": [
-            "adv"
+            "abl.pl.fem",
+            "abl.pl.masc",
+            "abl.pl.neut",
+            "acc.pl.fem",
+            "acc.pl.masc",
+            "acc.pl.neut",
+            "dat.pl.fem",
+            "dat.pl.masc",
+            "dat.pl.neut",
+            "gen.pl.fem",
+            "gen.pl.masc",
+            "gen.pl.neut",
+            "nom.pl.fem",
+            "nom.pl.masc",
+            "nom.pl.neut",
+            "voc.pl.fem",
+            "voc.pl.masc",
+            "voc.pl.neut"
           ],
           "stanza": "tot_adj",
           "pos_hint": "adj"
@@ -81075,7 +81355,8 @@
           "surface": "inquit",
           "lemma_id": "inquam_v",
           "parses": [
-            "3sg.pres.ind.act"
+            "3sg.pres.ind.act",
+            "3sg.perf.ind.act"
           ],
           "stanza": "inquam_v",
           "pos_hint": "verb"
@@ -81254,7 +81535,9 @@
           "surface": "audire",
           "lemma_id": "audio_v",
           "parses": [
-            "inf.pres.act"
+            "inf.pres.act",
+            "2sg.pres.imp.pass",
+            "2sg.pres.ind.pass"
           ],
           "stanza": "audio_v",
           "pos_hint": "verb"
@@ -83095,7 +83378,8 @@
           "surface": "ait",
           "lemma_id": "aio_v",
           "parses": [
-            "3sg.pres.ind.act"
+            "3sg.pres.ind.act",
+            "3sg.perf.ind.act"
           ],
           "stanza": "aio_v",
           "pos_hint": "verb"
@@ -83551,7 +83835,8 @@
           "surface": "ait",
           "lemma_id": "aio_v",
           "parses": [
-            "3sg.pres.ind.act"
+            "3sg.pres.ind.act",
+            "3sg.perf.ind.act"
           ],
           "stanza": "aio_v",
           "pos_hint": "verb"
@@ -84756,7 +85041,9 @@
           "surface": "iubar",
           "lemma_id": "jubar_n",
           "parses": [
-            "nom.sg.neut"
+            "nom.sg.neut",
+            "acc.sg.neut",
+            "voc.sg.neut"
           ],
           "stanza": "iubar",
           "pos_hint": "noun"
@@ -84791,7 +85078,8 @@
           "surface": "inquit",
           "lemma_id": "inquam_v",
           "parses": [
-            "3sg.pres.ind.act"
+            "3sg.pres.ind.act",
+            "3sg.perf.ind.act"
           ],
           "stanza": "inquam_v",
           "pos_hint": "verb"
@@ -85164,11 +85452,13 @@
           "surface": "satum",
           "lemma_id": "satus_adj",
           "parses": [
-            "acc.sg.masc"
+            "acc.sg.masc",
+            "nom.sg.neut",
+            "voc.sg.neut"
           ],
           "stanza": "satuo",
           "pos_hint": "adj",
-          "__data_matches": "satus_adj:acc.sg.masc;satus_n:acc.sg.masc",
+          "__data_matches": "satus_adj:acc.sg.masc,nom.sg.neut,voc.sg.neut;satus_n:acc.sg.masc",
           "selected_lemma_id": "satus_adj",
           "selected_by": "parser"
         },
