@@ -1,0 +1,75 @@
+/* Secondary matter (development/ux-standards.md, site/reader/secondary.js):
+   the translation, parallel poem, and notes under a Latin passage, each a
+   closed disclosure row. */
+
+details.secondary {
+  border-top: 1px solid var(--rule);
+}
+details.secondary:last-of-type { border-bottom: 1px solid var(--rule); }
+details.secondary + details.secondary { border-top: 0; }
+
+details.secondary > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+details.secondary > summary::-webkit-details-marker { display: none; }
+/* Chevron: points right when closed, down when open. */
+details.secondary > summary::before {
+  content: "";
+  flex: none;
+  width: 0.45em;
+  height: 0.45em;
+  margin: 0 0.15em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+details.secondary[open] > summary::before { transform: rotate(45deg); }
+details.secondary > summary:active { background: var(--tap-tint); }
+@media (hover: hover) {
+  details.secondary > summary:hover { color: var(--fg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  details.secondary > summary::before { transition: none; }
+}
+details.secondary[open] { padding-bottom: 0.75rem; }
+details.secondary > :not(summary) { margin-top: 0.25rem; }
+
+/* Wide: an open translation or parallel poem sits beside the Latin; notes
+   and everything else span below at reading width. */
+@media (min-width: 900px) {
+  article:has(details.secondary:is([data-kind="translation"], [data-kind="parallel"])[open]) {
+    max-width: 64rem;
+  }
+  .body:has(> details.secondary:is([data-kind="translation"], [data-kind="parallel"])[open]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+  .body:has(> details.secondary:is([data-kind="translation"], [data-kind="parallel"])[open]) > * {
+    grid-column: 1 / -1;
+    max-width: 38rem;
+  }
+  .body:has(> details.secondary:is([data-kind="translation"], [data-kind="parallel"])[open]) > .latin-passage {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+    margin-top: 0;
+  }
+  .body > details.secondary:is([data-kind="translation"], [data-kind="parallel"])[open] {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+    border-top: 0;
+  }
+}

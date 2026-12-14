@@ -116,7 +116,8 @@ function renderLine(line) {
 // V–VIII, which Hortus omits) — in that case we page off the English section
 // and emit no latin-passage block. `facingHeading` labels the facing-language
 // block ("Translation" for a real translation, "The Garden" for a parallel
-// poem); it comes from the english manuscript's top-level `facing_heading`.
+// poem); it comes from the english manuscript's top-level `facing_heading`, and
+// names a translation's disclosure row.
 const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // A facing poem's own lines (Marvell's The Garden), as verse — one block per
@@ -129,6 +130,17 @@ function renderFacingVerse(englishLines) {
   }
   out.push('</div>');
   return out.join('\n');
+}
+
+// A closed <details> for one kind of secondary matter. The body is markdown
+// (or an HTML block); the blank lines let markdown-it render it inside.
+function secondary(kind, summary, body, lang) {
+  return [
+    `<details class="secondary" data-kind="${kind}"${lang ? ` lang="${lang}"` : ''}>`,
+    `<summary>${escapeHtml(summary)}</summary>`,
+    '', body, '',
+    '</details>', '',
+  ];
 }
 
 function emitChapter(latinSection, englishSection, latinLines, facingHeading, cites = {}, englishLines = []) {
@@ -153,17 +165,23 @@ function emitChapter(latinSection, englishSection, latinLines, facingHeading, ci
     lines.push('*No Latin counterpart in Hortus.*', '');
   }
 
-  // Beside Latin, the English is the facing text the reader can hide or set
-  // alongside (site/reader/facing.js); on a page with no Latin it is the text.
+  // Secondary matter (ux-standards.md): everything on a passage page that
+  // isn't the Latin — its English, the notes on the passage — is a closed
+  // disclosure the reader opens (site/reader/secondary.js remembers each kind).
+  // On a page with no Latin, the English is the text itself.
   if (englishSection?.translation) {
-    const facing = latinLines.length > 0;
-    if (facing) lines.push('<section class="facing-text" lang="en">', '');
     const text = englishLines.length > 0 ? renderFacingVerse(englishLines) : englishSection.translation;
-    lines.push(`## ${facingHeading}`, '', text, '');
-    if (facing) lines.push('</section>', '');
+    if (latinLines.length > 0) {
+      // A facing poem with its own citation is a parallel poem (The Garden II);
+      // without one, a translation.
+      const own = citeSection(cites.english, englishSection);
+      lines.push(...secondary(own ? 'parallel' : 'translation', own ?? facingHeading, text, 'en'));
+    } else {
+      lines.push(`## ${facingHeading}`, '', text, '');
+    }
   }
   if (latinSection?.notes) {
-    lines.push('## Notes on the passage', '', latinSection.notes, '');
+    lines.push(...secondary('notes', 'Notes on the passage', latinSection.notes));
   }
 
   return lines.join('\n');
