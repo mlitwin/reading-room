@@ -70,7 +70,13 @@ manuscript-md generator, not authored by hand. The locator comes from each
 manuscript's `cite` pattern (`{book}`, `{lines}`, `{chapter}`,
 `{chapter_roman}`); a facing poem with its own `cite` is appended, a
 translation without one is not. Page titles are the sections' `title`: for a
-poem's own units, its incipit.
+poem's own units, its incipit. A facing-language section with no counterpart
+can be read on another page instead of its own (`fold_into: "1.04"` on the
+English section, as Garden V–VIII are): its lines join that page as a closed
+*continuation* row with an anchor per section, the locator spans it ("The
+Garden IV–VIII"), and `build.js` writes a redirect stub at its old URL
+(`book1-06.html` → `book1-04.html#the-garden-vi`). The generator deletes
+chapter files it no longer writes.
 
 ## Rendering
 

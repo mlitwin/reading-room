@@ -521,6 +521,8 @@ nav.page-nav .placeholder { visibility: hidden; }
   padding: 0.6rem 2.4rem 0.6rem 0;
 }
 
+.facing-verse + .facing-verse { margin-top: 1rem; }
+
 /* One verse per block (build-manuscript-md.js). A verse too long for the
    line wraps with a hanging indent, so a continuation never reads as a new
    verse; every fifth line number sits quietly in the right margin. */

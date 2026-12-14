@@ -42,6 +42,12 @@ export const SectionSchema = z.object({
   // lines, but the schema doesn't enforce that — a per-text invariant check
   // can.
   translation: z.string().optional(),
+  // A facing-language section with no counterpart that is read on another
+  // section's page, not its own (Garden V–VIII on the Hortus 31–48 page): its
+  // lines join that page as a closed "continuation" row, and its old page URL
+  // redirects there. `fold_label` adds to the row's label.
+  fold_into: SectionPathSchema.optional(),
+  fold_label: z.string().optional(),
 });
 
 // Token — one element of a line's content stream.

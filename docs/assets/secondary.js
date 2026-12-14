@@ -11,6 +11,23 @@
   document.addEventListener('toggle', function (e) {
     var d = e.target;
     if (!d.matches || !d.matches('details.secondary') || !d.dataset.kind) return;
+    if (d._byLink) { d._byLink = false; return; } // opened by a link, not a choice
     try { localStorage.setItem('rr.disclose.' + d.dataset.kind, d.open ? 'open' : 'closed'); } catch (err) { /* not remembered */ }
   }, true);
+
+  // A link into a closed row (a moved page's redirect lands on
+  // #the-garden-v) opens the row and shows its target.
+  function revealHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    var d = el && el.closest && el.closest('details.secondary');
+    if (d && !d.open) {
+      d._byLink = true;
+      d.open = true;
+      el.scrollIntoView();
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', revealHash);
+  else revealHash();
+  window.addEventListener('hashchange', revealHash);
 })();

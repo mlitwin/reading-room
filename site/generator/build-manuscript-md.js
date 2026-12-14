@@ -16,7 +16,7 @@
 // Usage:
 //   node build-manuscript-md.js --text=ovid-metamorphoses [--out=<dir>]
 
-import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir, mkdir, writeFile, unlink } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -48,15 +48,45 @@ function roman(n) {
 // → "Met. 1.452–477"), or null when the manuscript has no pattern or the pattern
 // needs a line range the section lacks.
 export function citeSection(pattern, section) {
+  return citeRange(pattern, section, section);
+}
+
+// A run of sections cited as one ("The Garden IV–VIII"); the numbered field
+// spans first to last.
+export function citeRange(pattern, first, last) {
+  const section = first;
   if (!pattern || !section) return null;
   if (pattern.includes('{lines}') && !section.line_range) return null;
   const [book, chapter = ''] = section.path.split('.');
-  const [a, b] = section.line_range ?? [];
+  const lastChapter = last.path.split('.')[1] ?? '';
+  const span = (f) => (lastChapter && lastChapter !== chapter ? `${f(chapter)}–${f(lastChapter)}` : f(chapter));
+  const a = section.line_range?.[0];
+  const b = (last.line_range ?? section.line_range ?? [])[1];
   return pattern
     .replace('{book}', book)
     .replace('{lines}', a === b ? `${a}` : `${a}–${b}`)
-    .replace('{chapter_roman}', chapter ? roman(Number(chapter)) : '')
-    .replace('{chapter}', String(Number(chapter)));
+    .replace('{chapter_roman}', chapter ? span((c) => roman(Number(c))) : '')
+    .replace('{chapter}', span((c) => String(Number(c))));
+}
+
+const slugify = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// The anchor a folded section's lines carry on its host page ("the-garden-v").
+function foldAnchor(pattern, section) {
+  return slugify(citeSection(pattern, section) ?? section.label);
+}
+
+// Old page → new place for every folded section: { "book1-05.html":
+// "book1-04.html#the-garden-v" }. build.js writes a redirect stub at each.
+export function foldRedirects(english) {
+  const out = {};
+  for (const s of english.sections) {
+    if (!s.fold_into) continue;
+    out[chapterFilename(s.path).replace(/\.md$/, '.html')] =
+      `${chapterFilename(s.fold_into).replace(/\.md$/, '.html')}#${foldAnchor(english.cite, s)}`;
+  }
+  return out;
 }
 
 function emitSpan(tok) {
@@ -122,8 +152,8 @@ const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace
 
 // A facing poem's own lines (Marvell's The Garden), as verse — one block per
 // line with its number, like the Latin. A prose translation has no lines.
-function renderFacingVerse(englishLines) {
-  const out = ['<div class="facing-verse">'];
+function renderFacingVerse(englishLines, id) {
+  const out = [`<div class="facing-verse"${id ? ` id="${id}"` : ''}>`];
   for (const line of englishLines) {
     const text = line.tokens.map((t) => t.text ?? t.surface ?? '').join('');
     out.push(`<span class="verse-line" data-n="${line.n}">${escapeHtml(text)}</span>`);
@@ -143,11 +173,14 @@ function secondary(kind, summary, body, lang) {
   ];
 }
 
-function emitChapter(latinSection, englishSection, latinLines, facingHeading, cites = {}, englishLines = []) {
+function emitChapter(latinSection, englishSection, latinLines, facingHeading, cites = {}, englishLines = [], folded = []) {
   const frontmatterSection = latinSection ?? englishSection;
   // Locator: the Latin's citation, then the facing poem's where it has one of
-  // its own ("Hortus 7–19 · The Garden II"); a translation has none.
-  const locator = [citeSection(cites.latin, latinSection), citeSection(cites.english, englishSection)]
+  // its own ("Hortus 7–19 · The Garden II"), spanning any sections folded in
+  // ("The Garden IV–VIII"); a translation has none.
+  const lastEnglish = folded.length ? folded[folded.length - 1].section : englishSection;
+  const locator = [citeSection(cites.latin, latinSection),
+    englishSection && cites.english ? citeRange(cites.english, englishSection, lastEnglish) : null]
     .filter(Boolean).join(' · ');
   const lines = [emitYamlFrontmatter(frontmatterSection, locator), ''];
 
@@ -179,6 +212,18 @@ function emitChapter(latinSection, englishSection, latinLines, facingHeading, ci
     } else {
       lines.push(`## ${facingHeading}`, '', text, '');
     }
+  }
+  // Facing lines with no Latin of their own, read here (fold_into): one
+  // closed continuation row, each section's lines under its own anchor.
+  if (folded.length) {
+    const first = folded[0].section;
+    const last = folded[folded.length - 1].section;
+    const label = (citeRange(cites.english, first, last) ?? first.label) +
+      (first.fold_label ? ` — ${first.fold_label}` : '');
+    const body = folded.map(({ section, lines: fl }) => (fl.length
+      ? renderFacingVerse(fl, foldAnchor(cites.english, section))
+      : section.translation ?? '')).join('\n\n');
+    lines.push(...secondary('continuation', label, body, 'en'));
   }
   if (latinSection?.notes) {
     lines.push(...secondary('notes', 'Notes on the passage', latinSection.notes));
@@ -249,6 +294,15 @@ export async function buildManuscriptMd(textSlug, outDir, contentDir = join(REPO
   for (const s of english.sections) if (s.level === 'chapter') chapterPaths.add(s.path);
   const orderedPaths = [...chapterPaths].sort();
 
+  // Sections read on another page (fold_into) get no page of their own.
+  const foldedInto = new Map();
+  for (const s of english.sections) {
+    if (!s.fold_into) continue;
+    if (latinByPath.has(s.path)) throw new Error(`english ${s.path}: fold_into, but it has Latin of its own`);
+    if (!foldedInto.has(s.fold_into)) foldedInto.set(s.fold_into, []);
+    foldedInto.get(s.fold_into).push({ section: s, lines: englishLinesBySection.get(s.path) ?? [] });
+  }
+
   await mkdir(outDir, { recursive: true });
   const written = [];
   for (const path of orderedPaths) {
@@ -256,11 +310,20 @@ export async function buildManuscriptMd(textSlug, outDir, contentDir = join(REPO
     const lines = linesBySection.get(path) ?? [];
     const englishSection = englishByPath.get(path);
     if (lines.length === 0 && !englishSection) continue;
+    if (englishSection?.fold_into && !latinSection) continue;
     const md = emitChapter(latinSection, englishSection, lines, facingHeading,
-      { latin: latin.cite, english: english.cite }, englishLinesBySection.get(path) ?? []);
+      { latin: latin.cite, english: english.cite }, englishLinesBySection.get(path) ?? [],
+      foldedInto.get(path) ?? []);
     const outPath = join(outDir, chapterFilename(path));
     await writeFile(outPath, md, 'utf8');
     written.push(outPath);
+  }
+  // Chapter files this run didn't write are stale (a section folded or
+  // removed): delete them, or the build would keep rendering the old page.
+  for (const name of await readdir(outDir)) {
+    if (/^book\d+-\w+\.md$/.test(name) && !written.includes(join(outDir, name))) {
+      await unlink(join(outDir, name));
+    }
   }
   return written;
 }

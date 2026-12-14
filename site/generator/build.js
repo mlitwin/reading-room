@@ -16,6 +16,7 @@ import { indexReferenceGrammar } from './lib/reference-grammar.js';
 import { guideSections } from './lib/grammar-guide.js';
 import { emitReferenceNotes } from './build-reference-notes.js';
 import { renderPronunciationSection } from './build-pronunciation-section.js';
+import { foldRedirects } from './build-manuscript-md.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -1052,6 +1053,24 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   });
 }
 
+// A moved page's old URL: an immediate redirect (meta refresh keeps the
+// #fragment), canonical to the new place, not indexed.
+function redirectStubHtml(to) {
+  const href = escapeAttr(to);
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved — Reading Room</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=${href}">
+<link rel="canonical" href="${href}">
+</head>
+<body><p>This page has moved: <a href="${href}">continue reading</a>.</p></body>
+</html>
+`;
+}
+
 function renderLibraryListHtml(entries) {
   return entries.map(e => {
     const tags = e.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
@@ -1514,6 +1533,17 @@ export async function build() {
       if (piece.front.collection) nav.collection = collections[piece.front.collection];
 
       // nav.json at docs/<slug>/nav.json
+      // A manuscript section folded into another page (fold_into) keeps its
+      // old URL as a redirect stub to its new place — shared links and #g=
+      // state survive; nav.json no longer lists it.
+      const englishMs = path.join(path.dirname(piece.absPath), 'manuscript.english.json');
+      if (await fileExists(englishMs)) {
+        const redirects = foldRedirects(JSON.parse(await fs.readFile(englishMs, 'utf8')));
+        for (const [from, to] of Object.entries(redirects)) {
+          await fs.writeFile(path.join(DOCS_DIR, piece.slug, from), redirectStubHtml(to));
+        }
+      }
+
       const navOut = path.join(DOCS_DIR, piece.slug, 'nav.json');
       await fs.writeFile(navOut, JSON.stringify(nav, null, 2));
 
