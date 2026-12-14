@@ -84,8 +84,12 @@ citing passage.
 
 A word card lists **In these texts** — the lines where its word occurs, per
 text (`occurs` on the runtime card). A line number pushes a **line** entry
-(`{ type:'line', work, n }`): the line, and Read in context. The lines come
-from `assets/latin-texts.json` (`.js` on `file://`), loaded on first use.
+(`{ type:'line', work, n, lemma }`): the line with its neighbours muted, every
+word tappable and the card's word marked, and Read in context. The lines come
+from `assets/latin-texts.json` (`.js` on `file://`) as tokens, loaded on first
+use, and render through `site/reader/latin-token.js` — the same word-button
+markup the build writes into pages (`__tests__/latin-token.test.js` holds
+them equal).
 
 ### Inline glosses (not a popover)
 

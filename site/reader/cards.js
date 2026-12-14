@@ -11,7 +11,7 @@
 //   Note entry: { type:'note', sourceId, label }   (editorial, grammar, guide)
 //   Ref entry:  { type:'ref', id, label }          (a Reference Grammar section)
 //   Toc entry:  { type:'toc', id, label }          (its contents: '' or a chapter id)
-//   Line entry: { type:'line', work, n, label }     (a line where the word occurs)
+//   Line entry: { type:'line', work, n, label, lemma } (a line where the card's word occurs)
 (function () {
 
   // ── parse-code vocabulary — derived from grammar.json at runtime when the
@@ -904,15 +904,32 @@
     });
   }
 
+  // A line entry: the line where the card's word occurs, with the lines
+  // before and after (muted) so it reads in its sentence — every word
+  // tappable, as on the page (LatinToken, the build's own markup) — and the
+  // card's word marked.
   function renderLineBody(body, entry) {
     var w = textsCache && textsCache.works[entry.work];
-    var text = w && w.lines[entry.n];
     var page = linePage(entry.work, entry.n);
-    if (!text || !page) { body.innerHTML = '<p class="card-loading">Line unavailable.</p>'; return; }
+    if (!w || !w.lines[entry.n] || !page) { body.innerHTML = '<p class="card-loading">Line unavailable.</p>'; return; }
+    var mark = function (matches) {
+      return entry.lemma && String(matches).split(';').some(function (c) {
+        return c.split(':')[0].trim() === entry.lemma;
+      }) ? 'occ-mark' : '';
+    };
+    var verse = [entry.n - 1, entry.n, entry.n + 1].filter(function (n) {
+      return w.lines[n] && linePage(entry.work, n) === page;
+    }).map(function (n) {
+      var toks = w.lines[n];
+      var html = window.LatinToken && Array.isArray(toks)
+        ? window.LatinToken.renderLine(toks, mark)
+        : escHtml(Array.isArray(toks) ? toks.map(function (t) { return typeof t === 'string' ? t : t[0]; }).join('') : toks);
+      return '<span class="verse-line' + (n === entry.n ? '' : ' line-context') + '" data-n="' + n + '">' + html + '</span>';
+    }).join('');
     var meta = document.querySelector('meta[name="asset-prefix"]');
     var href = (meta ? meta.content : './') + page.html_path + '#l' + entry.n;
     body.innerHTML = '<h3 class="note-title">' + escHtml(entry.label) + '</h3>' +
-      '<div class="latin-passage passage-preview" lang="la"><span class="verse-line" data-n="' + entry.n + '">' + escHtml(text) + '</span></div>' +
+      '<div class="latin-passage passage-preview" lang="la">' + verse + '</div>' +
       '<p class="passage-go"><a href="' + escAttr(href) + '">Read in context →</a></p>';
   }
 
@@ -1700,7 +1717,9 @@
       e.preventDefault();
       var ow = occBtn.getAttribute('data-occ-work');
       var on = Number(occBtn.getAttribute('data-occ-n'));
-      pushEntry({ type: 'line', work: ow, n: on, label: lineCite(ow, on) });
+      var occSec = occBtn.closest('[data-occurs-lemma]');
+      pushEntry({ type: 'line', work: ow, n: on, label: lineCite(ow, on),
+        lemma: occSec ? occSec.getAttribute('data-occurs-lemma') : '' });
       return;
     }
     if (e.target.closest('#popover-host .card-occurs-more')) {

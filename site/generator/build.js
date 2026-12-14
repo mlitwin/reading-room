@@ -17,6 +17,7 @@ import { guideSections } from './lib/grammar-guide.js';
 import { emitReferenceNotes } from './build-reference-notes.js';
 import { renderPronunciationSection } from './build-pronunciation-section.js';
 import { foldRedirects, renderLine, chapterFilename, citeSection } from './build-manuscript-md.js';
+import vm from 'node:vm';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -24,6 +25,13 @@ const CONTENT_DIR = path.join(ROOT, 'content');
 const DOCS_DIR = path.join(ROOT, 'docs');
 const TEMPLATES_DIR = path.join(__dirname, 'templates');
 const READER_DIR = path.resolve(__dirname, '..', 'reader');
+// The reader's one word-button markup (site/reader/latin-token.js), shared
+// with cards.js so a page's words and an "In these texts" line can't drift.
+const LatinToken = (() => {
+  const window = {};
+  vm.runInNewContext(fsSync.readFileSync(path.join(READER_DIR, 'latin-token.js'), 'utf8'), { window });
+  return window.LatinToken;
+})();
 const KATEX_DIR = path.join(__dirname, 'node_modules', 'katex', 'dist');
 const LANGUAGE_DIR = path.join(CONTENT_DIR, '_language', 'latin');
 const CONSOLIDATED_LEXICON = path.join(LANGUAGE_DIR, 'lexicon.json');
@@ -662,24 +670,26 @@ function renderLatinSpans(html, vocabDict, referenced, filePath) {
       }
       referenced.add(m.lemma);
     }
-    const primary = matches[0];
     // Carry the default-reading inputs through to the button: Stanza's ✓ and
     // the editorial selection with its provenance (the reader's default-tab
     // precedence is editor > stanza > parser; provenance is never displayed).
     const carry = (name) => {
       const m = (_pre + _post).match(new RegExp(`${name}="([^"]*)"`));
-      return m ? ` ${name}="${escapeAttr(m[1])}"` : '';
+      return m ? m[1] : '';
     };
-    const stanzaAttr = carry('data-stanza') + carry('data-selected-lemma') + carry('data-selected-by');
     spanIndex += 1;
     // data-token-id is the concordance handle. Format mirrors build-concordance.js
     // exactly: b{book}-{chapter}-{ordinal:03d}. Only emitted for chapter-formatted
     // files; other pages omit the attribute and lose the concordance feature
     // (currently nothing relies on it at runtime, so absence is harmless).
-    const tokenAttr = loc
-      ? ` data-token-id="b${loc.book}-${loc.chapter}-${String(spanIndex).padStart(3, '0')}"`
-      : '';
-    return `<button class="latin-token" type="button" data-lemma="${escapeAttr(primary.lemma)}" data-matches="${escapeAttr(matchesStr)}"${stanzaAttr}${tokenAttr}>${inner}</button>`;
+    return LatinToken.tokenButton({
+      inner,
+      matches: matchesStr,
+      stanza: carry('data-stanza'),
+      selectedLemma: carry('data-selected-lemma'),
+      selectedBy: carry('data-selected-by'),
+      tokenId: loc ? `b${loc.book}-${loc.chapter}-${String(spanIndex).padStart(3, '0')}` : '',
+    });
   });
 }
 
@@ -1474,8 +1484,8 @@ async function collectOccurrences() {
 }
 
 // latin-texts.json (+ .js for file://): each text's name, citation pattern,
-// pages, and its lines as plain text — what a card's "In these texts" entry
-// shows for one line, with "Read in context".
+// pages, and its lines as tokens — what a card's "In these texts" entry shows
+// for a line (tappable, as on the page), with "Read in context".
 async function emitTextsAsset(pieces) {
   const works = {};
   for (const [slug, text] of TEXT_INDEX) {
@@ -1485,10 +1495,26 @@ async function emitTextsAsset(pieces) {
       lines: s.line_range,
       html_path: `${slug}/${chapterFilename(s.path).replace(/\.md$/, '.html')}`,
     }));
+    // Each line as tokens the reader renders with LatinToken.renderLine:
+    // words [surface, matches, stanza?, selectedLemma?, selectedBy?], the rest
+    // strings (runs of space collapsed).
     const lines = {};
     for (const [n, line] of text.lines) {
-      lines[n] = line.tokens.map((t) => (t.kind === 'word' ? t.surface : t.kind === 'punct' ? t.text : (t.text ?? ' ')))
-        .join('').replace(/\s+/g, ' ').trim();
+      const toks = [];
+      for (const t of line.tokens) {
+        if (t.kind === 'word') {
+          const w = [t.surface, t.__data_matches ?? `${t.lemma_id}:${(t.parses ?? []).join(',')}`,
+            t.stanza ?? '', t.selected_lemma_id ?? '', t.selected_by ?? ''];
+          while (w.length > 2 && !w[w.length - 1]) w.pop();
+          toks.push(w);
+        } else {
+          const s = (t.kind === 'punct' ? t.text : (t.text ?? ' ')).replace(/\s+/g, ' ');
+          if (typeof toks[toks.length - 1] === 'string') toks[toks.length - 1] = (toks[toks.length - 1] + s).replace(/\s+/g, ' ');
+          else toks.push(s);
+        }
+      }
+      while (typeof toks[0] === 'string' && !toks[0].trim()) toks.shift();
+      lines[n] = toks;
     }
     works[slug] = {
       title: piece?.front.title ?? slug,

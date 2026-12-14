@@ -69,3 +69,12 @@ ul.echoes li { padding: 0.3rem 0; }
 .hub-list .hub-go { color: var(--accent); }
 .hub-list .hub-go::after { content: " →"; }
 .hub-current { font-weight: 600; }
+
+/* A line entry: its neighbours muted; the card's word marked with the quiet
+   dotted underline (the solid fill stays for the word that was tapped). */
+.passage-preview .line-context { color: var(--muted); }
+.passage-preview .occ-mark {
+  text-decoration: underline dotted;
+  text-decoration-color: var(--accent);
+  text-underline-offset: var(--quiet-underline-offset);
+}
