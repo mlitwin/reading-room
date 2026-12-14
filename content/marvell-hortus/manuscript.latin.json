@@ -156,10 +156,12 @@
           "surface": "praecordia",
           "lemma_id": "praecordia_n",
           "parses": [
-            "acc.pl.neut"
+            "acc.pl.neut",
+            "nom.pl.neut",
+            "voc.pl.neut"
           ],
           "pos_hint": "noun",
-          "__data_matches": "praecordia_n:acc.pl.neut"
+          "__data_matches": "praecordia_n:acc.pl.neut,nom.pl.neut,voc.pl.neut"
         },
         {
           "kind": "punct",
@@ -614,7 +616,8 @@
             "ppp.gen.sg.masc",
             "ppp.gen.sg.neut",
             "ppp.nom.pl.masc",
-            "ppp.voc.pl.masc"
+            "ppp.voc.pl.masc",
+            "1sg.perf.ind.act"
           ],
           "pos_hint": "verb"
         },
@@ -1430,7 +1433,9 @@
             "nom.sg.neut",
             "nom.sg.fem",
             "voc.sg.fem",
-            "voc.sg.neut"
+            "voc.sg.neut",
+            "acc.sg.neut",
+            "voc.sg.masc"
           ],
           "pos_hint": "adj"
         },
@@ -1864,10 +1869,11 @@
           "surface": "optate",
           "lemma_id": "opto_v",
           "parses": [
-            "2pl.pres.imp.act"
+            "2pl.pres.imp.act",
+            "ppp.voc.sg.masc"
           ],
           "pos_hint": "verb",
-          "__data_matches": "opto_v:2pl.pres.imp.act;optimas_n:abl.sg.masc",
+          "__data_matches": "opto_v:2pl.pres.imp.act,ppp.voc.sg.masc;optimas_n:abl.sg.masc",
           "selected_lemma_id": "opto_v",
           "selected_by": "editor"
         },
@@ -2231,10 +2237,15 @@
           "surface": "Mugitus",
           "lemma_id": "mugitus_n",
           "parses": [
-            "nom.pl.masc"
+            "nom.pl.masc",
+            "acc.pl.masc",
+            "gen.sg.masc",
+            "nom.sg.masc",
+            "voc.pl.masc",
+            "voc.sg.masc"
           ],
           "pos_hint": "noun",
-          "__data_matches": "mugitus_n:nom.pl.masc"
+          "__data_matches": "mugitus_n:nom.pl.masc,acc.pl.masc,gen.sg.masc,nom.sg.masc,voc.pl.masc,voc.sg.masc"
         },
         {
           "kind": "word",
@@ -3246,10 +3257,14 @@
           "lemma_id": "potis_adj",
           "parses": [
             "comp.abl.sg.masc",
-            "comp.abl.sg.fem"
+            "comp.abl.sg.fem",
+            "comp.abl.sg.neut",
+            "comp.dat.sg.fem",
+            "comp.dat.sg.masc",
+            "comp.dat.sg.neut"
           ],
           "pos_hint": "adj",
-          "__data_matches": "potis_adj:comp.abl.sg.masc,comp.abl.sg.fem"
+          "__data_matches": "potis_adj:comp.abl.sg.masc,comp.abl.sg.fem,comp.abl.sg.neut,comp.dat.sg.fem,comp.dat.sg.masc,comp.dat.sg.neut"
         },
         {
           "kind": "punct",
@@ -4568,10 +4583,15 @@
           "surface": "priores",
           "lemma_id": "prior_adj",
           "parses": [
-            "acc.pl.fem"
+            "acc.pl.fem",
+            "acc.pl.masc",
+            "nom.pl.fem",
+            "nom.pl.masc",
+            "voc.pl.fem",
+            "voc.pl.masc"
           ],
           "pos_hint": "adj",
-          "__data_matches": "prior_adj:acc.pl.fem"
+          "__data_matches": "prior_adj:acc.pl.fem,acc.pl.masc,nom.pl.fem,nom.pl.masc,voc.pl.fem,voc.pl.masc"
         },
         {
           "kind": "punct",
@@ -6913,10 +6933,12 @@
           "surface": "Otia",
           "lemma_id": "otium_n",
           "parses": [
-            "voc.pl.neut"
+            "voc.pl.neut",
+            "acc.pl.neut",
+            "nom.pl.neut"
           ],
           "pos_hint": "noun",
-          "__data_matches": "otium_n:voc.pl.neut"
+          "__data_matches": "otium_n:voc.pl.neut,acc.pl.neut,nom.pl.neut"
         },
         {
           "kind": "punct",

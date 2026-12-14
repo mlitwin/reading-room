@@ -1,6 +1,6 @@
 # Validation Backlog
 
-`make validate` as of 2026-12-14: **0 errors, 132 warnings** — all from the
+`make validate` as of 2026-12-14: **0 errors, 124 warnings** — all from the
 new C15 (parse-list completeness); every other invariant PASSes across both
 texts.
 
@@ -8,7 +8,7 @@ texts.
 ✓ grammar (G1–G4)
 ✓ lexicon (L1–L11, L8a)   — over the merged shared+overlay lexicon
 ✓ glossary (Gl1–Gl6)      — glossary now includes overlay vocabulary
-! concordance/marvell-hortus (C1–C14 ✓; C15: 8 warnings)
+✓ concordance/marvell-hortus (C1–C15)
 ! concordance/ovid-metamorphoses (C1–C14 ✓; C15: 124 warnings)
 ✓ vocabulary (V1–V3)      — against the shared-only lexicon (V2 shadowing)
 ```
@@ -30,8 +30,8 @@ cross-tags excluded). The 11 b099917 tokens are fixed. Same investigation:
 Remaining, to triage — full list from `node validate.js --max-examples 200`
 in `site/generator`:
 
-- **Hortus (8):** praecordia, implexi (ppp vs. 1sg perf.), concolor, optate
-  (ppp voc.), mugitus, potiori (dat. too), priores, otia.
+- **Hortus:** done — the 8 left after the b099917 fixes (praecordia, implexi,
+  concolor, optate, mugitus, potiori, priores, otia) now list every cell.
 - **Ovid (124), mostly:** i-stem nouns missing the nom./acc. pl. (*moles*,
   *ualles*, *nubes*, *proles*, *uis*); archaic acc. pl. *-īs* cells
   (*lucis*, *militis*, *iudicis*: possibly better removed from the cards than
