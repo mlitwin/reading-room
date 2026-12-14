@@ -36,6 +36,8 @@ export const PieceSchema = z.object({
   // The collection this book belongs to: a manifest in content/_collections/
   // (e.g. `latin`), which lists it among its works.
   collection: z.string().regex(/^[a-z0-9-]+$/, 'collection is a manifest slug').optional(),
+  // The work's name where space is short (the reading bar): "Metamorphoses".
+  short_title: z.string().min(1).optional(),
 }).passthrough();
 
 // Collection: content/_collections/<id>.md — a group of related books (works)

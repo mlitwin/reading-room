@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T19:34:44.143Z",
+  "generated_at": "2026-12-14T20:14:43.060Z",
   "pieces": [
     {
       "slug": "milton-history-of-britain",
@@ -953,7 +953,8 @@
         "reference"
       ],
       "summary": "A compact reference for the Latin texts here: the cases, tenses, moods, and other terms used by the word popovers.",
-      "html_path": "_language/latin/guide/index.html"
+      "html_path": "_language/latin/guide/index.html",
+      "collection": "latin"
     },
     {
       "slug": "_language/latin/reference",
@@ -965,12 +966,14 @@
         "reference"
       ],
       "summary": "The full Latin reference grammar — paradigms, syntax, and prosody — after Allen & Greenough’s New Latin Grammar (1903), deep-linkable by § section.",
-      "html_path": "_language/latin/reference/index.html"
+      "html_path": "_language/latin/reference/index.html",
+      "collection": "latin"
     }
   ],
   "collections": [
     {
       "id": "latin",
+      "html_path": "latin/index.html",
       "title": "Latin",
       "summary": "Latin read word by word, with one dictionary and one grammar.",
       "intro_html": "<p>Latin texts to read in the original. Tap any word for its dictionary entry, its form, and its place in the grammar; the texts share one dictionary, so a word you learn in Ovid is the same card in Marvell.</p>",
@@ -978,11 +981,17 @@
         {
           "slug": "ovid-metamorphoses",
           "title": "Ovid's Metamorphoses",
+          "short_title": "Metamorphoses",
+          "author": "Ovid",
+          "summary": "Book 1 of Ovid's Metamorphoses, from the chaos before creation to Io, with Miller's English after each passage.",
           "html_path": "ovid-metamorphoses/index.html"
         },
         {
           "slug": "marvell-hortus",
           "title": "Marvell: Hortus / The Garden",
+          "short_title": "Hortus",
+          "author": "Andrew Marvell",
+          "summary": "Marvell's Latin poem \"Hortus\" with his English \"The Garden\" alongside — two poems on one theme, not a translation.",
           "html_path": "marvell-hortus/index.html"
         }
       ],

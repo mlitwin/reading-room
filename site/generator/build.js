@@ -741,10 +741,18 @@ async function loadCollections(pieces) {
         if (piece.front.collection !== id) {
           throw new Error(`${abs}: lists "${slug}", but its index.md does not say \`collection: ${id}\`.`);
         }
-        return { slug, title: piece.front.title, html_path: htmlPathFor(piece) };
+        return {
+          slug,
+          title: piece.front.title,
+          short_title: piece.front.short_title ?? piece.front.title,
+          author: piece.front.author ?? null,
+          summary: piece.front.summary ?? '',
+          html_path: htmlPathFor(piece),
+        };
       });
       out[id] = {
         id,
+        html_path: `${id}/index.html`,
         title: front.title,
         summary: front.summary ?? '',
         intro_html: md.render(info.content.trim(), { filePath: abs }).trim(),
@@ -1034,7 +1042,14 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   // the default.
   const pron = inheritedField(node, 'latin_pronunciation') ?? 'classical';
   const pronChoices = Array.isArray(pron) ? pron : [pron];
+  // A work in a collection: reading.js records this page as the reader's place
+  // in it (the collection page offers "continue reading").
+  const work = node.pathSegments[0];
+  const workMeta = inheritedField(node, 'collection')
+    ? `<meta name="reading-work" content="${escapeAttr(work)}" data-collection="${escapeAttr(inheritedField(node, 'collection'))}" data-path="${escapeAttr(here)}" data-title="${escapeAttr(title)}">\n`
+    : '';
   return applyTemplate(pageTpl, {
+    workMeta,
     latinPronunciation: pronChoices[0],
     latinPronunciationChoices: pronChoices.join(' '),
     latinPronunciationScope: escapeAttr(node.pathSegments[0]),
@@ -1071,8 +1086,43 @@ function redirectStubHtml(to) {
 `;
 }
 
-function renderLibraryListHtml(entries) {
-  return entries.map(e => {
+// A collection's page (docs/<id>/index.html): its introduction, its works —
+// each with a "continue reading" link that reading.js fills from the reader's
+// last page in that work — and its study pages.
+function renderCollectionPage(pageTpl, c) {
+  const works = c.works.map((w) => `<li class="work">
+  <h2><a href="../${escapeAttr(w.html_path)}">${escapeHtml(w.title)}</a></h2>
+  ${w.summary ? `<p class="summary">${escapeHtml(w.summary)}</p>` : ''}
+  <p class="continue" data-work="${escapeAttr(w.slug)}" hidden><a href="../${escapeAttr(w.html_path)}">Continue reading: <span class="continue-title"></span></a></p>
+</li>`).join('\n');
+  const study = c.study.map((st) =>
+    `<li><a href="../${escapeAttr(st.html_path)}">${escapeHtml(st.title)}</a></li>`).join('\n');
+  const body = `<div class="collection-intro">${c.intro_html}</div>
+<ul class="works">
+${works}
+</ul>
+${study ? `<h2 class="collection-study-head">Study</h2>\n<ul class="collection-study">\n${study}\n</ul>` : ''}`;
+  return applyTemplate(pageTpl, {
+    title: escapeHtml(c.title),
+    headerClass: ' collection',
+    body,
+    assetPrefix: '../',
+    breadcrumb: '<nav class="breadcrumb"><a href="../index.html">Library</a><span class="sep">›</span><span class="here">' + escapeHtml(c.title) + '</span></nav>',
+    latinPronunciation: '',
+  });
+}
+
+function renderLibraryListHtml(entries, collections = []) {
+  // Collections first, each listing its works; then the pieces in no
+  // collection, newest first.
+  const grouped = collections.map((c) => `    <li class="piece collection">
+      <h2><a href="./${escapeAttr(c.html_path)}">${escapeHtml(c.title)}</a></h2>
+      ${c.summary ? `<p class="summary">${escapeHtml(c.summary)}</p>` : ''}
+      <ul class="collection-works">${c.works.map((w) =>
+        `<li><a href="./${escapeAttr(w.html_path)}">${escapeHtml(w.title)}</a></li>`).join('')}</ul>
+    </li>`).join('\n');
+  const loose = entries.filter((e) => !e.collection);
+  return (grouped ? grouped + '\n' : '') + loose.map(e => {
     const tags = e.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
     const meta = [
       e.author ? `<span class="author">${escapeHtml(e.author)}</span>` : '',
@@ -1561,15 +1611,6 @@ export async function build() {
 
   indexEntries.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 
-  await fs.writeFile(
-    path.join(DOCS_DIR, 'index.json'),
-    JSON.stringify({
-      generated_at: new Date().toISOString(),
-      pieces: indexEntries,
-      collections: Object.values(collections),
-    }, null, 2)
-  );
-
   // A collection's study links must land on built pages.
   for (const c of Object.values(collections)) {
     for (const st of c.study) {
@@ -1579,7 +1620,25 @@ export async function build() {
     }
   }
 
-  const listHtml = renderLibraryListHtml(indexEntries);
+  // A collection's page, and its place in the library: the works and their
+  // study pages appear under it, not as library entries of their own.
+  for (const c of Object.values(collections)) {
+    await fs.mkdir(path.join(DOCS_DIR, c.id), { recursive: true });
+    await fs.writeFile(path.join(DOCS_DIR, c.html_path), renderCollectionPage(pageTpl, c));
+    for (const e of indexEntries) {
+      if (c.study.some((st) => st.html_path === e.html_path)) e.collection = c.id;
+    }
+  }
+  await fs.writeFile(
+    path.join(DOCS_DIR, 'index.json'),
+    JSON.stringify({
+      generated_at: new Date().toISOString(),
+      pieces: indexEntries,
+      collections: Object.values(collections),
+    }, null, 2)
+  );
+
+  const listHtml = renderLibraryListHtml(indexEntries, Object.values(collections));
   const landingHtml = applyTemplate(indexTpl, { list: listHtml, assetPrefix: './' });
   await fs.writeFile(path.join(DOCS_DIR, 'index.html'), landingHtml);
 

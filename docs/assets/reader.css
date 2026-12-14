@@ -1786,3 +1786,57 @@ details.secondary > :not(summary) { margin-top: 0.25rem; }
     border-top: 0;
   }
 }
+/* Collections (Plans/unified-latin-reading-plan.md, B1): the collection page
+   and the collection's entry in the library. */
+
+article > header.piece.collection .meta { display: none; }
+
+.collection-intro { margin-bottom: 1.5rem; }
+
+ul.works, ul.collection-study {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+li.work {
+  border-top: 1px solid var(--rule);
+  padding: 1.1rem 0;
+}
+li.work:last-child { border-bottom: 1px solid var(--rule); }
+.body li.work h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.25rem;
+}
+li.work h2 a { color: var(--fg); text-decoration: none; }
+@media (hover: hover) {
+  li.work h2 a:hover { color: var(--accent); }
+}
+li.work .summary { margin: 0.2rem 0 0; }
+li.work .continue {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+.body h2.collection-study-head {
+  font-size: 0.8rem;
+  letter-spacing: var(--caps-tracking);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+ul.collection-study li { padding: 0.35rem 0; }
+
+/* Library: a collection lists its works under its own entry. */
+ul.collection-works {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+ul.collection-works a { color: var(--accent); text-decoration: none; }
+@media (hover: hover) {
+  ul.collection-works a:hover { text-decoration: underline; }
+}

@@ -1,5 +1,6 @@
 ---
 title: "Marvell: Hortus / The Garden"
+short_title: Hortus
 author: Andrew Marvell
 date: 2026-06-30
 language: latin
