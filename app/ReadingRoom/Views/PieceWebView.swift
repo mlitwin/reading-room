@@ -60,11 +60,7 @@ struct PieceWebView: UIViewRepresentable {
                 didRestore = true
                 state.scrollY = initialScrollY
                 if initialScrollY > 0 {
-                    let js = "window.scrollTo(0, \(initialScrollY));"
-                    host.webView.evaluateJavaScript(js)
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
-                        host.webView.evaluateJavaScript(js)
-                    }
+                    host.webView.evaluateJavaScript(ReaderWebHost.restoreScrollJS(initialScrollY))
                 }
                 state.didResume = true
             }

@@ -49,6 +49,7 @@ struct RootView: View {
         .task {
             siteSync.setBaseURL(settings.baseURL)
             if siteSync.mirrorExists() {
+                LexiconScript.warm(mirrorRoot: siteSync.mirrorRoot)
                 mirrorReady = true
                 // Kick off a background refresh, never blocks.
                 siteSync.sync()
