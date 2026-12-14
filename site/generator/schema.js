@@ -42,11 +42,11 @@ export const PieceSchema = z.object({
 
 // Collection: content/_collections/<id>.md — a group of related books (works)
 // read together, with shared study material. The body is its introduction.
-// A hub item (the reading bar's collection button opens the hub): a Reader's
-// Guide entry or Reference Grammar section, opened in the popover; a page; one
-// work; or all the collection's works.
-const HubItemSchema = z.union([
-  z.object({ guide: z.string().min(1), desc: z.string().optional() }).strict(),
+// A collection menu item (the reading bar's title menu, on the web and in the
+// app): a Reader's Guide entry or Reference Grammar section, opened in the
+// popover; a page; one work; or all the collection's works.
+const MenuItemSchema = z.union([
+  z.object({ guide: z.string().min(1), title: z.string().min(1).optional(), desc: z.string().optional() }).strict(),
   z.object({ ref: z.string().min(1), title: z.string().min(1), desc: z.string().optional() }).strict(),
   z.object({ page: z.string().min(1), title: z.string().min(1), desc: z.string().optional() }).strict(),
   z.object({ work: z.string().min(1) }).strict(),
@@ -61,11 +61,11 @@ export const CollectionSchema = z.object({
     title: z.string().min(1),
     html_path: z.string().min(1),
   }).strict()).optional(),
-  // The hub's sections, between "This text" (always first, from the book) and
-  // Library (always last). Each collection groups what suits it.
-  hub: z.array(z.object({
+  // The title menu's sections, after Library and the collection itself. Each
+  // collection groups what suits it.
+  menu: z.array(z.object({
     title: z.string().min(1),
-    items: z.array(HubItemSchema).min(1),
+    items: z.array(MenuItemSchema).min(1),
   }).strict()).optional(),
 }).strict();
 

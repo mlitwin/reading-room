@@ -1631,6 +1631,20 @@
   }
   window.readingRoom = window.readingRoom || {};
   window.readingRoom.openStudy = openStudy;
+  // For the app's native menus (the title menu's language help, the contents
+  // sheet's About and Notes): open a note, or a Reference Grammar section or
+  // contents, as a fresh trail.
+  window.readingRoom.openNote = function (sourceId) {
+    if (!document.getElementById(sourceId)) return false;
+    stack = []; stackPos = -1;
+    return openNoteSource(sourceId);
+  };
+  window.readingRoom.openReference = function (id) {
+    stack = []; stackPos = -1;
+    if (!id || id === 'contents') return openToc('');
+    if (/^ch-/.test(id)) return openToc(id);
+    return openRef(id);
+  };
 
   // ── click handler
   document.addEventListener('click', function (e) {

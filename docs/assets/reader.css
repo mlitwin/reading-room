@@ -1889,70 +1889,46 @@ a.bar-btn:active, button.bar-btn:active { background: var(--tap-tint); }
   a.bar-btn:hover, button.bar-btn:hover { color: var(--fg); }
 }
 
-/* The location control: the work and the page's lines, one tap to the
-   navigator. The work's name gives way (ellipsis) before the lines do. */
-.bar-where {
+/* The two controls. The title (the book's short name ⌄) opens the library
+   menu; contents (the page's place ☰) opens the contents. The book's name
+   gives way (ellipsis) before a passage's lines do. */
+.bar-title, .bar-contents {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.3rem;
   min-width: 0;
   height: 44px;
-  padding: 0 0.5rem;
+  padding: 0 0.45rem;
   color: var(--fg);
   text-decoration: none;
   white-space: nowrap;
   border-radius: var(--radius-md);
 }
+.bar-title svg, .bar-contents svg { flex: none; width: 16px; height: 16px; color: var(--muted); }
 .bar-work {
-  min-width: 0;
+  min-width: 4em;
   overflow: hidden;
   text-overflow: ellipsis;
   font-weight: 600;
 }
+.bar-contents { flex: none; max-width: 55%; }
 .bar-lines {
   flex: none;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-/* A page's title as its place (books without locators): it may ellipsize
-   too, after the work's name has given way. */
-.bar-work { min-width: 4em; }
+/* A part's name as the place (books without locators): it may ellipsize. */
 .bar-place-title {
-  flex: 0 3 auto;
+  flex: 0 1 auto;
   min-width: 3em;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-span.bar-where { cursor: default; }
-.bar-caret { flex: none; margin-left: -0.15rem; color: var(--muted); font-size: 0.75em; }
-.bar-where:active { background: var(--tap-tint); }
+.bar-title:active, .bar-contents:active { background: var(--tap-tint); }
 @media (hover: hover) {
-  .bar-where:hover .bar-work { color: var(--accent); }
+  .bar-title:hover .bar-work, .bar-contents:hover .bar-lines { color: var(--accent); }
 }
 .bar-spacer { flex: 1; }
-
-/* The hub: an icon over the collection's name, so the location control keeps
-   the room. */
-.reading-bar .bar-hub {
-  float: none;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  gap: 0.05rem;
-  height: 44px;
-  margin: 0 0 0 0.15rem;
-  padding: 0 0.4rem;
-  border: 0;
-  border-radius: var(--radius-md);
-  background: none;
-  color: var(--accent);
-}
-.reading-bar .bar-hub svg { width: 18px; height: 18px; }
-.bar-hub-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1; }
-.reading-bar .bar-hub { text-decoration: none; }
-.reading-bar .bar-hub:active { background: var(--tap-tint); }
 
 /* The navigator: a panel dropped from the top, over a dimmed page. */
 dialog.navigator {
@@ -2059,6 +2035,36 @@ ol.nav-list, ul.nav-list { list-style: none; margin: 0; padding: 0; }
 @media (prefers-reduced-motion: reduce) {
   .nav-branch > details > summary::before { transition: none; }
 }
+
+/* Section labels in the library menu (Texts, Language), and rows that look
+   something up in the popover (buttons styled as rows). */
+.nav-section {
+  margin: 0.9rem 1rem 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--caps-tracking);
+  color: var(--muted);
+}
+dialog.navigator > ul.nav-list, dialog.navigator > ol.nav-list { padding: 0.25rem 1rem; }
+dialog.navigator > ol.nav-list:last-child, dialog.navigator > ul.nav-list:last-child { padding-bottom: 1rem; }
+.nav-own { border-bottom: 1px solid var(--rule); }
+.nav-list button.nav-lookup, .nav-list a.nav-lookup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--accent);
+  text-align: left;
+  text-decoration: none;
+}
+.nav-list li:first-child > .nav-lookup { border-top: 0; }
+.nav-lookup .nav-item-title { text-decoration: underline dotted; text-underline-offset: var(--underline-offset); }
 /* Passages (Plans/unified-latin-reading-plan.md, B4): a `text:` link's entry
    in the popover — the cited Latin, tappable — and a page's "Echoed in" row. */
 

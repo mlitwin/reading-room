@@ -5,26 +5,48 @@ import SwiftUI
 /// and scrolled into view on open. Tapping a row jumps there and dismisses.
 struct BookTOCView: View {
     let pages: [NavEntry]
+    /// This text's own matter, listed first (About, Notes), as the web
+    /// contents dialog lists it.
+    var thisText: [ThisTextRow] = []
     let currentPath: String?
     let onSelect: (String) -> Void   // html path
+    var onOpenNote: (String) -> Void = { _ in }   // note id, in the popover
 
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         NavigationStack {
             ScrollViewReader { proxy in
-                List(pages) { entry in
-                    Button {
-                        onSelect(entry.htmlPath)
-                        dismiss()
-                    } label: {
-                        row(entry)
+                List {
+                    if !thisText.isEmpty {
+                        Section {
+                            ForEach(thisText) { item in
+                                Button {
+                                    if let note = item.note { onOpenNote(note) }
+                                    else if let path = item.htmlPath { onSelect(path) }
+                                    dismiss()
+                                } label: {
+                                    Text(item.label)
+                                }
+                            }
+                        }
                     }
-                    .listRowBackground(
-                        entry.htmlPath == currentPath
-                            ? Color.accentColor.opacity(0.15)
-                            : Color.clear
-                    )
+                    Section {
+                        ForEach(pages) { entry in
+                            Button {
+                                onSelect(entry.htmlPath)
+                                dismiss()
+                            } label: {
+                                row(entry)
+                            }
+                            .id(entry.htmlPath)
+                            .listRowBackground(
+                                entry.htmlPath == currentPath
+                                    ? Color.accentColor.opacity(0.15)
+                                    : Color.clear
+                            )
+                        }
+                    }
                 }
                 .listStyle(.plain)
                 .navigationTitle("Contents")
@@ -64,6 +86,11 @@ struct BookTOCView: View {
                         : (depth >= 2 ? AnyShapeStyle(.secondary) : AnyShapeStyle(.primary))
                 )
             Spacer(minLength: 0)
+            if let locator = entry.locator {
+                Text(locator)
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
         }
         .padding(.leading, CGFloat(depth) * 16)
         .padding(.vertical, 2)

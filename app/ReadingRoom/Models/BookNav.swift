@@ -5,21 +5,35 @@ struct BookNav: Codable {
     // True when the book has Latin passages — gates the 5 MB lexicon injection
     // so non-Latin books never pay the parse cost. Absent/old nav.json → false.
     let usesLatin: Bool
-    /// The hub button's name ("Latin", "About") where the book's hub holds
-    /// more than Library; nil hides the button.
-    let hubLabel: String?
+    /// This text's own matter, first in its contents: the About note and the
+    /// notes (a popover note, or the notes page).
+    let thisText: [ThisTextRow]
 
     enum CodingKeys: String, CodingKey {
         case pages
         case usesLatin = "uses_latin"
-        case hubLabel = "hub_label"
+        case thisText = "this_text"
     }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         pages = try c.decode([NavEntry].self, forKey: .pages)
         usesLatin = (try? c.decodeIfPresent(Bool.self, forKey: .usesLatin) ?? false) ?? false
-        hubLabel = try? c.decodeIfPresent(String.self, forKey: .hubLabel)
+        thisText = (try? c.decodeIfPresent([ThisTextRow].self, forKey: .thisText)) ?? []
+    }
+}
+
+struct ThisTextRow: Codable, Hashable, Identifiable {
+    let label: String
+    /// A note on the page (opened in the popover), or…
+    let note: String?
+    /// …a page of the book.
+    let htmlPath: String?
+    var id: String { label }
+
+    enum CodingKeys: String, CodingKey {
+        case label, note
+        case htmlPath = "html_path"
     }
 }
 
@@ -28,6 +42,8 @@ struct NavEntry: Codable, Identifiable, Hashable {
     let title: String
     /// The page's citation ("Met. 1.450–477"), on passages of Latin texts.
     let locator: String?
+    /// True on a book's notes page (reached from This text, not listed).
+    let notes: Bool?
     let htmlPath: String
     let breadcrumbs: [Crumb]
     let prev: Crumb?
@@ -36,7 +52,7 @@ struct NavEntry: Codable, Identifiable, Hashable {
     var id: String { htmlPath }
 
     enum CodingKeys: String, CodingKey {
-        case slug, title, locator, breadcrumbs, prev, next
+        case slug, title, locator, notes, breadcrumbs, prev, next
         case htmlPath = "html_path"
     }
 

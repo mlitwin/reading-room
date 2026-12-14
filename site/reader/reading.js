@@ -1,4 +1,4 @@
-// Reading in a collection (Plans/unified-latin-reading-plan.md, Part B).
+// Reading under the bar (Plans/unified-latin-reading-plan.md, Parts B and D).
 //
 // A page of a work in a collection carries <meta name="reading-work"> (its
 // work, collection, docs-root path and title). This records it as the reader's
@@ -35,18 +35,19 @@
     }
   }
 
-  // ── The navigator: one <dialog> listing the collection's works, the
-  // current work's passages under it and the current page marked. The bar's
-  // location control opens it, scrolled to the current page. Choosing a row
-  // navigates; it is not a trail, so there's no back within it.
-  function openNavigator() {
-    var dlg = document.querySelector('dialog.navigator');
+  // ── The bar's two dialogs: the title's library menu (data-navigator=
+  // "library") and the contents ("contents"), opened scrolled to the current
+  // row. Choosing a place navigates; neither is a trail. A row that looks
+  // something up (a note, a grammar section) closes the dialog and opens the
+  // popover — cards.js handles that click.
+  function openNavigator(which) {
+    var dlg = document.querySelector('dialog.nav-' + which);
     if (!dlg) return false;
     if (!dlg.open) {
       dlg.showModal();
-      dlg.focus();   // not the first link: a tap shouldn't leave a focus ring
+      dlg.focus();   // not the first row: a tap shouldn't leave a focus ring
     }
-    var here = dlg.querySelector('[aria-current="page"]');
+    var here = dlg.querySelector('[aria-current]');
     if (here) here.scrollIntoView({ block: 'center' });
     return true;
   }
@@ -54,25 +55,27 @@
   document.addEventListener('click', function (e) {
     if (!e.target.closest) return;
     var t = e.target.closest('[data-navigator]');
-    if (t && openNavigator()) { e.preventDefault(); return; }
+    if (t && openNavigator(t.getAttribute('data-navigator'))) { e.preventDefault(); return; }
     var dlg = e.target.closest('dialog.navigator');
-    if (e.target.closest('dialog.navigator .nav-close')) { dlg.close(); return; }
+    if (!dlg) return;
+    if (e.target.closest('.nav-close')) { dlg.close(); return; }
+    if (e.target.closest('[popovertarget], [data-ag], [data-ag-toc]')) { dlg.close(); return; }
     // A tap on the backdrop (the dialog element itself, outside its panel).
-    if (e.target.matches('dialog.navigator')) {
-      var r = e.target.getBoundingClientRect();
-      if (e.clientY > r.bottom || e.clientY < r.top || e.clientX < r.left || e.clientX > r.right) e.target.close();
+    if (e.target === dlg) {
+      var r = dlg.getBoundingClientRect();
+      if (e.clientY > r.bottom || e.clientY < r.top || e.clientX < r.left || e.clientX > r.right) dlg.close();
     }
   });
 
   // ── The bar gets out of the way: hidden while the reader scrolls down,
-  // back on any scroll up, at the top, or while the navigator is open.
+  // back on any scroll up, at the top, or while one of its dialogs is open.
   var bar = document.querySelector('.reading-bar');
   if (bar) {
     var lastY = window.scrollY;
     window.addEventListener('scroll', function () {
       var y = window.scrollY;
-      var dlg = document.querySelector('dialog.navigator');
-      if (y < 60 || y < lastY - 4 || (dlg && dlg.open)) bar.classList.remove('bar-hidden');
+      var open = document.querySelector('dialog.navigator[open]');
+      if (y < 60 || y < lastY - 4 || open) bar.classList.remove('bar-hidden');
       else if (y > lastY + 4) bar.classList.add('bar-hidden');
       lastY = y;
     }, { passive: true });

@@ -790,12 +790,12 @@ async function loadCollections(pieces) {
         intro_html: md.render(info.content.trim(), { filePath: abs }).trim(),
         works,
         study: front.study ?? [],
-        hub: front.hub ?? [],
+        menu: front.menu ?? [],
       };
-      for (const sec of out[id].hub) {
+      for (const sec of out[id].menu) {
         for (const it of sec.items) {
           if (it.work && !works.some((w) => w.slug === it.work)) {
-            throw new Error(`${abs}: hub item work "${it.work}" is not one of the collection's works.`);
+            throw new Error(`${abs}: menu item work "${it.work}" is not one of the collection's works.`);
           }
         }
       }
@@ -955,24 +955,27 @@ function renderPrevNextHtml(node, navPages) {
   return `<nav class="page-nav">${left}${right}</nav>`;
 }
 
-// ── Reading bar, contents, and hub (Plans/unified-latin-reading-plan.md, B2–B3, D1)
+// ── Reading bar: title and contents (Plans/unified-latin-reading-plan.md)
 // One compact bar, sticky at the top of every page of every book, with two
-// questions on it. Where am I in this text? — the location control
-// ("Metamorphoses 1.450–477 ▾") opens the book's contents, a <dialog> (going
-// elsewhere in the book). What else is there? — the hub button opens the hub
-// in the popover: this text's notes, its collection's sections (language
-// help, its other texts…) where it has a collection, and Library. The button
-// is named for the collection ("Latin"), else "About". ‹ › sit between. Every
-// control is a plain link first; reading.js turns the location control into
-// the contents dialog and hides the bar while the reader scrolls down.
+// controls — the same two the iOS app has, split by subject:
+//   - the **title** ("Metamorphoses ⌄"): the library around this text —
+//     Library, its collection, and the collection's sections from its manifest
+//     (`menu`: its texts, its language help…). Places navigate; language help
+//     opens in the popover.
+//   - **contents** ("1.450–477 ☰"): this text — About this text and Notes
+//     (in the popover), then its contents and passages, the current one
+//     marked. Deep books nest.
+// ‹ › step through the book between them. Both open a <dialog>; every control
+// is a plain link first. reading.js opens the dialogs and hides the bar while
+// the reader scrolls down.
 function barIcon(d) {
   return `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
-// Where the page is, as the bar shows it: a passage's lines without the
-// work's name ("Met. 1.450–477" → "1.450–477"); else the part of the book it
-// sits in ("Tensors", "Book III") — the page's own title is its heading just
-// below. `title` marks a name, which may ellipsize.
+// Where the page is, as the contents control shows it: a passage's lines
+// without the work's name ("Met. 1.450–477" → "1.450–477"); else the part of
+// the book it sits in ("Tensors", "Book III") — the page's own title is its
+// heading just below. `title` marks a name, which may ellipsize.
 function barPlace(node) {
   const loc = (node.front.locator ?? '').split(' · ')[0].replace(/^[^\d]*/, '');
   if (loc) return { text: loc, title: false };
@@ -994,114 +997,111 @@ function barWork(root, collection) {
   };
 }
 
-function renderReadingBar({ node, root, navPages, collection, hubLabel }) {
+// This text's own matter, first in its contents: the About note, and the
+// notes — the Latin books' popover list (guide-notes) or the book's notes
+// page. Also carried in nav.json (`this_text`) for the iOS contents sheet.
+function thisTextRows({ notesDict, notesPath, here }) {
+  const rows = [];
+  if (notesDict?.['about-this-text']) rows.push({ note: 'about-this-text', label: 'About this text' });
+  if (notesDict?.['guide-notes']) rows.push({ note: 'guide-notes', label: 'Notes' });
+  else if (notesPath && notesPath !== here) rows.push({ page: notesPath, label: 'Notes' });
+  return rows;
+}
+
+// A collection menu item's label (guide entries take their note's title).
+function menuItemLabel(it, notesDict) {
+  return it.title ?? (it.guide ? notesDict?.[`guide-${it.guide}`]?.title : null) ?? it.guide ?? it.ref ?? '';
+}
+
+const closeIcon = 'M5 5l10 10M15 5 5 15';
+const navHead = (title) => `<div class="nav-head">
+    <p class="nav-title">${escapeHtml(title)}</p>
+    <button class="bar-btn nav-close" type="button" aria-label="Close">${barIcon(closeIcon)}</button>
+  </div>`;
+
+function renderReadingBar({ node, root, navPages, collection, notesDict, notesPath }) {
   const here = htmlPathFor(node);
   const rel = (p) => escapeAttr(relativeFrom(here, p));
   const work = barWork(root, collection);
   const entry = navPages.find((p) => p.html_path === here) ?? {};
   const place = barPlace(node);
-  const hasContents = navPages.length > 1;
+  const hasPages = navPages.length > 1;
   const step = (to, cls, label, icon) => (to
     ? `<a class="bar-btn ${cls}" href="${rel(to.html_path)}" aria-label="${escapeAttr(`${label}: ${to.title}`)}">${barIcon(icon)}</a>`
     : `<span class="bar-btn ${cls}" aria-hidden="true">${barIcon(icon)}</span>`);
-  // The hub button: a plain link up (collection page, else the library)
-  // without JS.
-  const hub = `<a class="bar-hub study-button" href="${rel(collection ? collection.html_path : 'index.html')}" popovertarget="note-hub" aria-label="${escapeAttr(hubLabel)}">${barIcon('M3 5.5c2.5-1 5-1 7 .5v10c-2-1.5-4.5-1.5-7-.5zM17 5.5c-2.5-1-5-1-7 .5v10c2-1.5 4.5-1.5 7-.5z')}<span class="bar-hub-label">${escapeHtml(hubLabel)}</span></a>`;
-  const whereInner = `<span class="bar-work">${escapeHtml(work.short_title)}</span>` +
-    (node === root && !hasContents ? '' : `<span class="bar-lines${place.title ? ' bar-place-title' : ''}">${escapeHtml(place.text)}</span>`);
-  const where = hasContents
-    ? `<a class="bar-where" href="${rel(work.html_path)}" data-navigator aria-label="${escapeAttr(`${work.short_title}, ${place.text} — contents`)}">${whereInner}<span class="bar-caret" aria-hidden="true">▾</span></a>`
-    : `<span class="bar-where">${whereInner}</span>`;
-  const bar = `<nav class="reading-bar" aria-label="Reading">
-  ${where}
-  <span class="bar-spacer"></span>
-  ${hasContents ? step(entry.prev, 'bar-prev', 'Previous', 'M12.5 4.5 7 10l5.5 5.5') : ''}
-  ${hasContents ? step(entry.next, 'bar-next', 'Next', 'M7.5 4.5 13 10l-5.5 5.5') : ''}
-  ${hub}
-</nav>`;
-  if (!hasContents) return bar;
-  // Contents: this book only — its contents page, then its tree. Branches
-  // (parts, chapters) nest; the one holding this page is open, the rest
-  // closed. A notes page is commentary, reached from the hub, not listed.
+  // `aria-current` on the row for this page / this work.
+  const current = (yes, kind = 'page') => (yes ? ` aria-current="${kind}"` : '');
+
+  // ── The title: the library around this text.
+  const workRow = (w) => `<li><a href="${rel(w.html_path)}"${current(w.slug === work.slug, 'true')}>
+      <span class="nav-item-title">${escapeHtml(w.title)}</span>${w.slug === work.slug
+        ? '<span class="nav-item-sub">reading</span>'
+        : `<span class="continue nav-item-sub" data-work="${escapeAttr(w.slug)}" hidden>continue: <span class="continue-title"></span></span>`}
+    </a></li>`;
+  const menuRow = (it) => {
+    const label = escapeHtml(menuItemLabel(it, notesDict));
+    if (it.guide) {
+      if (!notesDict?.[`guide-${it.guide}`]) throw new Error(`content/_collections/${collection.id}.md: menu guide entry "${it.guide}" doesn't exist on ${here}.`);
+      return `<li><button class="note-link nav-lookup" type="button" popovertarget="note-guide-${escapeAttr(it.guide)}"><span class="nav-item-title">${label}</span>${it.desc ? `<span class="nav-item-sub">${escapeHtml(it.desc)}</span>` : ''}</button></li>`;
+    }
+    if (it.ref) return `<li><a class="nav-lookup" href="ref:${escapeAttr(it.ref)}"><span class="nav-item-title">${label}</span>${it.desc ? `<span class="nav-item-sub">${escapeHtml(it.desc)}</span>` : ''}</a></li>`;
+    if (it.page) return `<li><a href="${rel(it.page)}"><span class="nav-item-title">${label}</span></a></li>`;
+    if (it.works) return collection.works.map(workRow).join('\n');
+    return workRow(collection.works.find((w) => w.slug === it.work));
+  };
+  const up = `<ul class="nav-list">
+    <li><a href="${rel('index.html')}"><span class="nav-item-title">Library</span></a></li>
+    ${collection ? `<li><a href="${rel(collection.html_path)}"><span class="nav-item-title">${escapeHtml(collection.title)}</span></a></li>` : ''}
+  </ul>`;
+  const sections = (collection?.menu ?? []).map((sec) => `<p class="nav-section">${escapeHtml(sec.title)}</p>
+  <ul class="nav-list">
+${sec.items.map(menuRow).join('\n')}
+  </ul>`).join('\n');
+  const libraryMenu = `<dialog class="navigator nav-library" aria-label="${escapeAttr(`${work.short_title}: library`)}" tabindex="-1" autofocus>
+  ${navHead(work.title)}
+  ${up}
+  ${sections}
+</dialog>`;
+
+  // ── Contents: this text.
+  const own = thisTextRows({ notesDict, notesPath, here }).map((r) => (r.note
+    ? `<li><button class="note-link nav-lookup" type="button" popovertarget="note-${escapeAttr(r.note)}"><span class="nav-item-title">${escapeHtml(r.label)}</span></button></li>`
+    : `<li><a href="${rel(r.page)}"><span class="nav-item-title">${escapeHtml(r.label)}</span></a></li>`)).join('\n');
   const byPath = new Map(navPages.map((p) => [p.html_path, p]));
   const holds = (it) => it.html_path === here || (it.items ?? []).some(holds);
   const row = (it, label) => {
     const p = byPath.get(it.html_path) ?? {};
-    return `<a href="${rel(it.html_path)}"${it.html_path === here ? ' aria-current="page"' : ''}>
+    return `<a href="${rel(it.html_path)}"${current(it.html_path === here)}>
       <span class="nav-item-title">${escapeHtml(label ?? it.title)}</span>${p.locator ? `<span class="nav-item-sub">${escapeHtml(p.locator)}</span>` : ''}
     </a>`;
   };
+  // A notes page is reached from This text, not listed among the pages.
   const tree = (items) => items.filter((it) => !byPath.get(it.html_path)?.notes).map((it) => (it.items?.length
     ? `<li class="nav-branch"><details${holds(it) ? ' open' : ''}><summary>${row(it)}</summary><ol class="nav-list">${tree(it.items)}</ol></details></li>`
     : `<li>${row(it)}</li>`)).join('\n');
   const structure = structureFor(root);
-  // autofocus on the dialog: opening it from a tap mustn't put a focus ring
-  // on its first link.
-  const navigator = `<dialog class="navigator" aria-label="${escapeAttr(`${work.title}: contents`)}" tabindex="-1" autofocus>
-  <div class="nav-head">
-    <p class="nav-title">${escapeHtml(work.title)}</p>
-    <button class="bar-btn nav-close" type="button" aria-label="Close">${barIcon('M5 5l10 10M15 5 5 15')}</button>
-  </div>
-  <ol class="nav-list">
+  const contents = (own || hasPages) ? `<dialog class="navigator nav-contents" aria-label="${escapeAttr(`${work.title}: contents`)}" tabindex="-1" autofocus>
+  ${navHead(work.title)}
+  ${own ? `<ul class="nav-list nav-own">\n${own}\n  </ul>` : ''}
+  ${hasPages ? `<ol class="nav-list">
 <li>${row(structure, 'Contents')}</li>
 ${tree(structure.items ?? [])}
-  </ol>
-</dialog>`;
-  return bar + '\n' + navigator;
-}
+  </ol>` : ''}
+</dialog>` : '';
 
-// The hub's "This text" rows: the About note, and the notes — as the Latin
-// books' popover list (guide-notes) or the book's notes page.
-function hubThisText({ notesDict, notesPath, here }) {
-  const rows = [];
-  if (notesDict?.['about-this-text']) rows.push({ key: 'about-this-text', label: 'About this text' });
-  if (notesDict?.['guide-notes']) rows.push({ key: 'guide-notes', label: 'Notes', desc: 'the commentary on this text' });
-  else if (notesPath && notesPath !== here) rows.push({ page: notesPath, label: 'Notes' });
-  return rows;
-}
-
-// The hub (`note-hub`, a popover note source): "This text" first, then the
-// collection's own sections (`hub` in its manifest: guide entries and
-// Reference Grammar sections open in the popover; pages and works go
-// elsewhere, marked with →) where the book has a collection, then Library.
-// Rows that open something here are note links; rows that leave are links.
-function renderHubHtml({ node, root, collection, notesDict, notesPath, hubLabel, referenceTitle }) {
-  const here = htmlPathFor(node);
-  const rel = (p) => escapeAttr(relativeFrom(here, p));
-  const work = barWork(root, collection);
-  const row = (main, desc) => `<li>${main}${desc ? ` <span class="study-desc">${escapeHtml(desc)}</span>` : ''}</li>`;
-  const go = (href, label, sub = '') => `<a class="hub-go" href="${href}">${escapeHtml(label)}${sub}</a>`;
-  const workRow = (w) => (w.slug === work.slug
-    ? row(`<span class="hub-current">${escapeHtml(w.title)}</span>`, 'reading')
-    : `<li>${go(rel(w.html_path), w.title,
-      ` <span class="continue study-desc" data-work="${escapeAttr(w.slug)}" hidden>continue: <span class="continue-title"></span></span>`)}</li>`);
-  const thisText = hubThisText({ notesDict, notesPath, here }).map((r) => (r.key
-    ? row(noteButton(r.key, r.label), r.desc)
-    : row(go(rel(r.page), r.label))));
-  const sections = [];
-  if (thisText.length) sections.push(['This text', thisText]);
-  for (const sec of collection?.hub ?? []) {
-    const items = sec.items.flatMap((it) => {
-      if (it.guide) {
-        const key = `guide-${it.guide}`;
-        if (!notesDict?.[key]) throw new Error(`content/_collections/${collection.id}.md: hub guide entry "${it.guide}" doesn't exist on ${here}.`);
-        return [row(noteButton(key, notesDict[key].title), it.desc)];
-      }
-      if (it.ref) return [row(`<a href="ref:${escapeAttr(it.ref)}">${escapeHtml(it.title ?? referenceTitle)}</a>`, it.desc)];
-      if (it.page) return [row(go(rel(it.page), it.title), it.desc)];
-      if (it.works) return collection.works.map(workRow);
-      return [workRow(collection.works.find((w) => w.slug === it.work))];
-    });
-    sections.push([sec.title, items]);
-  }
-  sections.push(['', [`<li>${go(rel('index.html'), 'Library')}</li>`]]);
-  const body = sections.map(([title, items]) =>
-    `${title ? `<h4 class="hub-section">${escapeHtml(title)}</h4>` : '<hr class="hub-rule">'}
-<ul class="study-list hub-list">${items.join('')}</ul>`).join('\n');
-  return `<aside hidden id="note-hub" class="note-popover-source" data-label="${escapeAttr(hubLabel)}">
-  <h3 class="note-title">${escapeHtml(hubLabel)}</h3>
-${body}
-</aside>`;
+  // ── The bar.
+  const title = `<a class="bar-title" href="${rel(collection ? collection.html_path : 'index.html')}" data-navigator="library" aria-label="${escapeAttr(`${work.short_title} — library`)}"><span class="bar-work">${escapeHtml(work.short_title)}</span>${barIcon('M6 8l4 4 4-4')}</a>`;
+  const contentsBtn = contents
+    ? `<a class="bar-contents" href="${rel(work.html_path)}" data-navigator="contents" aria-label="${escapeAttr(`${place.text} — contents`)}"><span class="bar-lines${place.title ? ' bar-place-title' : ''}">${escapeHtml(place.text)}</span>${barIcon('M4 6h12M4 10h12M4 14h12')}</a>`
+    : '';
+  const bar = `<nav class="reading-bar" aria-label="Reading">
+  ${title}
+  <span class="bar-spacer"></span>
+  ${hasPages ? step(entry.prev, 'bar-prev', 'Previous', 'M12.5 4.5 7 10l5.5 5.5') : ''}
+  ${contentsBtn}
+  ${hasPages ? step(entry.next, 'bar-next', 'Next', 'M7.5 4.5 13 10l-5.5 5.5') : ''}
+</nav>`;
+  return [bar, libraryMenu, contents].filter(Boolean).join('\n');
 }
 
 // ── Passages: `text:` links (Plans/unified-latin-reading-plan.md, B4)
@@ -1245,7 +1245,6 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   // own root), for the reading bar and the hub.
   let root = node;
   while (root.parent) root = root.parent;
-  const hubLabel = collection ? collection.title : 'About';
   const title = node.front.title;
   const author = inheritedField(node, 'author') ?? '';
   const date = formatDate(inheritedField(node, 'date'));
@@ -1285,9 +1284,13 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   if ((referencedLemmas.size > 0 || studyPage) && notesDict) {
     for (const key of Object.keys(notesDict)) env.referencedNotes.add(key);
   }
-  // The hub's This text rows must have their notes on the page.
-  for (const r of hubThisText({ notesDict, notesPath, here: htmlPathFor(node) })) {
-    if (r.key) env.referencedNotes.add(r.key);
+  // The contents' This text rows, and the title menu's language help, must
+  // have their notes on the page.
+  for (const r of thisTextRows({ notesDict, notesPath, here: htmlPathFor(node) })) {
+    if (r.note) env.referencedNotes.add(r.note);
+  }
+  for (const sec of collection?.menu ?? []) {
+    for (const it of sec.items) if (it.guide) env.referencedNotes.add(`guide-${it.guide}`);
   }
 
   // Emit hidden note-source asides for all reachable notes (body-text refs
@@ -1319,10 +1322,9 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   // that we know this page's assetPrefix.
   body = resolveAgLinks(body, assetPrefix);
 
-  // Every book reads under the reading bar — its contents and its hub replace
+  // Every book reads under the reading bar — its title and contents replace
   // the site header, the breadcrumb, and the Study pill.
-  const readingBar = renderReadingBar({ node, root, navPages, collection, hubLabel });
-  body += '\n' + resolveAgLinks(renderHubHtml({ node, root, collection, notesDict, notesPath, hubLabel, referenceTitle: 'Reference Grammar' }), assetPrefix);
+  const readingBar = resolveAgLinks(renderReadingBar({ node, root, navPages, collection, notesDict, notesPath }), assetPrefix);
   const prevNextHtml = isStandaloneLeaf ? '' : renderPrevNextHtml(node, navPages);
 
   // Attribution footer: the piece's (inherited) credit line plus this page's
@@ -1972,12 +1974,10 @@ export async function build() {
       // Book-level Latin flag — lets iOS gate the 5 MB lexicon injection so it
       // only parses on books that actually have Latin passages (currently Ovid).
       nav.uses_latin = usesLatin;
-      // The hub button's name, where the hub has more than Library (iOS shows
-      // it then; it already has its own way back to the library).
-      const hasThisText = !!(notesLeaf || editorialNotes?.['about-this-text']);
-      if (piece.front.collection || hasThisText) {
-        nav.hub_label = piece.front.collection ? collections[piece.front.collection].title : 'About';
-      }
+      // This text's own matter for the iOS contents sheet (About, Notes), as
+      // the web contents dialog lists it.
+      const ownRows = thisTextRows({ notesDict, notesPath: notesLeaf ? htmlPathFor(notesLeaf) : null, here: null });
+      if (ownRows.length) nav.this_text = ownRows.map((r) => (r.note ? { label: r.label, note: r.note } : { label: r.label, html_path: r.page }));
       if (!piece.front.short_title) {
         console.warn(`${piece.slug}: no short_title — the reading bar shows the full title.`);
       }

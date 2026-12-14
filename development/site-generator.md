@@ -37,11 +37,13 @@ WKWebView).
   reading bar and the iOS collection level. The build renders each collection's
   page (`docs/<id>/index.html`) and lists the collection, not its works, in
   the library; works carry `short_title` for the reading bar. The manifest's
-  `hub` lists the hub's sections (between This text and Library): each item a
+  `menu` lists the title menu's sections (after Library and the collection):
+  each item a
   Reader's Guide entry (`guide: grammar`), a Reference Grammar section
   (`ref: contents`, with a title), a page (`page:` + title), one work
-  (`work:`), or all of them (`works: all`); Zod-validated, and a `guide:`
-  entry the page lacks is a build error.
+  (`work:`), or all of them (`works: all`); a guide entry may carry its
+  `title` (the app labels it with that). Zod-validated, and a `guide:` entry
+  the page lacks is a build error.
 - Every text with a `manuscript.latin.json` is citable by line (`text:`
   links; see navigation-and-popovers.md). The build also writes
   `assets/latin-texts.json` (+ `.js`): each text's name, citation pattern,
