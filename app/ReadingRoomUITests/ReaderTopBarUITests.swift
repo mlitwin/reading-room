@@ -59,6 +59,10 @@ final class ReaderTopBarUITests: XCTestCase {
         sleep(3)
         print("AFTER HORTUS:\n\(app.navigationBars.firstMatch.debugDescription)")
         XCTAssertTrue(app.navigationBars.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Hortus'")).firstMatch.waitForExistence(timeout: 8), "switched to Hortus")
+        // …and the pages are Hortus's, not Ovid's under a new title.
+        let hortusPage = app.webViews.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Hortus ' OR label CONTAINS 'Marvell'")).firstMatch
+        XCTAssertTrue(hortusPage.waitForExistence(timeout: 10), "Hortus's page is showing")
+        XCTAssertFalse(app.webViews.staticTexts["Met. 1.1–22"].exists, "Ovid's page is gone")
         // …and its title is still the menu, back to Ovid.
         let menu = app.navigationBars.buttons["Hortus"]
         XCTAssertTrue(menu.waitForExistence(timeout: 8), "Hortus's title is a menu")

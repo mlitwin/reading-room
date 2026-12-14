@@ -197,6 +197,11 @@ struct LibraryView: View {
                         path = p
                     }
                 )
+                // One reader per book: switching works replaces the last path
+                // element, and without this SwiftUI reuses the reader — and its
+                // state (pager, nav, current page) — for the new book, so the
+                // title changed but the pages stayed the old book's.
+                .id(piece.slug)
             }
             .navigationDestination(for: PieceCollection.self) { collection in
                 CollectionView(collection: collection)
