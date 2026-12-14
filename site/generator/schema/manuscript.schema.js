@@ -118,6 +118,18 @@ export const ManuscriptSchema = z.object({
   generated_at: z.string().optional(),             // ISO timestamp on derived copies
   hierarchy: z.array(HierarchyLevelSchema).min(1),
   sections: z.array(SectionSchema).min(1),
+  // A tradition's episode headings over the pages (Ovid: the Lactantian
+  // fabulae). Each begins before verse `line`; the build sets a rubric there
+  // and groups the contents by them. `book` marks a heading the tradition
+  // counts in another book (Phaethon, Book II's first, begins in Book I).
+  episodes_source: z.string().optional(),
+  episodes: z.array(z.object({
+    numeral: z.string().min(1),
+    title: z.string().min(1),
+    english: z.string().optional(),
+    line: z.number().int().positive(),
+    book: z.string().optional(),
+  }).strict()).optional(),
   lines: z.array(LineSchema),                      // may be empty (chapter-level translation only)
 });
 

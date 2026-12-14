@@ -922,6 +922,34 @@ function structureFor(node) {
   return base;
 }
 
+// A text with episode headings (manuscript `episodes`: Ovid's Lactantian
+// fabulae) lists its pages under them. An episode rarely begins at a page's
+// first verse, so each heading is its own row, linked to its rubric on the
+// page where it begins, holding the pages that begin inside it — an episode
+// that starts and ends within one page holds none.
+export function byEpisode(items, byPath) {
+  if (!items.some((it) => byPath.get(it.html_path)?.episodes)) return items;
+  const out = [];
+  let group = null;
+  for (const it of items) {
+    const p = byPath.get(it.html_path) ?? {};
+    if (p.notes) { out.push(it); continue; }
+    const eps = [...(p.episodes ?? [])].sort((a, b) => a.line - b.line);
+    const open = (ep, href) => {
+      group = {
+        html_path: href, episode: true, lang: 'la', items: [],
+        title: `${ep.book ? `${ep.book}.` : ''}${ep.numeral}. ${ep.title}`,
+        ...(ep.english ? { sub: ep.english } : {}),
+      };
+      out.push(group);
+    };
+    if (eps[0] && p.lines && eps[0].line === p.lines[0]) open(eps.shift(), it.html_path);
+    (group ? group.items : out).push(it);
+    for (const ep of eps) open(ep, `${it.html_path}#episode-${ep.line}`);
+  }
+  return out;
+}
+
 function navJsonFor(bookRoot) {
   const lin = linearize(bookRoot);
   return {
@@ -932,6 +960,8 @@ function navJsonFor(bookRoot) {
         slug: n.slug,
         title: n.front.title,
         ...(n.front.locator ? { locator: n.front.locator } : {}),
+        ...(n.front.lines ? { lines: n.front.lines } : {}),
+        ...(n.front.episodes ? { episodes: n.front.episodes } : {}),
         ...(n.front.notes ? { notes: true } : {}),
         html_path: htmlPathFor(n),
         breadcrumbs: breadcrumbsForRootRelative(n),
@@ -1071,15 +1101,21 @@ ${sec.items.map(menuRow).join('\n')}
   const holds = (it) => it.html_path === here || (it.items ?? []).some(holds);
   const row = (it, label) => {
     const p = byPath.get(it.html_path) ?? {};
+    const sub = it.sub ?? p.locator;
     return `<a href="${rel(it.html_path)}"${current(it.html_path === here)}>
-      <span class="nav-item-title">${escapeHtml(label ?? it.title)}</span>${p.locator ? `<span class="nav-item-sub">${escapeHtml(p.locator)}</span>` : ''}
+      <span class="nav-item-title"${it.lang ? ` lang="${it.lang}"` : ''}>${escapeHtml(label ?? it.title)}</span>${sub ? `<span class="nav-item-sub">${escapeHtml(sub)}</span>` : ''}
     </a>`;
   };
   // A notes page is reached from This text, not listed among the pages.
-  const tree = (items) => items.filter((it) => !byPath.get(it.html_path)?.notes).map((it) => (it.items?.length
-    ? `<li class="nav-branch"><details${holds(it) ? ' open' : ''}><summary>${row(it)}</summary><ol class="nav-list">${tree(it.items)}</ol></details></li>`
-    : `<li>${row(it)}</li>`)).join('\n');
+  const tree = (items) => items.filter((it) => !byPath.get(it.html_path)?.notes).map((it) => {
+    const cls = it.episode ? ' class="nav-branch nav-episode"' : ' class="nav-branch"';
+    if (it.items?.length) {
+      return `<li${cls}><details${holds(it) ? ' open' : ''}><summary>${row(it)}</summary><ol class="nav-list">${tree(it.items)}</ol></details></li>`;
+    }
+    return `<li${it.episode ? ' class="nav-episode"' : ''}>${row(it)}</li>`;
+  }).join('\n');
   const structure = structureFor(root);
+  structure.items = byEpisode(structure.items ?? [], byPath);
   const contents = (own || hasPages) ? `<dialog class="navigator nav-contents" aria-label="${escapeAttr(`${work.title}: contents`)}" tabindex="-1" autofocus>
   ${navHead(work.title)}
   ${own ? `<ul class="nav-list nav-own">\n${own}\n  </ul>` : ''}

@@ -12,6 +12,8 @@
   --fg: #1c1c1a;
   --muted: #6a6a66;
   --accent: #2a4a8a;
+  /* Rubric red: the manuscripts' red-ink titles (episode rubrics). */
+  --rubric: #9a3324;
   --rule: #e3e1da;
   --code-bg: #f4f2eb;
   --tag-bg: #ece9df;
@@ -85,6 +87,7 @@ html { -webkit-tap-highlight-color: transparent; }
     --fg: #e6e6e3;
     --muted: #9a9a96;
     --accent: #9eb8ff;
+    --rubric: #e39a85;
     --rule: #2a2d33;
     --code-bg: #1d2025;
     --tag-bg: #262a31;
