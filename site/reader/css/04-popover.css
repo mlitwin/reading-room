@@ -51,16 +51,26 @@
   padding: 0.6rem 2.4rem 0.6rem 0.9rem;
   border-left: 3px solid var(--rule);
 }
+/* A facing poem's verse (The Garden), set like the Latin; no rule. */
+.facing-verse {
+  font-family: var(--font-text);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  padding: 0.6rem 2.4rem 0.6rem 0;
+}
+
 /* One verse per block (build-manuscript-md.js). A verse too long for the
    line wraps with a hanging indent, so a continuation never reads as a new
    verse; every fifth line number sits quietly in the right margin. */
-.latin-passage .verse-line {
+.latin-passage .verse-line,
+.facing-verse .verse-line {
   display: block;
   position: relative;
   padding-left: 1.25em;
   text-indent: -1.25em;
 }
-.latin-passage .verse-line:is([data-n$="0"], [data-n$="5"])::after {
+.latin-passage .verse-line:is([data-n$="0"], [data-n$="5"])::after,
+.facing-verse .verse-line:is([data-n$="0"], [data-n$="5"])::after {
   content: attr(data-n);
   content: attr(data-n) / "";
   position: absolute;

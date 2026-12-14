@@ -143,6 +143,13 @@ Motion is brief and decorative only; `prefers-reduced-motion` turns it off.
   reads as a new verse. Every fifth line number sits in the right margin:
   muted, UI face, not tappable, hidden from assistive tech. They are the
   text's own numbers (Met. 1.450), matching the locator.
+- A passage's English (a translation, or a parallel poem like *The Garden*)
+  is the **facing text**: the locator row carries a **Latin | Latin +
+  English** switch (`facing.js`), remembered site-wide, applied before first
+  paint, defaulting to both. At ≥ 900 px the two sit side by side; on a phone
+  the English follows the Latin. A parallel poem is set as verse with its own
+  line numbers; a prose translation stays prose. A page with no Latin (Garden
+  V–VIII) has no switch: its English is the text.
 
 ## Accessibility
 

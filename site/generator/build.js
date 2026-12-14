@@ -1024,7 +1024,7 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   const isLatinBook = !!studyPage;
   const isPassage = isLatinBook && !!node.parent;
   const locator = isPassage && node.front.locator
-    ? `    <p class="locator">${escapeHtml(node.front.locator)}</p>\n` : '';
+    ? `    <div class="locator"><span class="locator-text">${escapeHtml(node.front.locator)}</span></div>\n` : '';
   const showMeta = !isLatinBook;
   const tagsHtml = showMeta ? tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('') : '';
   // Pronunciation default for the Latin popovers; the reader's own toggle is

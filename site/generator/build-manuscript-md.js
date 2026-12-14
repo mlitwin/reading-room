@@ -117,7 +117,21 @@ function renderLine(line) {
 // and emit no latin-passage block. `facingHeading` labels the facing-language
 // block ("Translation" for a real translation, "The Garden" for a parallel
 // poem); it comes from the english manuscript's top-level `facing_heading`.
-function emitChapter(latinSection, englishSection, latinLines, facingHeading, cites = {}) {
+const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// A facing poem's own lines (Marvell's The Garden), as verse — one block per
+// line with its number, like the Latin. A prose translation has no lines.
+function renderFacingVerse(englishLines) {
+  const out = ['<div class="facing-verse">'];
+  for (const line of englishLines) {
+    const text = line.tokens.map((t) => t.text ?? t.surface ?? '').join('');
+    out.push(`<span class="verse-line" data-n="${line.n}">${escapeHtml(text)}</span>`);
+  }
+  out.push('</div>');
+  return out.join('\n');
+}
+
+function emitChapter(latinSection, englishSection, latinLines, facingHeading, cites = {}, englishLines = []) {
   const frontmatterSection = latinSection ?? englishSection;
   // Locator: the Latin's citation, then the facing poem's where it has one of
   // its own ("Hortus 7–19 · The Garden II"); a translation has none.
@@ -139,8 +153,14 @@ function emitChapter(latinSection, englishSection, latinLines, facingHeading, ci
     lines.push('*No Latin counterpart in Hortus.*', '');
   }
 
+  // Beside Latin, the English is the facing text the reader can hide or set
+  // alongside (site/reader/facing.js); on a page with no Latin it is the text.
   if (englishSection?.translation) {
-    lines.push(`## ${facingHeading}`, '', englishSection.translation, '');
+    const facing = latinLines.length > 0;
+    if (facing) lines.push('<section class="facing-text" lang="en">', '');
+    const text = englishLines.length > 0 ? renderFacingVerse(englishLines) : englishSection.translation;
+    lines.push(`## ${facingHeading}`, '', text, '');
+    if (facing) lines.push('</section>', '');
   }
   if (latinSection?.notes) {
     lines.push('## Notes on the passage', '', latinSection.notes, '');
@@ -198,6 +218,11 @@ export async function buildManuscriptMd(textSlug, outDir, contentDir = join(REPO
   }
   // Stable line order: by `n` ascending within each section.
   for (const arr of linesBySection.values()) arr.sort((a, b) => a.n - b.n);
+  const englishLinesBySection = new Map();
+  for (const line of [...english.lines].sort((a, b) => a.n - b.n)) {
+    if (!englishLinesBySection.has(line.section)) englishLinesBySection.set(line.section, []);
+    englishLinesBySection.get(line.section).push(line);
+  }
 
   // Page off the union of latin + english chapter paths, in path order, so a
   // movement present in only one language still gets a page.
@@ -214,7 +239,7 @@ export async function buildManuscriptMd(textSlug, outDir, contentDir = join(REPO
     const englishSection = englishByPath.get(path);
     if (lines.length === 0 && !englishSection) continue;
     const md = emitChapter(latinSection, englishSection, lines, facingHeading,
-      { latin: latin.cite, english: english.cite });
+      { latin: latin.cite, english: english.cite }, englishLinesBySection.get(path) ?? []);
     const outPath = join(outDir, chapterFilename(path));
     await writeFile(outPath, md, 'utf8');
     written.push(outPath);

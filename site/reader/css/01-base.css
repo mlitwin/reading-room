@@ -57,7 +57,7 @@
    specificity, so each component's own rule overrides any of it. */
 :where(.note-link, .latin-token, .popover-btn, .popover-crumb, .card-tab,
        .card-tab-step, .form-tab, .card-see-also-link, .card-pron-help,
-       .card-pron-system, .other-lemma-chip) {
+       .card-pron-system, .facing-system, .other-lemma-chip) {
   background: none;
   border: 0;
   padding: 0;
@@ -158,8 +158,13 @@ article:has(> header.piece.passage) { margin-top: 1.25rem; }
 article > header.piece.passage { margin-bottom: 0.75rem; }
 article > header.piece.passage h1 { font-size: 1.45rem; }
 article > header.piece.passage .meta { display: none; }
+/* The locator row also holds the facing-text switch (11-facing.css). */
 article > header.piece .locator {
-  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
   color: var(--muted);
   font-family: var(--font-ui);
   font-size: 0.85rem;
