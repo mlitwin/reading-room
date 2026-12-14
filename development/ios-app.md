@@ -20,6 +20,7 @@ make run          # generate → build → boot simulator → install → launch
 make build        # build for the simulator
 make generate     # regenerate ReadingRoom.xcodeproj from project.yml (needs xcodegen)
 make simulators   # list available iPhone simulators
+make uitest       # UI tests (ReadingRoomUITests): the reader's top-bar menus; needs `make serve`
 make clean        # remove build/ and the generated .xcodeproj
 ```
 
@@ -120,7 +121,9 @@ popover is the single popup surface — there is no separate native note sheet.
   top level (search still finds them). Reopen-on-launch pushes the collection
   under the work, so Back lands there.
 - **A book's top bar: two controls, as on the web.** The **title** (the
-  book's `short_title`) is a title menu — the library around this text:
+  book's `short_title` ⌄, an explicit `Menu` in the toolbar's principal slot
+  — `.toolbarTitleMenu` didn't attach to a book switched in by replacing the
+  navigation path) is a menu — the library around this text:
   Library, the collection, and the collection's `menu` sections (its works,
   the current one checked, switching in place; its language help, opened in
   the page's popover via `readingRoom.openNote` / `openReference`). It's the

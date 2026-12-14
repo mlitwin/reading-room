@@ -192,30 +192,6 @@ struct PieceDetailView: View {
         }
         .navigationTitle(piece.isBook ? (piece.shortTitle ?? piece.title) : piece.title)
         .navigationBarTitleDisplayMode(.inline)
-        // A book's title is its place in the library, and a menu — the same
-        // two-control model as the web reading bar: the title (the library
-        // around this text — Library, its collection, the collection's texts
-        // and language help) and contents (this text). The title is the way
-        // out of a book (there's no back chevron, and swipe turns pages).
-        .toolbarTitleMenu {
-            if piece.isBook && !state.isPopoverOpen && !isOnReferenceExcursion {
-                Button { goToLibrary?() } label: {
-                    Label("Library", systemImage: "building.columns")
-                }
-                if let collection {
-                    Button { goToCollection?(collection) } label: {
-                        Label(collection.title, systemImage: "square.stack")
-                    }
-                    ForEach(collection.menu) { section in
-                        Section(section.title) {
-                            ForEach(Array(section.items.enumerated()), id: \.offset) { _, item in
-                                menuItem(item, in: collection)
-                            }
-                        }
-                    }
-                }
-            }
-        }
         // Books hide the system back: the title menu is the way out, and the
         // leading chevron appears only on a link excursion (below). Non-book
         // pieces keep the system back (and its edge-swipe). Either is hidden
@@ -229,6 +205,35 @@ struct PieceDetailView: View {
             state.webView?.scrollView.isScrollEnabled = !open
         }
         .toolbar {
+            // A book's title is its place in the library, and a menu — the
+            // same two-control model as the web reading bar: the title (the
+            // library around this text — Library, its collection, the
+            // collection's texts and language help) and contents (this text).
+            // It's the way out of a book (no back chevron; swipe turns pages).
+            // An explicit Menu in the principal slot, not .toolbarTitleMenu:
+            // that one doesn't attach to a book switched in by replacing the
+            // navigation path (ReaderTopBarUITests).
+            if piece.isBook {
+                ToolbarItem(placement: .principal) {
+                    Menu {
+                        titleMenuItems
+                    } label: {
+                        HStack(spacing: 5) {
+                            Text(piece.shortTitle ?? piece.title)
+                                .font(.headline)
+                                .foregroundStyle(.primary)
+                                .lineLimit(1)
+                            Image(systemName: "chevron.down.circle.fill")
+                                .font(.subheadline)
+                                .symbolRenderingMode(.hierarchical)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .accessibilityLabel(piece.shortTitle ?? piece.title)
+                    .accessibilityHint("The library around this text")
+                    .disabled(state.isPopoverOpen)
+                }
+            }
             // On an off-book page reached by a link out of the text, one back
             // control returns to the reading spot (cards.js restores the popover
             // from #g=). Otherwise the title menu is the way out of a book.
@@ -317,6 +322,27 @@ struct PieceDetailView: View {
         .onDisappear {
             saveReadingPosition()
             ReadingPositionStore.lastOpenSlug = nil
+        }
+    }
+
+    /// The title menu: Library, the collection, then the collection's own
+    /// sections (its works, the current one checked; its language help).
+    @ViewBuilder
+    private var titleMenuItems: some View {
+        Button { goToLibrary?() } label: {
+            Label("Library", systemImage: "building.columns")
+        }
+        if let collection {
+            Button { goToCollection?(collection) } label: {
+                Label(collection.title, systemImage: "square.stack")
+            }
+            ForEach(collection.menu) { section in
+                Section(section.title) {
+                    ForEach(Array(section.items.enumerated()), id: \.offset) { _, item in
+                        menuItem(item, in: collection)
+                    }
+                }
+            }
         }
     }
 

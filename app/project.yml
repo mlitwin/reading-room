@@ -51,8 +51,27 @@ targets:
       ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
       DEAD_CODE_STRIPPING: YES
 
+  # UI tests on the simulator (`make uitest`): the reader's top-bar menus.
+  ReadingRoomUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "18.5"
+    sources:
+      - path: ReadingRoomUITests
+    dependencies:
+      - target: ReadingRoom
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: org.antoninus.readingroom.uitests
+      DEVELOPMENT_TEAM: 352K435X8J
+      CODE_SIGN_STYLE: Automatic
+      GENERATE_INFOPLIST_FILE: YES
+      TEST_TARGET_NAME: ReadingRoom
+
 schemes:
   ReadingRoom:
     build:
       targets:
         ReadingRoom: all
+    test:
+      targets:
+        - ReadingRoomUITests
