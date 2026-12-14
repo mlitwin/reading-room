@@ -1,16 +1,73 @@
 # Validation Backlog
 
-`make validate` as of 2026-12-14: **0 errors, 0 warnings** — all invariants
-PASS across both texts. C15 (parse-list completeness) is now an error.
+`make validate` as of 2026-12-14: **0 errors, 73 warnings**, all of them C16
+(below). C15 (parse-list completeness) is an error.
 
 ```
 ✓ grammar (G1–G4)
 ✓ lexicon (L1–L11, L8a)   — over the merged shared+overlay lexicon
 ✓ glossary (Gl1–Gl6)      — glossary now includes overlay vocabulary
-✓ concordance/marvell-hortus (C1–C15)
-✓ concordance/ovid-metamorphoses (C1–C15)
+✓ concordance/marvell-hortus (C1–C16)
+! concordance/ovid-metamorphoses (C1–C15 ✓; C16: 73 warnings)
 ✓ vocabulary (V1–V3)      — against the shared-only lexicon (V2 shadowing)
 ```
+
+---
+
+## C16: readings vouched for only by an alt form (2026-12-14)
+
+C3 and C15 check a reading's parses against the cells its surface fills, but
+pass anything on a surface a card lists only in `alt_forms` (the glossary's
+`alt` marker). The first Ovid tagging filed every word it couldn't place in a
+cell into the chosen lemma's `alt_forms`, so wrong readings went unchecked:
+*ardentior* on *ardeo* tagged `nom.sg.masc`, *altior*/*altissimus* on *alo*,
+*anxius* on *ango*, *Phoebe* (the moon, 1.11) and *Phoebes* (1.476) on
+*Phoebus*, and some forty comparatives and superlatives tagged with their
+positive's cells. C16: a reading's lemma must yield the surface in a cell; an
+alt form vouches only for the parse `alt`.
+
+Fixed (40 tokens, 2026-12-14):
+
+- **Degree grids** (`site/latin/degree_forms.py`): `comp.`/`superl.` cells,
+  declined from Wiktionary's heads or the positive's stem, on 28 cards;
+  `macronize_forms.py` uses the same grids, so each now pronounces
+  (*fēcundior*, *ārdentior*, *plūs*, *celeberrimā*).
+- **New cards:** *Phoebe*; the participial adjectives *ardens*, *metuens*,
+  *amans* (dictionaries' own headwords, the comparatives' lemmas) and
+  *sanctus*; *anxius*, *promptus* (adj.), *artus* (adj.).
+- **Tokens:** each retagged to its lemma and degree (comparative adverbs
+  *moderatius*, *minus* as the comparative's neuter, as *ocius* already
+  was); *minor* (1.215, 1.465) and *artior* (1.740) open *parvus*/*artus*
+  first, the verb readings kept behind; the spurious *multus* readings on
+  *Maxima*/*maxime* dropped. The misfiled alt forms are gone from the
+  wrong lemmas.
+
+Left (73 readings, all Ovid), the same disease on other words. List them with
+`npm run validate -- --suite=concordance` (raise `maxExamples` in
+`validate/runner.js`'s `formatReport` for the full list):
+
+- **Wrong lemma:** *caligine* on *caligo* (v.), *turbine* on *turbo* (v.),
+  *rate* on *reor* (it is *ratis*), *doli* on *dolium* (*dolus*), *Nile* on
+  *nihilum* (*Nilus*), *diremit* on *dis-redimo* (*dirimo*), *substitit* on
+  *substituo* (*subsisto*), *coepere*/*coeperat*/*coeperunt* on *coeptum*
+  (*coepi*), *quinta* on *quintus* (n.), *eburno* on *eburneus* (*eburnus*),
+  *praecipites* on *praeceps* (n.), *pythia* on *pythion*, *iuvenum* on
+  *juvenis* (adj.), *deiectu* on *deicio* (*deiectus*, n.), *itum* on *eo*
+  as a noun, *tantummodo* on *tantus*, *magis* on *magnus* (adverb).
+- **Derived names on their base:** *Inachides*/*Inachidos*/*Inachidas* on
+  *Inachus*, *Peneia*/*Peneide*/*Peneidas* on *Peneus*, *Saturnia*/*Saturnius*
+  on *Saturnus*, *arquitenens* (*Arcitenens*).
+- **Cells the card lacks:** future participles (*factura*, *motura*,
+  *iactura*, *locuturum*, *inhaesuro*, *sparsurus*), deponent perfect
+  participles (*innixus*, *enixa*), *fessas*, contracted and compound forms
+  of *sum* (*deerat*, *deerant*, *abest*, *aberant*), *orior* (*oritur*,
+  *oriuntur*), *tueor* (*tuebere*), *frons* (*fronte*), *domus* (*domos*),
+  *noster* (*nostris*), *pecus* (*pecudes*: *pecus, -udis*), *flamen*
+  (*flamina*), *mecum*/*tecum*.
+- **Spellings:** *asspirate*, *autumnos*, *oracla*, *comprensus*,
+  *temptat*/*temptare*/*temptata* (on *tento*), *implicuit*, *consita*.
+
+When it is clean, raise C16 to an error, as C15 was.
 
 ---
 

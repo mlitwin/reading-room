@@ -201,6 +201,23 @@ test('C15 tolerates a vocative behind a degree marker and a num cross-tag', () =
   assert.equal(report.invariants.find((x) => x.id === 'C15').passed, true);
 });
 
+test('C16 flags a reading whose lemma does not yield the surface, or only as an alt form', () => {
+  const inv = (g, cc = okConcordance) => runSuite('concordance', concordanceInvariants, cc, { grammar, glossary: g, lexicon })
+    .invariants.find((x) => x.id === 'C16');
+  assert.equal(inv(glossary).passed, true);
+  const missing = structuredClone(glossary);
+  delete missing.entries.leo;
+  assert.match(inv(missing).violations[0].message, /is not a form of/);
+  const altOnly = structuredClone(glossary);
+  altOnly.entries.leo.candidates[0].parses = ['alt'];
+  const report = inv(altOnly);
+  assert.equal(report.severity, 'warning');
+  assert.match(report.violations[0].message, /only an alt form/);
+  const honest = structuredClone(okConcordance);
+  honest.tokens['b1-01-001'].candidates[0].parses = ['alt'];
+  assert.equal(inv(altOnly, honest).passed, true); // an alt reading tagged alt
+});
+
 test('C14 flags a parser default Stanza disagrees with, but not an editor one', () => {
   const c = structuredClone(okConcordance);
   const tok = c.tokens['b1-01-001'];

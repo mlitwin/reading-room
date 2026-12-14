@@ -27,6 +27,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import audit_wiktionary as audit  # noqa: E402
+import degree_forms  # noqa: E402
 from wiktionary_lookup import lookup, norm  # noqa: E402
 
 ROOT = HERE.parents[1]
@@ -127,6 +128,10 @@ def main():
                     for parse in parses or [""]:
                         seen += 1
                         form = (macronize(surface, parse, entry) if entry else None) or by_surface(surface, parse)
+                        # A degree the entry's table doesn't carry (fēcundior
+                        # under fēcundus): decline it from the card's heads.
+                        if not form and parse.split(".")[0] in DEGREE_PREFIX and cid in cards:
+                            form = degree_forms.macronize(cards[cid][0], surface, parse)
                         if not form:
                             missing += 1
                             continue
