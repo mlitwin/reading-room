@@ -133,6 +133,11 @@ Motion is brief and decorative only; `prefers-reduced-motion` turns it off.
   acceptable, horizontal page scroll is not).
 - The popover body scrolls; chrome stays put. Each trail step keeps its own
   scroll position.
+- A Latin passage page leads with the verse: its header is the passage title
+  (the incipit, for a poem's own units) and its locator (*Met.* 1.450–477), no
+  byline, date, or tags. At 390 px the first line of Latin sits in the top
+  third of the first screen. A book's index page names the poet, not the
+  editor.
 
 ## Accessibility
 

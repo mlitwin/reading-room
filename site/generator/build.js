@@ -1005,7 +1005,15 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
     ? `<footer class="piece attribution">${attributionParts.map(p => `<p>${p}</p>`).join('')}</footer>`
     : '';
 
-  const tagsHtml = tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+  // Latin books keep the header to the reading: a passage (any page below the
+  // book's index) shows its title and locator, no byline; the index names
+  // the poet only. The date and tags are the library's business.
+  const isLatinBook = !!studyPage;
+  const isPassage = isLatinBook && !!node.parent;
+  const locator = isPassage && node.front.locator
+    ? `    <p class="locator">${escapeHtml(node.front.locator)}</p>\n` : '';
+  const showMeta = !isLatinBook;
+  const tagsHtml = showMeta ? tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('') : '';
   // Pronunciation default for the Latin popovers; the reader's own toggle is
   // remembered per book (scope = the book's slug).
   const latinPronunciation = inheritedField(node, 'latin_pronunciation') ?? 'classical';
@@ -1013,8 +1021,10 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
     latinPronunciation,
     latinPronunciationScope: escapeAttr(node.pathSegments[0]),
     title: escapeHtml(title),
-    author: escapeHtml(author),
-    date: escapeHtml(date),
+    headerClass: isPassage ? ' passage' : '',
+    locator,
+    author: isPassage ? '' : escapeHtml(author),
+    date: showMeta ? escapeHtml(date) : '',
     tags: tagsHtml,
     body,
     assetPrefix,

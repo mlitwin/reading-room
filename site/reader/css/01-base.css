@@ -152,6 +152,19 @@ li.piece .meta {
 }
 article > header.piece .meta { margin-bottom: 2rem; }
 
+/* A passage of a Latin book: a modest title and its locator, no byline, so
+   the verse starts in the first screen (development/ux-standards.md). */
+article:has(> header.piece.passage) { margin-top: 1.25rem; }
+article > header.piece.passage { margin-bottom: 0.75rem; }
+article > header.piece.passage h1 { font-size: 1.45rem; }
+article > header.piece.passage .meta { display: none; }
+article > header.piece .locator {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+
 .body h1, .body h2, .body h3, .body h4 {
   font-family: var(--font-ui);
   line-height: 1.25;
