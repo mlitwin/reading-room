@@ -27,10 +27,10 @@ WKWebView).
   They are skipped by the book-listing pass.
 
 - `content/_collections/<id>.md` groups related books (**works**) read
-  together — today `latin-poetry` (Ovid, Hortus). Its front matter lists the
+  together — today `latin` (Ovid, Hortus). Its front matter lists the
   works in reading order and the shared `study` pages (`{ title, html_path }`);
   its body is the collection's introduction. Each work's `index.md` names it
-  (`collection: latin-poetry`); the build fails unless both sides agree and
+  (`collection: latin`); the build fails unless both sides agree and
   every study page is built. Collections are carried in `index.json`
   (`collections[]`, and `collection` on each work) and in each work's
   `nav.json` (`collection`: title, intro, works, study) — data for the planned
@@ -70,7 +70,13 @@ manuscript-md generator, not authored by hand. The locator comes from each
 manuscript's `cite` pattern (`{book}`, `{lines}`, `{chapter}`,
 `{chapter_roman}`); a facing poem with its own `cite` is appended, a
 translation without one is not. Page titles are the sections' `title`: for a
-poem's own units, its incipit.
+poem's own units, its incipit. A facing-language section with no counterpart
+can be read on another page instead of its own (`fold_into: "1.04"` on the
+English section, as Garden V–VIII are): its lines join that page as a closed
+*continuation* row with an anchor per section, the locator spans it ("The
+Garden IV–VIII"), and `build.js` writes a redirect stub at its old URL
+(`book1-06.html` → `book1-04.html#the-garden-vi`). The generator deletes
+chapter files it no longer writes.
 
 ## Rendering
 

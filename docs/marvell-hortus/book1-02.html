@@ -6,14 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="asset-prefix" content="../">
-<meta name="latin-pronunciation" content="ecclesiastical" data-scope="marvell-hortus">
-<script>try{if(localStorage.getItem('rr.facing')==='latin')document.documentElement.dataset.facing='latin'}catch(e){}</script>
+<meta name="latin-pronunciation" content="ecclesiastical" data-choices="ecclesiastical classical" data-scope="marvell-hortus">
 <link rel="stylesheet" href="../assets/katex.min.css">
 <link rel="stylesheet" href="../assets/highlight.css">
 <link rel="stylesheet" href="../assets/reader.css">
 <script src="../assets/latin-pron.js" defer></script>
 <script src="../assets/cards.js" defer></script>
-<script src="../assets/facing.js" defer></script>
+<script src="../assets/secondary.js" defer></script>
 </head>
 <body>
 <header class="site">
@@ -46,8 +45,8 @@
 <span class="verse-line" data-n="18"><button class="latin-token" type="button" data-lemma="mugitus_n" data-matches="mugitus_n:nom.pl.masc,acc.pl.masc,gen.sg.masc,nom.sg.masc,voc.pl.masc,voc.sg.masc" data-token-id="b1-02-078">Mugitus</button><button class="latin-token" type="button" data-lemma="ve_enclit" data-matches="ve_enclit:enclit" data-token-id="b1-02-079">ve</button>  <button class="latin-token" type="button" data-lemma="forum_n" data-matches="forum_n:gen.sg.neut" data-token-id="b1-02-080">Fori</button>;  <button class="latin-token" type="button" data-lemma="sed_conj" data-matches="sed_conj:conj" data-token-id="b1-02-081">sed</button>  <button class="latin-token" type="button" data-lemma="ego_pron" data-matches="ego_pron:acc.sg,abl.sg" data-token-id="b1-02-082">me</button>  <button class="latin-token" type="button" data-lemma="penetralis_adj" data-matches="penetralis_adj:nom.pl.neut,acc.pl.neut,voc.pl.neut" data-token-id="b1-02-083">Penetralia</button>  <button class="latin-token" type="button" data-lemma="ver_n" data-matches="ver_n:gen.sg.neut" data-token-id="b1-02-084">veris</button>,</span>
 <span class="verse-line" data-n="19"><button class="latin-token" type="button" data-lemma="horror_n" data-matches="horror_n:acc.pl.masc,nom.pl.masc,voc.pl.masc" data-token-id="b1-02-085">Horrores</button><button class="latin-token" type="button" data-lemma="que_enclit" data-matches="que_enclit:enclit" data-token-id="b1-02-086">que</button>  <button class="latin-token" type="button" data-lemma="traho_v" data-matches="traho_v:3pl.pres.ind.act" data-token-id="b1-02-087">trahunt</button>  <button class="latin-token" type="button" data-lemma="mutus_adj" data-matches="mutus_adj:gen.sg.masc,gen.sg.neut,nom.pl.masc,voc.pl.masc" data-token-id="b1-02-088">muti</button>,  <button class="latin-token" type="button" data-lemma="et_conj" data-matches="et_conj:conj" data-token-id="b1-02-089">et</button>  <button class="latin-token" type="button" data-lemma="consortium_n" data-matches="consortium_n:nom.pl.neut,voc.pl.neut,acc.pl.neut" data-token-id="b1-02-090">Consortia</button>  <button class="latin-token" type="button" data-lemma="solo_v" data-matches="solo_v:2sg.pres.imp.act;solum_n:nom.pl.neut,voc.pl.neut,acc.pl.neut;solus_adj:nom.sg.fem,abl.sg.fem,nom.pl.neut,acc.pl.neut,voc.sg.fem,voc.pl.neut" data-selected-lemma="solus_adj" data-selected-by="parser" data-token-id="b1-02-091">sola</button>.</span>
 </div>
-<section class="facing-text" lang="en">
-<h2>The Garden</h2>
+<details class="secondary" data-kind="parallel" lang="en">
+<summary>The Garden II</summary>
 <div class="facing-verse">
 <span class="verse-line" data-n="9">Fair quiet, have I found thee here,</span>
 <span class="verse-line" data-n="10">And Innocence thy Sister dear!</span>
@@ -58,7 +57,7 @@
 <span class="verse-line" data-n="15">Society is all but rude,</span>
 <span class="verse-line" data-n="16">To this delicious Solitude.</span>
 </div>
-</section>
+</details>
 
 <div class="note-popovers">
 <aside hidden id="note-1" class="note-popover-source" data-label="1st person">
@@ -510,8 +509,10 @@
   <div class="pronunciation-guide"><p>Every Latin word popover shows how the word you tapped is pronounced — that
 form, under the reading its tab shows — as an English-letter respelling with the
 stressed syllable in capitals, then the IPA.
-A switch on the popover flips between the two systems described here, and your
-choice is remembered for each text. Ovid opens in <strong>Classical</strong>; Marvell’s
+Where a text settles the question, the popover uses one system: Ovid is read
+in <strong>Classical</strong>, the Latin of his own day. Where either is defensible — later
+Latin, such as Marvell’s <em>Hortus</em> — a switch on the popover flips between the
+two systems described here, and your choice is remembered for that text.
 <em>Hortus</em> opens in <strong>Ecclesiastical</strong> (see <a href="#pron-why-marvell-opens-in-ecclesiastical">below</a>).</p>
 <p>The two systems share their syllables and their accent. They differ in the
 sounds of a handful of letters — mostly <em>c</em>, <em>g</em>, <em>v</em>, <em>ae</em>, and <em>h</em>.</p>
@@ -781,5 +782,6 @@ Archives, SP 18/33/152), as quoted in <a href="https://marvell.openlibhums.org/a
   </div>
 <nav class="page-nav"><a class="prev" href="book1-01.html"><span class="dir">←</span> <span class="title">Quisnam adeo, mortale genus, praecordia versat?</span></a><a class="next" href="book1-03.html"><span class="title">Virgineae quem non suspendit Gratia formae?</span> <span class="dir">→</span></a></nav>
 </article>
+<script>try{document.querySelectorAll('details.secondary').forEach(function(d){if(localStorage.getItem('rr.disclose.'+d.dataset.kind)==='open')d.open=true})}catch(e){}</script>
 </body>
 </html>

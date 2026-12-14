@@ -43,6 +43,14 @@ merged into the same dictionary — used for imported apparatus too large for a
 notes page (Milton's *History of Britain*: ~1,700 annotations). `note:` links in
 the JSON HTML work the same way.
 
+### Secondary matter (not a popover, not navigation)
+
+A Latin passage's translation, parallel poem, and notes are native
+`<details class="secondary" data-kind=…>` rows under the Latin, closed by
+default, with the open state remembered per kind (`site/reader/secondary.js`;
+the pattern is in [ux-standards.md](ux-standards.md)). Opening one pushes no
+stack entry and writes no `#g=` state.
+
 ### Inline glosses (not a popover)
 
 `<span class="inline-gloss" data-gloss="spoken">spok'n</span>` shows its gloss in

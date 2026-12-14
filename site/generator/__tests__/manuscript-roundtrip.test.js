@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { buildManuscriptMd, straySelections, citeSection } from '../build-manuscript-md.js';
+import { buildManuscriptMd, straySelections, citeSection, citeRange, foldRedirects } from '../build-manuscript-md.js';
 import { ManuscriptSchema } from '../schema/manuscript.schema.js';
 import { CorrespondencesSchema } from '../schema/correspondences.schema.js';
 
@@ -105,4 +105,16 @@ test('citeSection fills a manuscript cite pattern from a section', () => {
   assert.equal(citeSection('The Garden {chapter_roman}', { path: '1.09' }), 'The Garden IX');
   assert.equal(citeSection('Hortus {lines}', { path: '1.05' }), null); // no lines here
   assert.equal(citeSection(undefined, ovid), null);
+});
+
+test('folded sections: a cited span, and redirects from their old pages', () => {
+  assert.equal(citeRange('The Garden {chapter_roman}', { path: '1.04' }, { path: '1.08' }), 'The Garden IV–VIII');
+  const english = {
+    cite: 'The Garden {chapter_roman}',
+    sections: [{ path: '1.04' }, { path: '1.05', fold_into: '1.04' }, { path: '1.06', fold_into: '1.04' }],
+  };
+  assert.deepEqual(foldRedirects(english), {
+    'book1-05.html': 'book1-04.html#the-garden-v',
+    'book1-06.html': 'book1-04.html#the-garden-vi',
+  });
 });

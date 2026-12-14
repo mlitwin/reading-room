@@ -104,98 +104,6 @@
         "html_path": "marvell-hortus/book1-03.html"
       },
       "next": {
-        "title": "What wond'rous Life in this I lead!",
-        "html_path": "marvell-hortus/book1-05.html"
-      }
-    },
-    {
-      "slug": "book1-05",
-      "title": "What wond'rous Life in this I lead!",
-      "html_path": "marvell-hortus/book1-05.html",
-      "breadcrumbs": [
-        {
-          "title": "Library",
-          "html_path": "index.html"
-        },
-        {
-          "title": "Marvell: Hortus / The Garden",
-          "html_path": "marvell-hortus/index.html"
-        }
-      ],
-      "prev": {
-        "title": "O charae Platanus, Cyparissus, Populus, Ulmus!",
-        "html_path": "marvell-hortus/book1-04.html"
-      },
-      "next": {
-        "title": "Mean while the Mind, from pleasure less",
-        "html_path": "marvell-hortus/book1-06.html"
-      }
-    },
-    {
-      "slug": "book1-06",
-      "title": "Mean while the Mind, from pleasure less",
-      "html_path": "marvell-hortus/book1-06.html",
-      "breadcrumbs": [
-        {
-          "title": "Library",
-          "html_path": "index.html"
-        },
-        {
-          "title": "Marvell: Hortus / The Garden",
-          "html_path": "marvell-hortus/index.html"
-        }
-      ],
-      "prev": {
-        "title": "What wond'rous Life in this I lead!",
-        "html_path": "marvell-hortus/book1-05.html"
-      },
-      "next": {
-        "title": "Here at the Fountains sliding foot",
-        "html_path": "marvell-hortus/book1-07.html"
-      }
-    },
-    {
-      "slug": "book1-07",
-      "title": "Here at the Fountains sliding foot",
-      "html_path": "marvell-hortus/book1-07.html",
-      "breadcrumbs": [
-        {
-          "title": "Library",
-          "html_path": "index.html"
-        },
-        {
-          "title": "Marvell: Hortus / The Garden",
-          "html_path": "marvell-hortus/index.html"
-        }
-      ],
-      "prev": {
-        "title": "Mean while the Mind, from pleasure less",
-        "html_path": "marvell-hortus/book1-06.html"
-      },
-      "next": {
-        "title": "Such was that happy Garden-state",
-        "html_path": "marvell-hortus/book1-08.html"
-      }
-    },
-    {
-      "slug": "book1-08",
-      "title": "Such was that happy Garden-state",
-      "html_path": "marvell-hortus/book1-08.html",
-      "breadcrumbs": [
-        {
-          "title": "Library",
-          "html_path": "index.html"
-        },
-        {
-          "title": "Marvell: Hortus / The Garden",
-          "html_path": "marvell-hortus/index.html"
-        }
-      ],
-      "prev": {
-        "title": "Here at the Fountains sliding foot",
-        "html_path": "marvell-hortus/book1-07.html"
-      },
-      "next": {
         "title": "Nec tu, Opifex horti, grato sine carmine abibis",
         "html_path": "marvell-hortus/book1-09.html"
       }
@@ -215,8 +123,8 @@
         }
       ],
       "prev": {
-        "title": "Such was that happy Garden-state",
-        "html_path": "marvell-hortus/book1-08.html"
+        "title": "O charae Platanus, Cyparissus, Populus, Ulmus!",
+        "html_path": "marvell-hortus/book1-04.html"
       },
       "next": {
         "title": "Notes on the text",
@@ -246,10 +154,10 @@
   ],
   "uses_latin": true,
   "collection": {
-    "id": "latin-poetry",
-    "title": "Latin Poetry",
-    "summary": "Latin poems read word by word, sharing one dictionary and one grammar.",
-    "intro_html": "<p>Latin poems to read in the original. Tap any word for its dictionary entry, its form, and its place in the grammar; the texts share one dictionary, so a word you learn in Ovid is the same card in Marvell.</p>",
+    "id": "latin",
+    "title": "Latin",
+    "summary": "Latin read word by word, with one dictionary and one grammar.",
+    "intro_html": "<p>Latin texts to read in the original. Tap any word for its dictionary entry, its form, and its place in the grammar; the texts share one dictionary, so a word you learn in Ovid is the same card in Marvell.</p>",
     "works": [
       {
         "slug": "ovid-metamorphoses",

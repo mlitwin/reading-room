@@ -34,7 +34,10 @@ export const SectionSchema = z.object({
   path: SectionPathSchema,
   level: z.string().min(1),                        // hierarchy id at deepest level here
   label: z.string().min(1),                        // short heading ("Chapter 01")
-  title: z.string().optional(),                    // longer title ("Proem; The Chaos …")
+  title: z.string().optional(),                    // page title: the incipit ("In nova fert")
+  // Starts a new incipit head even where the page opens mid-sentence
+  // (site/latin/incipit_titles.py): Met. 1.450, the Daphne story.
+  title_head: z.boolean().optional(),
   line_range: LineRangeSchema.optional(),          // present on leaf sections
   notes: z.string().optional(),                    // markdown commentary, not tokenized
   // English manuscript only: chapter-level prose translation before per-line
@@ -42,6 +45,12 @@ export const SectionSchema = z.object({
   // lines, but the schema doesn't enforce that — a per-text invariant check
   // can.
   translation: z.string().optional(),
+  // A facing-language section with no counterpart that is read on another
+  // section's page, not its own (Garden V–VIII on the Hortus 31–48 page): its
+  // lines join that page as a closed "continuation" row, and its old page URL
+  // redirects there. `fold_label` adds to the row's label.
+  fold_into: SectionPathSchema.optional(),
+  fold_label: z.string().optional(),
 });
 
 // Token — one element of a line's content stream.
