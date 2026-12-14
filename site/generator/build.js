@@ -950,21 +950,23 @@ function renderPrevNextHtml(node, navPages) {
 
 // ── Reading bar and navigator (Plans/unified-latin-reading-plan.md, B2–B3)
 // One compact bar, sticky at the top of every page of a work in a
-// collection: the work's name opens the navigator on its Works view (which
-// leads up to the collection and the library), the
-// locator between ‹ › opens it on Passages, Study opens the study hub (a
-// popover step: looking something up, not going elsewhere). The navigator is a
-// <dialog> separate from #popover-host — it goes elsewhere; the popover stays
-// here. Every control is a plain link first; reading.js turns them into the
-// navigator and hides the bar while the reader scrolls down.
+// collection: one location control — the work and the page's lines,
+// "Metamorphoses · 1.450–477 ▾" — then ‹ › and Study. The location control
+// opens the navigator: the collection's works, the current one's passages
+// listed under it and the current page marked. Study opens the study hub (a
+// popover step: looking something up, not going elsewhere). The navigator is
+// a <dialog> separate from #popover-host — it goes elsewhere; the popover
+// stays here. Every control is a plain link first; reading.js turns the
+// location control into the navigator and hides the bar while the reader
+// scrolls down.
 function barIcon(d) {
   return `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
-// The locator as the bar shows it — lines only: "Met. 1.450–477" → "450–477",
-// "Hortus 7–19 · The Garden II" → "7–19". The page header keeps the full form.
+// The locator as the bar shows it — the lines, without the work's name:
+// "Met. 1.450–477" → "1.450–477", "Hortus 7–19 · The Garden II" → "7–19".
 function shortLocator(node) {
-  const loc = (node.front.locator ?? '').split(' · ')[0].replace(/^[^\d]*/, '').replace(/^\d+\./, '');
+  const loc = (node.front.locator ?? '').split(' · ')[0].replace(/^[^\d]*/, '');
   if (loc) return loc;
   if (!node.parent) return 'Contents';
   return node.front.notes ? 'Notes' : node.front.title;
@@ -975,52 +977,49 @@ function renderReadingBar({ node, navPages, collection, hasStudy }) {
   const rel = (p) => escapeAttr(relativeFrom(here, p));
   const work = collection.works.find((w) => w.slug === node.pathSegments[0]);
   const entry = navPages.find((p) => p.html_path === here) ?? {};
+  const where = shortLocator(node);
   const step = (to, cls, label, icon) => (to
     ? `<a class="bar-btn ${cls}" href="${rel(to.html_path)}" aria-label="${escapeAttr(`${label}: ${to.title}`)}">${barIcon(icon)}</a>`
     : `<span class="bar-btn ${cls}" aria-hidden="true">${barIcon(icon)}</span>`);
+  const study = hasStudy
+    ? `<button class="bar-study study-button" type="button" popovertarget="note-guide-study">${barIcon('M3 5.5c2.5-1 5-1 7 .5v10c-2-1.5-4.5-1.5-7-.5zM17 5.5c-2.5-1-5-1-7 .5v10c2-1.5 4.5-1.5 7-.5z')}<span class="bar-study-label">Study</span></button>`
+    : '';
   const bar = `<nav class="reading-bar" aria-label="Reading">
-  <a class="bar-work" href="${rel(work.html_path)}" data-navigator="works" aria-label="${escapeAttr(`${work.short_title} — works in ${collection.title}`)}">${escapeHtml(work.short_title)}<span class="bar-caret" aria-hidden="true">▾</span></a>
+  <a class="bar-where" href="${rel(work.html_path)}" data-navigator aria-label="${escapeAttr(`${work.short_title}, ${where} — works and passages`)}"><span class="bar-work">${escapeHtml(work.short_title)}</span><span class="bar-lines">${escapeHtml(where)}</span><span class="bar-caret" aria-hidden="true">▾</span></a>
   <span class="bar-spacer"></span>
   ${step(entry.prev, 'bar-prev', 'Previous', 'M12.5 4.5 7 10l5.5 5.5')}
-  <a class="bar-locator" href="${rel(work.html_path)}" data-navigator="passages" aria-label="${escapeAttr(`${shortLocator(node)} — passages`)}">${escapeHtml(shortLocator(node))}</a>
   ${step(entry.next, 'bar-next', 'Next', 'M7.5 4.5 13 10l-5.5 5.5')}
-  ${hasStudy ? '<button class="bar-study study-button" type="button" popovertarget="note-guide-study">Study</button>' : ''}
+  ${study}
 </nav>`;
-  const works = collection.works.map((w) => `<li><a href="${rel(w.html_path)}"${w.slug === work.slug ? ' aria-current="true"' : ''}>
-      <span class="nav-item-title">${escapeHtml(w.title)}</span>
-      <span class="continue nav-item-sub" data-work="${escapeAttr(w.slug)}" hidden>Continue: <span class="continue-title"></span></span>
-    </a></li>`).join('\n');
-  const passages = navPages.map((p) => `<li><a href="${rel(p.html_path)}"${p.html_path === here ? ' aria-current="page"' : ''}>
-      <span class="nav-item-title">${escapeHtml(p.html_path === work.html_path ? 'Contents' : p.title)}</span>${p.locator ? `<span class="nav-item-sub">${escapeHtml(p.locator)}</span>` : ''}
-    </a></li>`).join('\n');
-  const study = collection.study.map((st) => `<li><a href="${rel(st.html_path)}"><span class="nav-item-title">${escapeHtml(st.title)}</span></a></li>`).join('\n');
-  const views = [['works', 'Works'], ['passages', 'Passages'], ['study', 'Study']];
+  // Passages: the work's contents and its passages. The notes page is
+  // commentary, reached from Study (Notes), not a passage.
+  const passages = navPages.filter((p) => p.html_path === work.html_path || p.locator).map((p) =>
+    `<li><a href="${rel(p.html_path)}"${p.html_path === here ? ' aria-current="page"' : ''}>
+        <span class="nav-item-title">${escapeHtml(p.html_path === work.html_path ? 'Contents' : p.title)}</span>${p.locator ? `<span class="nav-item-sub">${escapeHtml(p.locator)}</span>` : ''}
+      </a></li>`).join('\n');
+  const works = collection.works.map((w) => (w.slug === work.slug
+    ? `<li class="nav-work nav-work-current">
+      <p class="nav-work-head">${escapeHtml(w.title)}</p>
+      <ol class="nav-list">
+${passages}
+      </ol>
+    </li>`
+    : `<li class="nav-work">
+      <a class="nav-work-link" href="${rel(w.html_path)}">
+        <span class="nav-item-title">${escapeHtml(w.title)}</span>
+        <span class="continue nav-item-sub" data-work="${escapeAttr(w.slug)}" hidden>Continue: <span class="continue-title"></span></span>
+      </a>
+    </li>`)).join('\n');
   // autofocus on the dialog: opening it from a tap mustn't put a focus ring
-  // on its first tab.
-  const navigator = `<dialog class="navigator" aria-label="${escapeAttr(collection.title)}" tabindex="-1" autofocus>
+  // on its first link.
+  const navigator = `<dialog class="navigator" aria-label="${escapeAttr(`${collection.title}: works and passages`)}" tabindex="-1" autofocus>
   <div class="nav-head">
-    <div class="nav-tabs" role="tablist">${views.map(([v, label]) =>
-      `<button class="nav-tab" type="button" role="tab" data-view="${v}" aria-selected="false">${label}</button>`).join('')}</div>
+    <p class="nav-up"><a href="${rel('index.html')}">Library</a><span class="sep">›</span><a href="${rel(collection.html_path)}">${escapeHtml(collection.title)}</a></p>
     <button class="bar-btn nav-close" type="button" aria-label="Close">${barIcon('M5 5l10 10M15 5 5 15')}</button>
   </div>
-  <section class="nav-view" data-view="works" role="tabpanel" hidden>
-    <p class="nav-up"><a href="${rel('index.html')}">Library</a><span class="sep">›</span><a href="${rel(collection.html_path)}">${escapeHtml(collection.title)}</a></p>
-    <ul class="nav-list">
+  <ul class="nav-works">
 ${works}
-    </ul>
-  </section>
-  <section class="nav-view" data-view="passages" role="tabpanel" hidden>
-    <p class="nav-up">${escapeHtml(work.title)}</p>
-    <ol class="nav-list">
-${passages}
-    </ol>
-  </section>
-  <section class="nav-view" data-view="study" role="tabpanel" hidden>
-    ${hasStudy ? '<p class="nav-up"><button class="study-button nav-open-study" type="button" popovertarget="note-guide-study">Open the study hub</button></p>' : ''}
-    <ul class="nav-list">
-${study}
-    </ul>
-  </section>
+  </ul>
 </dialog>`;
   return bar + '\n' + navigator;
 }

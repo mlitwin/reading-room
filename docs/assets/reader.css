@@ -102,7 +102,7 @@
    specificity, so each component's own rule overrides any of it. */
 :where(.note-link, .latin-token, .popover-btn, .popover-crumb, .card-tab,
        .card-tab-step, .form-tab, .card-see-also-link, .card-pron-help,
-       .card-pron-system, .other-lemma-chip, .nav-tab, button.bar-btn,
+       .card-pron-system, .other-lemma-chip, button.bar-btn,
        .card-occurs-line, .card-occurs-more) {
   background: none;
   border: 0;
@@ -1889,39 +1889,58 @@ a.bar-btn:active, button.bar-btn:active { background: var(--tap-tint); }
   a.bar-btn:hover, button.bar-btn:hover { color: var(--fg); }
 }
 
-.bar-work, .bar-locator {
-  display: inline-flex;
+/* The location control: the work and the page's lines, one tap to the
+   navigator. The work's name gives way (ellipsis) before the lines do. */
+.bar-where {
+  display: flex;
   align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
   height: 44px;
-  padding: 0 0.4rem;
+  padding: 0 0.5rem;
   color: var(--fg);
   text-decoration: none;
   white-space: nowrap;
   border-radius: var(--radius-md);
 }
 .bar-work {
-  display: block;
-  padding: 0 0.25rem 0 0.5rem;
   min-width: 0;
-  line-height: 44px;
   overflow: hidden;
   text-overflow: ellipsis;
   font-weight: 600;
 }
-.bar-caret { margin-left: 0.2rem; color: var(--muted); font-size: 0.75em; }
-.bar-locator { font-variant-numeric: tabular-nums; color: var(--muted); }
-.bar-work:active, .bar-locator:active { background: var(--tap-tint); }
+.bar-lines {
+  flex: none;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.bar-caret { flex: none; margin-left: -0.15rem; color: var(--muted); font-size: 0.75em; }
+.bar-where:active { background: var(--tap-tint); }
 @media (hover: hover) {
-  .bar-work:hover, .bar-locator:hover { color: var(--accent); }
+  .bar-where:hover .bar-work { color: var(--accent); }
 }
 .bar-spacer { flex: 1; }
+
+/* Study: an icon over a small label, so the location control keeps the room. */
 .reading-bar .bar-study {
   float: none;
-  margin: 0 0 0 0.25rem;
-  padding: 0.3rem 0.55rem;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   flex: none;
+  gap: 0.05rem;
+  height: 44px;
+  margin: 0 0 0 0.15rem;
+  padding: 0 0.4rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--accent);
 }
-.bar-locator { padding: 0 0.2rem; }
+.reading-bar .bar-study svg { width: 18px; height: 18px; }
+.bar-study-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1; }
+.reading-bar .bar-study:active { background: var(--tap-tint); }
 
 /* The navigator: a panel dropped from the top, over a dimmed page. */
 dialog.navigator {
@@ -1955,31 +1974,42 @@ dialog.navigator::backdrop { background: color-mix(in srgb, var(--fg) 30%, trans
   z-index: 1;
 }
 dialog.navigator:focus { outline: none; }
-.nav-tabs { display: flex; flex: 1; gap: 0.25rem; }
-.nav-tab {
-  height: 44px;
-  padding: 0 0.6rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-.nav-tab[aria-selected="true"] {
-  color: var(--fg);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.6em;
-}
+.nav-head .nav-up { flex: 1; }
 
-.nav-view { padding: 0.25rem 1rem 1rem; }
 .nav-up {
-  margin: 0.6rem 0;
+  margin: 0;
   color: var(--muted);
   font-size: 0.85rem;
 }
 .nav-up a { color: var(--accent); text-decoration: none; }
 .nav-up .sep { margin: 0 0.4rem; }
-.nav-up .study-button { float: none; margin: 0; }
+
+/* The collection's works; the current one lists its passages. */
+ul.nav-works { list-style: none; margin: 0; padding: 0.25rem 1rem 1rem; }
+.nav-work + .nav-work { border-top: 1px solid var(--rule); }
+.nav-work-head {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: var(--caps-tracking);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.nav-work-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  min-height: 44px;
+  padding: 0.6rem 0.5rem;
+  color: var(--fg);
+  text-decoration: none;
+}
+.nav-work-link:active { background: var(--tap-tint); }
+@media (hover: hover) {
+  .nav-work-link:hover { background: var(--surface-hover); }
+}
 
 ol.nav-list, ul.nav-list { list-style: none; margin: 0; padding: 0; }
 .nav-list a {

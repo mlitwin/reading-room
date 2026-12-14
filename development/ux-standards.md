@@ -150,22 +150,30 @@ Motion is brief and decorative only; `prefers-reduced-motion` turns it off.
 Works in a collection read under one bar instead of the site header,
 breadcrumb, and Study pill (`13-reading-bar.css`, `reading.js`).
 
-- **Contents, left to right:** the work's short name with a caret (opens the
-  navigator on Works) · flexible space · ‹ the locator in lines › (the locator
-  opens Passages) · Study. 44 px tall; arrows 34 px wide; the work's name
-  ellipsizes before anything else gives way. Fits 390 px with "Metamorphoses".
+- **Contents, left to right:** one **location control** — the work's short
+  name and the page's lines, `Metamorphoses 1.450–477 ▾` — then flexible
+  space, ‹ ›, and **Study** (an icon over a small label). 44 px tall. The
+  work's name ellipsizes before the lines do; at 390 px nothing gives way.
+- **One "where am I", one tap:** the location control opens the navigator,
+  a single list — Library › collection above, the collection's works, the
+  current work's passages listed under it (Contents first, each with its
+  locator) and the current page marked and scrolled to. Other works show the
+  reader's continue-reading place. The notes page isn't a passage: Study →
+  Notes reaches it.
+- **Study once:** the bar's Study (or the iOS toolbar's) is the only way into
+  the study hub without a word; the navigator has no Study view. Study is a
+  lookup, so it opens in the popover.
 - **It gets out of the way:** sticky, hidden while the reader scrolls down,
   back on any scroll up, near the top, or on focus. `html`/`body` use
   `overflow-x: clip` — `hidden` would make them scroll containers and break
   sticky.
 - **Two surfaces, two verbs:** the navigator (a `<dialog>`, dropped from the
-  top over a dimmed page) *goes elsewhere* — choosing a row navigates and it
-  isn't a trail; the popover *stays here*. Study is a popover step, so the
-  navigator's Study view closes the navigator before opening the hub.
-- Opening the navigator from a tap focuses the dialog, not its first tab (no
-  stray focus ring); arrow keys move between its tabs.
-- iOS hides the web bar; its toolbar is the native equivalent (title menu,
-  locator button, Study).
+  top over a dimmed page) *goes elsewhere* — choosing a row navigates, and it
+  isn't a trail; the popover *stays here*.
+- Opening the navigator from a tap focuses the dialog, not its first link (no
+  stray focus ring).
+- iOS hides the web bar; its toolbar is the native equivalent (title menu of
+  works, the lines as the contents button, Study).
 
 ## Secondary matter
 

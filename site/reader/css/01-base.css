@@ -57,7 +57,7 @@
    specificity, so each component's own rule overrides any of it. */
 :where(.note-link, .latin-token, .popover-btn, .popover-crumb, .card-tab,
        .card-tab-step, .form-tab, .card-see-also-link, .card-pron-help,
-       .card-pron-system, .other-lemma-chip, .nav-tab, button.bar-btn,
+       .card-pron-system, .other-lemma-chip, button.bar-btn,
        .card-occurs-line, .card-occurs-more) {
   background: none;
   border: 0;

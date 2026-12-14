@@ -35,54 +35,33 @@
     }
   }
 
-  // ── The navigator: one <dialog>, three views (Works, Passages, Study).
-  // The work's name opens it on Works, the locator on Passages. Choosing a
-  // destination navigates; it is not a trail, so there's no back within it.
-  function openNavigator(view) {
+  // ── The navigator: one <dialog> listing the collection's works, the
+  // current work's passages under it and the current page marked. The bar's
+  // location control opens it, scrolled to the current page. Choosing a row
+  // navigates; it is not a trail, so there's no back within it.
+  function openNavigator() {
     var dlg = document.querySelector('dialog.navigator');
     if (!dlg) return false;
-    var tabs = dlg.querySelectorAll('.nav-tab');
-    for (var i = 0; i < tabs.length; i++) {
-      var on = tabs[i].getAttribute('data-view') === view;
-      tabs[i].setAttribute('aria-selected', String(on));
-      tabs[i].tabIndex = on ? 0 : -1;
-    }
-    var views = dlg.querySelectorAll('.nav-view');
-    for (var j = 0; j < views.length; j++) views[j].hidden = views[j].getAttribute('data-view') !== view;
     if (!dlg.open) {
       dlg.showModal();
-      dlg.focus();   // not the first tab: a tap shouldn't leave a focus ring
+      dlg.focus();   // not the first link: a tap shouldn't leave a focus ring
     }
-    var here = dlg.querySelector('.nav-view[data-view="' + view + '"] [aria-current]');
+    var here = dlg.querySelector('[aria-current="page"]');
     if (here) here.scrollIntoView({ block: 'center' });
     return true;
   }
 
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-navigator]');
-    if (t && openNavigator(t.getAttribute('data-navigator'))) { e.preventDefault(); return; }
-    var tab = e.target.closest && e.target.closest('dialog.navigator .nav-tab');
-    if (tab) { openNavigator(tab.getAttribute('data-view')); return; }
-    var dlg = e.target.closest && e.target.closest('dialog.navigator');
-    if (e.target.closest && e.target.closest('dialog.navigator .nav-close')) { dlg.close(); return; }
-    // The study hub is a popover step: close the navigator, then open it.
-    if (dlg && e.target.closest('.study-button')) { dlg.close(); return; }
+    if (!e.target.closest) return;
+    var t = e.target.closest('[data-navigator]');
+    if (t && openNavigator()) { e.preventDefault(); return; }
+    var dlg = e.target.closest('dialog.navigator');
+    if (e.target.closest('dialog.navigator .nav-close')) { dlg.close(); return; }
     // A tap on the backdrop (the dialog element itself, outside its panel).
-    if (e.target.matches && e.target.matches('dialog.navigator')) {
+    if (e.target.matches('dialog.navigator')) {
       var r = e.target.getBoundingClientRect();
       if (e.clientY > r.bottom || e.clientY < r.top || e.clientX < r.left || e.clientX > r.right) e.target.close();
     }
-  });
-
-  // Arrow keys move between the navigator's tabs.
-  document.addEventListener('keydown', function (e) {
-    var tab = e.target.closest && e.target.closest('dialog.navigator .nav-tab');
-    if (!tab || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
-    var tabs = Array.prototype.slice.call(tab.parentNode.querySelectorAll('.nav-tab'));
-    var next = tabs[(tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-    openNavigator(next.getAttribute('data-view'));
-    next.focus();
-    e.preventDefault();
   });
 
   // ── The bar gets out of the way: hidden while the reader scrolls down,

@@ -17,13 +17,13 @@ native note sheet.
   page (`docs/<id>/index.html`: introduction, works with "continue reading",
   study pages). See [site-generator.md](site-generator.md).
 - **Reading bar + navigator** (works in a collection). One compact bar, sticky
-  at the top, replaces the site header, breadcrumb, and Study pill: the
-  work's name (opens the **navigator** on *Works*), ‹ the locator in lines ›
-  (the locator opens it on *Passages*), and Study (the study hub, a popover
-  step). The navigator is a `<dialog>` with three views — Works (Library ›
-  collection above, each work's continue-reading place), Passages (the work's
-  pages with locators, the current one marked), Study pages — separate from
-  `#popover-host` by rule: **the navigator goes elsewhere, the popover stays
+  at the top, replaces the site header, breadcrumb, and Study pill: one
+  location control (the work and the page's lines, `Metamorphoses 1.450–477 ▾`)
+  that opens the **navigator**, then ‹ › and Study (the study hub, a popover
+  step). The navigator is a `<dialog>` with one list — Library › collection
+  above, the collection's works, the current work's passages under it with
+  their locators and the current one marked, other works' continue-reading
+  places — separate from `#popover-host` by rule: **the navigator goes elsewhere, the popover stays
   here.** Every bar control is a plain link without JS; `reading.js` opens the
   navigator, hides the bar while the reader scrolls down, and records the
   reader's place per work (`rr.position.<work>`).
