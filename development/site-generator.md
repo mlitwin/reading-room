@@ -53,8 +53,13 @@ beside its `index.md` — `{ key → { title, html } }`, Zod-validated by
 `NotesJsonSchema` — for large imported apparatus; keys must not collide with
 the notes page.
 
-Chapter pages of the manuscript books also carry `lines: [start, end]`, but that
-is written by the manuscript-md generator, not authored by hand.
+Chapter pages of the manuscript books also carry `lines: [start, end]` and a
+`locator` ("Met. 1.450–477", "Hortus 7–19 · The Garden II"), written by the
+manuscript-md generator, not authored by hand. The locator comes from each
+manuscript's `cite` pattern (`{book}`, `{lines}`, `{chapter}`,
+`{chapter_roman}`); a facing poem with its own `cite` is appended, a
+translation without one is not. Page titles are the sections' `title`: for a
+poem's own units, its incipit.
 
 ## Rendering
 

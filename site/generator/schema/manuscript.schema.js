@@ -103,6 +103,9 @@ export const ManuscriptSchema = z.object({
   language_id: z.string().min(1),                  // "latin" or "english"
   title: z.string().min(1),                        // "Metamorphoses"
   author: z.string().optional(),
+  // How a page of this text is cited — its locator ("Met. 1.452–477"):
+  // {book}, {lines} (a section's line range), {chapter}, {chapter_roman}.
+  cite: z.string().optional(),
   generated_at: z.string().optional(),             // ISO timestamp on derived copies
   hierarchy: z.array(HierarchyLevelSchema).min(1),
   sections: z.array(SectionSchema).min(1),

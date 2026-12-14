@@ -161,16 +161,18 @@ LATIN_MOVEMENTS = {
     '1.01': (1, 6), '1.02': (7, 19), '1.03': (20, 30),
     '1.04': (31, 48), '1.09': (49, 58),
 }
+# Page titles are incipits: the Latin's opening words where a movement has
+# Latin, else The Garden stanza's first line (no Latin).
 MOVEMENT_TITLES = {
-    '01': 'The Vain Wreaths / Garlands of Repose',
-    '02': 'Quiet and Innocence; the Citizen of the Grove',
-    '03': 'The Lovely Green; Lovers Carving Names',
-    '04': 'Love Retreats to the Trees; Gods in Pursuit',
-    '05': 'The Garden’s Abundance',
-    '06': 'The Mind Withdrawing',
-    '07': 'The Soul in the Boughs',
-    '08': 'Solitary in Paradise',
-    '09': 'The Floral Sundial',
+    '01': "Quisnam adeo, mortale genus, praecordia versat?",
+    '02': "Alma Quies, teneo te!",
+    '03': "Virgineae quem non suspendit Gratia formae?",
+    '04': "O charae Platanus, Cyparissus, Populus, Ulmus!",
+    '05': "What wond'rous Life in this I lead!",
+    '06': "Mean while the Mind, from pleasure less",
+    '07': "Here at the Fountains sliding foot",
+    '08': "Such was that happy Garden-state",
+    '09': "Nec tu, Opifex horti, grato sine carmine abibis",
 }
 
 
@@ -313,7 +315,7 @@ def build_latin(apparatus, ctx):
         sections.append({'path': path, 'level': 'chapter', 'label': f'Movement {ch}',
                          'title': MOVEMENT_TITLES[ch], 'line_range': [a, b]})
     return {'text_id': 'marvell-hortus', 'language_id': 'latin',
-            'title': 'Hortus', 'author': 'Andrew Marvell',
+            'title': 'Hortus', 'author': 'Andrew Marvell', 'cite': 'Hortus {lines}',
             'hierarchy': [{'id': 'book', 'label': 'Poem'}, {'id': 'chapter', 'label': 'Movement'}],
             'sections': sections, 'lines': lines}
 
@@ -352,10 +354,11 @@ def build_english(stanzas):
             n += 1
             lines.append({'n': n, 'section': f'1.{ch}', 'tokens': [{'kind': 'punct', 'text': ln}]})
         sections.append({'path': f'1.{ch}', 'level': 'chapter', 'label': f'Stanza {st}',
-                         'title': MOVEMENT_TITLES[ch],
+                         'title': body[0].rstrip(',;:'),
                          'translation': '\n'.join(body)})
     return {'text_id': 'marvell-hortus', 'language_id': 'english',
             'title': 'The Garden', 'author': 'Andrew Marvell',
+            'cite': 'The Garden {chapter_roman}',
             'facing_heading': 'The Garden',
             'hierarchy': [{'id': 'book', 'label': 'Poem'}, {'id': 'chapter', 'label': 'Stanza'}],
             'sections': sections, 'lines': lines}

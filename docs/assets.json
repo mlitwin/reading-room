@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T18:49:41.297Z",
+  "generated_at": "2026-12-14T18:50:58.843Z",
   "files": [
     {
       "path": "_language/latin/grammar/index.html",
@@ -288,7 +288,7 @@
     },
     {
       "path": "assets/concordance/marvell-hortus.json",
-      "sha256": "2ab682e773551c75f69afc448833984f4fe2cdcd610c36ac9a06db6c810b5b0e",
+      "sha256": "e32583efbf0ec698b00ee2c7732b1d77e5581bd00c7d9cd1700fec7882af0113",
       "size": 62828
     },
     {
@@ -298,7 +298,7 @@
     },
     {
       "path": "assets/concordance/ovid-metamorphoses.json",
-      "sha256": "bb053dcbdc76f7636abf79cb18ee16a4d4f3ae4297c58c144d9c5473b093ec69",
+      "sha256": "19267e63c28f1e9a4ecb4fd3d5e071bf215abe896eb66dcef073ace95954b308",
       "size": 1068844
     },
     {
@@ -643,7 +643,7 @@
     },
     {
       "path": "assets/latin-glossary.json",
-      "sha256": "7a7e8917c13489ec4f07b7191694d22f6182d6f61cc27120d4b64d8504cc093f",
+      "sha256": "68e9ffc2c6ce3d08457ff5308c41ea4dbdf5e322eed08de5b9cd65028be7a462",
       "size": 10750304
     },
     {
@@ -663,7 +663,7 @@
     },
     {
       "path": "assets/latin-reference-notes.json",
-      "sha256": "1ce85ec9e57d44eeb9faf742e1af5aac9896f41394928c81c1aeee16b4ad202f",
+      "sha256": "14995624b92a7dc959f6dc6b78b011026f0bd17ee3813ab356fec835db49978a",
       "size": 2404816
     },
     {
@@ -683,12 +683,12 @@
     },
     {
       "path": "assets/reading-room-data.js",
-      "sha256": "7c5f3107f5f84b3c57312754ea7afade046371754646218c087d87e48f31071c",
+      "sha256": "ee263a57758537b14d7157f4d008c75f630bb35ac0cbe6da02b9e8c730d29656",
       "size": 11907633
     },
     {
       "path": "assets/reading-room-data.json",
-      "sha256": "d85f365b35cb6f4490a4bd2668439f03a7a7d48896a17c60cdc9345b47fbcd22",
+      "sha256": "15b6425d11494631c0cb22aec386e92a01fc6a19b86ea10154e00a5547e8f03f",
       "size": 11907607
     },
     {
@@ -698,68 +698,68 @@
     },
     {
       "path": "index.json",
-      "sha256": "922d036c01af0e2213ccd9528ed269ecdad5e7d3d4f1745f2a6b149ca20698e3",
-      "size": 38089
+      "sha256": "d1f7f3b023c44308e7f09f647a2abcb22e74a924f0ebfc642b2ad9a34ef6abcb",
+      "size": 38166
     },
     {
       "path": "marvell-hortus/book1-01.html",
-      "sha256": "a7b19d65213a49219408b8e4af921b997461773ec5d131ac90093e08a35dfde3",
-      "size": 118130
+      "sha256": "65cc6bbbf36d83d04faf9b2dbfffe115810311ee0a9ac7e9911db7a3175220be",
+      "size": 118136
     },
     {
       "path": "marvell-hortus/book1-02.html",
-      "sha256": "922296c76010c1d2f0b1167b7f23dff9f06a3a386703e3492bbf9039c740975e",
-      "size": 127186
+      "sha256": "3352616ed888156689bde7a12e10c12c694ee2eb90f6b6f829fbca1d4f1e49ac",
+      "size": 127129
     },
     {
       "path": "marvell-hortus/book1-03.html",
-      "sha256": "427065a9fec77771a76bbb02c52040024364a2860963f097ec8ed0483f62473f",
-      "size": 123548
+      "sha256": "a08ca237501ab5ae5f2c31b72a29fa3530c580c672600c925d40c8ef407d8b25",
+      "size": 123542
     },
     {
       "path": "marvell-hortus/book1-04.html",
-      "sha256": "304b0b839bad7eeda12fccb9d1ee754627e60c31c16eccfd3b66a72b46b09f13",
-      "size": 129874
+      "sha256": "c45039635af27dc5b7225ceadd25af605b29aa25e47cac6254671edb3da21213",
+      "size": 129903
     },
     {
       "path": "marvell-hortus/book1-05.html",
-      "sha256": "5aed032388ee4e1ec9369b3592849acb4063b2f6d230f8e4b301b23bd9984fd3",
-      "size": 111268
+      "sha256": "bc169f33b52e075aa9c22d3727c2ff7092e297bfbeba97ee9dff9f9a69e9b61c",
+      "size": 111335
     },
     {
       "path": "marvell-hortus/book1-06.html",
-      "sha256": "8ecb04d64d77a7edec11684ff2b6c03f23e7e29285c4c2e52da1a9a5c8b5cfef",
-      "size": 111242
+      "sha256": "02784dafd1f4d1dc833e3bf5f5f9fafbdd3a5cca12d59c7ba478502fba7b8c4a",
+      "size": 111326
     },
     {
       "path": "marvell-hortus/book1-07.html",
-      "sha256": "493b020c4299abc78684325ef20e1ad95866d85f0f005d83aa306cf61999ab74",
-      "size": 111251
+      "sha256": "58f2448b10545cd5ae89c29623844550785c411bb6a03ce1f2dfde2de90a0c6f",
+      "size": 111318
     },
     {
       "path": "marvell-hortus/book1-08.html",
-      "sha256": "30fccfd107ce33b63a43728e8a55a92a384595c3ebaec5fc101ba126e019b641",
-      "size": 111211
+      "sha256": "ee1f72d9b054313b7b6f58dcda512e49a6e547bb813c171f85b4bcdce55d60c7",
+      "size": 111288
     },
     {
       "path": "marvell-hortus/book1-09.html",
-      "sha256": "5e9ce2b22d6dea026b06c281e5193d3c91ec06d39f2e5908b88dc6346daad943",
-      "size": 122741
+      "sha256": "b437f7c9f97f69e70f321471a367adef3dc7730e72da19c7474c643154bfe7ec",
+      "size": 122840
     },
     {
       "path": "marvell-hortus/index.html",
-      "sha256": "9109d98e5c63aee16a718056c0caf5aab8fb4c582eaea4aa19e9f58a2191d8a5",
-      "size": 112307
+      "sha256": "fc709a8a92883453e58795f80cc614e7523545468faff13fa6b88511e7227d8a",
+      "size": 112489
     },
     {
       "path": "marvell-hortus/nav.json",
-      "sha256": "933cabcc7676d71547551bb68c955d04574d1db07f805bbff8adde1874b9f603",
-      "size": 6639
+      "sha256": "e6c0a36452c00e9289e6209109829205ac436bee494d87f2163f5486f8411708",
+      "size": 6870
     },
     {
       "path": "marvell-hortus/notes.html",
-      "sha256": "e55038efc534b398795941d86a5b05ab1357ab2c965a75c0ff2b83c19b781a66",
-      "size": 112255
+      "sha256": "7ecb35d9920b63fb9a52177fcbc33b9e5e889c1b6370eaceb68c6248a5aba375",
+      "size": 112284
     },
     {
       "path": "milton-history-of-britain/book-1.html",

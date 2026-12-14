@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { buildManuscriptMd, straySelections } from '../build-manuscript-md.js';
+import { buildManuscriptMd, straySelections, citeSection } from '../build-manuscript-md.js';
 import { ManuscriptSchema } from '../schema/manuscript.schema.js';
 import { CorrespondencesSchema } from '../schema/correspondences.schema.js';
 
@@ -97,4 +97,12 @@ test('committed Latin manuscripts have no stray selections', async () => {
     const ms = JSON.parse(await readFile(join(REPO_ROOT, 'content', slug, 'manuscript.latin.json'), 'utf8'));
     assert.deepEqual(straySelections(ms), [], slug);
   }
+});
+
+test('citeSection fills a manuscript cite pattern from a section', () => {
+  const ovid = { path: '1.17', line_range: [450, 477] };
+  assert.equal(citeSection('Met. {book}.{lines}', ovid), 'Met. 1.450–477');
+  assert.equal(citeSection('The Garden {chapter_roman}', { path: '1.09' }), 'The Garden IX');
+  assert.equal(citeSection('Hortus {lines}', { path: '1.05' }), null); // no lines here
+  assert.equal(citeSection(undefined, ovid), null);
 });
