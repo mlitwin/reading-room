@@ -112,4 +112,50 @@ final class ReaderTopBarUITests: XCTestCase {
         openTitleMenu(app, "Metamorphoses")
         XCTAssertTrue(app.buttons["Grammar"].waitForExistence(timeout: 3), "title menu opens after arriving from the library")
     }
+
+    /// The title menu answers as soon as the reopened book's title shows —
+    /// not only after the launch has settled.
+    func testTitleMenuRespondsRightAfterLaunch() {
+        for attempt in 1...3 {
+            let app = XCUIApplication()
+            app.launch()
+            let start = Date()
+            let title = app.navigationBars.buttons["Metamorphoses"]
+            XCTAssertTrue(title.waitForExistence(timeout: 15), "reopened in Ovid (attempt \(attempt))")
+            let shownAfter = Date().timeIntervalSince(start)
+            title.tap()
+            let opened = app.buttons["Library"].waitForExistence(timeout: 2)
+            print("LAUNCH attempt \(attempt): title after \(String(format: "%.1f", shownAfter))s, menu opened: \(opened)")
+            XCTAssertTrue(opened, "title menu opens right after launch (attempt \(attempt))")
+            app.terminate()
+        }
+    }
+
+    /// A work reopens where it was left — page and scroll — after switching
+    /// away and back, however long its page takes to lay out.
+    func testSwitchingBackRestoresTheScroll() {
+        let app = XCUIApplication()
+        app.launch()
+        openOvid(app)
+        let web = app.webViews.firstMatch
+        XCTAssertTrue(web.waitForExistence(timeout: 10))
+        let heading = web.staticTexts.element(boundBy: 0)
+        XCTAssertTrue(heading.waitForExistence(timeout: 10))
+        web.swipeUp(); web.swipeUp()
+        sleep(2)   // the scroll bridge reports after 250 ms; the position is saved
+        let before = heading.frame.minY
+        print("SCROLL before switch: heading at \(before)")
+        openTitleMenu(app, "Metamorphoses")
+        app.buttons["Marvell: Hortus / The Garden"].tap()
+        XCTAssertTrue(app.navigationBars.buttons["Hortus"].waitForExistence(timeout: 8))
+        sleep(2)
+        openTitleMenu(app, "Hortus")
+        app.collectionViews.buttons["Ovid's Metamorphoses"].firstMatch.tap()
+        XCTAssertTrue(app.navigationBars.buttons["Metamorphoses"].waitForExistence(timeout: 8))
+        sleep(3)
+        let after = app.webViews.firstMatch.staticTexts.element(boundBy: 0).frame.minY
+        print("SCROLL after switching back: heading at \(after)")
+        XCTAssertLessThan(before, 0, "the page was scrolled before switching")
+        XCTAssertEqual(after, before, accuracy: 80, "the page comes back where it was left")
+    }
 }

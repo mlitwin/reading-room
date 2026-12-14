@@ -43,6 +43,45 @@ enum PendingAnchor {
     }
 }
 
+/// The lexicon as one injected script, built once per lexicon file (keyed by
+/// its modification date, so a sync's new lexicon is picked up) and shared by
+/// every reader web view.
+@MainActor
+enum LexiconScript {
+    private static var cached: (stamp: Date, script: WKUserScript)?
+
+    static func script(mirrorRoot: URL) -> WKUserScript? {
+        let url = mirrorRoot.appendingPathComponent("assets/lexicon.json")
+        let stamp = (try? FileManager.default.attributesOfItem(atPath: url.path)[.modificationDate] as? Date) ?? .distantPast
+        if let cached, cached.stamp == stamp { return cached.script }
+        guard let data = try? Data(contentsOf: url),
+              let json = String(data: data, encoding: .utf8) else { return nil }
+        let script = WKUserScript(
+            source: "window.__readingRoomLexicon = \(json);",
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true
+        )
+        cached = (stamp, script)
+        return script
+    }
+
+    /// Build it ahead of the first book (app launch): the 5 MB read and copy
+    /// off the main thread, so opening a book doesn't do it.
+    static func warm(mirrorRoot: URL) {
+        let url = mirrorRoot.appendingPathComponent("assets/lexicon.json")
+        Task.detached(priority: .utility) {
+            let stamp = (try? FileManager.default.attributesOfItem(atPath: url.path)[.modificationDate] as? Date) ?? .distantPast
+            guard let data = try? Data(contentsOf: url),
+                  let json = String(data: data, encoding: .utf8) else { return }
+            let source = "window.__readingRoomLexicon = \(json);"
+            await MainActor.run {
+                if cached?.stamp == stamp { return }
+                cached = (stamp, WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+            }
+        }
+    }
+}
+
 /// Owns one configured reader WKWebView: the chrome-hiding + popover/scroll
 /// bridges, the on-demand reference-notes channel, file-link policy, and the
 /// (optionally injected) lexicon. Shared by the single-doc reader and every
@@ -61,16 +100,13 @@ final class ReaderWebHost: NSObject {
         // fetch() is blocked for file:// in WKWebView, so cards.js reads the
         // lexicon from this global instead. 5 MB — only injected for Latin books
         // (gated by the caller) so non-Latin books never pay the parse cost.
-        if injectLexicon {
-            let lexiconURL = mirrorRoot.appendingPathComponent("assets/lexicon.json")
-            if let data = try? Data(contentsOf: lexiconURL),
-               let json = String(data: data, encoding: .utf8) {
-                userContent.addUserScript(WKUserScript(
-                    source: "window.__readingRoomLexicon = \(json);",
-                    injectionTime: .atDocumentStart,
-                    forMainFrameOnly: true
-                ))
-            }
+        // Read once and shared by every page's web view (LexiconScript): a
+        // book opens three at once (the page and its pre-warmed neighbours),
+        // and reading and copying 5 MB each time held the main thread long
+        // enough on a phone to swallow the first taps after launch.
+        // (Hosts are made by the views, on the main thread.)
+        if injectLexicon, let script = MainActor.assumeIsolated({ LexiconScript.script(mirrorRoot: mirrorRoot) }) {
+            userContent.addUserScript(script)
         }
         for source in [Self.hideChromeJS, Self.popoverBridgeJS, Self.scrollBridgeJS] {
             userContent.addUserScript(WKUserScript(
@@ -128,6 +164,24 @@ final class ReaderWebHost: NSObject {
     }
 
     // MARK: - Injected scripts
+
+    /// Scroll to a saved offset once the page can hold it: after the fonts
+    /// have loaded and the page is laid out tall enough (up to ~2 s), not at a
+    /// fixed delay — a long verse page wasn't laid out in time and the scroll
+    /// was silently clamped to the top.
+    static func restoreScrollJS(_ y: Double) -> String {
+        """
+        (function (y) {
+          var tries = 0;
+          function go() {
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            if (max >= y || tries++ > 40) { window.scrollTo(0, Math.min(y, Math.max(0, max))); return; }
+            setTimeout(go, 50);
+          }
+          (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+        })(\(y));
+        """
+    }
 
     private static let hideChromeJS = """
         (function() {
