@@ -1161,10 +1161,15 @@
           "surface": "alta",
           "lemma_id": "altus_adj",
           "parses": [
-            "acc.pl.neut"
+            "acc.pl.neut",
+            "abl.sg.fem",
+            "nom.pl.neut",
+            "nom.sg.fem",
+            "voc.pl.neut",
+            "voc.sg.fem"
           ],
           "pos_hint": "adj",
-          "__data_matches": "altus_adj:acc.pl.neut;alo_v:ppp.abl.sg.fem,ppp.acc.pl.neut,ppp.nom.pl.neut,ppp.nom.sg.fem,ppp.voc.pl.neut,ppp.voc.sg.fem",
+          "__data_matches": "altus_adj:acc.pl.neut,abl.sg.fem,nom.pl.neut,nom.sg.fem,voc.pl.neut,voc.sg.fem;alo_v:ppp.abl.sg.fem,ppp.acc.pl.neut,ppp.nom.pl.neut,ppp.nom.sg.fem,ppp.voc.pl.neut,ppp.voc.sg.fem",
           "selected_lemma_id": "altus_adj",
           "selected_by": "editor"
         },
@@ -1563,10 +1568,15 @@
           "surface": "recessus",
           "lemma_id": "recessus_n",
           "parses": [
-            "acc.pl.masc"
+            "acc.pl.masc",
+            "gen.sg.masc",
+            "nom.pl.masc",
+            "nom.sg.masc",
+            "voc.pl.masc",
+            "voc.sg.masc"
           ],
           "pos_hint": "noun",
-          "__data_matches": "recessus_n:acc.pl.masc;recedo_v:ppp.nom.sg.masc",
+          "__data_matches": "recessus_n:acc.pl.masc,gen.sg.masc,nom.pl.masc,nom.sg.masc,voc.pl.masc,voc.sg.masc;recedo_v:ppp.nom.sg.masc",
           "selected_lemma_id": "recessus_n",
           "selected_by": "editor"
         },
@@ -1603,10 +1613,13 @@
           "surface": "lasso",
           "lemma_id": "lassus_adj",
           "parses": [
-            "dat.sg.masc"
+            "dat.sg.masc",
+            "abl.sg.masc",
+            "abl.sg.neut",
+            "dat.sg.neut"
           ],
           "pos_hint": "adj",
-          "__data_matches": "lassus_adj:dat.sg.masc;lasso_v:1sg.pres.ind.act",
+          "__data_matches": "lassus_adj:dat.sg.masc,abl.sg.masc,abl.sg.neut,dat.sg.neut;lasso_v:1sg.pres.ind.act",
           "selected_lemma_id": "lassus_adj",
           "selected_by": "editor"
         },
@@ -1658,10 +1671,12 @@
           "surface": "melioris",
           "lemma_id": "bonus_adj",
           "parses": [
-            "comp.gen.sg.fem"
+            "comp.gen.sg.fem",
+            "comp.gen.sg.masc",
+            "comp.gen.sg.neut"
           ],
           "pos_hint": "adj",
-          "__data_matches": "bonus_adj:comp.gen.sg.fem;bonus_n:gen.sg.masc",
+          "__data_matches": "bonus_adj:comp.gen.sg.fem,comp.gen.sg.masc,comp.gen.sg.neut;bonus_n:gen.sg.masc",
           "selected_lemma_id": "bonus_adj",
           "selected_by": "editor"
         },
@@ -1677,10 +1692,13 @@
           "surface": "anhelo",
           "lemma_id": "anhelus_adj",
           "parses": [
-            "dat.sg.masc"
+            "dat.sg.masc",
+            "abl.sg.masc",
+            "abl.sg.neut",
+            "dat.sg.neut"
           ],
           "pos_hint": "adj",
-          "__data_matches": "anhelus_adj:dat.sg.masc;anhelo_v:1sg.pres.ind.act",
+          "__data_matches": "anhelus_adj:dat.sg.masc,abl.sg.masc,abl.sg.neut,dat.sg.neut;anhelo_v:1sg.pres.ind.act",
           "selected_lemma_id": "anhelus_adj",
           "selected_by": "editor"
         },
@@ -1754,10 +1772,11 @@
           "surface": "voto",
           "lemma_id": "votum_n",
           "parses": [
-            "abl.sg.neut"
+            "abl.sg.neut",
+            "dat.sg.neut"
           ],
           "pos_hint": "noun",
-          "__data_matches": "votum_n:abl.sg.neut;veto_v:1sg.pres.ind.act",
+          "__data_matches": "votum_n:abl.sg.neut,dat.sg.neut;veto_v:1sg.pres.ind.act",
           "selected_lemma_id": "votum_n",
           "selected_by": "editor"
         },
@@ -3374,10 +3393,12 @@
           "surface": "vulnera",
           "lemma_id": "vulnus_n",
           "parses": [
-            "acc.pl.neut"
+            "acc.pl.neut",
+            "nom.pl.neut",
+            "voc.pl.neut"
           ],
           "pos_hint": "noun",
-          "__data_matches": "vulnus_n:acc.pl.neut;vulnero_v:2sg.pres.imp.act",
+          "__data_matches": "vulnus_n:acc.pl.neut,nom.pl.neut,voc.pl.neut;vulnero_v:2sg.pres.imp.act",
           "selected_lemma_id": "vulnus_n",
           "selected_by": "editor"
         },
@@ -3983,10 +4004,11 @@
           "surface": "alis",
           "lemma_id": "ala_n",
           "parses": [
-            "abl.pl.fem"
+            "abl.pl.fem",
+            "dat.pl.fem"
           ],
           "pos_hint": "noun",
-          "__data_matches": "ala_n:abl.pl.fem;alo_v:2sg.pres.ind.act",
+          "__data_matches": "ala_n:abl.pl.fem,dat.pl.fem;alo_v:2sg.pres.ind.act",
           "selected_lemma_id": "ala_n",
           "selected_by": "editor"
         },
@@ -5486,10 +5508,11 @@
           "surface": "nil",
           "lemma_id": "nihil_n",
           "parses": [
-            "acc.sg.neut"
+            "acc.sg.neut",
+            "nom.sg.neut"
           ],
           "pos_hint": "noun",
-          "__data_matches": "nihil_n:acc.sg.neut;Nilus_n:acc.sg.masc;nihilum_n:alt",
+          "__data_matches": "nihil_n:acc.sg.neut,nom.sg.neut;Nilus_n:acc.sg.masc;nihilum_n:alt",
           "selected_lemma_id": "nihil_n",
           "selected_by": "editor"
         },
@@ -5774,10 +5797,13 @@
           "surface": "Sonorum",
           "lemma_id": "sonorus_adj",
           "parses": [
-            "acc.sg.masc"
+            "acc.sg.masc",
+            "acc.sg.neut",
+            "nom.sg.neut",
+            "voc.sg.neut"
           ],
           "pos_hint": "adj",
-          "__data_matches": "sonorus_adj:acc.sg.masc;sonus_n:gen.pl.masc",
+          "__data_matches": "sonorus_adj:acc.sg.masc,acc.sg.neut,nom.sg.neut,voc.sg.neut;sonus_n:gen.pl.masc",
           "selected_lemma_id": "sonorus_adj",
           "selected_by": "editor"
         },
@@ -5963,10 +5989,15 @@
           "surface": "brevibus",
           "lemma_id": "brevis_adj",
           "parses": [
-            "abl.pl.fem"
+            "abl.pl.fem",
+            "abl.pl.masc",
+            "abl.pl.neut",
+            "dat.pl.fem",
+            "dat.pl.masc",
+            "dat.pl.neut"
           ],
           "pos_hint": "adj",
-          "__data_matches": "brevis_adj:abl.pl.fem"
+          "__data_matches": "brevis_adj:abl.pl.fem,abl.pl.masc,abl.pl.neut,dat.pl.fem,dat.pl.masc,dat.pl.neut"
         },
         {
           "kind": "punct",
