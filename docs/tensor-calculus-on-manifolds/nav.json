@@ -1837,6 +1837,10 @@
       {
         "title": "Formulary",
         "html_path": "_language/math/formulary/index.html"
+      },
+      {
+        "title": "Notation",
+        "html_path": "_language/math/notation/index.html"
       }
     ],
     "menu": [
@@ -1857,9 +1861,14 @@
             "desc": "every shared concept and formula"
           },
           {
-            "page": "tensor-calculus-on-manifolds/notation.html",
+            "page": "_language/math/notation/index.html",
             "title": "Notation and conventions",
-            "desc": "indices, signature, typefaces, the Greek alphabet"
+            "desc": "reading formulas; signs and units, with other books'"
+          },
+          {
+            "guide": "greek-alphabet",
+            "title": "Greek alphabet",
+            "desc": "the letters and their names"
           }
         ]
       }

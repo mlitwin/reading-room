@@ -11,7 +11,7 @@ import { validatePiece, validateNode, validateNotesJson, validateCollection } fr
 import { buildGlossary } from './build-glossary.js';
 import { buildConcordance } from './build-concordance.js';
 import { buildGrammarPage } from './build-grammar-page.js';
-import { buildFormularyPage, FORMULARY_HTML_PATH } from './build-formulary-page.js';
+import { buildMathPages } from './build-math-pages.js';
 import { buildReferenceGrammar } from './build-reference-grammar.js';
 import { indexReferenceGrammar } from './lib/reference-grammar.js';
 import { guideSections } from './lib/grammar-guide.js';
@@ -86,9 +86,14 @@ md.core.ruler.push('rewrite_md_links', state => {
 
       // note: scheme → mark this link as a note reference. guide:X is the
       // same, keyed guide-X: the Reader's Guide entries (pronunciation, grammar
-      // categories) that Latin books carry as in-page notes (guideNotesDict).
+      // categories) that Latin books carry as in-page notes (guideNotesDict),
+      // and the math texts' Notation Guide. conv:X, keyed conv-X, is a section
+      // of the math texts' Conventions Reference (loadSharedMathNotes).
       const guideMatch = href.match(/^guide:(.+)$/);
-      const noteMatch = guideMatch ? [href, `guide-${guideMatch[1]}`] : href.match(/^note:(.+)$/);
+      const convMatch = href.match(/^conv:(.+)$/);
+      const noteMatch = guideMatch ? [href, `guide-${guideMatch[1]}`]
+        : convMatch ? [href, `conv-${convMatch[1]}`]
+          : href.match(/^note:(.+)$/);
       if (noteMatch) {
         const key = noteMatch[1];
         // During notes-page extraction the dictionary is still being built
@@ -98,8 +103,10 @@ md.core.ruler.push('rewrite_md_links', state => {
         if (!env.deferNoteValidation) {
           if (!env.notesDict || !env.notesDict[key]) {
             throw new Error(guideMatch
-              ? `${env.filePath ?? '<unknown>'}: undefined guide entry "${guideMatch[1]}" (guide: links work in Latin books; ids: ${GUIDE_IDS_HINT}).`
-              : `${env.filePath ?? '<unknown>'}: undefined note "${key}". Add it to the book's notes page.`);
+              ? `${env.filePath ?? '<unknown>'}: undefined guide entry "${guideMatch[1]}" (guide: links work in Latin books, ids: ${GUIDE_IDS_HINT}; and in math books, from content/_language/math/guide.md).`
+              : convMatch
+                ? `${env.filePath ?? '<unknown>'}: undefined convention "${convMatch[1]}" (conv: links name a section of content/_language/math/conventions.md).`
+                : `${env.filePath ?? '<unknown>'}: undefined note "${key}". Add it to the book's notes page.`);
           }
         }
         child.meta = Object.assign({}, child.meta, { noteKey: key });
@@ -304,7 +311,7 @@ function slugifyHeading(s) {
 // Walk the tokens of the notes page; for each H2, accumulate the tokens that
 // follow until the next H2 (or EOF), and render that slice as the note body.
 // Returns `{ key → { title, html } }`. Headings collide → build error.
-function extractNotes(markdown, absPath, extraKnownSlugs = null) {
+function extractNotes(markdown, absPath, extraKnownSlugs = null, keyPrefix = '') {
   // `deferNoteValidation` tells the link-rewriter to mark note: links but
   // skip the existence check (the dictionary is what we're building). After
   // we have all the headings, we do a single cross-reference validation pass.
@@ -330,7 +337,7 @@ function extractNotes(markdown, absPath, extraKnownSlugs = null) {
     if (t.type === 'heading_open' && t.tag === 'h2') {
       flush();
       title = tokens[i + 1].content.trim();
-      key = slugifyHeading(title);
+      key = keyPrefix + slugifyHeading(title);
       slice = [];
       sliceRefs = new Set();
       i += 2;   // skip the inline + heading_close
@@ -532,28 +539,47 @@ function guideNotesDict({ grammar, pronunciationHtml, editorialNotes }) {
 // `{ key → { title, html } }` (see NotesJsonSchema). Same notesDict shape as
 // extractNotes; `note:` links in the HTML become popover buttons, and every
 // such reference must resolve within the file or to extraKnownSlugs.
-// The Formulary: content/_language/math/formulary.md, the concepts and
-// formulas the mathematical texts share (development/mathematical-physics-
-// unification.md §2). Same shape as a notes page: one H2 per entry. Merged
-// into the notes of every book that declares `conventions`, in one namespace
-// with each book's own notes. Its links are authored relative to the file;
-// they are rebased here to the book-root convention every note follows
-// (relocateNoteLinks shifts them to each host page).
-const FORMULARY_MD = path.join(CONTENT_DIR, '_language', 'math', 'formulary.md');
-async function loadFormulary() {
-  if (!(await fileExists(FORMULARY_MD))) return null;
-  const { data, content } = await readMarkdownFile(FORMULARY_MD);
-  const entries = extractNotes(content, FORMULARY_MD);
-  for (const e of Object.values(entries)) {
-    e.html = e.html.replace(/href="\.\.\/\.\.\//g, 'href="../');
-    e._source = 'formulary';
+// The mathematical texts' shared notes, in content/_language/math/
+// (development/mathematical-physics-unification.md §2):
+//   formulary.md    the concepts and formulas, opened by note:X
+//   conventions.md  the Conventions Reference, opened by conv:X (keys conv-X)
+//   guide.md        the Notation Guide, opened by guide:X (keys guide-X)
+// Each has a notes page's shape: one H2 per entry. All three are merged into
+// the notes of every book that declares `conventions`, in one namespace with
+// each book's own notes, and they may link each other. Links are authored
+// relative to the file and rebased here to the book-root convention every
+// note follows (relocateNoteLinks shifts them to each host page).
+const MATH_SHARED = [
+  { id: 'formulary', file: 'formulary.md', prefix: '' },
+  { id: 'conventions', file: 'conventions.md', prefix: 'conv-' },
+  { id: 'guide', file: 'guide.md', prefix: 'guide-' },
+];
+const MATH_DIR = path.join(CONTENT_DIR, '_language', 'math');
+async function loadSharedMathNotes() {
+  const parts = [];
+  for (const m of MATH_SHARED) {
+    const abs = path.join(MATH_DIR, m.file);
+    if (await fileExists(abs)) parts.push({ ...m, abs, ...(await readMarkdownFile(abs)) });
   }
-  const { intro } = splitIntro(content);
-  return {
-    title: data.title ?? 'Formulary',
-    introHtml: md.render(intro, { filePath: FORMULARY_MD }).trim().replace(/href="\.\.\/\.\.\//g, 'href="../'),
-    entries,
-  };
+  if (!parts.length) return null;
+  // Every key first, so the files can link each other.
+  const known = new Set(parts.flatMap((p) => [...p.content.matchAll(/^## (.+)$/gm)].map((h) => p.prefix + slugifyHeading(h[1].trim()))));
+  const rebase = (html) => html.replace(/href="\.\.\/\.\.\//g, 'href="../');
+  const out = { entries: {} };
+  for (const p of parts) {
+    const entries = extractNotes(p.content, p.abs, known, p.prefix);
+    for (const e of Object.values(entries)) {
+      e.html = rebase(e.html);
+      e._source = p.id;
+    }
+    Object.assign(out.entries, entries);
+    out[p.id] = {
+      title: p.data.title ?? p.id,
+      introHtml: rebase(md.render(splitIntro(p.content).intro, { filePath: p.abs, deferNoteValidation: true }).trim()),
+      keys: Object.keys(entries),
+    };
+  }
+  return out;
 }
 
 // The markdown before a notes page's first H2.
@@ -1826,26 +1852,30 @@ export async function build() {
   // grammar terms; notes.md remains source of truth for editorial commentary.
   const grammarDict = grammar ? grammarNotesDict(grammar) : {};
   const indexEntries = [];
-  const formulary = await loadFormulary();
+  const mathShared = await loadSharedMathNotes();
 
   const pageTpl = await fs.readFile(path.join(TEMPLATES_DIR, 'page.html'), 'utf8');
   const indexTpl = await fs.readFile(path.join(TEMPLATES_DIR, 'index.html'), 'utf8');
 
-  // The Formulary's own page, a study page of the collection that lists it.
-  if (formulary) {
-    const collection = Object.values(collections).find((c) => c.study.some((st) => st.html_path === FORMULARY_HTML_PATH));
-    await buildFormularyPage({ formulary, outDir: DOCS_DIR, applyTemplate, pageTpl, relocateNoteLinks, collection });
-    indexEntries.push({
-      slug: '_language/math/formulary',
-      title: formulary.title,
-      author: null,
-      date: null,
-      tags: ['mathematics', 'physics', 'reference'],
-      summary: 'The concepts and formulas the mathematical texts share, each with its full treatment linked.',
-      html_path: FORMULARY_HTML_PATH,
-      // One page, not a book: the app gives it the system Back, no pager.
-      single_page: true,
-    });
+  // The math texts' shared reference pages (Formulary, Notation): study
+  // pages of the collection that lists them.
+  if (mathShared) {
+    const collectionFor = (htmlPath) => Object.values(collections).find((c) => c.study.some((st) => st.html_path === htmlPath));
+    for (const page of await buildMathPages({ shared: mathShared, outDir: DOCS_DIR, applyTemplate, pageTpl, relocateNoteLinks, collectionFor })) {
+      indexEntries.push({
+        slug: page.htmlPath.replace(/\/index\.html$/, ''),
+        title: page.title,
+        author: null,
+        date: null,
+        tags: ['mathematics', 'physics', 'reference'],
+        summary: page.id === 'formulary'
+          ? 'The concepts and formulas the mathematical texts share, each with its full treatment linked.'
+          : 'How to read the formulas, and the conventions the mathematical texts share, with how other books write them.',
+        html_path: page.htmlPath,
+        // One page, not a book: the app gives it the system Back, no pager.
+        single_page: true,
+      });
+    }
   }
 
   // Parse the reference grammar first (if present) so `ag:`/`ref:` links —
@@ -1956,7 +1986,7 @@ export async function build() {
         ...[...GUIDE_FIXED_IDS, ...(grammar?.categories ?? []).map((c) => c.id)].map((id) => `guide-${id}`),
       ]);
       // A mathematical text (it declares `conventions`) reads the Formulary.
-      const formularyNotes = piece.front.conventions && formulary ? formulary.entries : null;
+      const formularyNotes = piece.front.conventions && mathShared ? mathShared.entries : null;
       if (formularyNotes) for (const k of Object.keys(formularyNotes)) grammarSlugs.add(k);
       const pageNotes = notesLeaf ? extractNotes(notesLeaf.content, notesLeaf.absPath, grammarSlugs) : null;
       const dataNotes = await loadJsonNotes(path.dirname(piece.absPath), grammarSlugs);
@@ -1971,7 +2001,7 @@ export async function build() {
       if (formularyNotes) {
         const dup = Object.keys(editorialNotes ?? {}).filter((k) => formularyNotes[k]);
         if (dup.length) {
-          throw new Error(`${piece.slug}: note key(s) defined both in the book and in the Formulary (one namespace): ${dup.slice(0, 5).join(', ')}. Rename the book's note or edit the Formulary entry.`);
+          throw new Error(`${piece.slug}: note key(s) defined both in the book and in content/_language/math/ (one namespace): ${dup.slice(0, 5).join(', ')}. Rename the book's note or edit the shared entry.`);
         }
         editorialNotes = { ...formularyNotes, ...(editorialNotes ?? {}) };
       }

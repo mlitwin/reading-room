@@ -37,7 +37,7 @@ $$\tens{\omega}(\tens{v}_{\sigma(1)}, \ldots, \tens{v}_{\sigma(k)}) = \mathrm{sg
 for every permutation $\sigma \in S_k$. Equivalently, $\omega_{\mu_1 \cdots \mu_k}$ is unchanged under the antisymmetrization operator $[\,\cdot\,]$:
 $$\omega_{\mu_1 \cdots \mu_k} = \omega_{[\mu_1 \cdots \mu_k]}.$$
 
-The space of $k$-forms at $p$ has dimension $\binom{n}{k}$, zero for $k > n$. The wedge product, the [exterior derivative](note:exterior-derivative), pullback and integration are developed in [chapter 6](../06-differential-forms/01-k-forms-and-wedge.md), with the same $\tfrac{1}{k!}$ [convention](note:wedge-convention) for components. In the physics chapters they recur in the metric volume form, Maxwell's $\tens{F} = d\tens{A}$, and the structure equations of [Einstein–Cartan](../15-general-relativity/03-einstein-cartan.md) gravity.
+The space of $k$-forms at $p$ has dimension $\binom{n}{k}$, zero for $k > n$. The wedge product, the [exterior derivative](note:exterior-derivative), pullback and integration are developed in [chapter 6](../06-differential-forms/01-k-forms-and-wedge.md), with the same $\tfrac{1}{k!}$ [convention](conv:differential-forms) for components. In the physics chapters they recur in the metric volume form, Maxwell's $\tens{F} = d\tens{A}$, and the structure equations of [Einstein–Cartan](../15-general-relativity/03-einstein-cartan.md) gravity.
 
 ## Symmetric tensors
 

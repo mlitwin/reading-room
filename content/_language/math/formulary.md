@@ -116,7 +116,7 @@ A graded antiderivation: $\iota_{\tens{X}}(\tens{\omega} \wedge \tens{\eta}) = (
 
 ## Differential form
 
-A **$k$-form** at $p$ is an alternating multilinear map on $k$ tangent vectors. These form the space $\Lambda^k T^*_p M$, of dimension $\binom{n}{k}$. A differential $k$-form is a smooth field of them; the space of all of them is $\Omega^k(M)$. In coordinates, $\tens{\omega} = \tfrac{1}{k!}\, \omega_{i_1 \cdots i_k}\, dx^{i_1} \wedge \cdots \wedge dx^{i_k}$ ([convention](note:wedge-convention)). The **wedge product** is associative and graded-commutative, $\tens{\omega} \wedge \tens{\eta} = (-1)^{k\ell}\, \tens{\eta} \wedge \tens{\omega}$. Defined on the [$k$-forms page](../../tensor-calculus-on-manifolds/06-differential-forms/01-k-forms-and-wedge.md).
+A **$k$-form** at $p$ is an alternating multilinear map on $k$ tangent vectors. These form the space $\Lambda^k T^*_p M$, of dimension $\binom{n}{k}$. A differential $k$-form is a smooth field of them; the space of all of them is $\Omega^k(M)$. In coordinates, $\tens{\omega} = \tfrac{1}{k!}\, \omega_{i_1 \cdots i_k}\, dx^{i_1} \wedge \cdots \wedge dx^{i_k}$ ([convention](conv:differential-forms)). The **wedge product** is associative and graded-commutative, $\tens{\omega} \wedge \tens{\eta} = (-1)^{k\ell}\, \tens{\eta} \wedge \tens{\omega}$. Defined on the [$k$-forms page](../../tensor-calculus-on-manifolds/06-differential-forms/01-k-forms-and-wedge.md).
 
 ## Exterior derivative
 
@@ -248,14 +248,6 @@ A smooth symmetric non-degenerate $(0, 2)$-[tensor field](note:tensor-field) $\t
 
 It supplies the [musical isomorphisms](note:musical-isomorphism), the [volume form](note:volume-form), and the [Levi-Civita connection](note:levi-civita). Defined on the [metric-tensor page](../../tensor-calculus-on-manifolds/03-metric/01-the-metric-tensor.md).
 
-## Wedge convention
-
-This book writes a $k$-form in the **$1/k!$ convention**:
-$$\tens{\omega} = \frac{1}{k!}\, \omega_{\mu_1 \cdots \mu_k}\, dx^{\mu_1} \wedge \cdots \wedge dx^{\mu_k},$$
-with $\omega_{\mu_1 \cdots \mu_k}$ totally antisymmetric and the sum over all index tuples. The common alternative — the **strictly-increasing-index convention** —
-$$\tens{\omega} = \sum_{\mu_1 < \cdots < \mu_k} \omega_{\mu_1 \cdots \mu_k}\, dx^{\mu_1} \wedge \cdots \wedge dx^{\mu_k}$$
-carries no combinatorial prefactor and sums only over ordered tuples. The two give the *same* component array on ordered tuples (e.g. $\omega_{\theta\varphi} = \sin\theta$ for the sphere's area form either way); they differ only in whether the basis is reduced to ordered tuples or the components are antisymmetrized and divided by $k!$. Watch for the factor when comparing formulas across textbooks.
-
 ## Levi-Civita
 
 Three related but distinct objects share the name.
@@ -302,19 +294,13 @@ A curve whose velocity is [parallel-transported](note:parallel-transport) along 
 $$\nabla_{\dot\gamma} \dot\gamma = 0, \qquad \text{in coordinates} \quad \ddot\gamma^\rho + \Gamma^\rho{}_{\mu\nu}\, \dot\gamma^\mu \dot\gamma^\nu = 0.$$
 For the Levi-Civita connection they are the critical curves of length: great circles on the sphere, straight lines in flat space. In GR, timelike geodesics are the worldlines of free-falling massive particles and null geodesics the worldlines of light. Along any geodesic, each [Killing vector](note:killing-vector) $\tens{\xi}$ gives a conserved quantity $\xi_\mu \dot\gamma^\mu$. Developed on the [covariant-derivative page](../../tensor-calculus-on-manifolds/08-connection-and-curvature/02-covariant-derivative.md).
 
-## Riemann index convention
-
-This book (following Misner–Thorne–Wheeler and Carroll) writes
-$$R^\rho{}_{\sigma\mu\nu} = \partial_\mu \Gamma^\rho{}_{\nu\sigma} - \partial_\nu \Gamma^\rho{}_{\mu\sigma} + \Gamma^\rho{}_{\mu\lambda}\, \Gamma^\lambda{}_{\nu\sigma} - \Gamma^\rho{}_{\nu\lambda}\, \Gamma^\lambda{}_{\mu\sigma},$$
-matching $\tens{R}(\tens{X}, \tens{Y}) \tens{Z} := \nabla_{\tens{X}} \nabla_{\tens{Y}} \tens{Z} - \nabla_{\tens{Y}} \nabla_{\tens{X}} \tens{Z} - \nabla_{[\tens{X}, \tens{Y}]} \tens{Z}$: the output index $\rho$ first, then the index $\sigma$ of the vector being transported, then the two antisymmetrized loop directions $\mu, \nu$. Mnemonic: [parallel transport](note:parallel-transport) of $\tens{Z}$ around the small loop with sides $\varepsilon \tens{u}, \varepsilon \tens{v}$ ($\tens{u}$ first) changes it by $-\varepsilon^2 \tens{R}(\tens{u}, \tens{v})\, \tens{Z}$. Other texts permute slots or flip the overall sign — check conventions before comparing formulas.
-
 ## Torsion
 
 The $(1, 2)$-tensor $\Tor(\tens{X}, \tens{Y}) = \nabla_{\tens{X}} \tens{Y} - \nabla_{\tens{Y}} \tens{X} - [\tens{X}, \tens{Y}]$ of a [connection](note:affine-connection). In components, $T^\rho{}_{\mu\nu} = \Gamma^\rho{}_{\mu\nu} - \Gamma^\rho{}_{\nu\mu}$. A torsion-free connection has Christoffel symbols symmetric in the lower pair; the [Levi-Civita connection](note:levi-civita) is torsion-free by definition. Torsion is allowed, and sourced by spin, in Einstein–Cartan gravity. Defined on the [torsion-and-curvature page](../../tensor-calculus-on-manifolds/08-connection-and-curvature/04-torsion-and-curvature.md).
 
 ## Riemann tensor
 
-The $(1, 3)$-tensor $\tens{R}(\tens{X}, \tens{Y}) \tens{Z} = \nabla_{\tens{X}} \nabla_{\tens{Y}} \tens{Z} - \nabla_{\tens{Y}} \nabla_{\tens{X}} \tens{Z} - \nabla_{[\tens{X}, \tens{Y}]} \tens{Z}$, with components $R^\rho{}_{\sigma\mu\nu}$ in the book's [index convention](note:riemann-index-convention). It measures the failure of [parallel transport](note:parallel-transport) around a small loop to return a vector to itself. For the Levi-Civita connection the lowered tensor $R_{\rho\sigma\mu\nu}$ has these symmetries:
+The $(1, 3)$-tensor $\tens{R}(\tens{X}, \tens{Y}) \tens{Z} = \nabla_{\tens{X}} \nabla_{\tens{Y}} \tens{Z} - \nabla_{\tens{Y}} \nabla_{\tens{X}} \tens{Z} - \nabla_{[\tens{X}, \tens{Y}]} \tens{Z}$, with components $R^\rho{}_{\sigma\mu\nu}$ in the book's [index convention](conv:curvature). It measures the failure of [parallel transport](note:parallel-transport) around a small loop to return a vector to itself. For the Levi-Civita connection the lowered tensor $R_{\rho\sigma\mu\nu}$ has these symmetries:
 
 - antisymmetric in each pair;
 - symmetric under exchange of the pairs;

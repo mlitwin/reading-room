@@ -58,5 +58,15 @@ test('line marks exempt formulas', () => {
   const run = (text, tex) => mathInvariants.flatMap((inv) => inv.check([{ file: 'f.md', line: 1, tex, text }]));
   assert.equal(run('$g_{\\mu\\mu}$ (no sum)', 'g_{\\mu\\mu}').length, 0);
   assert.equal(run('$v^\\mu \\omega^\\mu$ is wrong <!-- math-lint: off -->', 'v^\\mu \\omega^\\mu').length, 0);
+  assert.equal(run('$v^\\mu \\omega^\\mu$ <!-- math-lint: off: a counterexample -->', 'v^\\mu \\omega^\\mu').length, 0);
   assert.equal(run('$v^\\mu \\omega^\\mu$', 'v^\\mu \\omega^\\mu').length, 1);
+});
+
+test('M13: a baselined anchor that disappears is an error; M14: a new one is a warning', () => {
+  const inv = (id) => mathInvariants.find((i) => i.id === id);
+  const ctx = { anchorBaseline: ['a', 'b'], mathAnchors: ['a', 'c'] };
+  assert.deepEqual(inv('M13').check([], ctx).map((v) => v.path), ['b']);
+  assert.deepEqual(inv('M14').check([], ctx).map((v) => v.path), ['c']);
+  assert.equal(inv('M13').severity, 'error');
+  assert.equal(inv('M14').severity, 'warning');
 });

@@ -10,6 +10,8 @@ requires: [conventions]
 study:
   - title: Formulary
     html_path: _language/math/formulary/index.html
+  - title: Notation
+    html_path: _language/math/notation/index.html
 # The title menu, after Library and Mathematical Physics: the texts, then the
 # notation they share.
 menu:
@@ -21,9 +23,12 @@ menu:
       - page: _language/math/formulary/index.html
         title: Formulary
         desc: every shared concept and formula
-      - page: tensor-calculus-on-manifolds/notation.html
+      - page: _language/math/notation/index.html
         title: Notation and conventions
-        desc: indices, signature, typefaces, the Greek alphabet
+        desc: reading formulas; signs and units, with other books'
+      - guide: greek-alphabet
+        title: Greek alphabet
+        desc: the letters and their names
 ---
 
 Mathematics for physics, read as one body of work. The texts share one notation and one set of conventions, stated once and linked wherever a formula depends on them.

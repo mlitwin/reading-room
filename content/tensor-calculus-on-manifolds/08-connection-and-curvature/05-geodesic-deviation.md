@@ -12,7 +12,7 @@ Take a one-parameter family of geodesics $\gamma_s(t)$ — for each fixed $s$, t
 
 Use $\nabla_{\tens{u}} \tens{S} = \nabla_{\tens{S}} \tens{u}$, then the definition of curvature (with $[\tens{u}, \tens{S}] = 0$), then the geodesic equation $\nabla_{\tens{u}} \tens{u} = 0$:
 $$\nabla_{\tens{u}} \nabla_{\tens{u}} \tens{S} = \nabla_{\tens{u}} \nabla_{\tens{S}} \tens{u} = \nabla_{\tens{S}} \nabla_{\tens{u}} \tens{u} + \tens{R}(\tens{u}, \tens{S})\, \tens{u}, \qquad \text{so} \qquad \boxed{\quad \nabla_{\tens{u}} \nabla_{\tens{u}} \tens{S} = \tens{R}(\tens{u}, \tens{S})\, \tens{u}. \quad}$$
-This is the **Jacobi equation** (or **geodesic deviation equation**). In components, writing $D/dt := \nabla_{\tens{u}}$ for the covariant derivative along the geodesic and using the [index convention](note:riemann-index-convention) of this book,
+This is the **Jacobi equation** (or **geodesic deviation equation**). In components, writing $D/dt := \nabla_{\tens{u}}$ for the covariant derivative along the geodesic and using the [index convention](conv:curvature) of this book,
 $$\frac{D^2 S^\rho}{dt^2} = R^\rho{}_{\sigma\mu\nu}\, u^\sigma u^\mu S^\nu = -R^\rho{}_{\sigma\mu\nu}\, u^\sigma S^\mu u^\nu.$$
 Flat space: $\tens{R} = 0$, so $\tens{S}$ grows at most linearly — initially parallel geodesics stay parallel. Any deviation from that is curvature, measured directly.
 

@@ -87,16 +87,23 @@ beside its `index.md` — `{ key → { title, html } }`, Zod-validated by
 `NotesJsonSchema` — for large imported apparatus; keys must not collide with
 the notes page.
 
-**The Formulary** (`content/_language/math/formulary.md`) is a notes page
-shared by the mathematical texts: one H2 per concept, in the same format. Every
-book that declares `conventions` reads it as part of its notes, so `note:` links
-in any of them open the same entry. Its keys and a book's own notes are one
-namespace; a collision is a build error. Its links are authored relative to the
-file and rebased on load to the book-root convention every note follows. It
-also builds its own page, `docs/_language/math/formulary/index.html`
-(`build-formulary-page.js`), with an alphabetical index and in-page anchors.
-That page is the collection's study page, and its `index.json` entry says
-`single_page: true` (the app gives it a Back button, not a pager).
+**The mathematical texts' shared notes** live in `content/_language/math/`,
+each a notes page in shape (one H2 per entry): `formulary.md` (the concepts,
+opened by `note:X`), `conventions.md` (the Conventions Reference, `conv:X`, keys
+`conv-X`) and `guide.md` (the Notation Guide, `guide:X`, keys `guide-X`). Every
+book that declares `conventions` reads all three as part of its notes
+(`loadSharedMathNotes`), so a link in any of them opens the same entry, and the
+three may link each other. They and a book's own notes are one namespace; a
+collision is a build error. Links are authored relative to the file and
+rebased on load to the book-root convention every note follows.
+`build-math-pages.js` also renders them as two pages, the collection's study
+pages: `docs/_language/math/formulary/` and `docs/_language/math/notation/`
+(the guide, then the conventions). Each entry's anchor is its key; a link
+between entries becomes a link to that anchor. The anchors are published URLs:
+validate M13 fails when one in `validate/math-anchors.baseline.json`
+disappears, and M14 warns about entries missing from it (`npm run
+math:baseline`, committed with the edit). The pages' `index.json` entries say
+`single_page: true`, so the app gives them a Back button, not a pager.
 
 Chapter pages of the manuscript books also carry `lines: [start, end]` and a
 `locator` ("Met. 1.450–477", "Hortus 7–19 · The Garden II"), written by the

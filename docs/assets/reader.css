@@ -2153,9 +2153,10 @@ ul.echoes li { padding: 0.3rem 0; }
 /* Contents: an episode heading's row, the pages beginning in it beneath. */
 .nav-episode > a .nav-item-title,
 .nav-episode > details > summary .nav-item-title { color: var(--rubric); }
-/* The Formulary page (_language/math/formulary/): an alphabetical index as a
-   wrapped run of names, like the Reader's Guide contents, then the entries. */
-.formulary-index ul {
+/* The math texts' reference pages (_language/math/formulary/, notation/):
+   an alphabetical index as a wrapped run of names, like the Reader's Guide
+   contents, then the entries. */
+.math-index ul {
   list-style: none;
   padding: 0;
   margin: 1rem 0 2rem;
@@ -2164,4 +2165,5 @@ ul.echoes li { padding: 0.3rem 0; }
   gap: 0.25rem 0.9rem;
   font-size: 0.9rem;
 }
-.formulary-entry { scroll-margin-top: 4rem; }
+.math-entry { scroll-margin-top: 4rem; }
+.math-part + .math-part { margin-top: 3rem; }

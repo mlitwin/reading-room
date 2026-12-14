@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T23:48:27.790Z",
+  "generated_at": "2026-12-14T23:53:26.316Z",
   "pieces": [
     {
       "slug": "milton-history-of-britain",
@@ -966,6 +966,21 @@
       "collection": "mathematical-physics"
     },
     {
+      "slug": "_language/math/notation",
+      "title": "Notation",
+      "author": null,
+      "date": null,
+      "tags": [
+        "mathematics",
+        "physics",
+        "reference"
+      ],
+      "summary": "How to read the formulas, and the conventions the mathematical texts share, with how other books write them.",
+      "html_path": "_language/math/notation/index.html",
+      "single_page": true,
+      "collection": "mathematical-physics"
+    },
+    {
       "slug": "_language/latin/guide",
       "title": "Latin Reader's Guide",
       "author": null,
@@ -1078,6 +1093,10 @@
         {
           "title": "Formulary",
           "html_path": "_language/math/formulary/index.html"
+        },
+        {
+          "title": "Notation",
+          "html_path": "_language/math/notation/index.html"
         }
       ],
       "menu": [
@@ -1098,9 +1117,14 @@
               "desc": "every shared concept and formula"
             },
             {
-              "page": "tensor-calculus-on-manifolds/notation.html",
+              "page": "_language/math/notation/index.html",
               "title": "Notation and conventions",
-              "desc": "indices, signature, typefaces, the Greek alphabet"
+              "desc": "reading formulas; signs and units, with other books'"
+            },
+            {
+              "guide": "greek-alphabet",
+              "title": "Greek alphabet",
+              "desc": "the letters and their names"
             }
           ]
         }

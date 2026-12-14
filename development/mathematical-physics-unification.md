@@ -15,7 +15,13 @@
 > plus its own page and a study page in the app. Popovers are unchanged on
 > every page (snapshot-compared). It stays markdown, a notes page, rather
 > than §2.1's JSON: structured fields (renderings, spec) come with B3 and C.
-> Next: B2.
+>
+> **B2 done:** the Conventions Reference (`conventions.md`, `conv:` links; 8
+> sections, each with an "Elsewhere" comparison drawn only from §3's vetted
+> table, plus a signature-conversion list) and the Notation Guide (`guide.md`:
+> reading aloud, two notations, Greek alphabet). Both render on one Notation
+> page. The tensor book's notation page is now a list of `conv:` links. Entry
+> anchors are held to a baseline (M13, M14). Next: B3.
 >
 > **Original status: proposal.** It extends the
 > Unified Latin Reading Plan (`Plans/unified-latin-reading-plan.md`, local) to the math and

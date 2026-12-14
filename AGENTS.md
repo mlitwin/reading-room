@@ -39,11 +39,14 @@ the move. `make reference-check` checks the built pages.
 is legacy, read only by older `site/latin` tools. Manuscript `book*.md` is
 gitignored — commit the JSON, not the markdown.
 
-`content/_language/math/formulary.md` is the Formulary: the concepts and
-formulas the mathematical texts share, one entry per concept, opened in place
-by `note:` links in any book that declares `conventions`. Keep entries
-context-general; a book's own matter goes in its notes page. `macros.json`
-beside it is the KaTeX macro table.
+`content/_language/math/` is the mathematical texts' shared layer:
+`formulary.md` (the concepts and formulas, `note:` links), `conventions.md`
+(the Conventions Reference, `conv:` links) and `guide.md` (the Notation Guide,
+`guide:` links), all opened in place in any book that declares `conventions`,
+and `macros.json` (the KaTeX macro table). Keep entries context-general; a
+book's own matter goes in its notes page. Entry anchors are published URLs:
+after adding or (deliberately) renaming one, run `npm run math:baseline` and
+commit the baseline with the edit.
 
 ## Build, validate, test
 

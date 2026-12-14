@@ -32,7 +32,7 @@ This is a reference, not a textbook. It develops the calculus of smooth manifold
 
 **Two languages, two viewpoints.** Tensor calculus has two notations in serious use: the physicist's index notation and the mathematician's coordinate-free notation. It also has two viewpoints: the [embedded picture](note:embedded-manifold), where $M$ sits inside $\mathbb{R}^N$, and the [abstract picture](note:abstract-manifold), where it doesn't. Both run in parallel throughout. A [running example](note:running-example) on the sphere $S^2$ anchors the abstract material: its charts, metric, curvature, geodesics and Killing fields, and a particle and a pendulum moving on it.
 
-**Notation.** The [notation page](00-notation.md) collects the conventions every chapter uses: index families, summation, signature and typefaces, with the Greek alphabet spelled out. Conventions with a narrower reach (curvature signs, form components, the symplectic sign) are stated in the index of the chapter that introduces them, with a table of that chapter's symbols. Underlined terms open a short definition in place, with a link back to the full treatment.
+**Notation.** The [notation page](00-notation.md) lists the conventions every chapter uses (index families, summation, signature, typefaces, curvature and symplectic signs, units), which the Mathematical Physics texts share and state once, with how other books write them. Each chapter index ends with a table of that chapter's symbols. Underlined terms open a short definition in place, with a link back to the full treatment.
 
 ## Part I — Manifolds, tensors and the metric
 

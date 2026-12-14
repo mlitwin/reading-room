@@ -10,13 +10,14 @@
 ✓ concordance/marvell-hortus (C1–C16)
 ! concordance/ovid-metamorphoses (C1–C15 ✓; C16: 73 warnings)
 ✓ vocabulary (V1–V3)      — against the shared-only lexicon (V2 shadowing)
-✓ math (M3–M5)            — index lint over the tensor book's 3,144 formulas
+✓ math (M3–M5, M13–M14)   — index lint over the math texts' formulas; anchor baseline
 ```
 
 The math lint (`site/generator/lib/tex-index.js`) has two escape hatches,
 both in the source next to the formula: "(no sum)" for a deliberately unsummed
 repeated index, and `<!-- math-lint: off -->` on the line for counterexamples
-and fixed-index statements. Four lines use the second, today.
+and fixed-index statements (a reason may follow `off:`). Five lines use the
+second, today.
 
 ---
 

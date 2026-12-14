@@ -10,7 +10,7 @@ The space of $k$-forms at $p$ is $\Lambda^k T^*_p M$, of dimension $\binom{n}{k}
 
 A **differential $k$-form** on $M$ is a smooth section of the bundle $\Lambda^k T^* M$ whose fiber at $p$ is $\Lambda^k T^*_p M$. The space of them is $\Omega^k(M)$; in particular $\Omega^0(M) = C^\infty(M)$ and $\Omega^1(M)$ is the space of 1-forms.
 
-**Coordinate expression.** This book uses the $\tfrac{1}{k!}$ [convention](note:wedge-convention) throughout:
+**Coordinate expression.** This book uses the $\tfrac{1}{k!}$ [convention](conv:differential-forms) throughout:
 $$\tens{\omega} = \frac{1}{k!}\, \omega_{i_1 \cdots i_k}\, dx^{i_1} \wedge \cdots \wedge dx^{i_k},$$
 with $\omega_{i_1 \cdots i_k} \in C^\infty(U)$ totally antisymmetric and the sum running over all index tuples. (Equivalently, restrict to strictly increasing tuples $i_1 < \cdots < i_k$ and drop the $\tfrac{1}{k!}$; the component array on ordered tuples is the same.)
 
