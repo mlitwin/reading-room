@@ -27,11 +27,14 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, '..', '..');
 const DEFAULT_OUT_ROOT = join(__dirname, '.build', 'manuscript-md');
 
-function emitYamlFrontmatter(section, locator) {
+function emitYamlFrontmatter(section, locator, episodes = []) {
   const lines = ['---'];
   if (section.title) lines.push(`title: "${section.title.replace(/"/g, '\\"')}"`);
   if (section.line_range) lines.push(`lines: [${section.line_range[0]}, ${section.line_range[1]}]`);
   if (locator) lines.push(`locator: "${locator.replace(/"/g, '\\"')}"`);
+  // The episodes beginning on this page (JSON is YAML): build.js groups the
+  // contents by them.
+  if (episodes.length) lines.push(`episodes: ${JSON.stringify(episodes)}`);
   lines.push('---');
   return lines.join('\n');
 }
@@ -173,7 +176,21 @@ function secondary(kind, summary, body, lang) {
   ];
 }
 
-function emitChapter(latinSection, englishSection, latinLines, facingHeading, cites = {}, englishLines = [], folded = []) {
+// An episode's heading as the reader shows it: "VI", or "II.I" for one the
+// tradition counts in another book.
+export function episodeNumeral(ep) {
+  return ep.book ? `${ep.book}.${ep.numeral}` : ep.numeral;
+}
+
+// The rubric set before an episode's first verse, as the manuscripts set the
+// Lactantian titles in red between the verses. Its id is the contents' link.
+function episodeRubric(ep) {
+  return `<p class="episode-rubric" id="episode-${ep.line}"><span class="episode-title" lang="la">` +
+    `<span class="episode-numeral">${escapeHtml(episodeNumeral(ep))}.</span> ${escapeHtml(ep.title)}</span>` +
+    (ep.english ? `<span class="episode-english">${escapeHtml(ep.english)}</span>` : '') + '</p>';
+}
+
+function emitChapter(latinSection, englishSection, latinLines, facingHeading, cites = {}, englishLines = [], folded = [], episodes = []) {
   const frontmatterSection = latinSection ?? englishSection;
   // Locator: the Latin's citation, then the facing poem's where it has one of
   // its own ("Hortus 7–19 · The Garden II"), spanning any sections folded in
@@ -182,7 +199,8 @@ function emitChapter(latinSection, englishSection, latinLines, facingHeading, ci
   const locator = [citeSection(cites.latin, latinSection),
     englishSection && cites.english ? citeRange(cites.english, englishSection, lastEnglish) : null]
     .filter(Boolean).join(' · ');
-  const lines = [emitYamlFrontmatter(frontmatterSection, locator), ''];
+  const lines = [emitYamlFrontmatter(frontmatterSection, locator, episodes), ''];
+  const rubricAt = new Map(episodes.map((ep) => [ep.line, ep]));
 
   if (latinLines.length > 0) {
     // One block per verse, carrying its line number: a wrapped verse keeps a
@@ -191,6 +209,7 @@ function emitChapter(latinSection, englishSection, latinLines, facingHeading, ci
     // The wrapper has no data-matches, so the span parsers skip it.
     lines.push('<div class="latin-passage">');
     for (const line of latinLines) {
+      if (rubricAt.has(line.n)) lines.push(episodeRubric(rubricAt.get(line.n)));
       lines.push(`<span class="verse-line" id="l${line.n}" data-n="${line.n}">${renderLine(line)}</span>`);
     }
     lines.push('</div>', '');
@@ -314,7 +333,8 @@ export async function buildManuscriptMd(textSlug, outDir, contentDir = join(REPO
     if (englishSection?.fold_into && !latinSection) continue;
     const md = emitChapter(latinSection, englishSection, lines, facingHeading,
       { latin: latin.cite, english: english.cite }, englishLinesBySection.get(path) ?? [],
-      foldedInto.get(path) ?? []);
+      foldedInto.get(path) ?? [],
+      (latin.episodes ?? []).filter((ep) => lines.some((l) => l.n === ep.line)));
     const outPath = join(outDir, chapterFilename(path));
     await writeFile(outPath, md, 'utf8');
     written.push(outPath);

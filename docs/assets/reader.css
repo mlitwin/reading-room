@@ -57,6 +57,8 @@
   --fg: #1c1c1a;
   --muted: #6a6a66;
   --accent: #2a4a8a;
+  /* Rubric red: the manuscripts' red-ink titles (episode rubrics). */
+  --rubric: #9a3324;
   --rule: #e3e1da;
   --code-bg: #f4f2eb;
   --tag-bg: #ece9df;
@@ -130,6 +132,7 @@ html { -webkit-tap-highlight-color: transparent; }
     --fg: #e6e6e3;
     --muted: #9a9a96;
     --accent: #9eb8ff;
+    --rubric: #e39a85;
     --rule: #2a2d33;
     --code-bg: #1d2025;
     --tag-bg: #262a31;
@@ -601,8 +604,7 @@ nav.page-nav .placeholder { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .text-bookmark::after { animation: none; opacity: 0.8; }
 }
-.popover-btn:not(:disabled):active, .card-tab:active, .form-tab:active,
-.study-button:active { background: var(--tap-tint); }
+.popover-btn:not(:disabled):active, .card-tab:active, .form-tab:active { background: var(--tap-tint); }
 
 .card-popover {
   font-size: 0.95rem;
@@ -730,30 +732,9 @@ nav.page-nav .placeholder { visibility: hidden; }
   padding: 0.05rem 0.35rem;
 }
 
-/* Study button in the page header (Latin books): opens the study hub. */
-.study-button {
-  float: right;
-  margin: -0.15rem 0 0.5rem 0.75rem;
-  padding: 0.3rem 0.8rem;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-pill);
-  background: var(--bg);
-  color: var(--accent);
-  font-family: var(--font-ui);
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-@media (hover: hover) {
-  .study-button:hover { border-color: var(--accent); }
-}
-
-/* Study hub and guide lists inside the popover. */
+/* Guide lists inside the popover. */
 /* ul: to outrank the prose list indent (.body ul) when a note sits in .body. */
-ul:is(.study-list, .guide-list) { list-style: none; padding: 0; margin: 0.25rem 0 0; }
-.study-list li { margin: 0 0 0.9rem; }
-.study-list .note-link, .study-list .ag-link { font-weight: 600; font-size: 1.02rem; }
-.study-desc { display: block; color: var(--muted); font-size: 0.88rem; }
+ul.guide-list { list-style: none; padding: 0; margin: 0.25rem 0 0; }
 .guide-list li { margin: 0 0 0.45rem; }
 
 .popover-body {
@@ -2145,3 +2126,30 @@ ul.echoes li { padding: 0.3rem 0; }
   text-decoration-color: var(--accent);
   text-underline-offset: var(--quiet-underline-offset);
 }
+
+/* Episode rubrics (manuscript `episodes`: Ovid's Lactantian fabulae), set
+   between the verses where an episode begins, as the manuscripts set their
+   titles in red. The Latin heading, then its English, quieter. */
+.latin-passage .episode-rubric {
+  margin: 1.1rem 0 0.35rem;
+  scroll-margin-top: 4rem;   /* the contents' #episode-N clears the reading bar */
+  line-height: 1.4;
+}
+.latin-passage .episode-rubric:first-child { margin-top: 0; }
+.episode-title {
+  display: block;
+  color: var(--rubric);
+  font-variant: small-caps;
+  letter-spacing: var(--caps-tracking);
+}
+.episode-numeral { font-variant-numeric: lining-nums; }
+.episode-english {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Contents: an episode heading's row, the pages beginning in it beneath. */
+.nav-episode > a .nav-item-title,
+.nav-episode > details > summary .nav-item-title { color: var(--rubric); }

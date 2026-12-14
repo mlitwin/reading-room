@@ -41,9 +41,13 @@ struct BookPager: UIViewControllerRepresentable {
             context.coordinator.onBecameCurrent(first)
         }
 
-        // Route TOC / bottom-bar / breadcrumb jumps through the pager.
+        // Route TOC / bottom-bar / breadcrumb jumps through the pager. A
+        // fragment (an episode's rubric, `book1-06.html#episode-151`) is
+        // shown once the page is current.
         state.navigator = { [weak coordinator = context.coordinator] path in
-            coordinator?.jump(toHtmlPath: path)
+            let parts = path.split(separator: "#", maxSplits: 1).map(String.init)
+            PendingAnchor.set(htmlPath: parts[0], fragment: parts.count > 1 ? parts[1] : nil)
+            coordinator?.jump(toHtmlPath: parts[0])
         }
         return pvc
     }
@@ -131,7 +135,13 @@ struct BookPager: UIViewControllerRepresentable {
                 (pager.viewControllers?.first as? PageHostController)?.host.load(htmlPath: path)
                 return
             }
-            if target == currentIndex { return }
+            if target == currentIndex {
+                // Already here: show a pending anchor on this page.
+                if let vc = pager.viewControllers?.first as? PageHostController {
+                    PendingAnchor.apply(to: vc.host, htmlPath: path)
+                }
+                return
+            }
             guard let vc = pageController(forIndex: target) else { return }
             let direction: UIPageViewController.NavigationDirection = target > currentIndex ? .forward : .reverse
             pager.setViewControllers([vc], direction: direction, animated: true) { [weak self] done in

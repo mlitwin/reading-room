@@ -343,7 +343,7 @@ old address `_language/latin/grammar/` redirects.
   tabs). A section item is a category's home (optionally a subset or reorder
   of its values — the cases follow the cards' paradigm order), an `inline`
   run of values, a `term`, or a `see` pointer (number, under Verbs).
-  `lib/grammar-guide.js` resolves them for both the page and the Study hub;
+  `lib/grammar-guide.js` resolves them for both the page and the in-text guide;
   invariant **G5** checks every value and term is placed exactly once.
 
 A Greek grammar would reuse the same categories with its own values (dual
@@ -353,7 +353,7 @@ Latin-specific: the `agRefs` citation label ("Allen & Greenough") and the
 `ag:` link scheme. Pronunciation (from
 `pronunciation.md`) appears only in the texts: every page of a Latin book
 carries it, with the grammar categories, as in-page guide notes (`guide:`
-links, the Study hub).
+links, the title menu's Language section).
 
 ## Pronunciation
 

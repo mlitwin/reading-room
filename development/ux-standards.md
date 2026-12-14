@@ -164,7 +164,16 @@ it. Two controls, split by subject:
   text and Notes first, then its contents and passages, deep books nested
   (native `<details>`, the branch holding this page open), the current page
   marked. A notes page is reached from Notes, not listed. In the app, the
-  contents sheet.
+  contents sheet. A text with episode headings (Ovid's Lactantian *fabulae*)
+  lists its pages under them: each heading a branch row in `--rubric` red,
+  Latin with its English beneath, linked to the rubric where the episode
+  begins and holding the pages that begin inside it; an episode that starts
+  and ends within one page is a plain row. The app's contents sheet lists
+  the same flat: each heading row (red, small capitals, English beneath)
+  before the pages that begin inside it.
+- **Episode rubrics** sit between the verses where an episode begins, as the
+  manuscripts set their red titles: small capitals in `--rubric`, the English
+  under it in the UI face, muted. They mark the text; they aren't controls.
 - **Rows say what they do:** a place (Library, a work, a page) navigates; a
   lookup (About, Notes, Grammar…) is a dotted note link that closes the menu
   and opens the popover. Lookups are also one tap from any word card, which is

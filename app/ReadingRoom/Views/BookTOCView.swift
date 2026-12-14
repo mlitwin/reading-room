@@ -32,19 +32,29 @@ struct BookTOCView: View {
                         }
                     }
                     Section {
-                        ForEach(pages) { entry in
-                            Button {
-                                onSelect(entry.htmlPath)
-                                dismiss()
-                            } label: {
-                                row(entry)
+                        ForEach(rows) { item in
+                            switch item {
+                            case .page(let entry):
+                                Button {
+                                    onSelect(entry.htmlPath)
+                                    dismiss()
+                                } label: {
+                                    row(entry)
+                                }
+                                .id(entry.htmlPath)
+                                .listRowBackground(
+                                    entry.htmlPath == currentPath
+                                        ? Color.accentColor.opacity(0.15)
+                                        : Color.clear
+                                )
+                            case .episode(let ep, let href):
+                                Button {
+                                    onSelect(href)
+                                    dismiss()
+                                } label: {
+                                    episodeRow(ep)
+                                }
                             }
-                            .id(entry.htmlPath)
-                            .listRowBackground(
-                                entry.htmlPath == currentPath
-                                    ? Color.accentColor.opacity(0.15)
-                                    : Color.clear
-                            )
                         }
                     }
                 }
@@ -65,6 +75,51 @@ struct BookTOCView: View {
                 }
             }
         }
+    }
+
+    /// A page, or an episode heading (Ovid's Lactantian fabulae) before the
+    /// pages that begin inside it — the web contents' grouping, flat: a
+    /// heading links to its rubric, which rarely opens a page.
+    enum Row: Identifiable {
+        case page(NavEntry)
+        case episode(NavEpisode, href: String)
+
+        var id: String {
+            switch self {
+            case .page(let e): return e.htmlPath
+            case .episode(_, let href): return href
+            }
+        }
+    }
+
+    private var rows: [Row] {
+        var out: [Row] = []
+        for entry in pages {
+            var eps = (entry.episodes ?? []).sorted { $0.line < $1.line }
+            if let first = eps.first, first.line == entry.lines?.first {
+                out.append(.episode(first, href: entry.htmlPath))
+                eps.removeFirst()
+            }
+            out.append(.page(entry))
+            out += eps.map { .episode($0, href: "\(entry.htmlPath)#episode-\($0.line)") }
+        }
+        return out
+    }
+
+    private func episodeRow(_ ep: NavEpisode) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(ep.heading)
+                .font(.subheadline.smallCaps())
+                .foregroundStyle(Color.rubric)
+            if let english = ep.english {
+                Text(english)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.top, 8)
+        .padding(.leading, 14)
+        .contentShape(Rectangle())
     }
 
     @ViewBuilder
@@ -104,4 +159,13 @@ struct BookTOCView: View {
         default: return .callout
         }
     }
+}
+
+extension Color {
+    /// The manuscripts' red (the web's --rubric), light and dark.
+    static let rubric = Color(UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0xE3 / 255, green: 0x9A / 255, blue: 0x85 / 255, alpha: 1)
+            : UIColor(red: 0x9A / 255, green: 0x33 / 255, blue: 0x24 / 255, alpha: 1)
+    })
 }

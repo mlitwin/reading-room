@@ -92,6 +92,14 @@ Garden IV–VIII"), and `build.js` writes a redirect stub at its old URL
 (`book1-06.html` → `book1-04.html#the-garden-vi`). The generator deletes
 chapter files it no longer writes.
 
+A manuscript may carry a tradition's episode headings over its pages
+(`episodes`, with `episodes_source`): Ovid's are the Lactantian *fabulae*
+(Magnus 1914), each `{numeral, title, english?, line, book?}`. The
+manuscript-md generator sets a rubric (`<p class="episode-rubric"
+id="episode-N">`) before verse `line` and lists the episodes beginning on a
+page in its front matter (`episodes`); `build.js` (`byEpisode`) groups the
+contents by them, each heading linked to its rubric.
+
 ## Rendering
 
 `md` is a configured `markdown-it` instance with:
@@ -124,7 +132,7 @@ numeric prefixes define cascade order) into a single `docs/assets/reader.css`:
 | `01-base.css` | typography, layout, colour (incl. the tap / highlight tokens — see [ux-standards.md](ux-standards.md)), the reading column |
 | `02-index.css` | the library landing page |
 | `03-navigation.css` | breadcrumb + prev/next chrome |
-| `04-popover.css` | the `#popover-host` shell + chrome (home/prev/next/close, breadcrumb row), Study button, guide lists |
+| `04-popover.css` | the `#popover-host` shell + chrome (home/prev/next/close, breadcrumb row), guide lists |
 | `05-card-header.css` | lexicon-card header (lemma, pos chip, parse slot, tabs) |
 | `06-paradigm.css` | the inflection paradigm grid — see [paradigm-grid-pattern.md](paradigm-grid-pattern.md) |
 | `07-card-detail.css` | glosses, notes, card body detail |

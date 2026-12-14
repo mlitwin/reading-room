@@ -1619,17 +1619,7 @@
     return true;
   }
 
-  // The Study hub (note-guide-study) as a fresh stack: where a page still has
-  // a Study button (the standalone guide). Book pages reach the same entries
-  // from the reading bar's title menu.
-  function openStudy() {
-    var host = document.getElementById('popover-host');
-    if (!host || !document.getElementById('note-guide-study')) return false;
-    stack = []; stackPos = -1;
-    return openNoteSource('note-guide-study');
-  }
   window.readingRoom = window.readingRoom || {};
-  window.readingRoom.openStudy = openStudy;
   // For the app's native menus (the title menu's language help, the contents
   // sheet's About and Notes): open a note, or a Reference Grammar section or
   // contents, as a fresh trail.
@@ -1650,7 +1640,6 @@
     var host = document.getElementById('popover-host');
     if (!host) return;
 
-    if (e.target.closest('.study-button')) { e.preventDefault(); openStudy(); return; }
     var crumb = e.target.closest('#popover-host .popover-crumb');
     if (crumb) {
       e.preventDefault();

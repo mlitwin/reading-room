@@ -186,7 +186,7 @@ final class ReaderWebHost: NSObject {
     private static let hideChromeJS = """
         (function() {
           var style = document.createElement('style');
-          style.textContent = 'header.site, nav.breadcrumb, nav.page-nav, .study-button, .reading-bar { display: none !important; } article { margin-top: 1rem !important; }';
+          style.textContent = 'header.site, nav.breadcrumb, nav.page-nav, .reading-bar { display: none !important; } article { margin-top: 1rem !important; }';
           document.head.appendChild(style);
         })();
         """

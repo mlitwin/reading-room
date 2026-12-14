@@ -478,21 +478,20 @@ function grammarNotesDict(grammar) {
 // The Reader's Guide as in-page notes for Latin books, so the reader can open
 // it from the text without leaving it (Plans/latin-text-centered-reader-plan.md,
 // D2/D4). Keys are `guide-<id>`, reached by `guide:<id>` links and from the
-// Study hub (`guide-study`):
+// reading bar's title menu (the collection's Language section):
 //   guide-pronunciation   the pronunciation guide
 //   guide-grammar         the grammar categories, each → guide-<category id>
 //   guide-<category id>   that category's values (→ the grammar-term notes)
 //   guide-terms           the general grammar terms
 //   guide-notes           this book's editorial notes, as a list
-//   guide-study           the hub
-const GUIDE_FIXED_IDS = ['study', 'pronunciation', 'grammar', 'terms', 'notes'];
+const GUIDE_FIXED_IDS = ['pronunciation', 'grammar', 'terms', 'notes'];
 let GUIDE_IDS_HINT = GUIDE_FIXED_IDS.join(', ');
 
 function noteButton(key, label) {
   return `<button class="note-link" type="button" popovertarget="note-${escapeAttr(key)}">${escapeHtml(label)}</button>`;
 }
 
-function guideNotesDict({ grammar, pronunciationHtml, editorialNotes, hasReference, referenceTitle }) {
+function guideNotesDict({ grammar, pronunciationHtml, editorialNotes }) {
   const dict = {};
   const add = (id, title, html) => {
     const refs = [...html.matchAll(/popovertarget="note-([^"]+)"/g)].map((m) => m[1]);
@@ -503,7 +502,7 @@ function guideNotesDict({ grammar, pronunciationHtml, editorialNotes, hasReferen
   // The wrapper carries 10-pronunciation.css (table, respelling, IPA fonts).
   if (pronunciationHtml) add('pronunciation', 'Pronunciation', `<div class="pronunciation-guide">${pronunciationHtml}</div>`);
   if (categories.length) {
-    // The hub's Grammar entry: the guide's sections, each a run of links —
+    // The Grammar entry: the guide's sections, each a run of links —
     // a category opens its guide note, a term or value its own note.
     const sections = guideSections(grammar);
     const link = (it) => {
@@ -527,12 +526,6 @@ function guideNotesDict({ grammar, pronunciationHtml, editorialNotes, hasReferen
   if (editorial.length) {
     add('notes', 'Notes', `<ul class="guide-list">${editorial.map(([k, n]) => `<li>${noteButton(k, n.title)}</li>`).join('')}</ul>`);
   }
-  const hub = [];
-  if (editorial.length) hub.push(`<li>${noteButton('guide-notes', 'Notes')} <span class="study-desc">the commentary on this text</span></li>`);
-  if (categories.length) hub.push(`<li>${noteButton('guide-grammar', 'Grammar')} <span class="study-desc">cases, tenses, moods, and other terms</span></li>`);
-  if (pronunciationHtml) hub.push(`<li>${noteButton('guide-pronunciation', 'Pronunciation')} <span class="study-desc">Classical and Ecclesiastical</span></li>`);
-  if (hasReference) hub.push(`<li><a href="ref:contents">${escapeHtml(referenceTitle)}</a> <span class="study-desc">the full grammar, by section</span></li>`);
-  add('study', 'Study', `<ul class="study-list">${hub.join('')}</ul>`);
   GUIDE_IDS_HINT = [...GUIDE_FIXED_IDS, ...categories.map((c) => c.id)].join(', ');
   return dict;
 }
@@ -922,6 +915,34 @@ function structureFor(node) {
   return base;
 }
 
+// A text with episode headings (manuscript `episodes`: Ovid's Lactantian
+// fabulae) lists its pages under them. An episode rarely begins at a page's
+// first verse, so each heading is its own row, linked to its rubric on the
+// page where it begins, holding the pages that begin inside it — an episode
+// that starts and ends within one page holds none.
+export function byEpisode(items, byPath) {
+  if (!items.some((it) => byPath.get(it.html_path)?.episodes)) return items;
+  const out = [];
+  let group = null;
+  for (const it of items) {
+    const p = byPath.get(it.html_path) ?? {};
+    if (p.notes) { out.push(it); continue; }
+    const eps = [...(p.episodes ?? [])].sort((a, b) => a.line - b.line);
+    const open = (ep, href) => {
+      group = {
+        html_path: href, episode: true, lang: 'la', items: [],
+        title: `${ep.book ? `${ep.book}.` : ''}${ep.numeral}. ${ep.title}`,
+        ...(ep.english ? { sub: ep.english } : {}),
+      };
+      out.push(group);
+    };
+    if (eps[0] && p.lines && eps[0].line === p.lines[0]) open(eps.shift(), it.html_path);
+    (group ? group.items : out).push(it);
+    for (const ep of eps) open(ep, `${it.html_path}#episode-${ep.line}`);
+  }
+  return out;
+}
+
 function navJsonFor(bookRoot) {
   const lin = linearize(bookRoot);
   return {
@@ -932,6 +953,8 @@ function navJsonFor(bookRoot) {
         slug: n.slug,
         title: n.front.title,
         ...(n.front.locator ? { locator: n.front.locator } : {}),
+        ...(n.front.lines ? { lines: n.front.lines } : {}),
+        ...(n.front.episodes ? { episodes: n.front.episodes } : {}),
         ...(n.front.notes ? { notes: true } : {}),
         html_path: htmlPathFor(n),
         breadcrumbs: breadcrumbsForRootRelative(n),
@@ -1071,15 +1094,21 @@ ${sec.items.map(menuRow).join('\n')}
   const holds = (it) => it.html_path === here || (it.items ?? []).some(holds);
   const row = (it, label) => {
     const p = byPath.get(it.html_path) ?? {};
+    const sub = it.sub ?? p.locator;
     return `<a href="${rel(it.html_path)}"${current(it.html_path === here)}>
-      <span class="nav-item-title">${escapeHtml(label ?? it.title)}</span>${p.locator ? `<span class="nav-item-sub">${escapeHtml(p.locator)}</span>` : ''}
+      <span class="nav-item-title"${it.lang ? ` lang="${it.lang}"` : ''}>${escapeHtml(label ?? it.title)}</span>${sub ? `<span class="nav-item-sub">${escapeHtml(sub)}</span>` : ''}
     </a>`;
   };
   // A notes page is reached from This text, not listed among the pages.
-  const tree = (items) => items.filter((it) => !byPath.get(it.html_path)?.notes).map((it) => (it.items?.length
-    ? `<li class="nav-branch"><details${holds(it) ? ' open' : ''}><summary>${row(it)}</summary><ol class="nav-list">${tree(it.items)}</ol></details></li>`
-    : `<li>${row(it)}</li>`)).join('\n');
+  const tree = (items) => items.filter((it) => !byPath.get(it.html_path)?.notes).map((it) => {
+    const cls = it.episode ? ' class="nav-branch nav-episode"' : ' class="nav-branch"';
+    if (it.items?.length) {
+      return `<li${cls}><details${holds(it) ? ' open' : ''}><summary>${row(it)}</summary><ol class="nav-list">${tree(it.items)}</ol></details></li>`;
+    }
+    return `<li${it.episode ? ' class="nav-episode"' : ''}>${row(it)}</li>`;
+  }).join('\n');
   const structure = structureFor(root);
+  structure.items = byEpisode(structure.items ?? [], byPath);
   const contents = (own || hasPages) ? `<dialog class="navigator nav-contents" aria-label="${escapeAttr(`${work.title}: contents`)}" tabindex="-1" autofocus>
   ${navHead(work.title)}
   ${own ? `<ul class="nav-list nav-own">\n${own}\n  </ul>` : ''}
@@ -1279,8 +1308,8 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   // from assets/lexicon.json. Those cards reference grammar notes via
   // popovertarget="note-{key}" buttons. Pre-include the full notesDict so
   // every grammar term is available in the DOM when a card is rendered.
-  // Every page of a Latin book (studyPage) does the same: its Study button
-  // opens the hub, from which any guide or grammar note is reachable.
+  // Every page of a Latin book (studyPage) does the same: the title menu's
+  // language help opens the guide, from which any grammar note is reachable.
   if ((referencedLemmas.size > 0 || studyPage) && notesDict) {
     for (const key of Object.keys(notesDict)) env.referencedNotes.add(key);
   }
@@ -1933,13 +1962,12 @@ export async function build() {
       }
 
       // Latin books carry the Reader's Guide as in-page notes and get the
-      // Study hub on every page.
+      // The Reader's Guide on every page.
       if (usesLatin) {
         notesDict = {
           ...(notesDict || {}),
           ...guideNotesDict({
             grammar, pronunciationHtml: pronunciation?.noteBody, editorialNotes,
-            hasReference: Boolean(referenceGrammar), referenceTitle: referenceGrammar?.title,
           }),
         };
       }
