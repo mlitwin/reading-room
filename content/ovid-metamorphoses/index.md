@@ -1,5 +1,6 @@
 ---
 title: Ovid's Metamorphoses
+short_title: Metamorphoses
 author: Ovid
 date: 2026-05-23
 language: latin

@@ -11,7 +11,19 @@ final class LibraryStore {
     }
 
     var pieces: [Piece] = []
+    var collections: [PieceCollection] = []
     var state: LoadState = .idle
+
+    /// The collection a piece belongs to, if any.
+    func collection(of piece: Piece) -> PieceCollection? {
+        guard let id = piece.collection else { return nil }
+        return collections.first { $0.id == id }
+    }
+
+    /// The piece behind a collection's work or study page.
+    func piece(atHtmlPath htmlPath: String) -> Piece? {
+        pieces.first { $0.htmlPath == htmlPath }
+    }
 
     private let settings: SettingsStore
 
@@ -29,6 +41,7 @@ final class LibraryStore {
             let data = try Data(contentsOf: indexPath)
             let index = try JSONDecoder().decode(LibraryIndex.self, from: data)
             pieces = index.pieces
+            collections = index.collections
             state = .loaded
         } catch {
             state = .failed(error.localizedDescription)

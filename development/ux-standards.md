@@ -145,6 +145,42 @@ Motion is brief and decorative only; `prefers-reduced-motion` turns it off.
   muted, UI face, not tappable, hidden from assistive tech. They are the
   text's own numbers (Met. 1.450), matching the locator.
 
+## Reading bar: contents and hub
+
+Works in a collection read under one bar instead of the site header,
+breadcrumb, and Study pill (`13-reading-bar.css`, `reading.js`). It asks two
+questions, one control each.
+
+- **Where am I in this text?** The **location control** — the work's short
+  name and the page's lines, `Metamorphoses 1.450–477 ▾` — opens the
+  text's **contents**: a `<dialog>` dropped from the top, listing this text
+  only (Contents, then its passages with their locators), the current page
+  marked and scrolled to. It goes elsewhere in the text, so it isn't a trail;
+  choosing a row navigates. The notes page isn't a passage and isn't listed.
+- **What else is there?** The **hub button** — an icon over the
+  collection's name ("Latin") — opens the **hub** in the popover: *This text*
+  (About this text, Notes) first, then the collection's own sections (for
+  Latin: *Language* — Grammar, Pronunciation, Reference Grammar — and
+  *Texts* — its works, the current one marked "reading", the others with
+  the reader's continue-reading place), then Library. The sections come from
+  the collection's manifest (`hub`), so another collection groups what suits
+  it.
+- **The hub mixes two verbs, and says which:** a row that opens something
+  here is a note link (dotted); a row that leaves — another text, a page,
+  Library — is a link with an arrow (→), and choosing it closes the popover.
+  Study-the-word stays one tap away; going to another text is two.
+- Between them, ‹ › step through the text. 44 px tall; the work's name
+  ellipsizes before the lines do; at 390 px nothing gives way.
+- **It gets out of the way:** sticky, hidden while the reader scrolls down,
+  back on any scroll up, near the top, or on focus. `html`/`body` use
+  `overflow-x: clip` — `hidden` would make them scroll containers and break
+  sticky.
+- Opening the contents from a tap focuses the dialog, not its first link (no
+  stray focus ring).
+- iOS hides the web bar; its toolbar is the native equivalent: the
+  contents button (showing the lines) and the hub button (the collection's
+  name). Switching texts is the hub's Texts section there too.
+
 ## Secondary matter
 
 On a passage page the Latin is the reading. Everything else is **secondary
@@ -155,6 +191,7 @@ matter**, and it all uses one pattern: a disclosure row under the Latin.
 | `translation` | Translation | a prose translation (Miller's Ovid) |
 | `parallel` | The Garden II | a parallel poem with its own citation, set as verse with its own line numbers |
 | `notes` | Notes on the passage | the page's commentary |
+| `echoes` | Echoed in | the passages elsewhere that cite this page (`text:` links) |
 | `continuation` | The Garden V–VIII … | the facing text's lines with no Latin counterpart |
 
 - **Closed by default, every kind.** The reader opens what they want to see.

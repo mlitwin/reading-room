@@ -16,7 +16,7 @@ import { indexReferenceGrammar } from './lib/reference-grammar.js';
 import { guideSections } from './lib/grammar-guide.js';
 import { emitReferenceNotes } from './build-reference-notes.js';
 import { renderPronunciationSection } from './build-pronunciation-section.js';
-import { foldRedirects } from './build-manuscript-md.js';
+import { foldRedirects, renderLine, chapterFilename, citeSection } from './build-manuscript-md.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -114,6 +114,25 @@ md.core.ruler.push('rewrite_md_links', state => {
         continue;
       }
 
+      // text: scheme → a passage of another text (or this one), previewed in
+      // the popover: text:ovid-metamorphoses/1.548-556, text:marvell-hortus/45.
+      const textMatch = href.match(/^text:(.+)$/);
+      if (textMatch) {
+        const passage = resolvePassage(textMatch[1], env.filePath);
+        child.meta = Object.assign({}, child.meta, { passageKey: passage.key });
+        let depth = 1;
+        for (let j = i + 1; j < children.length; j++) {
+          if (children[j].type === 'link_open') depth++;
+          else if (children[j].type === 'link_close' && --depth === 0) {
+            children[j].meta = Object.assign({}, children[j].meta, { passageKey: passage.key });
+            break;
+          }
+        }
+        env.referencedPassages ||= new Map();
+        env.referencedPassages.set(passage.key, passage);
+        continue;
+      }
+
       // Existing inter-doc rewrite: `.md` → `.html`, strip `^\d+-` prefixes.
       if (/^[a-z][a-z0-9+\-.]*:/i.test(href)) continue;
       // A relative link to another source file must resolve: a stale target
@@ -145,10 +164,13 @@ md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
   if (t.meta?.noteKey) {
     return `<button class="note-link" type="button" popovertarget="note-${escapeAttr(t.meta.noteKey)}">`;
   }
+  if (t.meta?.passageKey) {
+    return `<button class="note-link text-link" type="button" popovertarget="${escapeAttr(t.meta.passageKey)}">`;
+  }
   return defaultLinkOpen(tokens, idx, options, env, self);
 };
 md.renderer.rules.link_close = (tokens, idx, options, env, self) => {
-  if (tokens[idx].meta?.noteKey) return '</button>';
+  if (tokens[idx].meta?.noteKey || tokens[idx].meta?.passageKey) return '</button>';
   return defaultLinkClose(tokens, idx, options, env, self);
 };
 
@@ -741,16 +763,32 @@ async function loadCollections(pieces) {
         if (piece.front.collection !== id) {
           throw new Error(`${abs}: lists "${slug}", but its index.md does not say \`collection: ${id}\`.`);
         }
-        return { slug, title: piece.front.title, html_path: htmlPathFor(piece) };
+        return {
+          slug,
+          title: piece.front.title,
+          short_title: piece.front.short_title ?? piece.front.title,
+          author: piece.front.author ?? null,
+          summary: piece.front.summary ?? '',
+          html_path: htmlPathFor(piece),
+        };
       });
       out[id] = {
         id,
+        html_path: `${id}/index.html`,
         title: front.title,
         summary: front.summary ?? '',
         intro_html: md.render(info.content.trim(), { filePath: abs }).trim(),
         works,
         study: front.study ?? [],
+        hub: front.hub ?? [],
       };
+      for (const sec of out[id].hub) {
+        for (const it of sec.items) {
+          if (it.work && !works.some((w) => w.slug === it.work)) {
+            throw new Error(`${abs}: hub item work "${it.work}" is not one of the collection's works.`);
+          }
+        }
+      }
     }
   }
   for (const piece of pieces) {
@@ -883,6 +921,7 @@ function navJsonFor(bookRoot) {
       return {
         slug: n.slug,
         title: n.front.title,
+        ...(n.front.locator ? { locator: n.front.locator } : {}),
         html_path: htmlPathFor(n),
         breadcrumbs: breadcrumbsForRootRelative(n),
         prev: prev ? { title: prev.front.title, html_path: htmlPathFor(prev) } : null,
@@ -917,6 +956,226 @@ function renderPrevNextHtml(node, navPages) {
   return `<nav class="page-nav">${left}${right}</nav>`;
 }
 
+// ── Reading bar, contents, and hub (Plans/unified-latin-reading-plan.md, B2–B3)
+// One compact bar, sticky at the top of every page of a work in a
+// collection, with two questions on it. Where am I in this text? — the
+// location control ("Metamorphoses 1.450–477 ▾") opens the text's contents,
+// a <dialog> (going elsewhere in the text). What else is there? — the
+// collection's button ("Latin") opens the hub in the popover: this text's
+// notes, the collection's sections (language help, its other texts…), and
+// Library. ‹ › sit between. Every control is a plain link first; reading.js
+// turns the location control into the contents dialog and hides the bar while
+// the reader scrolls down.
+function barIcon(d) {
+  return `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+
+// The locator as the bar shows it — the lines, without the work's name:
+// "Met. 1.450–477" → "1.450–477", "Hortus 7–19 · The Garden II" → "7–19".
+function shortLocator(node) {
+  const loc = (node.front.locator ?? '').split(' · ')[0].replace(/^[^\d]*/, '');
+  if (loc) return loc;
+  if (!node.parent) return 'Contents';
+  return node.front.notes ? 'Notes' : node.front.title;
+}
+
+function renderReadingBar({ node, navPages, collection, hasHub }) {
+  const here = htmlPathFor(node);
+  const rel = (p) => escapeAttr(relativeFrom(here, p));
+  const work = collection.works.find((w) => w.slug === node.pathSegments[0]);
+  const entry = navPages.find((p) => p.html_path === here) ?? {};
+  const where = shortLocator(node);
+  const step = (to, cls, label, icon) => (to
+    ? `<a class="bar-btn ${cls}" href="${rel(to.html_path)}" aria-label="${escapeAttr(`${label}: ${to.title}`)}">${barIcon(icon)}</a>`
+    : `<span class="bar-btn ${cls}" aria-hidden="true">${barIcon(icon)}</span>`);
+  // The hub button: a plain link to the collection page without JS.
+  const hub = hasHub
+    ? `<a class="bar-hub study-button" href="${rel(collection.html_path)}" popovertarget="note-hub" aria-label="${escapeAttr(`${collection.title}: notes, language, texts`)}">${barIcon('M3 5.5c2.5-1 5-1 7 .5v10c-2-1.5-4.5-1.5-7-.5zM17 5.5c-2.5-1-5-1-7 .5v10c2-1.5 4.5-1.5 7-.5z')}<span class="bar-hub-label">${escapeHtml(collection.title)}</span></a>`
+    : '';
+  const bar = `<nav class="reading-bar" aria-label="Reading">
+  <a class="bar-where" href="${rel(work.html_path)}" data-navigator aria-label="${escapeAttr(`${work.short_title}, ${where} — contents`)}"><span class="bar-work">${escapeHtml(work.short_title)}</span><span class="bar-lines">${escapeHtml(where)}</span><span class="bar-caret" aria-hidden="true">▾</span></a>
+  <span class="bar-spacer"></span>
+  ${step(entry.prev, 'bar-prev', 'Previous', 'M12.5 4.5 7 10l5.5 5.5')}
+  ${step(entry.next, 'bar-next', 'Next', 'M7.5 4.5 13 10l-5.5 5.5')}
+  ${hub}
+</nav>`;
+  // Contents: this text only — its contents page and its passages. The notes
+  // page is commentary, reached from the hub, not a passage.
+  const passages = navPages.filter((p) => p.html_path === work.html_path || p.locator).map((p) =>
+    `<li><a href="${rel(p.html_path)}"${p.html_path === here ? ' aria-current="page"' : ''}>
+      <span class="nav-item-title">${escapeHtml(p.html_path === work.html_path ? 'Contents' : p.title)}</span>${p.locator ? `<span class="nav-item-sub">${escapeHtml(p.locator)}</span>` : ''}
+    </a></li>`).join('\n');
+  // autofocus on the dialog: opening it from a tap mustn't put a focus ring
+  // on its first link.
+  const navigator = `<dialog class="navigator" aria-label="${escapeAttr(`${work.title}: contents`)}" tabindex="-1" autofocus>
+  <div class="nav-head">
+    <p class="nav-title">${escapeHtml(work.title)}</p>
+    <button class="bar-btn nav-close" type="button" aria-label="Close">${barIcon('M5 5l10 10M15 5 5 15')}</button>
+  </div>
+  <ol class="nav-list">
+${passages}
+  </ol>
+</dialog>`;
+  return bar + '\n' + navigator;
+}
+
+// The hub (`note-hub`, a popover note source): "This text" first (its About
+// note and its notes, from the book), then the collection's own sections
+// (`hub` in its manifest: guide entries and Reference Grammar sections open in
+// the popover; pages and works go elsewhere, marked with →), then Library.
+// Rows that open something here are note links; rows that leave are links.
+function renderHubHtml({ node, collection, notesDict, referenceTitle }) {
+  const here = htmlPathFor(node);
+  const rel = (p) => escapeAttr(relativeFrom(here, p));
+  const work = collection.works.find((w) => w.slug === node.pathSegments[0]);
+  const row = (main, desc) => `<li>${main}${desc ? ` <span class="study-desc">${escapeHtml(desc)}</span>` : ''}</li>`;
+  const go = (href, label, sub = '') => `<a class="hub-go" href="${href}">${escapeHtml(label)}${sub}</a>`;
+  const workRow = (w) => (w.slug === work.slug
+    ? row(`<span class="hub-current">${escapeHtml(w.title)}</span>`, 'reading')
+    : `<li>${go(rel(w.html_path), w.title,
+      ` <span class="continue study-desc" data-work="${escapeAttr(w.slug)}" hidden>continue: <span class="continue-title"></span></span>`)}</li>`);
+  const thisText = [];
+  if (notesDict?.['about-this-text']) thisText.push(row(noteButton('about-this-text', 'About this text')));
+  if (notesDict?.['guide-notes']) thisText.push(row(noteButton('guide-notes', 'Notes'), 'the commentary on this text'));
+  const sections = [];
+  if (thisText.length) sections.push(['This text', thisText]);
+  for (const sec of collection.hub) {
+    const items = sec.items.flatMap((it) => {
+      if (it.guide) {
+        const key = `guide-${it.guide}`;
+        if (!notesDict?.[key]) throw new Error(`content/_collections/${collection.id}.md: hub guide entry "${it.guide}" doesn't exist on ${here}.`);
+        return [row(noteButton(key, notesDict[key].title), it.desc)];
+      }
+      if (it.ref) return [row(`<a href="ref:${escapeAttr(it.ref)}">${escapeHtml(it.title ?? referenceTitle)}</a>`, it.desc)];
+      if (it.page) return [row(go(rel(it.page), it.title), it.desc)];
+      if (it.works) return collection.works.map(workRow);
+      return [workRow(collection.works.find((w) => w.slug === it.work))];
+    });
+    sections.push([sec.title, items]);
+  }
+  sections.push(['', [`<li>${go(rel('index.html'), 'Library')}</li>`]]);
+  const body = sections.map(([title, items]) =>
+    `${title ? `<h4 class="hub-section">${escapeHtml(title)}</h4>` : '<hr class="hub-rule">'}
+<ul class="study-list hub-list">${items.join('')}</ul>`).join('\n');
+  return `<aside hidden id="note-hub" class="note-popover-source" data-label="${escapeAttr(collection.title)}">
+  <h3 class="note-title">${escapeHtml(collection.title)}</h3>
+${body}
+</aside>`;
+}
+
+// ── Passages: `text:` links (Plans/unified-latin-reading-plan.md, B4)
+// Every text with a manuscript.latin.json can be cited by line:
+// [label](text:<work>/<lines>), lines "548-556", "1.548-556" (book 1), "45".
+// The link opens a *passage* entry in the popover — the cited Latin, every
+// word tappable, its locator, and "Read in context →" to the line on its page —
+// so another text is reachable without leaving this one. Unknown texts or
+// lines, and ranges longer than PASSAGE_MAX, are build errors. Each page a
+// passage cites gets an "Echoed in" row pointing back (TEXT_ECHOES).
+const PASSAGE_MAX = 40;
+let TEXT_INDEX = new Map();   // work slug → { slug, cite, lines: Map(n → line), sections }
+let TEXT_ECHOES = new Map();  // cited page html_path → [{ node, passage }]
+
+async function loadTextIndex(pieces) {
+  const out = new Map();
+  for (const piece of pieces) {
+    if (piece.kind !== 'node') continue;
+    const ms = path.join(path.dirname(piece.absPath), 'manuscript.latin.json');
+    if (!(await fileExists(ms))) continue;
+    const doc = JSON.parse(await fs.readFile(ms, 'utf8'));
+    out.set(piece.slug, {
+      slug: piece.slug,
+      cite: doc.cite ?? '{lines}',
+      lines: new Map(doc.lines.map((l) => [l.n, l])),
+      sections: doc.sections.filter((s) => s.line_range),
+    });
+  }
+  return out;
+}
+
+function resolvePassage(spec, filePath) {
+  const m = spec.match(/^([a-z0-9-]+)\/(?:(\d+)\.)?(\d+)(?:-(\d+))?$/);
+  if (!m) throw new Error(`${filePath}: bad text: link "text:${spec}" (want text:<work>/<lines>, e.g. text:ovid-metamorphoses/1.548-556).`);
+  const [, slug, book = '1', a0, b0] = m;
+  const text = TEXT_INDEX.get(slug);
+  if (!text) throw new Error(`${filePath}: text:${spec} — no Latin text "${slug}".`);
+  const a = Number(a0);
+  const b = Number(b0 ?? a0);
+  const nums = [...text.lines.keys()].filter((n) => n >= a && n <= b && text.lines.get(n).section.split('.')[0] === book);
+  if (!text.lines.has(a) || !text.lines.has(b) || b < a) {
+    throw new Error(`${filePath}: text:${spec} — ${slug} has no line ${!text.lines.has(a) ? a : b}${b < a ? ' (range runs backwards)' : ''}.`);
+  }
+  if (nums.length > PASSAGE_MAX) throw new Error(`${filePath}: text:${spec} — ${nums.length} lines; cite at most ${PASSAGE_MAX}.`);
+  const section = text.sections.find((s) => s.path.split('.')[0] === book && s.line_range[0] <= a && a <= s.line_range[1]);
+  return {
+    key: `passage-${slug}-${book}-${a}-${b}`,
+    slug,
+    lines: nums.sort((x, y) => x - y),
+    locator: citeSection(text.cite, { path: `${book}.00`, line_range: [a, b] }),
+    page: `${slug}/${chapterFilename(section.path).replace(/\.md$/, '.html')}`,
+    anchor: `l${a}`,
+  };
+}
+
+// The hidden source a passage entry renders from (a note source, so the
+// popover's note machinery shows it): the lines as tappable words, no anchors.
+function passageSourceHtml(passage, here, vocabDict, referencedLemmas) {
+  const text = TEXT_INDEX.get(passage.slug);
+  const verse = passage.lines.map((n) =>
+    `<span class="verse-line" data-n="${n}">${renderLine(text.lines.get(n))}</span>`).join('\n');
+  const latin = renderLatinSpans(`<div class="latin-passage passage-preview">\n${verse}\n</div>`, vocabDict, referencedLemmas, null);
+  const href = `${relativeFrom(here, passage.page)}#${passage.anchor}`;
+  return `<aside hidden id="${escapeAttr(passage.key)}" class="note-popover-source passage-source" data-label="${escapeAttr(passage.locator)}">
+  <h3 class="note-title">${escapeHtml(passage.locator)}</h3>
+  ${latin}
+  <p class="passage-go"><a href="${escapeAttr(href)}">Read in context →</a></p>
+</aside>`;
+}
+
+// Pre-pass: every text: link in every page, so a cited page can say where it
+// is echoed before the citing page has been rendered.
+function collectEchoes(pieces) {
+  const out = new Map();
+  for (const piece of pieces) {
+    if (piece.kind !== 'node') continue;
+    for (const node of linearize(piece)) {
+      for (const m of node.content.matchAll(/\]\(text:([^)\s]+)\)/g)) {
+        const passage = resolvePassage(m[1], node.absPath);
+        if (!out.has(passage.page)) out.set(passage.page, []);
+        const list = out.get(passage.page);
+        if (!list.some((e) => e.node === node)) list.push({ node, passage });
+      }
+    }
+  }
+  return out;
+}
+
+// A cited page's "Echoed in" row: each citing page, as a passage of its own
+// lines (or a plain link where the citing page has none).
+function echoesHtml(here, env) {
+  const echoes = TEXT_ECHOES.get(here);
+  if (!echoes?.length) return '';
+  const items = echoes.map(({ node }) => {
+    const from = node.front.locator ? node.front.locator.split(' · ')[0] : node.front.title;
+    const lines = node.front.lines;
+    const work = node.pathSegments[0];
+    if (Array.isArray(lines) && TEXT_INDEX.has(work)) {
+      const back = resolvePassage(`${work}/${lines[0]}-${lines[1]}`, node.absPath);
+      if (back.lines.length <= PASSAGE_MAX) {
+        env.referencedPassages ||= new Map();
+        env.referencedPassages.set(back.key, back);
+        return `<li><button class="note-link text-link" type="button" popovertarget="${escapeAttr(back.key)}">${escapeHtml(from)}</button> <span class="echo-title">${escapeHtml(node.front.title)}</span></li>`;
+      }
+    }
+    return `<li><a href="${escapeAttr(relativeFrom(here, htmlPathFor(node)))}">${escapeHtml(from)}</a> <span class="echo-title">${escapeHtml(node.front.title)}</span></li>`;
+  }).join('\n');
+  return `<details class="secondary" data-kind="echoes">
+<summary>Echoed in</summary>
+<ul class="echoes">
+${items}
+</ul>
+</details>`;
+}
+
 // The single popover host. Persistent chrome — a control row (home, prev/next
 // within the current context, close) over a breadcrumb of the steps taken
 // (filled by cards.js) — wraps a `.popover-body` whose innerHTML is replaced on
@@ -940,7 +1199,7 @@ export function popoverHostHtml() {
 </aside>`;
 }
 
-function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNotesPage, vocabDict, studyPage }) {
+function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNotesPage, vocabDict, studyPage, collection }) {
   const title = node.front.title;
   const author = inheritedField(node, 'author') ?? '';
   const date = formatDate(inheritedField(node, 'date'));
@@ -961,6 +1220,15 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   // accumulate referenced lemmas, emit one `<aside popover>` per lemma below.
   const referencedLemmas = new Set();
   body = renderLatinSpans(body, vocabDict, referencedLemmas, node.absPath);
+
+  // Pages that cite this one (text: links elsewhere), then the passage
+  // sources every text: link on this page opens.
+  const pagePath = htmlPathFor(node);
+  body += echoesHtml(pagePath, env);
+  if (env.referencedPassages?.size) {
+    body += '\n<div class="note-popovers passage-sources">\n' + [...env.referencedPassages.values()]
+      .map((p) => passageSourceHtml(p, pagePath, vocabDict, referencedLemmas)).join('\n') + '\n</div>';
+  }
 
   // When the page has Latin spans, cards.js will render card HTML at runtime
   // from assets/lexicon.json. Those cards reference grammar notes via
@@ -991,7 +1259,7 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
     if (popovers) body += `\n<div class="note-popovers">\n${popovers}\n</div>`;
   }
   // The single popover host — see popoverHostHtml.
-  const havePopovers = referencedLemmas.size > 0 || env.referencedNotes.size > 0;
+  const havePopovers = referencedLemmas.size > 0 || env.referencedNotes.size > 0 || !!env.referencedPassages?.size;
   if (havePopovers) body += `\n${popoverHostHtml()}`;
 
   const here = htmlPathFor(node);
@@ -1001,8 +1269,15 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   // that we know this page's assetPrefix.
   body = resolveAgLinks(body, assetPrefix);
 
-  const breadcrumbHtml = `<nav class="breadcrumb">${renderBreadcrumbHtml(node)}</nav>`;
-  const studyHtml = studyPage && havePopovers && notesDict?.['guide-study']
+  const hasStudy = !!(studyPage && havePopovers && notesDict?.['guide-study']);
+  // A work in a collection reads under the reading bar — its contents and its
+  // hub replace the site header, the breadcrumb, and the Study pill.
+  const readingBar = collection ? renderReadingBar({ node, navPages, collection, hasHub: hasStudy }) : '';
+  if (readingBar && hasStudy) {
+    body += '\n' + resolveAgLinks(renderHubHtml({ node, collection, notesDict, referenceTitle: 'Reference Grammar' }), assetPrefix);
+  }
+  const breadcrumbHtml = readingBar ? '' : `<nav class="breadcrumb">${renderBreadcrumbHtml(node)}</nav>`;
+  const studyHtml = hasStudy && !readingBar
     ? '<button class="study-button" type="button" popovertarget="note-guide-study">Study</button>'
     : '';
   const prevNextHtml = isStandaloneLeaf ? '' : renderPrevNextHtml(node, navPages);
@@ -1034,7 +1309,15 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   // the default.
   const pron = inheritedField(node, 'latin_pronunciation') ?? 'classical';
   const pronChoices = Array.isArray(pron) ? pron : [pron];
+  // A work in a collection: reading.js records this page as the reader's place
+  // in it (the collection page offers "continue reading").
+  const work = node.pathSegments[0];
+  const workMeta = inheritedField(node, 'collection')
+    ? `<meta name="reading-work" content="${escapeAttr(work)}" data-collection="${escapeAttr(inheritedField(node, 'collection'))}" data-path="${escapeAttr(here)}" data-title="${escapeAttr(title)}">\n`
+    : '';
   return applyTemplate(pageTpl, {
+    workMeta,
+    readingBar,
     latinPronunciation: pronChoices[0],
     latinPronunciationChoices: pronChoices.join(' '),
     latinPronunciationScope: escapeAttr(node.pathSegments[0]),
@@ -1071,8 +1354,43 @@ function redirectStubHtml(to) {
 `;
 }
 
-function renderLibraryListHtml(entries) {
-  return entries.map(e => {
+// A collection's page (docs/<id>/index.html): its introduction, its works —
+// each with a "continue reading" link that reading.js fills from the reader's
+// last page in that work — and its study pages.
+function renderCollectionPage(pageTpl, c) {
+  const works = c.works.map((w) => `<li class="work">
+  <h2><a href="../${escapeAttr(w.html_path)}">${escapeHtml(w.title)}</a></h2>
+  ${w.summary ? `<p class="summary">${escapeHtml(w.summary)}</p>` : ''}
+  <p class="continue" data-work="${escapeAttr(w.slug)}" hidden><a href="../${escapeAttr(w.html_path)}">Continue reading: <span class="continue-title"></span></a></p>
+</li>`).join('\n');
+  const study = c.study.map((st) =>
+    `<li><a href="../${escapeAttr(st.html_path)}">${escapeHtml(st.title)}</a></li>`).join('\n');
+  const body = `<div class="collection-intro">${c.intro_html}</div>
+<ul class="works">
+${works}
+</ul>
+${study ? `<h2 class="collection-study-head">Study</h2>\n<ul class="collection-study">\n${study}\n</ul>` : ''}`;
+  return applyTemplate(pageTpl, {
+    title: escapeHtml(c.title),
+    headerClass: ' collection',
+    body,
+    assetPrefix: '../',
+    breadcrumb: '<nav class="breadcrumb"><a href="../index.html">Library</a><span class="sep">›</span><span class="here">' + escapeHtml(c.title) + '</span></nav>',
+    latinPronunciation: '',
+  });
+}
+
+function renderLibraryListHtml(entries, collections = []) {
+  // Collections first, each listing its works; then the pieces in no
+  // collection, newest first.
+  const grouped = collections.map((c) => `    <li class="piece collection">
+      <h2><a href="./${escapeAttr(c.html_path)}">${escapeHtml(c.title)}</a></h2>
+      ${c.summary ? `<p class="summary">${escapeHtml(c.summary)}</p>` : ''}
+      <ul class="collection-works">${c.works.map((w) =>
+        `<li><a href="./${escapeAttr(w.html_path)}">${escapeHtml(w.title)}</a></li>`).join('')}</ul>
+    </li>`).join('\n');
+  const loose = entries.filter((e) => !e.collection);
+  return (grouped ? grouped + '\n' : '') + loose.map(e => {
     const tags = e.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
     const meta = [
       e.author ? `<span class="author">${escapeHtml(e.author)}</span>` : '',
@@ -1132,6 +1450,59 @@ async function collectVocabularyOverlays(sharedLexicon) {
   return out;
 }
 
+// Every word token's default reading (the editor's selection, else its
+// primary lemma), by text and line: { lemma: { work: [n, …] } }. Enclitics
+// (-que, -ve) are left out: their lists would be the whole text.
+async function collectOccurrences() {
+  const out = {};
+  for (const name of (await fs.readdir(CONTENT_DIR)).sort()) {
+    const ms = path.join(CONTENT_DIR, name, 'manuscript.latin.json');
+    if (name.startsWith('_') || !(await fileExists(ms))) continue;
+    const work = deriveSlug(name);
+    for (const line of JSON.parse(await fs.readFile(ms, 'utf8')).lines) {
+      for (const t of line.tokens) {
+        if (t.kind !== 'word' || t.pos_hint === 'enclitic') continue;
+        const lemma = t.selected_lemma_id || t.lemma_id;
+        if (!lemma) continue;
+        const lines = ((out[lemma] ||= {})[work] ||= []);
+        if (lines[lines.length - 1] !== line.n) lines.push(line.n);
+      }
+    }
+  }
+  for (const byWork of Object.values(out)) for (const ns of Object.values(byWork)) ns.sort((a, b) => a - b);
+  return out;
+}
+
+// latin-texts.json (+ .js for file://): each text's name, citation pattern,
+// pages, and its lines as plain text — what a card's "In these texts" entry
+// shows for one line, with "Read in context".
+async function emitTextsAsset(pieces) {
+  const works = {};
+  for (const [slug, text] of TEXT_INDEX) {
+    const piece = pieces.find((p) => p.slug === slug);
+    const pages = text.sections.map((s) => ({
+      book: s.path.split('.')[0],
+      lines: s.line_range,
+      html_path: `${slug}/${chapterFilename(s.path).replace(/\.md$/, '.html')}`,
+    }));
+    const lines = {};
+    for (const [n, line] of text.lines) {
+      lines[n] = line.tokens.map((t) => (t.kind === 'word' ? t.surface : t.kind === 'punct' ? t.text : (t.text ?? ' ')))
+        .join('').replace(/\s+/g, ' ').trim();
+    }
+    works[slug] = {
+      title: piece?.front.title ?? slug,
+      short_title: piece?.front.short_title ?? piece?.front.title ?? slug,
+      cite: text.cite,
+      pages,
+      lines,
+    };
+  }
+  const json = JSON.stringify({ works });
+  await fs.writeFile(path.join(DOCS_DIR, 'assets', 'latin-texts.json'), json + '\n');
+  await fs.writeFile(path.join(DOCS_DIR, 'assets', 'latin-texts.js'), 'window.__readingRoomTexts=' + json + ';\n');
+}
+
 async function buildLexiconJson() {
   const shared = await loadSharedLexicon();
   const lexicon = { ...shared, ...(await collectVocabularyOverlays(shared)) };
@@ -1140,9 +1511,15 @@ async function buildLexiconJson() {
   // Runtime-only: the returned lexicon stays as authored.
   const macrons = (await fileExists(MACRONS_JSON))
     ? JSON.parse(await fs.readFile(MACRONS_JSON, 'utf8')) : {};
+  // …and where it occurs in the texts ({ work: [line, …] }), for the card's
+  // "In these texts" (B5); the lines themselves are in latin-texts.json.
+  const occurs = await collectOccurrences();
   const runtime = {};
   for (const [id, card] of Object.entries(lexicon)) {
-    runtime[id] = macrons[id] ? { ...card, macrons: macrons[id] } : card;
+    const extra = {};
+    if (macrons[id]) extra.macrons = macrons[id];
+    if (occurs[id]) extra.occurs = occurs[id];
+    runtime[id] = Object.keys(extra).length ? { ...card, ...extra } : card;
   }
   const json = JSON.stringify(runtime);
   // lexicon.json — consumed by fetch() on the web
@@ -1316,6 +1693,9 @@ export async function build() {
 
   const pieces = await loadPieces();
   const collections = await loadCollections(pieces);
+  TEXT_INDEX = await loadTextIndex(pieces);
+  TEXT_ECHOES = collectEchoes(pieces);
+  await emitTextsAsset(pieces);
 
   // Derive the language artifacts (glossary + per-text concordances) after
   // pieces are discovered so we know which texts have chapter-file layouts.
@@ -1517,6 +1897,7 @@ export async function build() {
           isNotesPage: node === notesLeaf,
           vocabDict,
           studyPage: usesLatin,
+          collection: piece.front.collection ? collections[piece.front.collection] : null,
         });
         await fs.writeFile(outFile, html);
       }
@@ -1561,15 +1942,6 @@ export async function build() {
 
   indexEntries.sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 
-  await fs.writeFile(
-    path.join(DOCS_DIR, 'index.json'),
-    JSON.stringify({
-      generated_at: new Date().toISOString(),
-      pieces: indexEntries,
-      collections: Object.values(collections),
-    }, null, 2)
-  );
-
   // A collection's study links must land on built pages.
   for (const c of Object.values(collections)) {
     for (const st of c.study) {
@@ -1579,7 +1951,25 @@ export async function build() {
     }
   }
 
-  const listHtml = renderLibraryListHtml(indexEntries);
+  // A collection's page, and its place in the library: the works and their
+  // study pages appear under it, not as library entries of their own.
+  for (const c of Object.values(collections)) {
+    await fs.mkdir(path.join(DOCS_DIR, c.id), { recursive: true });
+    await fs.writeFile(path.join(DOCS_DIR, c.html_path), renderCollectionPage(pageTpl, c));
+    for (const e of indexEntries) {
+      if (c.study.some((st) => st.html_path === e.html_path)) e.collection = c.id;
+    }
+  }
+  await fs.writeFile(
+    path.join(DOCS_DIR, 'index.json'),
+    JSON.stringify({
+      generated_at: new Date().toISOString(),
+      pieces: indexEntries,
+      collections: Object.values(collections),
+    }, null, 2)
+  );
+
+  const listHtml = renderLibraryListHtml(indexEntries, Object.values(collections));
   const landingHtml = applyTemplate(indexTpl, { list: listHtml, assetPrefix: './' });
   await fs.writeFile(path.join(DOCS_DIR, 'index.html'), landingHtml);
 

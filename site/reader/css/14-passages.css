@@ -1,0 +1,71 @@
+/* Passages (Plans/unified-latin-reading-plan.md, B4): a `text:` link's entry
+   in the popover — the cited Latin, tappable — and a page's "Echoed in" row. */
+
+.passage-preview { margin: 0.75rem 0 0.5rem; }
+.passage-go {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+.passage-go a { color: var(--accent); }
+
+ul.echoes { list-style: none; margin: 0.25rem 0 0; padding: 0; }
+ul.echoes li { padding: 0.3rem 0; }
+.echo-title { color: var(--muted); font-style: italic; }
+
+/* Arriving at a cited line (#l548 from "Read in context"): a soft tint that
+   fades, so the eye finds the line — the response to the reader's own tap. */
+.latin-passage .verse-line:target {
+  animation: line-arrive 2.5s ease-out forwards;
+  border-radius: var(--radius-sm);
+}
+@keyframes line-arrive {
+  0%, 20% { background: var(--tap-tint); }
+  100% { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .latin-passage .verse-line:target { animation: none; background: var(--tap-tint); }
+}
+
+/* A card's "In these texts": the texts, each with its line numbers. */
+.card-occurs { margin-top: 1rem; }
+.card-occurs-work {
+  margin: 0.3rem 0;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  line-height: 1.9;
+}
+.card-occurs-name { color: var(--muted); margin-right: 0.25rem; }
+.card-occurs-line, .card-occurs-more {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--quiet-underline);
+  text-underline-offset: var(--quiet-underline-offset);
+}
+.card-occurs .card-section-label {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--caps-tracking);
+  color: var(--muted);
+  margin: 0 0 0.3rem;
+}
+
+/* The hub (the reading bar's collection button): sections of rows. A row
+   that opens something here is a note link; one that leaves is a link with
+   an arrow (development/ux-standards.md, marks). */
+.hub-section {
+  margin: 1rem 0 0.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--caps-tracking);
+  color: var(--muted);
+}
+.hub-rule { border: 0; border-top: 1px solid var(--rule); margin: 1rem 0 0.5rem; }
+.hub-list .hub-go { color: var(--accent); }
+.hub-list .hub-go::after { content: " →"; }
+.hub-current { font-weight: 600; }

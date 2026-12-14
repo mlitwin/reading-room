@@ -5,15 +5,19 @@ struct LibraryView: View {
     @Environment(LibraryStore.self) private var library
     @Environment(SiteSync.self) private var siteSync
     @State private var showSettings = false
-    @State private var path: [Piece] = []
+    @State private var path = NavigationPath()
     @State private var didAutoOpen = false
     @State private var searchText = ""
 
-    // Case-insensitive match across title, author, summary, and tags. Empty
-    // query returns everything.
+    private var isSearching: Bool {
+        !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    // Case-insensitive match across title, author, summary, and tags. With no
+    // query: the pieces in no collection (a collection lists its own).
     private var filteredPieces: [Piece] {
         let q = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        guard !q.isEmpty else { return library.pieces }
+        guard !q.isEmpty else { return library.pieces.filter { $0.collection == nil } }
         return library.pieces.filter { piece in
             piece.title.lowercased().contains(q)
                 || (piece.author?.lowercased().contains(q) ?? false)
@@ -70,7 +74,16 @@ struct LibraryView: View {
         didAutoOpen = true
         guard let slug = ReadingPositionStore.lastOpenSlug,
               let piece = library.pieces.first(where: { $0.slug == slug }) else { return }
-        path = [piece]
+        // A work reopens inside its collection, so Back lands there.
+        if let collection = library.collection(of: piece) { path.append(collection) }
+        path.append(piece)
+    }
+
+    // Switch to another work of the same collection (the title menu, or a link
+    // into another text): replace the open piece rather than stacking it.
+    private func openInPlace(_ piece: Piece) {
+        if !path.isEmpty { path.removeLast() }
+        path.append(piece)
     }
 
     // Pull-to-refresh: trigger a network sync, await it, then re-read the
@@ -130,6 +143,13 @@ struct LibraryView: View {
             }
         } else {
             List {
+                if !isSearching {
+                    ForEach(library.collections) { collection in
+                        NavigationLink(value: collection) {
+                            CollectionRow(collection: collection)
+                        }
+                    }
+                }
                 ForEach(filteredPieces) { piece in
                     NavigationLink(value: piece) {
                         PieceRow(piece: piece)
@@ -151,9 +171,35 @@ struct LibraryView: View {
                 }
             }
             .navigationDestination(for: Piece.self) { piece in
-                PieceDetailView(piece: piece)
+                PieceDetailView(
+                    piece: piece,
+                    collection: library.collection(of: piece),
+                    openWork: openInPlace
+                )
+            }
+            .navigationDestination(for: PieceCollection.self) { collection in
+                CollectionView(collection: collection)
             }
         }
+    }
+}
+
+private struct CollectionRow: View {
+    let collection: PieceCollection
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(collection.title).font(.headline)
+            if !collection.summary.isEmpty {
+                Text(collection.summary)
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+            Text(collection.works.map(\.title).joined(separator: " · "))
+                .font(.caption)
+                .foregroundStyle(.tint)
+        }
+        .padding(.vertical, 4)
     }
 }
 

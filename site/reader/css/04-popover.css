@@ -67,6 +67,7 @@
 .latin-passage .verse-line,
 .facing-verse .verse-line {
   display: block;
+  scroll-margin-top: 4rem;   /* a #l548 target clears the reading bar */
   position: relative;
   padding-left: 1.25em;
   text-indent: -1.25em;

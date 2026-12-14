@@ -137,7 +137,7 @@ function emitToken(tok) {
 // either a {ws} token or an explicit {text:"  "} ws token between them.
 // We don't insert any padding here — the round-trip relies on those
 // inter-word ws tokens already living in the line.tokens stream.
-function renderLine(line) {
+export function renderLine(line) {
   return line.tokens.map(emitToken).join('');
 }
 
@@ -187,10 +187,11 @@ function emitChapter(latinSection, englishSection, latinLines, facingHeading, ci
   if (latinLines.length > 0) {
     // One block per verse, carrying its line number: a wrapped verse keeps a
     // hanging indent and the margin numbers every fifth line (04-popover.css).
+    // `id="l{n}"` is the line's anchor (a `text:` link's "Read in context").
     // The wrapper has no data-matches, so the span parsers skip it.
     lines.push('<div class="latin-passage">');
     for (const line of latinLines) {
-      lines.push(`<span class="verse-line" data-n="${line.n}">${renderLine(line)}</span>`);
+      lines.push(`<span class="verse-line" id="l${line.n}" data-n="${line.n}">${renderLine(line)}</span>`);
     }
     lines.push('</div>', '');
   } else if (englishSection) {
@@ -232,7 +233,7 @@ function emitChapter(latinSection, englishSection, latinLines, facingHeading, ci
   return lines.join('\n');
 }
 
-function chapterFilename(path) {
+export function chapterFilename(path) {
   // path "1.01" → "book1-01.md"
   const [book, chapter] = path.split('.');
   return `book${book}-${chapter}.md`;

@@ -34,7 +34,7 @@ HTTP.
 | file | role |
 |------|------|
 | `ReadingRoomApp.swift` | `@main`; `RootView` gates first-launch sync vs. usable library |
-| `Models/Piece.swift` | `Piece` + `LibraryIndex` — decodes `index.json` |
+| `Models/Piece.swift` | `Piece`, `PieceCollection` + `LibraryIndex` — decodes `index.json` |
 | `Models/BookNav.swift` | `BookNav` / `NavEntry` / `Crumb` — decodes a book's `nav.json` |
 | `Stores/LibraryStore.swift` | `@Observable` library state (the decoded index) |
 | `Stores/SettingsStore.swift` | `@Observable` settings (base URL, …) |
@@ -45,7 +45,8 @@ HTTP.
 | `Views/BookPager.swift` | horizontal pager over a book's pages (one web view each) |
 | `Views/BookTOCView.swift` | book table-of-contents sheet, rebuilt from `nav.json` |
 | `Views/PieceDetailView.swift` | `BookViewState` + the reader chrome around a piece |
-| `Views/LibraryView.swift` | the library list + search |
+| `Views/LibraryView.swift` | the library list + search; a collection is one row |
+| `Views/CollectionView.swift` | a collection's works (with continue-reading) and study pages |
 | `Views/SettingsView.swift` | settings screen |
 | `Views/FirstLaunchSyncView.swift` | blocking first-launch sync UI |
 
@@ -99,8 +100,24 @@ popover is the single popup surface — there is no separate native note sheet.
 
 ## Navigation model
 
-- One context-aware leading chevron (Library ↔ Reading); a horizontal swipe is
-  prev/next page (via `BookPager`), not history-back.
+- **Library → Collection → Work.** A collection (*Latin*) is one library row
+  that pushes `CollectionView`; its works and study pages don't appear at the
+  top level (search still finds them). Reopen-on-launch pushes the collection
+  under the work, so Back lands there.
+- **The reading bar, natively.** The web reading bar is hidden in-app
+  (`hideChromeJS`); the contents button shows the page's lines
+  (`NavEntry.shortLocator`) and opens the TOC sheet, and the hub button
+  (named for the collection, "Latin") opens the web hub in the popover via
+  `openStudy()`. Switching works is the hub's Texts section: its links route
+  natively (below). The leading chevron reads the collection's name.
+- **Links between pages** route natively (`readerRouteLink`): a link to
+  another page of the book pages there; a link into another work of the
+  collection (a passage's *Read in context*, *Echoed in*) switches to that
+  work at that page. Either way `PendingAnchor` scrolls to the linked line
+  (`#l548`) once the page has loaded.
+- One context-aware leading chevron (collection or Library ↔ Reading); a
+  horizontal swipe is prev/next page within the work (via `BookPager`), not
+  history-back.
 - The pager keeps only the current page and its neighbours alive, pre-warming
   neighbours off-screen so a swipe reveals already-parsed content.
 - Reference Grammar links open in the popover, so reading never leaves the

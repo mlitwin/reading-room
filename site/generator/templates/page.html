@@ -6,18 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="asset-prefix" content="{{assetPrefix}}">
-<meta name="latin-pronunciation" content="{{latinPronunciation}}" data-choices="{{latinPronunciationChoices}}" data-scope="{{latinPronunciationScope}}">
+{{workMeta}}<meta name="latin-pronunciation" content="{{latinPronunciation}}" data-choices="{{latinPronunciationChoices}}" data-scope="{{latinPronunciationScope}}">
 <link rel="stylesheet" href="{{assetPrefix}}assets/katex.min.css">
 <link rel="stylesheet" href="{{assetPrefix}}assets/highlight.css">
 <link rel="stylesheet" href="{{assetPrefix}}assets/reader.css">
 <script src="{{assetPrefix}}assets/latin-pron.js" defer></script>
 <script src="{{assetPrefix}}assets/cards.js" defer></script>
 <script src="{{assetPrefix}}assets/secondary.js" defer></script>
+<script src="{{assetPrefix}}assets/reading.js" defer></script>
 </head>
 <body>
 <header class="site">
   <a href="{{assetPrefix}}index.html" class="home">Reading Room</a>
 </header>
+{{readingBar}}
 <article>
 {{breadcrumb}}{{study}}
   <header class="piece{{headerClass}}">

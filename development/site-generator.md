@@ -33,8 +33,20 @@ WKWebView).
   (`collection: latin`); the build fails unless both sides agree and
   every study page is built. Collections are carried in `index.json`
   (`collections[]`, and `collection` on each work) and in each work's
-  `nav.json` (`collection`: title, intro, works, study) — data for the planned
-  reading bar and iOS collection level; nothing renders them yet.
+  `nav.json` (`collection`: title, intro, works, study), read by the
+  reading bar and the iOS collection level. The build renders each collection's
+  page (`docs/<id>/index.html`) and lists the collection, not its works, in
+  the library; works carry `short_title` for the reading bar. The manifest's
+  `hub` lists the hub's sections (between This text and Library): each item a
+  Reader's Guide entry (`guide: grammar`), a Reference Grammar section
+  (`ref: contents`, with a title), a page (`page:` + title), one work
+  (`work:`), or all of them (`works: all`); Zod-validated, and a `guide:`
+  entry the page lacks is a build error.
+- Every text with a `manuscript.latin.json` is citable by line (`text:`
+  links; see navigation-and-popovers.md). The build also writes
+  `assets/latin-texts.json` (+ `.js`): each text's name, citation pattern,
+  pages, and lines as plain text, for a card's "In these texts" — whose
+  occurrence lists ride on the runtime lexicon as `occurs`.
 
 Each page produces one HTML file. A book also emits `docs/<slug>/nav.json`
 (navigation chrome for the iOS app) and, for chapter-formatted Latin texts, a

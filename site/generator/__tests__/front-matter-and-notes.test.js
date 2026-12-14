@@ -44,6 +44,16 @@ test('collection: a book names a manifest slug; a manifest lists works', () => {
   assert.equal(CollectionSchema.safeParse({ title: 'x', works: ['a'], study: [{ title: 'G' }] }).success, false);
 });
 
+test('collection hub: sections of guide / ref / page / work / works items', () => {
+  const ok = (hub) => CollectionSchema.safeParse({ title: 'Latin', works: ['a'], hub }).success;
+  assert.equal(ok([{ title: 'Language', items: [{ guide: 'grammar', desc: 'terms' }, { ref: 'contents', title: 'Reference Grammar' }] },
+    { title: 'Texts', items: [{ works: 'all' }] }]), true);
+  assert.equal(ok([{ title: 'Texts', items: [{ work: 'a' }, { page: 'x/index.html', title: 'X' }] }]), true);
+  assert.equal(ok([{ title: 'Bad', items: [{ ref: 'contents' }] }]), false);       // a ref needs a title
+  assert.equal(ok([{ title: 'Bad', items: [{ works: 'some' }] }]), false);
+  assert.equal(ok([{ title: 'Empty', items: [] }]), false);
+});
+
 test('Latin manifest validates', () => {
   const raw = fs.readFileSync(path.join(here, '..', '..', '..', 'content', '_collections', 'latin.md'), 'utf8');
   const result = CollectionSchema.safeParse(matter(raw).data);

@@ -34,6 +34,12 @@ final class BookViewState {
     /// single-doc reader loads it into its one web view (the default below).
     var navigator: ((String) -> Void)?
 
+    /// Installed by PieceDetailView for a work in a collection: opens a page
+    /// of another work (a passage's "Read in context", "Echoed in"). Returns
+    /// false when the path isn't another work's, so the link is followed as
+    /// before.
+    var openOtherWork: ((String, String?) -> Bool)?
+
     func navigate(toHtmlPath htmlPath: String, mirrorRoot: URL) {
         if let navigator {
             navigator(htmlPath)
@@ -49,7 +55,14 @@ final class BookViewState {
 
 struct PieceDetailView: View {
     let piece: Piece
+    /// The collection this piece is a work of, if any: Back returns to it, the
+    /// hub button carries its name, and links into its other works (from the
+    /// hub's Texts, a passage, Echoed in) switch to them.
+    var collection: PieceCollection? = nil
+    /// Replaces this piece with another work of the collection (LibraryView).
+    var openWork: ((Piece) -> Void)? = nil
     @Environment(SiteSync.self) private var siteSync
+    @Environment(LibraryStore.self) private var library
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @State private var state = BookViewState()
@@ -208,20 +221,23 @@ struct PieceDetailView: View {
                     } label: {
                         HStack(spacing: 4) {
                             Image(systemName: "chevron.backward")
-                            Text(isOnReferenceExcursion ? "Reading" : "Library")
+                            Text(isOnReferenceExcursion ? "Reading" : (collection?.title ?? "Library"))
                         }
                     }
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {
-                // Study hub (Latin books): notes, grammar, pronunciation, and the
-                // Reference Grammar, in the page's popover — the native twin of
-                // the web page's Study button, which the app hides.
+                // The hub (Latin books), in the page's popover — the native twin
+                // of the web reading bar's collection button, which the app
+                // hides: this text's notes, the collection's language help and
+                // its other texts (which is how the reader switches works), and
+                // Library. Named for the collection ("Latin"), else "Study".
                 if state.nav?.usesLatin == true && !state.isPopoverOpen && !isOnReferenceExcursion {
                     Button {
                         state.webView?.evaluateJavaScript("window.readingRoom && window.readingRoom.openStudy()")
                     } label: {
-                        Label("Study", systemImage: "graduationcap")
+                        Label(collection?.title ?? "Study", systemImage: "books.vertical")
+                            .labelStyle(.titleAndIcon)
                     }
                 }
             }
@@ -232,8 +248,15 @@ struct PieceDetailView: View {
                     Button {
                         showTOC = true
                     } label: {
-                        Label("Contents", systemImage: "list.bullet")
+                        // On a passage, its lines (the reading bar's locator);
+                        // elsewhere the contents icon.
+                        if let lines = state.currentEntry?.shortLocator {
+                            Text(lines).monospacedDigit()
+                        } else {
+                            Label("Contents", systemImage: "list.bullet")
+                        }
                     }
+                    .accessibilityLabel("Contents")
                 }
             }
         }
@@ -256,6 +279,7 @@ struct PieceDetailView: View {
         // for card-level prev/next and should never exit to the library.
         // Non-book pieces leave the pop gesture intact (swipe → back to library).
         .background(NavigationPopGestureControl(disabled: piece.isBook))
+        .onAppear { installOpenOtherWork() }
         .task {
             guard piece.isBook, state.nav == nil else { return }
             state.nav = loadNavFromMirror(slug: piece.slug)
@@ -288,6 +312,22 @@ struct PieceDetailView: View {
         .onDisappear {
             saveReadingPosition()
             ReadingPositionStore.lastOpenSlug = nil
+        }
+    }
+
+    // A link into another work of the collection opens that work at the
+    // linked page (and line), replacing this one.
+    private func installOpenOtherWork() {
+        guard let collection, let openWork else { return }
+        state.openOtherWork = { htmlPath, fragment in
+            let slug = htmlPath.split(separator: "/").first.map(String.init) ?? ""
+            guard slug != piece.slug,
+                  let work = collection.works.first(where: { $0.slug == slug }),
+                  let other = library.piece(atHtmlPath: work.htmlPath) else { return false }
+            ReadingPositionStore.save(ReadingPosition(htmlPath: htmlPath, scrollY: 0), forSlug: other.slug)
+            PendingAnchor.set(htmlPath: htmlPath, fragment: fragment)
+            openWork(other)
+            return true
         }
     }
 

@@ -57,7 +57,8 @@
    specificity, so each component's own rule overrides any of it. */
 :where(.note-link, .latin-token, .popover-btn, .popover-crumb, .card-tab,
        .card-tab-step, .form-tab, .card-see-also-link, .card-pron-help,
-       .card-pron-system, .other-lemma-chip) {
+       .card-pron-system, .other-lemma-chip, button.bar-btn,
+       .card-occurs-line, .card-occurs-more) {
   background: none;
   border: 0;
   padding: 0;
@@ -103,8 +104,10 @@ html, body {
   -webkit-text-size-adjust: 100%;
   /* Prevent page-level horizontal scroll when a child (display math,
      a wide code block) exceeds viewport width. Math and code already
-     have their own overflow-x: auto for internal scrolling. */
-  overflow-x: hidden;
+     have their own overflow-x: auto for internal scrolling. `clip`, not
+     `hidden`: hidden makes html/body scroll containers, which breaks the
+     reading bar's position: sticky. */
+  overflow-x: clip;
 }
 
 header.site {

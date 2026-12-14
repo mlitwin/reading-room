@@ -19,6 +19,7 @@
     {
       "slug": "book1-01",
       "title": "Quisnam adeo, mortale genus, praecordia versat?",
+      "locator": "Hortus 1–6 · The Garden I",
       "html_path": "marvell-hortus/book1-01.html",
       "breadcrumbs": [
         {
@@ -42,6 +43,7 @@
     {
       "slug": "book1-02",
       "title": "Alma Quies, teneo te!",
+      "locator": "Hortus 7–19 · The Garden II",
       "html_path": "marvell-hortus/book1-02.html",
       "breadcrumbs": [
         {
@@ -65,6 +67,7 @@
     {
       "slug": "book1-03",
       "title": "Virgineae quem non suspendit Gratia formae?",
+      "locator": "Hortus 20–30 · The Garden III",
       "html_path": "marvell-hortus/book1-03.html",
       "breadcrumbs": [
         {
@@ -88,6 +91,7 @@
     {
       "slug": "book1-04",
       "title": "O charae Platanus, Cyparissus, Populus, Ulmus!",
+      "locator": "Hortus 31–48 · The Garden IV–VIII",
       "html_path": "marvell-hortus/book1-04.html",
       "breadcrumbs": [
         {
@@ -111,6 +115,7 @@
     {
       "slug": "book1-09",
       "title": "Nec tu, Opifex horti, grato sine carmine abibis",
+      "locator": "Hortus 49–58 · The Garden IX",
       "html_path": "marvell-hortus/book1-09.html",
       "breadcrumbs": [
         {
@@ -155,6 +160,7 @@
   "uses_latin": true,
   "collection": {
     "id": "latin",
+    "html_path": "latin/index.html",
     "title": "Latin",
     "summary": "Latin read word by word, with one dictionary and one grammar.",
     "intro_html": "<p>Latin texts to read in the original. Tap any word for its dictionary entry, its form, and its place in the grammar; the texts share one dictionary, so a word you learn in Ovid is the same card in Marvell.</p>",
@@ -162,11 +168,17 @@
       {
         "slug": "ovid-metamorphoses",
         "title": "Ovid's Metamorphoses",
+        "short_title": "Metamorphoses",
+        "author": "Ovid",
+        "summary": "Book 1 of Ovid's Metamorphoses, from the chaos before creation to Io, with Miller's English after each passage.",
         "html_path": "ovid-metamorphoses/index.html"
       },
       {
         "slug": "marvell-hortus",
         "title": "Marvell: Hortus / The Garden",
+        "short_title": "Hortus",
+        "author": "Andrew Marvell",
+        "summary": "Marvell's Latin poem \"Hortus\" with his English \"The Garden\" alongside — two poems on one theme, not a translation.",
         "html_path": "marvell-hortus/index.html"
       }
     ],
@@ -178,6 +190,34 @@
       {
         "title": "Reference Grammar",
         "html_path": "_language/latin/reference/index.html"
+      }
+    ],
+    "hub": [
+      {
+        "title": "Language",
+        "items": [
+          {
+            "guide": "grammar",
+            "desc": "cases, tenses, moods, and other terms"
+          },
+          {
+            "guide": "pronunciation",
+            "desc": "Classical and Ecclesiastical"
+          },
+          {
+            "ref": "contents",
+            "title": "Reference Grammar",
+            "desc": "the full grammar, by section"
+          }
+        ]
+      },
+      {
+        "title": "Texts",
+        "items": [
+          {
+            "works": "all"
+          }
+        ]
       }
     ]
   }

@@ -11,6 +11,7 @@
 //   Note entry: { type:'note', sourceId, label }   (editorial, grammar, guide)
 //   Ref entry:  { type:'ref', id, label }          (a Reference Grammar section)
 //   Toc entry:  { type:'toc', id, label }          (its contents: '' or a chapter id)
+//   Line entry: { type:'line', work, n, label }     (a line where the word occurs)
 (function () {
 
   // ── parse-code vocabulary — derived from grammar.json at runtime when the
@@ -821,6 +822,8 @@
       : '';
     var notes = card.notes ? '<p class="card-notes">' + escHtml(card.notes) + '</p>' : '';
     var seeAlso = lex ? renderSeeAlso(lemma, available || [], lex) : '';
+    // Filled by fillOccurs once the texts are loaded (applyCardState).
+    var occurs = card.occurs ? '<section class="card-occurs" data-occurs-lemma="' + escAttr(lemma) + '"></section>' : '';
     return '<header class="card-head">' +
       '<h3 class="card-lemma">' + escHtml(label) + ' ' + pos + '</h3>' +
       '<div class="card-parse" aria-live="polite"></div>' +
@@ -829,7 +832,88 @@
       '</header>' +
       glosses +
       seeAlso +
-      paradigm + notes;
+      paradigm + notes + occurs;
+  }
+
+  // ── In these texts (Plans/unified-latin-reading-plan.md, B5)
+  // A card lists where its word occurs, by text and line (`occurs` on the
+  // runtime card); each line number opens a line entry — the line, and "Read
+  // in context" to it. The lines come from assets/latin-texts.json, loaded on
+  // the first card that needs them.
+  var textsCache = null;
+  var textsLoading = null;
+  var OCCURS_SHOWN = 12;
+
+  function loadTexts() {
+    if (textsCache) return Promise.resolve(textsCache);
+    if (window.__readingRoomTexts) { textsCache = window.__readingRoomTexts; return Promise.resolve(textsCache); }
+    if (textsLoading) return textsLoading;
+    var meta = document.querySelector('meta[name="asset-prefix"]');
+    var prefix = meta ? meta.content : './';
+    if (window.location.protocol === 'file:') {
+      textsLoading = new Promise(function (resolve) {
+        var s = document.createElement('script');
+        s.src = prefix + 'assets/latin-texts.js';
+        s.onload = function () { textsCache = window.__readingRoomTexts || null; textsLoading = null; resolve(textsCache); };
+        s.onerror = function () { textsLoading = null; resolve(null); };
+        document.head.appendChild(s);
+      });
+    } else {
+      textsLoading = fetch(prefix + 'assets/latin-texts.json')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { textsCache = d; textsLoading = null; return d; })
+        .catch(function () { textsLoading = null; return null; });
+    }
+    return textsLoading;
+  }
+
+  function lineCite(work, n) {
+    var w = textsCache && textsCache.works[work];
+    if (!w) return String(n);
+    var page = linePage(work, n);
+    return w.cite.replace('{book}', page ? page.book : '1').replace('{lines}', String(n));
+  }
+  function linePage(work, n) {
+    var w = textsCache && textsCache.works[work];
+    if (!w) return null;
+    for (var i = 0; i < w.pages.length; i++) {
+      if (w.pages[i].lines[0] <= n && n <= w.pages[i].lines[1]) return w.pages[i];
+    }
+    return null;
+  }
+
+  function fillOccurs(scope, all) {
+    var sec = scope.querySelector('.card-occurs[data-occurs-lemma]');
+    if (!sec) return;
+    var card = lexiconCache && lexiconCache[sec.getAttribute('data-occurs-lemma')];
+    if (!card || !card.occurs) return;
+    loadTexts().then(function (texts) {
+      if (!texts || !sec.isConnected) return;
+      var rows = Object.keys(card.occurs).filter(function (w) { return texts.works[w]; }).map(function (w) {
+        var ns = card.occurs[w];
+        var shown = all ? ns : ns.slice(0, OCCURS_SHOWN);
+        var more = ns.length - shown.length;
+        return '<p class="card-occurs-work"><span class="card-occurs-name">' + escHtml(texts.works[w].short_title) + '</span> ' +
+          shown.map(function (n) {
+            return '<button class="card-occurs-line" type="button" data-occ-work="' + escAttr(w) + '" data-occ-n="' + n + '">' + n + '</button>';
+          }).join(' ') +
+          (more > 0 ? ' <button class="card-occurs-more" type="button">+' + more + ' more</button>' : '') + '</p>';
+      });
+      if (!rows.length) return;
+      sec.innerHTML = '<h4 class="card-section-label">In these texts</h4>' + rows.join('');
+    });
+  }
+
+  function renderLineBody(body, entry) {
+    var w = textsCache && textsCache.works[entry.work];
+    var text = w && w.lines[entry.n];
+    var page = linePage(entry.work, entry.n);
+    if (!text || !page) { body.innerHTML = '<p class="card-loading">Line unavailable.</p>'; return; }
+    var meta = document.querySelector('meta[name="asset-prefix"]');
+    var href = (meta ? meta.content : './') + page.html_path + '#l' + entry.n;
+    body.innerHTML = '<h3 class="note-title">' + escHtml(entry.label) + '</h3>' +
+      '<div class="latin-passage passage-preview" lang="la"><span class="verse-line" data-n="' + entry.n + '">' + escHtml(text) + '</span></div>' +
+      '<p class="passage-go"><a href="' + escAttr(href) + '">Read in context →</a></p>';
   }
 
   function switchReading(newLemma, keepFocusOnStep) {
@@ -1138,6 +1222,7 @@
       if (cell) cell.classList.add('active-form');
     });
     applyFormTabs(scope, formTab);
+    fillOccurs(scope, false);
     var pron = scope.querySelector('.card-pron');
     if (pron) {
       var forms = surface ? pronForms(lexiconCache && lexiconCache[lemma], surface, thisParses) : [];
@@ -1306,6 +1391,17 @@
           }
         });
       }
+    } else if (entry.type === 'line') {
+      body.className = 'popover-body note-popover line-popover';
+      if (textsCache) {
+        renderLineBody(body, entry);
+        applyScroll(entry, body);
+      } else {
+        body.innerHTML = '<p class="card-loading">Loading…</p>';
+        loadTexts().then(function () {
+          if (stackPos >= 0 && stack[stackPos] === entry) { renderLineBody(body, entry); applyScroll(entry, body); }
+        });
+      }
     } else if (entry.type === 'ref' || entry.type === 'toc') {
       body.className = 'popover-body note-popover ref-popover';
       var ready = referenceNotesCache && (entry.type === 'ref' ? referenceNotesCache[entry.id] : referenceToc);
@@ -1393,7 +1489,9 @@
         ? current.lemma === entry.lemma && current.matches === entry.matches
         : entry.type === 'ref' || entry.type === 'toc'
           ? current.id === entry.id
-          : current.sourceId === entry.sourceId);
+          : entry.type === 'line'
+            ? current.work === entry.work && current.n === entry.n
+            : current.sourceId === entry.sourceId);
     if (isDupe) {
       var h = document.getElementById('popover-host');
       if (h && !h.matches(':popover-open')) renderHost();
@@ -1430,6 +1528,7 @@
         selectedLemma: e.selectedLemma, selectedBy: e.selectedBy,
         surface: e.surface, activeLemma: e.activeLemma, formTab: e.formTab,
         id: e.id, sourceId: e.sourceId,
+        work: e.work, n: e.n,
       };
     });
     return { stack: clean, pos: stackPos };
@@ -1503,12 +1602,15 @@
     return true;
   }
 
-  // The Study button (page header) starts a fresh stack at the hub.
+  // The Study button (page header), or the reading bar's collection button,
+  // starts a fresh stack at the hub: the collection's (note-hub) where the
+  // page has one, else the Study hub. iOS's toolbar button calls this too.
   function openStudy() {
     var host = document.getElementById('popover-host');
-    if (!host || !document.getElementById('note-guide-study')) return false;
+    var hub = document.getElementById('note-hub') ? 'note-hub' : 'note-guide-study';
+    if (!host || !document.getElementById(hub)) return false;
     stack = []; stackPos = -1;
-    return openNoteSource('note-guide-study');
+    return openNoteSource(hub);
   }
   window.readingRoom = window.readingRoom || {};
   window.readingRoom.openStudy = openStudy;
@@ -1589,6 +1691,21 @@
         newLemma = tabs[next].getAttribute('data-tab-lemma');
       }
       switchReading(newLemma, !!stepBtn);
+      return;
+    }
+
+    // In these texts: a line number opens the line; "+N more" lists them all.
+    var occBtn = e.target.closest('#popover-host .card-occurs-line');
+    if (occBtn) {
+      e.preventDefault();
+      var ow = occBtn.getAttribute('data-occ-work');
+      var on = Number(occBtn.getAttribute('data-occ-n'));
+      pushEntry({ type: 'line', work: ow, n: on, label: lineCite(ow, on) });
+      return;
+    }
+    if (e.target.closest('#popover-host .card-occurs-more')) {
+      e.preventDefault();
+      fillOccurs(host.querySelector('.card-content') || host, true);
       return;
     }
 
