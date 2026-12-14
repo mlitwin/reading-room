@@ -16,17 +16,19 @@ native note sheet.
   *Latin*) groups works: the library lists it as one entry, and it has its own
   page (`docs/<id>/index.html`: introduction, works with "continue reading",
   study pages). See [site-generator.md](site-generator.md).
-- **Reading bar + navigator** (works in a collection). One compact bar, sticky
-  at the top, replaces the site header, breadcrumb, and Study pill: one
-  location control (the work and the page's lines, `Metamorphoses 1.450–477 ▾`)
-  that opens the **navigator**, then ‹ › and Study (the study hub, a popover
-  step). The navigator is a `<dialog>` with one list — Library › collection
-  above, the collection's works, the current work's passages under it with
-  their locators and the current one marked, other works' continue-reading
-  places — separate from `#popover-host` by rule: **the navigator goes elsewhere, the popover stays
-  here.** Every bar control is a plain link without JS; `reading.js` opens the
-  navigator, hides the bar while the reader scrolls down, and records the
-  reader's place per work (`rr.position.<work>`).
+- **Reading bar** (works in a collection). One compact bar, sticky at the
+  top, replaces the site header, breadcrumb, and Study pill: the location
+  control (the work and the page's lines, `Metamorphoses 1.450–477 ▾`)
+  opens the text's **contents** — a `<dialog>` listing this text's passages,
+  the current one marked; ‹ › step through the text; the hub button (the
+  collection's name) opens the **hub** in the popover (`note-hub`): This
+  text, the collection's manifest sections (Language, Texts…), Library. The
+  contents dialog goes elsewhere in the text; the hub is a popover entry
+  whose rows either open here (note links) or leave (links with →, which
+  close the popover). Every bar control is a plain link without JS;
+  `reading.js` opens the contents, hides the bar while the reader scrolls
+  down, and records the reader's place per work (`rr.position.<work>`), which
+  the hub and the collection page show as "continue".
 - **Breadcrumb + prev/next.** Every other book page renders a breadcrumb
   (`Library › Book › Section`); every book page has a prev/next bar, computed
   by linearizing the book tree (`navJsonFor`). Paths are page-relative in the HTML chrome and

@@ -1602,12 +1602,15 @@
     return true;
   }
 
-  // The Study button (page header) starts a fresh stack at the hub.
+  // The Study button (page header), or the reading bar's collection button,
+  // starts a fresh stack at the hub: the collection's (note-hub) where the
+  // page has one, else the Study hub. iOS's toolbar button calls this too.
   function openStudy() {
     var host = document.getElementById('popover-host');
-    if (!host || !document.getElementById('note-guide-study')) return false;
+    var hub = document.getElementById('note-hub') ? 'note-hub' : 'note-guide-study';
+    if (!host || !document.getElementById(hub)) return false;
     stack = []; stackPos = -1;
-    return openNoteSource('note-guide-study');
+    return openNoteSource(hub);
   }
   window.readingRoom = window.readingRoom || {};
   window.readingRoom.openStudy = openStudy;

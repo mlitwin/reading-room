@@ -52,3 +52,20 @@ ul.echoes li { padding: 0.3rem 0; }
   color: var(--muted);
   margin: 0 0 0.3rem;
 }
+
+/* The hub (the reading bar's collection button): sections of rows. A row
+   that opens something here is a note link; one that leaves is a link with
+   an arrow (development/ux-standards.md, marks). */
+.hub-section {
+  margin: 1rem 0 0.25rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--caps-tracking);
+  color: var(--muted);
+}
+.hub-rule { border: 0; border-top: 1px solid var(--rule); margin: 1rem 0 0.5rem; }
+.hub-list .hub-go { color: var(--accent); }
+.hub-list .hub-go::after { content: " →"; }
+.hub-current { font-weight: 600; }

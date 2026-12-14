@@ -743,6 +743,34 @@
         "title": "Reference Grammar",
         "html_path": "_language/latin/reference/index.html"
       }
+    ],
+    "hub": [
+      {
+        "title": "Language",
+        "items": [
+          {
+            "guide": "grammar",
+            "desc": "cases, tenses, moods, and other terms"
+          },
+          {
+            "guide": "pronunciation",
+            "desc": "Classical and Ecclesiastical"
+          },
+          {
+            "ref": "contents",
+            "title": "Reference Grammar",
+            "desc": "the full grammar, by section"
+          }
+        ]
+      },
+      {
+        "title": "Texts",
+        "items": [
+          {
+            "works": "all"
+          }
+        ]
+      }
     ]
   }
 }

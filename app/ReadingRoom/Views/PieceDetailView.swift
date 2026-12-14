@@ -55,9 +55,9 @@ final class BookViewState {
 
 struct PieceDetailView: View {
     let piece: Piece
-    /// The collection this piece is a work of, if any: the title becomes a
-    /// menu of its works, Back returns to it, and links into its other works
-    /// switch to them.
+    /// The collection this piece is a work of, if any: Back returns to it, the
+    /// hub button carries its name, and links into its other works (from the
+    /// hub's Texts, a passage, Echoed in) switch to them.
     var collection: PieceCollection? = nil
     /// Replaces this piece with another work of the collection (LibraryView).
     var openWork: ((Piece) -> Void)? = nil
@@ -227,14 +227,17 @@ struct PieceDetailView: View {
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {
-                // Study hub (Latin books): notes, grammar, pronunciation, and the
-                // Reference Grammar, in the page's popover — the native twin of
-                // the web page's Study button, which the app hides.
+                // The hub (Latin books), in the page's popover — the native twin
+                // of the web reading bar's collection button, which the app
+                // hides: this text's notes, the collection's language help and
+                // its other texts (which is how the reader switches works), and
+                // Library. Named for the collection ("Latin"), else "Study".
                 if state.nav?.usesLatin == true && !state.isPopoverOpen && !isOnReferenceExcursion {
                     Button {
                         state.webView?.evaluateJavaScript("window.readingRoom && window.readingRoom.openStudy()")
                     } label: {
-                        Label("Study", systemImage: "graduationcap")
+                        Label(collection?.title ?? "Study", systemImage: "books.vertical")
+                            .labelStyle(.titleAndIcon)
                     }
                 }
             }
@@ -254,25 +257,6 @@ struct PieceDetailView: View {
                         }
                     }
                     .accessibilityLabel("Contents")
-                }
-            }
-        }
-        // A work in a collection: its title is a menu of the collection's
-        // works — the reading bar's work switcher, natively.
-        .toolbarTitleMenu {
-            if let collection, openWork != nil {
-                ForEach(collection.works) { work in
-                    Button {
-                        if work.slug != piece.slug, let other = library.piece(atHtmlPath: work.htmlPath) {
-                            openWork?(other)
-                        }
-                    } label: {
-                        if work.slug == piece.slug {
-                            Label(work.title, systemImage: "checkmark")
-                        } else {
-                            Text(work.title)
-                        }
-                    }
                 }
             }
         }

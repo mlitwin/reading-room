@@ -105,10 +105,11 @@ popover is the single popup surface — there is no separate native note sheet.
   top level (search still finds them). Reopen-on-launch pushes the collection
   under the work, so Back lands there.
 - **The reading bar, natively.** The web reading bar is hidden in-app
-  (`hideChromeJS`); a work's title is a **title menu** of the collection's
-  works (switching replaces the open work), the contents button shows the
-  page's lines (`NavEntry.shortLocator`) and opens the TOC sheet, and Study is
-  the toolbar button. The leading chevron reads the collection's name.
+  (`hideChromeJS`); the contents button shows the page's lines
+  (`NavEntry.shortLocator`) and opens the TOC sheet, and the hub button
+  (named for the collection, "Latin") opens the web hub in the popover via
+  `openStudy()`. Switching works is the hub's Texts section: its links route
+  natively (below). The leading chevron reads the collection's name.
 - **Links between pages** route natively (`readerRouteLink`): a link to
   another page of the book pages there; a link into another work of the
   collection (a passage's *Read in context*, *Echoed in*) switches to that

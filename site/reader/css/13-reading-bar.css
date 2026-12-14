@@ -75,8 +75,9 @@ a.bar-btn:active, button.bar-btn:active { background: var(--tap-tint); }
 }
 .bar-spacer { flex: 1; }
 
-/* Study: an icon over a small label, so the location control keeps the room. */
-.reading-bar .bar-study {
+/* The hub: an icon over the collection's name, so the location control keeps
+   the room. */
+.reading-bar .bar-hub {
   float: none;
   display: inline-flex;
   flex-direction: column;
@@ -92,9 +93,10 @@ a.bar-btn:active, button.bar-btn:active { background: var(--tap-tint); }
   background: none;
   color: var(--accent);
 }
-.reading-bar .bar-study svg { width: 18px; height: 18px; }
-.bar-study-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1; }
-.reading-bar .bar-study:active { background: var(--tap-tint); }
+.reading-bar .bar-hub svg { width: 18px; height: 18px; }
+.bar-hub-label { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1; }
+.reading-bar .bar-hub { text-decoration: none; }
+.reading-bar .bar-hub:active { background: var(--tap-tint); }
 
 /* The navigator: a panel dropped from the top, over a dimmed page. */
 dialog.navigator {
@@ -138,32 +140,14 @@ dialog.navigator:focus { outline: none; }
 .nav-up a { color: var(--accent); text-decoration: none; }
 .nav-up .sep { margin: 0 0.4rem; }
 
-/* The collection's works; the current one lists its passages. */
-ul.nav-works { list-style: none; margin: 0; padding: 0.25rem 1rem 1rem; }
-.nav-work + .nav-work { border-top: 1px solid var(--rule); }
-.nav-work-head {
-  margin: 0.75rem 0 0.25rem;
-  font-size: 0.78rem;
+.nav-title {
+  flex: 1;
+  margin: 0;
+  font-size: 0.85rem;
   font-weight: 600;
-  letter-spacing: var(--caps-tracking);
-  text-transform: uppercase;
   color: var(--muted);
 }
-.nav-work-link {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 0.75rem;
-  min-height: 44px;
-  padding: 0.6rem 0.5rem;
-  color: var(--fg);
-  text-decoration: none;
-}
-.nav-work-link:active { background: var(--tap-tint); }
-@media (hover: hover) {
-  .nav-work-link:hover { background: var(--surface-hover); }
-}
+ol.nav-list { padding: 0.25rem 1rem 1rem; }
 
 ol.nav-list, ul.nav-list { list-style: none; margin: 0; padding: 0; }
 .nav-list a {

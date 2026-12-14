@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T21:00:34.068Z",
+  "generated_at": "2026-12-14T21:13:06.600Z",
   "pieces": [
     {
       "slug": "milton-history-of-britain",
@@ -1003,6 +1003,34 @@
         {
           "title": "Reference Grammar",
           "html_path": "_language/latin/reference/index.html"
+        }
+      ],
+      "hub": [
+        {
+          "title": "Language",
+          "items": [
+            {
+              "guide": "grammar",
+              "desc": "cases, tenses, moods, and other terms"
+            },
+            {
+              "guide": "pronunciation",
+              "desc": "Classical and Ecclesiastical"
+            },
+            {
+              "ref": "contents",
+              "title": "Reference Grammar",
+              "desc": "the full grammar, by section"
+            }
+          ]
+        },
+        {
+          "title": "Texts",
+          "items": [
+            {
+              "works": "all"
+            }
+          ]
         }
       ]
     }

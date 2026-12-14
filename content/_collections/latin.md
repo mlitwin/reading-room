@@ -9,6 +9,20 @@ study:
     html_path: _language/latin/guide/index.html
   - title: Reference Grammar
     html_path: _language/latin/reference/index.html
+# The hub (the reading bar's "Latin" button), between This text and Library.
+hub:
+  - title: Language
+    items:
+      - guide: grammar
+        desc: cases, tenses, moods, and other terms
+      - guide: pronunciation
+        desc: Classical and Ecclesiastical
+      - ref: contents
+        title: Reference Grammar
+        desc: the full grammar, by section
+  - title: Texts
+    items:
+      - works: all
 ---
 
 Latin texts to read in the original. Tap any word for its dictionary entry, its form, and its place in the grammar; the texts share one dictionary, so a word you learn in Ovid is the same card in Marvell.
