@@ -1,6 +1,7 @@
 ---
 title: Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity
 short_title: Tensor Calculus
+collection: mathematical-physics
 author: Matthew Litwin
 date: 2026-06-23
 tags: [mathematics, physics, manifolds, tensors, differential-geometry, classical-mechanics, lagrangian, hamiltonian, general-relativity]
