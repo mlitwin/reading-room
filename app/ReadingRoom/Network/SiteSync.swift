@@ -34,7 +34,19 @@ final class SiteSync {
     var baseURL: URL
 
     var isSyncing: Bool = false
+    /// Fraction of the sync done, by bytes (by files when sizes are unknown).
     var progress: Double = 0
+    /// What this sync has to fetch, and what has landed: the two rings of
+    /// SyncRings (outer bytes, inner files).
+    var bytesTotal: Int = 0
+    var bytesDone: Int = 0
+    var filesTotal: Int = 0
+    var filesDone: Int = 0
+
+    /// Files landed, as a fraction (0 before the manifest is in).
+    var filesProgress: Double {
+        filesTotal > 0 ? min(1, Double(filesDone) / Double(filesTotal)) : 0
+    }
     var lastSyncDate: Date?
     var lastError: String?
     /// Book slugs and site-level file paths whose update failed during the
@@ -102,11 +114,13 @@ final class SiteSync {
     private func performSync() async {
         isSyncing = true
         progress = 0
+        bytesTotal = 0; bytesDone = 0; filesTotal = 0; filesDone = 0
         lastError = nil
         partialFailures = []
         defer {
             isSyncing = false
             progress = 0
+            bytesTotal = 0; bytesDone = 0; filesTotal = 0; filesDone = 0
             currentTask = nil
         }
 
@@ -120,18 +134,20 @@ final class SiteSync {
             // 2. Compute which entries need downloading.
             let oldManifest = loadOldManifest()
             let downloads = computeDownloads(new: newManifest, old: oldManifest)
-            let total = downloads.count
+            filesTotal = downloads.count
+            bytesTotal = downloads.reduce(0) { $0 + $1.size }
 
             // 3. Group everything by book / site for atomic-per-book swaps.
             let allByBook = groupByBook(newManifest.files)
             let downloadsByBook = groupByBook(downloads)
 
-            var completed = 0
-            let onFile: @MainActor () -> Void = { [weak self] in
-                completed += 1
-                if total > 0 {
-                    self?.progress = Double(completed) / Double(total)
-                }
+            let onFile: @MainActor (Int) -> Void = { [weak self] bytes in
+                guard let self else { return }
+                self.filesDone += 1
+                self.bytesDone += bytes
+                self.progress = self.bytesTotal > 0
+                    ? min(1, Double(self.bytesDone) / Double(self.bytesTotal))
+                    : self.filesProgress
             }
 
             // 4. Process per-book groups first; site-level last (so index.json
@@ -240,7 +256,7 @@ final class SiteSync {
         slug: String,
         bookEntries: [ManifestEntry],
         downloads: [ManifestEntry],
-        onFile: @MainActor () -> Void
+        onFile: @MainActor (Int) -> Void
     ) async throws {
         let stagingDir = mirrorRoot.appendingPathComponent("\(slug).staging", isDirectory: true)
         try? FileManager.default.removeItem(at: stagingDir)
@@ -267,17 +283,17 @@ final class SiteSync {
             if downloadPaths.contains(entry.path) {
                 let data = try await downloadFile(at: entry.path)
                 try data.write(to: destURL)
-                onFile()
+                onFile(entry.size)
             } else {
                 // Unchanged — copy from current live mirror.
                 let liveSrc = liveBookDir.appendingPathComponent(bookRel)
                 if FileManager.default.fileExists(atPath: liveSrc.path) {
                     try FileManager.default.copyItem(at: liveSrc, to: destURL)
                 } else {
-                    // Corrupt mirror — download as fallback.
+                    // Corrupt mirror — download as fallback (beyond the plan,
+                    // so it doesn't move the rings).
                     let data = try await downloadFile(at: entry.path)
                     try data.write(to: destURL)
-                    onFile()
                 }
             }
         }
@@ -293,7 +309,7 @@ final class SiteSync {
 
     // Each site-level file stands alone: one that fails (e.g. a 404) is
     // recorded in partialFailures and the rest still land.
-    private func processSiteFiles(_ entries: [ManifestEntry], onFile: @MainActor () -> Void) async throws {
+    private func processSiteFiles(_ entries: [ManifestEntry], onFile: @MainActor (Int) -> Void) async throws {
         for entry in entries {
             try Task.checkCancellation()
             do {
@@ -304,7 +320,7 @@ final class SiteSync {
                 )
                 let data = try await downloadFile(at: entry.path)
                 try data.write(to: destURL, options: .atomic)
-                onFile()
+                onFile(entry.size)
             } catch is CancellationError {
                 throw CancellationError()
             } catch let error as URLError where error.code == .cancelled {

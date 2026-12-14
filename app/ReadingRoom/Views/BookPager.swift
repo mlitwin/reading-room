@@ -49,7 +49,7 @@ struct BookPager: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ pvc: UIPageViewController, context: Context) {
-        context.coordinator.refresh(pages: nav.pages)
+        context.coordinator.refresh(pages: nav.pages, generation: state.syncGeneration)
         // Suspend paging while a popover is open or during an off-book reference
         // excursion (where the neighbors aren't this page's true neighbors).
         let onExcursion = state.currentPath != nil && state.currentEntry == nil
@@ -72,6 +72,7 @@ struct BookPager: UIViewControllerRepresentable {
         weak var pager: UIPageViewController?
         private var cache: [Int: PageHostController] = [:]
         private var didRestore = false
+        private var generation = 0
 
         init(state: BookViewState, mirrorRoot: URL, pages: [NavEntry], injectLexicon: Bool, initialPath: String, initialScrollY: Double) {
             self.state = state
@@ -100,11 +101,23 @@ struct BookPager: UIViewControllerRepresentable {
             return vc
         }
 
-        func refresh(pages: [NavEntry]) {
-            // Keep index lookups valid after a sync. Visible VCs are left as-is;
+        func refresh(pages: [NavEntry], generation: Int) {
+            // After a sync, the cached neighbours are stale twice over: keyed by
+            // indices into the old page list (a page added or removed shifts
+            // them, so "next" could return the page you're on), and loaded from
+            // files the sync has since replaced. Keep only the visible page,
+            // re-indexed into the new list, and let the neighbours rebuild.
             // PieceDetailView.handleSyncCompleted handles a removed current page.
-            if pages.map(\.htmlPath) != self.pages.map(\.htmlPath) {
-                self.pages = pages
+            let changed = pages.map(\.htmlPath) != self.pages.map(\.htmlPath)
+            guard changed || generation != self.generation else { return }
+            self.pages = pages
+            self.generation = generation
+            let visible = pager?.viewControllers?.first as? PageHostController
+            cache = [:]
+            if let visible, let i = index(forHtmlPath: visible.entry.htmlPath) {
+                visible.index = i
+                cache[i] = visible
+                prewarmNeighbors(of: i)
             }
         }
 
@@ -255,7 +268,8 @@ struct BookPager: UIViewControllerRepresentable {
 
 /// A single book page: a view controller whose view is one reader WKWebView.
 final class PageHostController: UIViewController {
-    let index: Int
+    /// Position in the pager's current page list; re-set when a sync changes it.
+    var index: Int
     let entry: NavEntry
     let host: ReaderWebHost
     private var didLoad = false

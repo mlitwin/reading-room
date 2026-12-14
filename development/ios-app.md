@@ -98,6 +98,21 @@ the mirror root (so `../assets` resolves). `ReaderWebHost` injects:
 MarkdownView/FlowLayout attempt broke inline math in prose. The unified in-page
 popover is the single popup surface — there is no separate native note sheet.
 
+## Sync progress and the pager after a sync
+
+- `SiteSync` reports what a sync has to fetch and what has landed, in bytes
+  and in files (`bytesTotal/Done`, `filesTotal/Done`; `progress` is the bytes
+  fraction). `SyncRings` draws them as two concentric rings closing
+  clockwise — outer bytes, inner files — on first launch (with the
+  percentage and "28.6 MB of 82 MB · 231 of 321 files"), in a status row at
+  the top of the library while a sync runs, and small in its toolbar.
+- After a sync lands, `PieceDetailView` bumps `BookViewState.syncGeneration`
+  and the pager drops every cached page but the visible one, re-indexing it
+  into the new `nav.json` page list. Before, cached neighbours kept indices
+  into the old list (a page added or removed shifted them, so *next* could
+  show the page you were on) and content loaded from replaced files, until
+  the app restarted.
+
 ## Navigation model
 
 - **Library → Collection → Work.** A collection (*Latin*) is one library row
