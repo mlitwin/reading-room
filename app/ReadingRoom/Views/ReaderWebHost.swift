@@ -10,6 +10,37 @@ protocol ReaderWebDelegate: AnyObject {
     func readerDidFail(_ host: ReaderWebHost, message: String)
     func readerPopover(_ host: ReaderWebHost, open: Bool)
     func readerScroll(_ host: ReaderWebHost, y: Double)
+    /// A link in the page to another page of the mirror. Return true when the
+    /// native side takes it (pages to it in the book, or opens another work);
+    /// false lets the web view follow it.
+    func readerRouteLink(_ host: ReaderWebHost, htmlPath: String, fragment: String?) -> Bool
+}
+
+extension ReaderWebDelegate {
+    func readerRouteLink(_ host: ReaderWebHost, htmlPath: String, fragment: String?) -> Bool { false }
+}
+
+/// A line to show once its page has loaded: set before paging or switching to
+/// another work for a link like `book1-20.html#l548`, taken by the page that
+/// finishes loading at that path.
+@MainActor
+enum PendingAnchor {
+    private static var pending: (htmlPath: String, fragment: String)?
+
+    static func set(htmlPath: String, fragment: String?) {
+        guard let fragment, !fragment.isEmpty else { pending = nil; return }
+        pending = (htmlPath, fragment)
+    }
+
+    /// Scroll `host` to the pending line if it's for this page, once.
+    static func apply(to host: ReaderWebHost, htmlPath: String) {
+        guard let p = pending, p.htmlPath == htmlPath else { return }
+        pending = nil
+        // Only ids the build writes (l548); setting location.hash also gives
+        // the line its arrival tint (:target).
+        let safe = p.fragment.filter { $0.isLetter || $0.isNumber || $0 == "-" || $0 == "_" }
+        host.webView.evaluateJavaScript("location.hash = '\(safe)';")
+    }
 }
 
 /// Owns one configured reader WKWebView: the chrome-hiding + popover/scroll
@@ -101,7 +132,7 @@ final class ReaderWebHost: NSObject {
     private static let hideChromeJS = """
         (function() {
           var style = document.createElement('style');
-          style.textContent = 'header.site, nav.breadcrumb, nav.page-nav, .study-button { display: none !important; } article { margin-top: 1rem !important; }';
+          style.textContent = 'header.site, nav.breadcrumb, nav.page-nav, .study-button, .reading-bar { display: none !important; } article { margin-top: 1rem !important; }';
           document.head.appendChild(style);
         })();
         """
@@ -182,6 +213,14 @@ extension ReaderWebHost: WKNavigationDelegate {
         if navigationAction.navigationType == .linkActivated,
            let target = navigationAction.request.url {
             if target.isFileURL, target.path.hasPrefix(mirrorRoot.path) {
+                // Another page of the mirror: the native side may take it
+                // (page there, or switch works). A same-page #anchor stays web.
+                if let path = htmlPath(from: target),
+                   path != webView.url.flatMap({ htmlPath(from: $0) }),
+                   delegate?.readerRouteLink(self, htmlPath: path, fragment: target.fragment) == true {
+                    decisionHandler(.cancel)
+                    return
+                }
                 decisionHandler(.allow)
             } else {
                 UIApplication.shared.open(target)

@@ -21,6 +21,8 @@ struct BookNav: Codable {
 struct NavEntry: Codable, Identifiable, Hashable {
     let slug: String
     let title: String
+    /// The page's citation ("Met. 1.450–477"), on passages of Latin texts.
+    let locator: String?
     let htmlPath: String
     let breadcrumbs: [Crumb]
     let prev: Crumb?
@@ -29,8 +31,20 @@ struct NavEntry: Codable, Identifiable, Hashable {
     var id: String { htmlPath }
 
     enum CodingKeys: String, CodingKey {
-        case slug, title, breadcrumbs, prev, next
+        case slug, title, locator, breadcrumbs, prev, next
         case htmlPath = "html_path"
+    }
+
+    /// The locator as the reading bar shows it — lines only: "Met. 1.450–477"
+    /// → "450–477", "Hortus 7–19 · The Garden II" → "7–19".
+    var shortLocator: String? {
+        guard let locator, let first = locator.components(separatedBy: " · ").first else { return nil }
+        guard let start = first.firstIndex(where: \.isNumber) else { return nil }
+        var lines = String(first[start...])
+        if let dot = lines.firstIndex(of: "."), lines[..<dot].allSatisfy(\.isNumber) {
+            lines = String(lines[lines.index(after: dot)...])
+        }
+        return lines
     }
 }
 

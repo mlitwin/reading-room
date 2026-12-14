@@ -145,6 +145,28 @@ Motion is brief and decorative only; `prefers-reduced-motion` turns it off.
   muted, UI face, not tappable, hidden from assistive tech. They are the
   text's own numbers (Met. 1.450), matching the locator.
 
+## Reading bar and navigator
+
+Works in a collection read under one bar instead of the site header,
+breadcrumb, and Study pill (`13-reading-bar.css`, `reading.js`).
+
+- **Contents, left to right:** the work's short name with a caret (opens the
+  navigator on Works) · flexible space · ‹ the locator in lines › (the locator
+  opens Passages) · Study. 44 px tall; arrows 34 px wide; the work's name
+  ellipsizes before anything else gives way. Fits 390 px with "Metamorphoses".
+- **It gets out of the way:** sticky, hidden while the reader scrolls down,
+  back on any scroll up, near the top, or on focus. `html`/`body` use
+  `overflow-x: clip` — `hidden` would make them scroll containers and break
+  sticky.
+- **Two surfaces, two verbs:** the navigator (a `<dialog>`, dropped from the
+  top over a dimmed page) *goes elsewhere* — choosing a row navigates and it
+  isn't a trail; the popover *stays here*. Study is a popover step, so the
+  navigator's Study view closes the navigator before opening the hub.
+- Opening the navigator from a tap focuses the dialog, not its first tab (no
+  stray focus ring); arrow keys move between its tabs.
+- iOS hides the web bar; its toolbar is the native equivalent (title menu,
+  locator button, Study).
+
 ## Secondary matter
 
 On a passage page the Latin is the reading. Everything else is **secondary
@@ -155,6 +177,7 @@ matter**, and it all uses one pattern: a disclosure row under the Latin.
 | `translation` | Translation | a prose translation (Miller's Ovid) |
 | `parallel` | The Garden II | a parallel poem with its own citation, set as verse with its own line numbers |
 | `notes` | Notes on the passage | the page's commentary |
+| `echoes` | Echoed in | the passages elsewhere that cite this page (`text:` links) |
 | `continuation` | The Garden V–VIII … | the facing text's lines with no Latin counterpart |
 
 - **Closed by default, every kind.** The reader opens what they want to see.

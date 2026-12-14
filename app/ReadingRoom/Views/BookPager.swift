@@ -163,6 +163,11 @@ struct BookPager: UIViewControllerRepresentable {
             } else {
                 state.currentPath = vc.entry.htmlPath
             }
+            // Paged to a page that had already loaded (pre-warmed): show the
+            // linked line now; otherwise readerDidFinishLoad will.
+            if !vc.host.webView.isLoading, let path = state.currentPath {
+                PendingAnchor.apply(to: vc.host, htmlPath: path)
+            }
             prewarmNeighbors(of: vc.index)
         }
 
@@ -210,6 +215,7 @@ struct BookPager: UIViewControllerRepresentable {
                 }
                 state.didResume = true
             }
+            if let path { PendingAnchor.apply(to: host, htmlPath: path) }
             guard isCurrent(host) else { return }
             state.isLoading = false
             state.errorMessage = nil
@@ -231,6 +237,18 @@ struct BookPager: UIViewControllerRepresentable {
         func readerScroll(_ host: ReaderWebHost, y: Double) {
             guard isCurrent(host) else { return }
             state.scrollY = y
+        }
+
+        // A link to another page: in this book, page there (and show its
+        // line); in another work of the collection, switch to it.
+        func readerRouteLink(_ host: ReaderWebHost, htmlPath: String, fragment: String?) -> Bool {
+            guard isCurrent(host) else { return false }
+            if index(forHtmlPath: htmlPath) != nil {
+                PendingAnchor.set(htmlPath: htmlPath, fragment: fragment)
+                jump(toHtmlPath: htmlPath)
+                return true
+            }
+            return state.openOtherWork?(htmlPath, fragment) ?? false
         }
     }
 }

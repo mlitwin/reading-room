@@ -12,13 +12,29 @@ native note sheet.
   `[x](sub/03-bar.md)`) is rewritten at build time: `.md` → `.html`, and the
   `^\d+-` ordering prefix is stripped from each path segment so hrefs match the
   slugified page tree. External/scheme links are left alone.
-- **Breadcrumb + prev/next.** Every book page renders a breadcrumb
-  (`Library › Book › Section`) and a prev/next bar, computed by linearizing the
-  book tree (`navJsonFor`). Paths are page-relative in the HTML chrome and
+- **Collections.** A collection (`content/_collections/<id>.md`, today
+  *Latin*) groups works: the library lists it as one entry, and it has its own
+  page (`docs/<id>/index.html`: introduction, works with "continue reading",
+  study pages). See [site-generator.md](site-generator.md).
+- **Reading bar + navigator** (works in a collection). One compact bar, sticky
+  at the top, replaces the site header, breadcrumb, and Study pill: the
+  work's name (opens the **navigator** on *Works*), ‹ the locator in lines ›
+  (the locator opens it on *Passages*), and Study (the study hub, a popover
+  step). The navigator is a `<dialog>` with three views — Works (Library ›
+  collection above, each work's continue-reading place), Passages (the work's
+  pages with locators, the current one marked), Study pages — separate from
+  `#popover-host` by rule: **the navigator goes elsewhere, the popover stays
+  here.** Every bar control is a plain link without JS; `reading.js` opens the
+  navigator, hides the bar while the reader scrolls down, and records the
+  reader's place per work (`rr.position.<work>`).
+- **Breadcrumb + prev/next.** Every other book page renders a breadcrumb
+  (`Library › Book › Section`); every book page has a prev/next bar, computed
+  by linearizing the book tree (`navJsonFor`). Paths are page-relative in the HTML chrome and
   docs-root-relative in `nav.json` (which the iOS app consumes).
 - **`nav.json`.** Per book, at `docs/<slug>/nav.json`: the linear page order,
-  each page's breadcrumbs, prev/next, and a `uses_latin` flag (lets iOS gate the
-  ~5 MB lexicon injection to Latin books only). Note bodies are **not** in
+  each page's breadcrumbs, prev/next, its `locator` (Latin passages), a
+  `collection` (title, works, study) for works in one, and a `uses_latin` flag
+  (lets iOS gate the ~5 MB lexicon injection to Latin books only). Note bodies are **not** in
   nav.json — every client renders notes from in-page `.note-popover-source`
   elements.
 
@@ -50,6 +66,24 @@ A Latin passage's translation, parallel poem, and notes are native
 default, with the open state remembered per kind (`site/reader/secondary.js`;
 the pattern is in [ux-standards.md](ux-standards.md)). Opening one pushes no
 stack entry and writes no `#g=` state.
+
+### 5. Passages — `text:` scheme, and "In these texts"
+
+`[label](text:<work>/<lines>)` cites lines of a Latin text — another one or
+this one: `text:ovid-metamorphoses/1.548-556`, `text:marvell-hortus/45`. The
+build resolves it against the texts' manuscripts (unknown text or line, or more
+than 40 lines, is a build error) and emits a hidden passage source on the page;
+tapping the link pushes it as a note entry: the cited Latin with every word
+tappable (cards open on the same trail), its locator, and **Read in context →**
+to the line on its own page. Every Latin verse carries `id="l{n}"`; arriving at
+one tints it briefly. A pre-pass collects every `text:` link, so each cited
+page gets a closed **Echoed in** row (secondary kind `echoes`) back to the
+citing passage.
+
+A word card lists **In these texts** — the lines where its word occurs, per
+text (`occurs` on the runtime card). A line number pushes a **line** entry
+(`{ type:'line', work, n }`): the line, and Read in context. The lines come
+from `assets/latin-texts.json` (`.js` on `file://`), loaded on first use.
 
 ### Inline glosses (not a popover)
 
@@ -112,7 +146,8 @@ navigation. `cards.js` maintains a **stack** of entries:
 
 ```
 card entry: { type:'card', lemma, matches, stanzaLemma, surface, activeLemma }
-note entry: { type:'note', sourceId, label }   // editorial, grammar term, guide
+note entry: { type:'note', sourceId, label }   // editorial, grammar term, guide, passage
+line entry: { type:'line', work, n, label }    // a line where a card's word occurs
 ref  entry: { type:'ref',  id, label }         // a Reference Grammar section
 toc  entry: { type:'toc',  id, label }         // its contents: '' or a chapter id
 ```

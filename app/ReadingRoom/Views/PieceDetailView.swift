@@ -34,6 +34,12 @@ final class BookViewState {
     /// single-doc reader loads it into its one web view (the default below).
     var navigator: ((String) -> Void)?
 
+    /// Installed by PieceDetailView for a work in a collection: opens a page
+    /// of another work (a passage's "Read in context", "Echoed in"). Returns
+    /// false when the path isn't another work's, so the link is followed as
+    /// before.
+    var openOtherWork: ((String, String?) -> Bool)?
+
     func navigate(toHtmlPath htmlPath: String, mirrorRoot: URL) {
         if let navigator {
             navigator(htmlPath)
@@ -49,7 +55,14 @@ final class BookViewState {
 
 struct PieceDetailView: View {
     let piece: Piece
+    /// The collection this piece is a work of, if any: the title becomes a
+    /// menu of its works, Back returns to it, and links into its other works
+    /// switch to them.
+    var collection: PieceCollection? = nil
+    /// Replaces this piece with another work of the collection (LibraryView).
+    var openWork: ((Piece) -> Void)? = nil
     @Environment(SiteSync.self) private var siteSync
+    @Environment(LibraryStore.self) private var library
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @State private var state = BookViewState()
@@ -208,7 +221,7 @@ struct PieceDetailView: View {
                     } label: {
                         HStack(spacing: 4) {
                             Image(systemName: "chevron.backward")
-                            Text(isOnReferenceExcursion ? "Reading" : "Library")
+                            Text(isOnReferenceExcursion ? "Reading" : (collection?.title ?? "Library"))
                         }
                     }
                 }
@@ -232,7 +245,33 @@ struct PieceDetailView: View {
                     Button {
                         showTOC = true
                     } label: {
-                        Label("Contents", systemImage: "list.bullet")
+                        // On a passage, its lines (the reading bar's locator);
+                        // elsewhere the contents icon.
+                        if let lines = state.currentEntry?.shortLocator {
+                            Text(lines).monospacedDigit()
+                        } else {
+                            Label("Contents", systemImage: "list.bullet")
+                        }
+                    }
+                    .accessibilityLabel("Contents")
+                }
+            }
+        }
+        // A work in a collection: its title is a menu of the collection's
+        // works — the reading bar's work switcher, natively.
+        .toolbarTitleMenu {
+            if let collection, openWork != nil {
+                ForEach(collection.works) { work in
+                    Button {
+                        if work.slug != piece.slug, let other = library.piece(atHtmlPath: work.htmlPath) {
+                            openWork?(other)
+                        }
+                    } label: {
+                        if work.slug == piece.slug {
+                            Label(work.title, systemImage: "checkmark")
+                        } else {
+                            Text(work.title)
+                        }
                     }
                 }
             }
@@ -256,6 +295,7 @@ struct PieceDetailView: View {
         // for card-level prev/next and should never exit to the library.
         // Non-book pieces leave the pop gesture intact (swipe → back to library).
         .background(NavigationPopGestureControl(disabled: piece.isBook))
+        .onAppear { installOpenOtherWork() }
         .task {
             guard piece.isBook, state.nav == nil else { return }
             state.nav = loadNavFromMirror(slug: piece.slug)
@@ -288,6 +328,22 @@ struct PieceDetailView: View {
         .onDisappear {
             saveReadingPosition()
             ReadingPositionStore.lastOpenSlug = nil
+        }
+    }
+
+    // A link into another work of the collection opens that work at the
+    // linked page (and line), replacing this one.
+    private func installOpenOtherWork() {
+        guard let collection, let openWork else { return }
+        state.openOtherWork = { htmlPath, fragment in
+            let slug = htmlPath.split(separator: "/").first.map(String.init) ?? ""
+            guard slug != piece.slug,
+                  let work = collection.works.first(where: { $0.slug == slug }),
+                  let other = library.piece(atHtmlPath: work.htmlPath) else { return false }
+            ReadingPositionStore.save(ReadingPosition(htmlPath: htmlPath, scrollY: 0), forSlug: other.slug)
+            PendingAnchor.set(htmlPath: htmlPath, fragment: fragment)
+            openWork(other)
+            return true
         }
     }
 
