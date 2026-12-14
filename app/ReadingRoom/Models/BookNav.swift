@@ -44,6 +44,10 @@ struct NavEntry: Codable, Identifiable, Hashable {
     let locator: String?
     /// True on a book's notes page (reached from This text, not listed).
     let notes: Bool?
+    /// A passage's first and last line, and the episodes (Ovid's Lactantian
+    /// fabulae) beginning on it — the contents groups the pages by them.
+    let lines: [Int]?
+    let episodes: [NavEpisode]?
     let htmlPath: String
     let breadcrumbs: [Crumb]
     let prev: Crumb?
@@ -52,7 +56,7 @@ struct NavEntry: Codable, Identifiable, Hashable {
     var id: String { htmlPath }
 
     enum CodingKeys: String, CodingKey {
-        case slug, title, locator, notes, breadcrumbs, prev, next
+        case slug, title, locator, notes, lines, episodes, breadcrumbs, prev, next
         case htmlPath = "html_path"
     }
 
@@ -64,6 +68,20 @@ struct NavEntry: Codable, Identifiable, Hashable {
         guard let start = first.firstIndex(where: \.isNumber) else { return nil }
         return String(first[start...])
     }
+}
+
+/// An episode heading over a text's pages (build.js `byEpisode`): it begins
+/// before verse `line`, where the page sets its rubric (`#episode-<line>`).
+struct NavEpisode: Codable, Hashable {
+    let numeral: String
+    let title: String
+    let english: String?
+    let line: Int
+    let book: String?
+
+    /// "VI. Lycaon, Pelasgi filius, in lupum"; "II.I. Phaethon…" for a
+    /// heading the tradition counts in another book.
+    var heading: String { "\(book.map { "\($0)." } ?? "")\(numeral). \(title)" }
 }
 
 struct Crumb: Codable, Hashable, Identifiable {

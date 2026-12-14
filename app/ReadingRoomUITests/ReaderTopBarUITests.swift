@@ -158,4 +158,23 @@ final class ReaderTopBarUITests: XCTestCase {
         XCTAssertLessThan(before, 0, "the page was scrolled before switching")
         XCTAssertEqual(after, before, accuracy: 80, "the page comes back where it was left")
     }
+
+    /// The contents lists Ovid's pages under the Lactantian fabulae; a
+    /// heading opens the page where its episode begins, at its rubric.
+    func testContentsGroupsByEpisode() {
+        let app = XCUIApplication()
+        app.launch()
+        openOvid(app)
+        let contents = app.navigationBars.buttons["Contents"].firstMatch
+        XCTAssertTrue(contents.waitForExistence(timeout: 10))
+        contents.tap()
+        let giants = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Gigantum sanguis in homines'")).firstMatch
+        XCTAssertTrue(giants.waitForExistence(timeout: 5), "contents: fabula V")
+        giants.tap()
+        let rubric = app.webViews.firstMatch.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Gigantum sanguis'")).firstMatch
+        XCTAssertTrue(rubric.waitForExistence(timeout: 5), "the rubric is on the page")
+        XCTAssertTrue(rubric.isHittable, "scrolled to the rubric")
+        let verse = app.webViews.firstMatch.buttons["Neve"].firstMatch
+        XCTAssertTrue(verse.exists && verse.isHittable, "1.151, the episode's first verse, is in view")
+    }
 }

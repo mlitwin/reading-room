@@ -168,7 +168,9 @@ it. Two controls, split by subject:
   lists its pages under them: each heading a branch row in `--rubric` red,
   Latin with its English beneath, linked to the rubric where the episode
   begins and holding the pages that begin inside it; an episode that starts
-  and ends within one page is a plain row.
+  and ends within one page is a plain row. The app's contents sheet lists
+  the same flat: each heading row (red, small capitals, English beneath)
+  before the pages that begin inside it.
 - **Episode rubrics** sit between the verses where an episode begins, as the
   manuscripts set their red titles: small capitals in `--rubric`, the English
   under it in the UI face, muted. They mark the text; they aren't controls.
