@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T21:25:53.489Z",
+  "generated_at": "2026-12-14T21:48:09.743Z",
   "pieces": [
     {
       "slug": "milton-history-of-britain",
@@ -15,6 +15,7 @@
       ],
       "summary": "Milton's History of Britain (1670), from the legendary Brutus to the Norman Conquest, in the 1671 printing as edited by Thomas H. Luxon for the John Milton Reading Room. The editor's annotations open as popovers, and the old spellings show their modern forms when you tap them. The suppressed \"Digression\" on the Long Parliament follows Book III in its manuscript form.",
       "html_path": "milton-history-of-britain/index.html",
+      "short_title": "History of Britain",
       "structure": {
         "slug": "milton-history-of-britain",
         "title": "Milton: The History of Britain",
@@ -186,6 +187,7 @@
       ],
       "summary": "Marvell's Latin poem \"Hortus\" with his English \"The Garden\" alongside — two poems on one theme, not a translation.",
       "html_path": "marvell-hortus/index.html",
+      "short_title": "Hortus",
       "collection": "latin",
       "structure": {
         "slug": "marvell-hortus",
@@ -243,6 +245,7 @@
       ],
       "summary": "A reference that develops the calculus of smooth manifolds from scratch and carries one tensor formulation from classical mechanics through to general relativity. Part I builds manifolds, tensors and the metric, with the sphere as a running example. Part II is calculus on a manifold with a metric — flows, forms, integration, the Levi-Civita connection and curvature — marking what holds without one. Part III is Lagrangian and Hamiltonian mechanics with kinetic energy as the metric, so Newton's law is covariant and symmetries are Killing fields. Part IV reaches special relativity, field theory and the stress–energy tensor, the Einstein equations, Schwarzschild, Einstein–Cartan, the Newtonian limit and Newton–Cartan gravity.",
       "html_path": "tensor-calculus-on-manifolds/index.html",
+      "short_title": "Tensor Calculus",
       "structure": {
         "slug": "tensor-calculus-on-manifolds",
         "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
@@ -639,6 +642,7 @@
       ],
       "summary": "Book 1 of Ovid's Metamorphoses, from the chaos before creation to Io, with Miller's English after each passage.",
       "html_path": "ovid-metamorphoses/index.html",
+      "short_title": "Metamorphoses",
       "collection": "latin",
       "structure": {
         "slug": "ovid-metamorphoses",
@@ -804,6 +808,7 @@
       ],
       "summary": "A short refresher on sorting — the basics, the algorithms, and what they cost you.",
       "html_path": "notes-on-sorting/index.html",
+      "short_title": "Sorting",
       "structure": {
         "slug": "notes-on-sorting",
         "title": "Notes on Sorting",
@@ -859,6 +864,7 @@
       ],
       "summary": "A reader's introduction to Ferdowsi's Book of Kings — the land it celebrates, the religion that shaped it, the world its author lived in, the cast you'll meet, and how its history looked to its contemporaries.",
       "html_path": "shahnameh-study-guide/index.html",
+      "short_title": "Shahnameh",
       "structure": {
         "slug": "shahnameh-study-guide",
         "title": "A Study Guide to the Shahnameh",
@@ -1005,30 +1011,32 @@
           "html_path": "_language/latin/reference/index.html"
         }
       ],
-      "hub": [
+      "menu": [
+        {
+          "title": "Texts",
+          "items": [
+            {
+              "works": "all"
+            }
+          ]
+        },
         {
           "title": "Language",
           "items": [
             {
               "guide": "grammar",
+              "title": "Grammar",
               "desc": "cases, tenses, moods, and other terms"
             },
             {
               "guide": "pronunciation",
+              "title": "Pronunciation",
               "desc": "Classical and Ecclesiastical"
             },
             {
               "ref": "contents",
               "title": "Reference Grammar",
               "desc": "the full grammar, by section"
-            }
-          ]
-        },
-        {
-          "title": "Texts",
-          "items": [
-            {
-              "works": "all"
             }
           ]
         }

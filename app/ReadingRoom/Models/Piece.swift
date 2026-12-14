@@ -11,6 +11,8 @@ struct Piece: Identifiable, Codable, Hashable {
     /// The collection this piece belongs to (a work, or a study page), if any:
     /// the library lists it under the collection instead of on its own.
     let collection: String?
+    /// The book's name where space is short (the reader's title menu).
+    let shortTitle: String?
 
     var id: String { slug }
 
@@ -22,6 +24,7 @@ struct Piece: Identifiable, Codable, Hashable {
     enum CodingKeys: String, CodingKey {
         case slug, title, author, date, tags, summary, collection
         case htmlPath = "html_path"
+        case shortTitle = "short_title"
     }
 }
 
@@ -34,6 +37,27 @@ struct PieceCollection: Codable, Hashable, Identifiable {
     let htmlPath: String
     let works: [Work]
     let study: [StudyPage]
+    /// The title menu's sections, after Library and the collection
+    /// (`menu` in its manifest): its texts, its language help…
+    let menu: [MenuSection]
+
+    struct MenuSection: Codable, Hashable, Identifiable {
+        let title: String
+        let items: [MenuItem]
+        var id: String { title }
+    }
+
+    /// One of: a Reader's Guide entry (`guide`) or Reference Grammar section
+    /// (`ref`), opened in the popover; a page; one work; or all of them.
+    struct MenuItem: Codable, Hashable {
+        let guide: String?
+        let ref: String?
+        let page: String?
+        let work: String?
+        let works: String?
+        let title: String?
+        let desc: String?
+    }
 
     struct Work: Codable, Hashable, Identifiable {
         let slug: String
@@ -63,8 +87,19 @@ struct PieceCollection: Codable, Hashable, Identifiable {
     }
 
     enum CodingKeys: String, CodingKey {
-        case id, title, summary, works, study
+        case id, title, summary, works, study, menu
         case htmlPath = "html_path"
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(String.self, forKey: .id)
+        title = try c.decode(String.self, forKey: .title)
+        summary = try c.decode(String.self, forKey: .summary)
+        htmlPath = try c.decode(String.self, forKey: .htmlPath)
+        works = try c.decode([Work].self, forKey: .works)
+        study = (try? c.decodeIfPresent([StudyPage].self, forKey: .study)) ?? []
+        menu = (try? c.decodeIfPresent([MenuSection].self, forKey: .menu)) ?? []
     }
 }
 

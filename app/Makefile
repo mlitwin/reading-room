@@ -15,7 +15,7 @@ SIM_UDID = $(shell xcrun simctl list devices available -j 2>/dev/null | \
 
 OP_RUN ?= op run --env-file apple.env --
 
-.PHONY: help generate build boot install launch run simulators clean \
+.PHONY: uitest help generate build boot install launch run simulators clean \
         install-fastlane bootstrap bootstrap-app-id bootstrap-profile \
         fastlane-archive fastlane-alpha \
         prep-alpha prep-patch prep-minor prep-major
@@ -120,3 +120,7 @@ prep-minor:
 
 prep-major:
 	bundle exec fastlane bump_major
+
+# UI tests on the simulator (needs a synced mirror: `make serve` at the repo root).
+uitest: generate
+	xcodebuild -project ReadingRoom.xcodeproj -scheme ReadingRoom -destination '$(DEST)' test

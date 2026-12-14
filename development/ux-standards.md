@@ -145,50 +145,41 @@ Motion is brief and decorative only; `prefers-reduced-motion` turns it off.
   muted, UI face, not tappable, hidden from assistive tech. They are the
   text's own numbers (Met. 1.450), matching the locator.
 
-## Reading bar: contents and hub
+## Reading bar: title and contents
 
-Every book reads under one bar instead of the site header, breadcrumb, and
-Study pill (`13-reading-bar.css`, `reading.js`); the build refuses a book
-page without it. It asks two questions, one control each.
+Every book reads under one bar (`13-reading-bar.css`, `reading.js`), and the
+iOS app's top bar is its native twin; the build refuses a book page without
+it. Two controls, split by subject:
 
-- **Where am I in this text?** The **location control** — the book's
-  `short_title` and the page's place — opens the book's **contents**: a
-  `<dialog>` dropped from the top, listing this book only, the current page
-  marked and scrolled to. The place is a passage's lines
-  (`Metamorphoses 1.450–477 ▾`) or else the part of the book the page sits in
-  (`Tensor Calculus  Tensors ▾`, `History of Britain  Book III ▾`) — the
-  page's own title is its heading just below. Deep books nest: parts and
-  chapters are rows, the branch holding this page open, the others closed
-  (native `<details>`). It goes elsewhere in the book, so it isn't a trail;
-  choosing a row navigates. A notes page isn't listed (the hub reaches it).
-- **What else is there?** The **hub button** — an icon over the
-  collection's name ("Latin"), or **About** for a book in no collection —
-  opens the **hub** in the popover: *This text* (About this text, Notes — the
-  popover list, or the notes page) first, then the collection's own sections (for
-  Latin: *Language* — Grammar, Pronunciation, Reference Grammar — and
-  *Texts* — its works, the current one marked "reading", the others with
-  the reader's continue-reading place), then Library. The sections come from
-  the collection's manifest (`hub`), so another collection groups what suits
-  it. A book in no collection has *This text* and Library; if it has no
-  notes, the hub is just Library and the button still shows, so the bar keeps
-  one shape.
-- **The hub mixes two verbs, and says which:** a row that opens something
-  here is a note link (dotted); a row that leaves — another text, a page,
-  Library — is a link with an arrow (→), and choosing it closes the popover.
-  Study-the-word stays one tap away; going to another text is two.
-- Between them, ‹ › step through the text. 44 px tall; the work's name
-  ellipsizes before the lines do; at 390 px nothing gives way.
+- **The title** — the book's `short_title` with a ⌄ — is **the library
+  around this text**: Library, its collection, then the collection's own
+  sections from its manifest (`menu`: for Latin, *Texts* — its works, the
+  current one marked, the others with the reader's continue-reading place —
+  and *Language* — Grammar, Pronunciation, Reference Grammar). A book in no
+  collection: Library only. On the web it opens a `<dialog>`; in the app it's
+  the native title menu (the current work checked), and it's the way out of a
+  book — there's no back chevron.
+- **Contents** — the page's place with ☰ (a passage's lines, `1.450–477`;
+  else the part of the book, `Book III`) — is **this text**: About this
+  text and Notes first, then its contents and passages, deep books nested
+  (native `<details>`, the branch holding this page open), the current page
+  marked. A notes page is reached from Notes, not listed. In the app, the
+  contents sheet.
+- **Rows say what they do:** a place (Library, a work, a page) navigates; a
+  lookup (About, Notes, Grammar…) is a dotted note link that closes the menu
+  and opens the popover. Lookups are also one tap from any word card, which is
+  the common way in; starting from the title is the occasional one.
+- **Web: ‹ ›** step through the book on either side of contents (the app
+  swipes). 44 px tall; the book's name ellipsizes before a passage's lines
+  do; at 390 px nothing gives way.
 - **It gets out of the way:** sticky, hidden while the reader scrolls down,
-  back on any scroll up, near the top, or on focus. `html`/`body` use
-  `overflow-x: clip` — `hidden` would make them scroll containers and break
-  sticky.
-- Opening the contents from a tap focuses the dialog, not its first link (no
-  stray focus ring).
-- iOS hides the web bar; its toolbar is the native equivalent: the
-  contents button (showing the lines) and the hub button (named by
-  `nav.json`'s `hub_label`, shown when the hub holds more than Library — the
-  app has its own way back). Switching texts is the hub's Texts section there
-  too.
+  back on any scroll up, near the top, on focus, or while a menu is open.
+  `html`/`body` use `overflow-x: clip` — `hidden` would make them scroll
+  containers and break sticky.
+- Opening a menu from a tap focuses the dialog, not its first row (no stray
+  focus ring).
+- No breadcrumb anywhere — on the web or in the app: the title and contents
+  say where the page is.
 
 ## Secondary matter
 

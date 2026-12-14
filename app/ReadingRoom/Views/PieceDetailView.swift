@@ -64,6 +64,9 @@ struct PieceDetailView: View {
     var collection: PieceCollection? = nil
     /// Replaces this piece with another work of the collection (LibraryView).
     var openWork: ((Piece) -> Void)? = nil
+    /// Leave the book for the library, or for its collection (the title menu).
+    var goToLibrary: (() -> Void)? = nil
+    var goToCollection: ((PieceCollection) -> Void)? = nil
     @Environment(SiteSync.self) private var siteSync
     @Environment(LibraryStore.self) private var library
     @Environment(\.dismiss) private var dismiss
@@ -109,16 +112,9 @@ struct PieceDetailView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            // Drop the leading "Library" crumb — the native nav-bar back
-            // button already does that. Suppress the row entirely at the
-            // book root, where nothing remains.
-            if piece.isBook, let entry = state.currentEntry {
-                let ancestors = Array(entry.breadcrumbs.dropFirst())
-                if !ancestors.isEmpty {
-                    breadcrumbRow(entry: entry, ancestors: ancestors)
-                        .modifier(InertWhilePopover(active: state.isPopoverOpen))
-                }
-            }
+            // No breadcrumb row: the title menu says where the book is in the
+            // library, and the contents button where the page is in the book
+            // (the web reading bar's two controls).
 
             ZStack {
                 if piece.isBook {
@@ -194,11 +190,12 @@ struct PieceDetailView: View {
                     .transition(.move(edge: .top).combined(with: .opacity))
             }
         }
-        .navigationTitle(piece.title)
+        .navigationTitle(piece.isBook ? (piece.shortTitle ?? piece.title) : piece.title)
         .navigationBarTitleDisplayMode(.inline)
-        // Books use a custom context-aware leading chevron (below); hide the
-        // system one. Non-book pieces keep the system back (and its edge-swipe).
-        // Either is hidden while the popover is open, so the top bar is inert.
+        // Books hide the system back: the title menu is the way out, and the
+        // leading chevron appears only on a link excursion (below). Non-book
+        // pieces keep the system back (and its edge-swipe). Either is hidden
+        // while the popover is open, so the top bar is inert.
         .navigationBarBackButtonHidden(piece.isBook || state.isPopoverOpen)
         // Freeze the page scroll behind the popover. Without this, a drag on the
         // popover — especially its non-scrolling header — bleeds through to the
@@ -208,40 +205,47 @@ struct PieceDetailView: View {
             state.webView?.scrollView.isScrollEnabled = !open
         }
         .toolbar {
-            // One back control, "up one level": on an off-book page reached
-            // by a link out of the text, it returns to the reading spot
-            // (cards.js restores the popover from #g=); on a normal book page
-            // it exits to the library. The label says where
-            // you'll land. Replaces the old dual back/forward + uturn controls.
-            ToolbarItem(placement: .topBarLeading) {
-                if piece.isBook && !state.isPopoverOpen {
-                    Button {
-                        if isOnReferenceExcursion {
-                            state.webView?.goBack()
-                        } else {
-                            dismiss()
+            // A book's title is its place in the library, and a menu — the
+            // same two-control model as the web reading bar: the title (the
+            // library around this text — Library, its collection, the
+            // collection's texts and language help) and contents (this text).
+            // It's the way out of a book (no back chevron; swipe turns pages).
+            // An explicit Menu in the principal slot, not .toolbarTitleMenu:
+            // that one doesn't attach to a book switched in by replacing the
+            // navigation path (ReaderTopBarUITests).
+            if piece.isBook {
+                ToolbarItem(placement: .principal) {
+                    Menu {
+                        titleMenuItems
+                    } label: {
+                        HStack(spacing: 5) {
+                            Text(piece.shortTitle ?? piece.title)
+                                .font(.headline)
+                                .foregroundStyle(.primary)
+                                .lineLimit(1)
+                            Image(systemName: "chevron.down.circle.fill")
+                                .font(.subheadline)
+                                .symbolRenderingMode(.hierarchical)
+                                .foregroundStyle(.secondary)
                         }
+                    }
+                    .accessibilityLabel(piece.shortTitle ?? piece.title)
+                    .accessibilityHint("The library around this text")
+                    .disabled(state.isPopoverOpen)
+                }
+            }
+            // On an off-book page reached by a link out of the text, one back
+            // control returns to the reading spot (cards.js restores the popover
+            // from #g=). Otherwise the title menu is the way out of a book.
+            ToolbarItem(placement: .topBarLeading) {
+                if piece.isBook && !state.isPopoverOpen && isOnReferenceExcursion {
+                    Button {
+                        state.webView?.goBack()
                     } label: {
                         HStack(spacing: 4) {
                             Image(systemName: "chevron.backward")
-                            Text(isOnReferenceExcursion ? "Reading" : (collection?.title ?? "Library"))
+                            Text("Reading")
                         }
-                    }
-                }
-            }
-            ToolbarItem(placement: .topBarTrailing) {
-                // The hub, in the page's popover — the native twin of the web
-                // reading bar's hub button, which the app hides: this text's
-                // notes, its collection's language help and other texts (which
-                // is how the reader switches works), and Library. Named by
-                // nav.json ("Latin", "About"); absent when the hub would hold
-                // only Library.
-                if let hubLabel = state.nav?.hubLabel, !state.isPopoverOpen && !isOnReferenceExcursion {
-                    Button {
-                        state.webView?.evaluateJavaScript("window.readingRoom && window.readingRoom.openStudy()")
-                    } label: {
-                        Label(hubLabel, systemImage: "books.vertical")
-                            .labelStyle(.titleAndIcon)
                     }
                 }
             }
@@ -266,11 +270,13 @@ struct PieceDetailView: View {
         }
         .sheet(isPresented: $showTOC) {
             BookTOCView(
-                pages: state.nav?.pages ?? [],
+                pages: (state.nav?.pages ?? []).filter { $0.notes != true },
+                thisText: state.nav?.thisText ?? [],
                 currentPath: state.currentPath,
                 onSelect: { htmlPath in
                     state.navigate(toHtmlPath: htmlPath, mirrorRoot: siteSync.mirrorRoot)
-                }
+                },
+                onOpenNote: { note in openInPopover("window.readingRoom && window.readingRoom.openNote('note-\(note)')") }
             )
         }
         // Page turning is handled natively by the BookPager (UIPageViewController):
@@ -316,6 +322,68 @@ struct PieceDetailView: View {
         .onDisappear {
             saveReadingPosition()
             ReadingPositionStore.lastOpenSlug = nil
+        }
+    }
+
+    /// The title menu: Library, the collection, then the collection's own
+    /// sections (its works, the current one checked; its language help).
+    @ViewBuilder
+    private var titleMenuItems: some View {
+        Button { goToLibrary?() } label: {
+            Label("Library", systemImage: "building.columns")
+        }
+        if let collection {
+            Button { goToCollection?(collection) } label: {
+                Label(collection.title, systemImage: "square.stack")
+            }
+            ForEach(collection.menu) { section in
+                Section(section.title) {
+                    ForEach(Array(section.items.enumerated()), id: \.offset) { _, item in
+                        menuItem(item, in: collection)
+                    }
+                }
+            }
+        }
+    }
+
+    /// One row of the collection's title-menu sections: its works (the current
+    /// one checked), or language help opened in the page's popover.
+    @ViewBuilder
+    private func menuItem(_ item: PieceCollection.MenuItem, in collection: PieceCollection) -> some View {
+        if item.works != nil {
+            ForEach(collection.works) { work in workButton(work) }
+        } else if let slug = item.work, let work = collection.works.first(where: { $0.slug == slug }) {
+            workButton(work)
+        } else if let guide = item.guide {
+            Button(item.title ?? guide.capitalized) {
+                openInPopover("window.readingRoom && window.readingRoom.openNote('note-guide-\(guide)')")
+            }
+        } else if let ref = item.ref {
+            Button(item.title ?? "Reference Grammar") {
+                openInPopover("window.readingRoom && window.readingRoom.openReference('\(ref)')")
+            }
+        }
+    }
+
+    private func workButton(_ work: PieceCollection.Work) -> some View {
+        Button {
+            if work.slug != piece.slug, let other = library.piece(atHtmlPath: work.htmlPath) {
+                openWork?(other)
+            }
+        } label: {
+            if work.slug == piece.slug {
+                Label(work.title, systemImage: "checkmark")
+            } else {
+                Text(work.title)
+            }
+        }
+    }
+
+    /// Run a readingRoom.* call that opens something in the page's popover —
+    /// once the menu or sheet that asked has gone.
+    private func openInPopover(_ js: String) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+            state.webView?.evaluateJavaScript(js)
         }
     }
 
@@ -384,40 +452,6 @@ struct PieceDetailView: View {
         let url = siteSync.localURL(for: "\(slug)/nav.json")
         guard let data = try? Data(contentsOf: url) else { return nil }
         return try? JSONDecoder().decode(BookNav.self, from: data)
-    }
-
-    @ViewBuilder
-    private func breadcrumbRow(entry: NavEntry, ancestors: [Crumb]) -> some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 6) {
-                ForEach(Array(ancestors.enumerated()), id: \.element.id) { idx, crumb in
-                    if idx > 0 {
-                        Text("›")
-                            .font(.caption)
-                            .foregroundStyle(.tertiary)
-                    }
-                    Button {
-                        state.navigate(toHtmlPath: crumb.htmlPath, mirrorRoot: siteSync.mirrorRoot)
-                    } label: {
-                        Text(crumb.title)
-                            .font(.caption)
-                            .lineLimit(1)
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.mini)
-                }
-                Text("›").font(.caption).foregroundStyle(.tertiary)
-                Text(entry.title)
-                    .font(.caption.weight(.semibold))
-                    .lineLimit(1)
-            }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-        }
-        .background(.thinMaterial)
-        .overlay(alignment: .bottom) {
-            Divider()
-        }
     }
 
     @ViewBuilder

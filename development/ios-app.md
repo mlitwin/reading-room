@@ -20,6 +20,7 @@ make run          # generate → build → boot simulator → install → launch
 make build        # build for the simulator
 make generate     # regenerate ReadingRoom.xcodeproj from project.yml (needs xcodegen)
 make simulators   # list available iPhone simulators
+make uitest       # UI tests (ReadingRoomUITests): the reader's top-bar menus; needs `make serve`
 make clean        # remove build/ and the generated .xcodeproj
 ```
 
@@ -119,12 +120,19 @@ popover is the single popup surface — there is no separate native note sheet.
   that pushes `CollectionView`; its works and study pages don't appear at the
   top level (search still finds them). Reopen-on-launch pushes the collection
   under the work, so Back lands there.
-- **The reading bar, natively.** The web reading bar is hidden in-app
-  (`hideChromeJS`); the contents button shows the page's lines
-  (`NavEntry.shortLocator`) and opens the TOC sheet, and the hub button
-  (named for the collection, "Latin") opens the web hub in the popover via
-  `openStudy()`. Switching works is the hub's Texts section: its links route
-  natively (below). The leading chevron reads the collection's name.
+- **A book's top bar: two controls, as on the web.** The **title** (the
+  book's `short_title` ⌄, an explicit `Menu` in the toolbar's principal slot
+  — `.toolbarTitleMenu` didn't attach to a book switched in by replacing the
+  navigation path) is a menu — the library around this text:
+  Library, the collection, and the collection's `menu` sections (its works,
+  the current one checked, switching in place; its language help, opened in
+  the page's popover via `readingRoom.openNote` / `openReference`). It's the
+  way out of a book: no back chevron (swipe turns pages); the leading chevron
+  appears only on a link excursion, as "Reading". **Contents** shows the
+  page's lines (`NavEntry.shortLocator`) and opens the contents sheet: About
+  this text and Notes first (`nav.json`'s `this_text`), then the pages (a notes
+  page not listed), the current one marked. No breadcrumb row; the bottom
+  prev/next bar stays. The web reading bar is hidden in-app (`hideChromeJS`).
 - **Links between pages** route natively (`readerRouteLink`): a link to
   another page of the book pages there; a link into another work of the
   collection (a passage's *Read in context*, *Echoed in*) switches to that

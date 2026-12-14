@@ -711,7 +711,16 @@
     }
   ],
   "uses_latin": true,
-  "hub_label": "Latin",
+  "this_text": [
+    {
+      "label": "About this text",
+      "note": "about-this-text"
+    },
+    {
+      "label": "Notes",
+      "note": "guide-notes"
+    }
+  ],
   "collection": {
     "id": "latin",
     "html_path": "latin/index.html",
@@ -746,30 +755,32 @@
         "html_path": "_language/latin/reference/index.html"
       }
     ],
-    "hub": [
+    "menu": [
+      {
+        "title": "Texts",
+        "items": [
+          {
+            "works": "all"
+          }
+        ]
+      },
       {
         "title": "Language",
         "items": [
           {
             "guide": "grammar",
+            "title": "Grammar",
             "desc": "cases, tenses, moods, and other terms"
           },
           {
             "guide": "pronunciation",
+            "title": "Pronunciation",
             "desc": "Classical and Ecclesiastical"
           },
           {
             "ref": "contents",
             "title": "Reference Grammar",
             "desc": "the full grammar, by section"
-          }
-        ]
-      },
-      {
-        "title": "Texts",
-        "items": [
-          {
-            "works": "all"
           }
         ]
       }
