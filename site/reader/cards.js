@@ -501,22 +501,34 @@
   // aren't known. Lengths come from the card's `macrons` (attested forms,
   // macronized: site/latin/macronize_forms.py). The page's
   // <meta name="latin-pronunciation"> gives the book's default (front matter
-  // `latin_pronunciation`); a toggle here overrides it, remembered per book
-  // (the meta's data-scope).
+  // `latin_pronunciation`) and, in data-choices, the systems it offers. Where
+  // the text settles it (Ovid: classical only) the card shows no toggle and a
+  // stored pick is ignored; where it offers a choice (Marvell), a toggle here
+  // overrides the default, remembered per book (the meta's data-scope). A page
+  // without the meta's choices (the standalone guide) offers every system.
   var PRON_KEY = 'rr.latinPronunciation.';
   var PRON_LABEL = { classical: 'Classical', ecclesiastical: 'Ecclesiastical' };
 
   function pronMeta() {
     return document.querySelector('meta[name="latin-pronunciation"]');
   }
+  function pronChoices() {
+    var meta = pronMeta();
+    var listed = ((meta && meta.getAttribute('data-choices')) || '').split(/\s+/)
+      .filter(function (s) { return PRON_LABEL[s]; });
+    return listed.length ? listed : Object.keys(PRON_LABEL);
+  }
   function pronSystem() {
     var meta = pronMeta();
-    try {
-      var saved = localStorage.getItem(PRON_KEY + ((meta && meta.getAttribute('data-scope')) || 'site'));
-      if (PRON_LABEL[saved]) return saved;
-    } catch (e) { /* storage blocked: fall through to the book default */ }
+    var choices = pronChoices();
+    if (choices.length > 1) {
+      try {
+        var saved = localStorage.getItem(PRON_KEY + ((meta && meta.getAttribute('data-scope')) || 'site'));
+        if (choices.indexOf(saved) >= 0) return saved;
+      } catch (e) { /* storage blocked: fall through to the book default */ }
+    }
     var dflt = meta && meta.getAttribute('content');
-    return PRON_LABEL[dflt] ? dflt : 'classical';
+    return choices.indexOf(dflt) >= 0 ? dflt : choices[0];
   }
   function setPronSystem(system) {
     var meta = pronMeta();
@@ -609,15 +621,16 @@
     var word = card.headword || card.lemma;
     var system = pronSystem();
     if (!window.LatinPron.pronounce(word, system, card.lemma)) return '';
-    var toggle = window.LatinPron.SYSTEMS.map(function (s) {
+    var choices = pronChoices().filter(function (s) { return window.LatinPron.SYSTEMS.indexOf(s) >= 0; });
+    var toggle = choices.length > 1 ? choices.map(function (s) {
       return '<button class="card-pron-system" type="button" data-system="' + s + '" aria-pressed="' +
         (s === system) + '">' + PRON_LABEL[s] + '</button>';
-    }).join('');
+    }).join('') : '';
     return '<div class="card-pron" data-forms="' + escAttr(JSON.stringify([{ word: word }])) +
       '" data-spell="' + escAttr(card.lemma || '') + '">' +
       '<span class="card-pron-words"></span>' +
       '<span class="card-pron-controls">' +
-      '<span class="card-pron-toggle" role="group" aria-label="Pronunciation">' + toggle + '</span>' +
+      (toggle ? '<span class="card-pron-toggle" role="group" aria-label="Pronunciation">' + toggle + '</span>' : '') +
       (document.getElementById('note-guide-pronunciation')
         ? '<button class="card-pron-help" type="button" data-guide-note="note-guide-pronunciation">guide</button>'
         : '') +

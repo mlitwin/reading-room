@@ -5,10 +5,10 @@ date: 2026-06-30
 language: latin
 collection: latin
 tags: [latin, marvell, poetry, metaphysical, parallel-text]
-# Popovers open in Italianate Ecclesiastical: Milton urged Latin spoken "as near
+# A choice, Italianate Ecclesiastical first: Milton urged Latin spoken "as near
 # as may be to the Italian", and Marvell was his associate — see the guide,
 # content/_language/latin/pronunciation.md.
-latin_pronunciation: ecclesiastical
+latin_pronunciation: [ecclesiastical, classical]
 summary: Marvell's Latin poem "Hortus" with his English "The Garden" alongside — two poems on one theme, not a translation.
 ---
 

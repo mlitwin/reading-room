@@ -1029,9 +1029,13 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   const tagsHtml = showMeta ? tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('') : '';
   // Pronunciation default for the Latin popovers; the reader's own toggle is
   // remembered per book (scope = the book's slug).
-  const latinPronunciation = inheritedField(node, 'latin_pronunciation') ?? 'classical';
+  // A string is fixed (no choice on the card); a list is a choice, the first
+  // the default.
+  const pron = inheritedField(node, 'latin_pronunciation') ?? 'classical';
+  const pronChoices = Array.isArray(pron) ? pron : [pron];
   return applyTemplate(pageTpl, {
-    latinPronunciation,
+    latinPronunciation: pronChoices[0],
+    latinPronunciationChoices: pronChoices.join(' '),
     latinPronunciationScope: escapeAttr(node.pathSegments[0]),
     title: escapeHtml(title),
     headerClass: isPassage ? ' passage' : '',

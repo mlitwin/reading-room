@@ -3,9 +3,17 @@ import { z } from 'zod';
 // gray-matter parses YAML dates as JS Date objects; allow either form.
 const dateLike = z.union([z.string(), z.date()]).optional();
 
-// Default system for the Latin word popovers' pronunciation line; inherited by
-// sub-pages. The reader can toggle it per book (see site/reader/latin-pron.js).
-const latinPronunciation = z.enum(['classical', 'ecclesiastical']).optional();
+// The Latin word popovers' pronunciation; inherited by sub-pages. One system
+// where the text settles it (Ovid: `classical`) — the card shows no choice; a
+// list where either is defensible (later Latin: `[ecclesiastical, classical]`)
+// — the first is the default and the reader may switch, remembered per book
+// (site/reader/cards.js).
+const pronSystem = z.enum(['classical', 'ecclesiastical']);
+const latinPronunciation = z.union([
+  pronSystem,
+  z.array(pronSystem).min(2, 'a choice lists two or more systems')
+    .refine((a) => new Set(a).size === a.length, 'systems must not repeat'),
+]).optional();
 
 // Piece: top-level library entry. Either a loose .md at content/ root, or a
 // folder's index.md. Surfaces in the library list.

@@ -28,6 +28,14 @@ test('attribution / source front matter: string + URL', () => {
   assert.equal(NodeSchema.safeParse({ title: 't', source: 'not a url' }).success, false);
 });
 
+test('latin_pronunciation: one system (fixed) or a list of two or more (a choice)', () => {
+  assert.equal(PieceSchema.safeParse({ title: 't', latin_pronunciation: 'classical' }).success, true);
+  assert.equal(PieceSchema.safeParse({ title: 't', latin_pronunciation: ['ecclesiastical', 'classical'] }).success, true);
+  assert.equal(PieceSchema.safeParse({ title: 't', latin_pronunciation: ['classical'] }).success, false);
+  assert.equal(PieceSchema.safeParse({ title: 't', latin_pronunciation: ['classical', 'classical'] }).success, false);
+  assert.equal(PieceSchema.safeParse({ title: 't', latin_pronunciation: 'restored' }).success, false);
+});
+
 test('collection: a book names a manifest slug; a manifest lists works', () => {
   assert.equal(PieceSchema.safeParse({ title: 't', collection: 'latin' }).success, true);
   assert.equal(PieceSchema.safeParse({ title: 't', collection: 'Latin Poetry' }).success, false);

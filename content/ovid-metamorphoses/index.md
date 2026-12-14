@@ -4,6 +4,8 @@ author: Ovid
 date: 2026-05-23
 language: latin
 collection: latin
+# Classical: Ovid's own Latin, so the cards offer no other system.
+latin_pronunciation: classical
 tags: [latin, ovid, poetry, classics]
 summary: Book 1 of Ovid's Metamorphoses, from the chaos before creation to Io, with Miller's English after each passage.
 attribution: "Latin: Hugo Magnus (1892), via the [Perseus Digital Library](https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0959/phi006/phi0959.phi006.perseus-lat2.xml), CC BY-SA 3.0 US. English: Frank Justus Miller (1916), public domain."

@@ -24,8 +24,10 @@ examples:
 Every Latin word popover shows how the word you tapped is pronounced — that
 form, under the reading its tab shows — as an English-letter respelling with the
 stressed syllable in capitals, then the IPA.
-A switch on the popover flips between the two systems described here, and your
-choice is remembered for each text. Ovid opens in **Classical**; Marvell's
+Where a text settles the question, the popover uses one system: Ovid is read
+in **Classical**, the Latin of his own day. Where either is defensible — later
+Latin, such as Marvell's *Hortus* — a switch on the popover flips between the
+two systems described here, and your choice is remembered for that text.
 *Hortus* opens in **Ecclesiastical** (see [below](#pron-why-marvell-opens-in-ecclesiastical)).
 
 The two systems share their syllables and their accent. They differ in the

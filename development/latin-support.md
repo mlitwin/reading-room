@@ -366,10 +366,13 @@ places the accent by the classical penult rule.
 - **Fallback:** a card opened without a token, or a form with no entry, shows
   the macronized `headword`. The line always names the word it pronounces.
 
-- **Default per book:** front matter `latin_pronunciation: ecclesiastical`
-  (inherited, Zod-validated) becomes `<meta name="latin-pronunciation">` on
-  every page; Marvell sets it. The popover toggle overrides it, saved in
-  `localStorage` per book.
+- **Per book:** front matter `latin_pronunciation` (inherited, Zod-validated)
+  is one system where the text settles it (Ovid: `classical` — the card shows
+  no toggle, and a stored pick is ignored) or a list where either is
+  defensible (Marvell: `[ecclesiastical, classical]` — the first is the
+  default; the popover toggle overrides it, saved in `localStorage` per book).
+  It becomes `<meta name="latin-pronunciation" content data-choices>` on every
+  page; a page without `data-choices` (the standalone guide) offers both.
 - **Guide:** `content/_language/latin/pronunciation.md` is the Pronunciation
   section of the Latin Reader's Guide (`build-pronunciation-section.js`); the
   popover's "guide" link opens `_language/latin/guide/#pronunciation`. Its
