@@ -138,6 +138,11 @@ Motion is brief and decorative only; `prefers-reduced-motion` turns it off.
   byline, date, or tags. At 390 px the first line of Latin sits in the top
   third of the first screen. A book's index page names the poet, not the
   editor.
+- Verse is one block per line (`.verse-line`, carrying `data-n`). A line too
+  long for the screen wraps with a hanging indent, so a continuation never
+  reads as a new verse. Every fifth line number sits in the right margin:
+  muted, UI face, not tappable, hidden from assistive tech. They are the
+  text's own numbers (Met. 1.450), matching the locator.
 
 ## Accessibility
 

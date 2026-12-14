@@ -126,11 +126,12 @@ function emitChapter(latinSection, englishSection, latinLines, facingHeading, ci
   const lines = [emitYamlFrontmatter(frontmatterSection, locator), ''];
 
   if (latinLines.length > 0) {
+    // One block per verse, carrying its line number: a wrapped verse keeps a
+    // hanging indent and the margin numbers every fifth line (04-popover.css).
+    // The wrapper has no data-matches, so the span parsers skip it.
     lines.push('<div class="latin-passage">');
-    for (let i = 0; i < latinLines.length; i += 1) {
-      const rendered = renderLine(latinLines[i]);
-      if (i < latinLines.length - 1) lines.push(`${rendered}<br>`);
-      else lines.push(rendered);
+    for (const line of latinLines) {
+      lines.push(`<span class="verse-line" data-n="${line.n}">${renderLine(line)}</span>`);
     }
     lines.push('</div>', '');
   } else if (englishSection) {
