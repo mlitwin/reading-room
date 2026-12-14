@@ -2,7 +2,7 @@
 
 Plan for merging `content/classical-mechanics` into `content/tensor-calculus-on-manifolds` to make one tensor-based book. It runs from calculus on manifolds through classical mechanics to general relativity, and it notes the flat-space classical reductions (Euler–Lagrange in Cartesian coordinates, Newton's law, the Newtonian limit) where they fall out.
 
-Status: **merged** (2026-10-04, local commits on `main`, unpushed pending final review). Steps 1–9 are done; the classical-mechanics book is retired. The Part IV extras marked optional (rigid body beyond a mention, Newton–Cartan) were not written. Conventions marked **Decided** are settled. Everything else is a proposal.
+Status: **done and pushed** (merged 2026-10-04). Steps 1–9 are done; the classical-mechanics book is retired. The optional extras were written too: the rigid body (`12-symmetry-and-noether/04-rigid-body.md`) and Newton–Cartan (`15-general-relativity/05-newton-cartan.md`). The book has since been restructured metric-first ([metric-first-restructure.md](metric-first-restructure.md)), so chapter numbers below are the pre-restructure ones. Conventions marked **Decided** are settled and still govern the book.
 
 ---
 
