@@ -1,15 +1,14 @@
 # Validation Backlog
 
-`make validate` as of 2026-12-14: **0 errors, 124 warnings** — all from the
-new C15 (parse-list completeness); every other invariant PASSes across both
-texts.
+`make validate` as of 2026-12-14: **0 errors, 0 warnings** — all invariants
+PASS across both texts. C15 (parse-list completeness) is now an error.
 
 ```
 ✓ grammar (G1–G4)
 ✓ lexicon (L1–L11, L8a)   — over the merged shared+overlay lexicon
 ✓ glossary (Gl1–Gl6)      — glossary now includes overlay vocabulary
 ✓ concordance/marvell-hortus (C1–C15)
-! concordance/ovid-metamorphoses (C1–C14 ✓; C15: 124 warnings)
+✓ concordance/ovid-metamorphoses (C1–C15)
 ✓ vocabulary (V1–V3)      — against the shared-only lexicon (V2 shadowing)
 ```
 
@@ -27,18 +26,23 @@ cross-tags excluded). The 11 b099917 tokens are fixed. Same investigation:
 `macronize_forms.py` now drops `comp.`/`superl.` before the cell lookup, so
 *melioris* pronounces as *meliōris*, not the headword *bonus*.
 
-Remaining, to triage — full list from `node validate.js --max-examples 200`
-in `site/generator`:
+Closed the same day, then C15 raised to an error:
 
-- **Hortus:** done — the 8 left after the b099917 fixes (praecordia, implexi,
-  concolor, optate, mugitus, potiori, priores, otia) now list every cell.
-- **Ovid (124), mostly:** i-stem nouns missing the nom./acc. pl. (*moles*,
-  *ualles*, *nubes*, *proles*, *uis*); archaic acc. pl. *-īs* cells
-  (*lucis*, *militis*, *iudicis*: possibly better removed from the cards than
-  added to tokens); 4th-decl. *-us* (*lacus*); pres./perf. homographs
-  (*euoluit*, *ait*, *saeuit*) and *-ere* 3pl. perf. (*uidere*, *fugere*);
-  one-gender adjectives (*ueteris*, *uolucris*, *iustis*, *augustis*); and
-  *totidem* tagged `adv` against its declined grid.
+- **Hortus:** the 8 left after the b099917 fixes now list every cell.
+- **Cards (`site/latin/prune_spurious_cells.py`, 142 cards):** the June
+  Whitaker's Words seed gave every third-declension noun -is alternates —
+  an i-stem acc. pl. on 84+ consonant stems (*lucis*, *militis*,
+  *coniugis*) and an -is nom./voc. pl. on 48 i-stems (*montis*, *hostis*).
+  Dropped, with the i-stem acc. pl. in -īs kept. Also: *vis* loses plural
+  *vis*, *pons* its abl. *ponti*, indeclinable *nefas* its gen./dat./abl.,
+  *Phoebus* its plural (now `defective`), and *tot*/*totidem* their singular
+  cells (plural-only "so many").
+- **Tokens (`site/latin/fill_parse_gaps.py`, 82 Ovid + 2 Hortus):** each
+  reading short of a non-vocative cell gets every cell its surface fills;
+  parses naming a pruned cell are dropped (Hortus *Quietis* is gen. sg. only).
+  *tot*/*totidem* trade their `adv` tag for the plural cells.
+- *ponti* (Met. 1.292, *licentia ponti*) now defaults to *pontus*, "sea"
+  (editor), not *pons* — parser and Stanza both had the bridge.
 
 ---
 
