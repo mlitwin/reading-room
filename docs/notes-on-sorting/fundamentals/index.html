@@ -20,9 +20,42 @@
 <header class="site">
   <a href="../../index.html" class="home">Reading Room</a>
 </header>
-
+<nav class="reading-bar" aria-label="Reading">
+  <a class="bar-where" href="../index.html" data-navigator aria-label="Sorting, Fundamentals — contents"><span class="bar-work">Sorting</span><span class="bar-lines bar-place-title">Fundamentals</span><span class="bar-caret" aria-hidden="true">▾</span></a>
+  <span class="bar-spacer"></span>
+  <a class="bar-btn bar-prev" href="../index.html" aria-label="Previous: Notes on Sorting"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="bar-btn bar-next" href="complexity.html" aria-label="Next: Complexity"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="bar-hub study-button" href="../../index.html" popovertarget="note-hub" aria-label="About"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5c2.5-1 5-1 7 .5v10c-2-1.5-4.5-1.5-7-.5zM17 5.5c-2.5-1-5-1-7 .5v10c2-1.5 4.5-1.5 7-.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bar-hub-label">About</span></a>
+</nav>
+<dialog class="navigator" aria-label="Notes on Sorting: contents" tabindex="-1" autofocus>
+  <div class="nav-head">
+    <p class="nav-title">Notes on Sorting</p>
+    <button class="bar-btn nav-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <ol class="nav-list">
+<li><a href="../index.html">
+      <span class="nav-item-title">Contents</span>
+    </a></li>
+<li class="nav-branch"><details open><summary><a href="index.html" aria-current="page">
+      <span class="nav-item-title">Fundamentals</span>
+    </a></summary><ol class="nav-list"><li><a href="complexity.html">
+      <span class="nav-item-title">Complexity</span>
+    </a></li>
+<li><a href="stability.html">
+      <span class="nav-item-title">Stability</span>
+    </a></li></ol></details></li>
+<li class="nav-branch"><details><summary><a href="../algorithms/index.html">
+      <span class="nav-item-title">Algorithms</span>
+    </a></summary><ol class="nav-list"><li><a href="../algorithms/quicksort.html">
+      <span class="nav-item-title">Quicksort</span>
+    </a></li>
+<li><a href="../algorithms/mergesort.html">
+      <span class="nav-item-title">Merge sort</span>
+    </a></li></ol></details></li>
+  </ol>
+</dialog>
 <article>
-<nav class="breadcrumb"><a href="../../index.html">Library</a><span class="sep">›</span><a href="../index.html">Notes on Sorting</a><span class="sep">›</span><span class="here">Fundamentals</span></nav>
+
   <header class="piece">
     <h1>Fundamentals</h1>
     <div class="meta">
@@ -35,6 +68,20 @@
 <p>Two things matter when comparing sorting algorithms. The first is <strong>complexity</strong> — how the running time grows with the number of elements. The second is <strong>stability</strong> — whether elements that compare equal keep their original relative order. Both are easy to get vague about, so it’s worth being precise.</p>
 <p>The pages that follow take each in turn before moving on to the algorithms themselves.</p>
 
+<aside id="popover-host" popover>
+  <div class="popover-chrome">
+    <button class="popover-btn popover-prev" type="button" disabled aria-label="Previous"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="popover-btn popover-next" type="button" disabled aria-label="Next"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <nav class="popover-crumbs" aria-label="Where you are"></nav>
+    <button class="popover-btn popover-close" type="button" popovertarget="popover-host" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="popover-body"></div>
+</aside>
+<aside hidden id="note-hub" class="note-popover-source" data-label="About">
+  <h3 class="note-title">About</h3>
+<hr class="hub-rule">
+<ul class="study-list hub-list"><li><a class="hub-go" href="../../index.html">Library</a></li></ul>
+</aside>
   </div>
 <nav class="page-nav"><a class="prev" href="../index.html"><span class="dir">←</span> <span class="title">Notes on Sorting</span></a><a class="next" href="complexity.html"><span class="title">Complexity</span> <span class="dir">→</span></a></nav>
 </article>

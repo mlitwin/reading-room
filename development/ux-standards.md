@@ -147,24 +147,31 @@ Motion is brief and decorative only; `prefers-reduced-motion` turns it off.
 
 ## Reading bar: contents and hub
 
-Works in a collection read under one bar instead of the site header,
-breadcrumb, and Study pill (`13-reading-bar.css`, `reading.js`). It asks two
-questions, one control each.
+Every book reads under one bar instead of the site header, breadcrumb, and
+Study pill (`13-reading-bar.css`, `reading.js`); the build refuses a book
+page without it. It asks two questions, one control each.
 
-- **Where am I in this text?** The **location control** — the work's short
-  name and the page's lines, `Metamorphoses 1.450–477 ▾` — opens the
-  text's **contents**: a `<dialog>` dropped from the top, listing this text
-  only (Contents, then its passages with their locators), the current page
-  marked and scrolled to. It goes elsewhere in the text, so it isn't a trail;
-  choosing a row navigates. The notes page isn't a passage and isn't listed.
+- **Where am I in this text?** The **location control** — the book's
+  `short_title` and the page's place — opens the book's **contents**: a
+  `<dialog>` dropped from the top, listing this book only, the current page
+  marked and scrolled to. The place is a passage's lines
+  (`Metamorphoses 1.450–477 ▾`) or else the part of the book the page sits in
+  (`Tensor Calculus  Tensors ▾`, `History of Britain  Book III ▾`) — the
+  page's own title is its heading just below. Deep books nest: parts and
+  chapters are rows, the branch holding this page open, the others closed
+  (native `<details>`). It goes elsewhere in the book, so it isn't a trail;
+  choosing a row navigates. A notes page isn't listed (the hub reaches it).
 - **What else is there?** The **hub button** — an icon over the
-  collection's name ("Latin") — opens the **hub** in the popover: *This text*
-  (About this text, Notes) first, then the collection's own sections (for
+  collection's name ("Latin"), or **About** for a book in no collection —
+  opens the **hub** in the popover: *This text* (About this text, Notes — the
+  popover list, or the notes page) first, then the collection's own sections (for
   Latin: *Language* — Grammar, Pronunciation, Reference Grammar — and
   *Texts* — its works, the current one marked "reading", the others with
   the reader's continue-reading place), then Library. The sections come from
   the collection's manifest (`hub`), so another collection groups what suits
-  it.
+  it. A book in no collection has *This text* and Library; if it has no
+  notes, the hub is just Library and the button still shows, so the bar keeps
+  one shape.
 - **The hub mixes two verbs, and says which:** a row that opens something
   here is a note link (dotted); a row that leaves — another text, a page,
   Library — is a link with an arrow (→), and choosing it closes the popover.
@@ -178,8 +185,10 @@ questions, one control each.
 - Opening the contents from a tap focuses the dialog, not its first link (no
   stray focus ring).
 - iOS hides the web bar; its toolbar is the native equivalent: the
-  contents button (showing the lines) and the hub button (the collection's
-  name). Switching texts is the hub's Texts section there too.
+  contents button (showing the lines) and the hub button (named by
+  `nav.json`'s `hub_label`, shown when the hub holds more than Library — the
+  app has its own way back). Switching texts is the hub's Texts section there
+  too.
 
 ## Secondary matter
 

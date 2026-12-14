@@ -1914,6 +1914,16 @@ a.bar-btn:active, button.bar-btn:active { background: var(--tap-tint); }
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+/* A page's title as its place (books without locators): it may ellipsize
+   too, after the work's name has given way. */
+.bar-work { min-width: 4em; }
+.bar-place-title {
+  flex: 0 3 auto;
+  min-width: 3em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+span.bar-where { cursor: default; }
 .bar-caret { flex: none; margin-left: -0.15rem; color: var(--muted); font-size: 0.75em; }
 .bar-where:active { background: var(--tap-tint); }
 @media (hover: hover) {
@@ -2022,6 +2032,32 @@ ol.nav-list, ul.nav-list { list-style: none; margin: 0; padding: 0; }
   color: var(--muted);
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
+}
+
+/* Contents of a deep book: branches nest; the one holding this page is open. */
+.nav-list .nav-list { padding: 0 0 0 1rem; }
+.nav-branch > details > summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+.nav-branch > details > summary::-webkit-details-marker { display: none; }
+.nav-branch > details > summary::before {
+  content: "";
+  flex: none;
+  width: 0.4em;
+  height: 0.4em;
+  margin: 0 0.35rem 0 0.1rem;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+}
+.nav-branch > details[open] > summary::before { transform: rotate(45deg); }
+.nav-branch > details > summary > a { flex: 1; min-width: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-branch > details > summary::before { transition: none; }
 }
 /* Passages (Plans/unified-latin-reading-plan.md, B4): a `text:` link's entry
    in the popover — the cited Latin, tappable — and a page's "Echoed in" row. */

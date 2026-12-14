@@ -16,26 +16,28 @@ native note sheet.
   *Latin*) groups works: the library lists it as one entry, and it has its own
   page (`docs/<id>/index.html`: introduction, works with "continue reading",
   study pages). See [site-generator.md](site-generator.md).
-- **Reading bar** (works in a collection). One compact bar, sticky at the
-  top, replaces the site header, breadcrumb, and Study pill: the location
-  control (the work and the page's lines, `Metamorphoses 1.450–477 ▾`)
-  opens the text's **contents** — a `<dialog>` listing this text's passages,
-  the current one marked; ‹ › step through the text; the hub button (the
-  collection's name) opens the **hub** in the popover (`note-hub`): This
-  text, the collection's manifest sections (Language, Texts…), Library. The
+- **Reading bar** (every book). One compact bar, sticky at the top,
+  replaces the site header, breadcrumb, and Study pill: the location control
+  (the book and the page's place, `Metamorphoses 1.450–477 ▾`, `Tensor
+  Calculus  Tensors ▾`) opens the book's **contents** — a `<dialog>` listing
+  its pages, nested for deep books, the current one marked; ‹ › step through
+  the book; the hub button (the collection's name, else "About") opens the
+  **hub** in the popover (`note-hub`): This text, the collection's manifest
+  sections (Language, Texts…) where there is one, Library. The
   contents dialog goes elsewhere in the text; the hub is a popover entry
   whose rows either open here (note links) or leave (links with →, which
   close the popover). Every bar control is a plain link without JS;
   `reading.js` opens the contents, hides the bar while the reader scrolls
   down, and records the reader's place per work (`rr.position.<work>`), which
   the hub and the collection page show as "continue".
-- **Breadcrumb + prev/next.** Every other book page renders a breadcrumb
-  (`Library › Book › Section`); every book page has a prev/next bar, computed
-  by linearizing the book tree (`navJsonFor`). Paths are page-relative in the HTML chrome and
+- **Prev/next.** Every book page has a prev/next bar at its foot, computed
+  by linearizing the book tree (`navJsonFor`). (The breadcrumb is gone from
+  book pages; `nav.json` still carries each page's breadcrumbs for iOS.) Paths are page-relative in the HTML chrome and
   docs-root-relative in `nav.json` (which the iOS app consumes).
 - **`nav.json`.** Per book, at `docs/<slug>/nav.json`: the linear page order,
-  each page's breadcrumbs, prev/next, its `locator` (Latin passages), a
-  `collection` (title, works, study) for works in one, and a `uses_latin` flag
+  each page's breadcrumbs, prev/next, its `locator` (Latin passages), `notes`
+  on a notes page, a `collection` (title, works, study) for works in one, a
+  `hub_label` where the hub holds more than Library, and a `uses_latin` flag
   (lets iOS gate the ~5 MB lexicon injection to Latin books only). Note bodies are **not** in
   nav.json — every client renders notes from in-page `.note-popover-source`
   elements.

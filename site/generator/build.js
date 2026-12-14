@@ -932,6 +932,7 @@ function navJsonFor(bookRoot) {
         slug: n.slug,
         title: n.front.title,
         ...(n.front.locator ? { locator: n.front.locator } : {}),
+        ...(n.front.notes ? { notes: true } : {}),
         html_path: htmlPathFor(n),
         breadcrumbs: breadcrumbsForRootRelative(n),
         prev: prev ? { title: prev.front.title, html_path: htmlPathFor(prev) } : null,
@@ -939,18 +940,6 @@ function navJsonFor(bookRoot) {
       };
     }),
   };
-}
-
-function renderBreadcrumbHtml(node) {
-  // Page-relative paths, used in the rendered HTML chrome.
-  const here = htmlPathFor(node);
-  const crumbs = breadcrumbsForRootRelative(node);
-  // The current page is appended as a non-link.
-  const parts = crumbs.map(c =>
-    `<a href="${escapeAttr(relativeFrom(here, c.html_path))}">${escapeHtml(c.title)}</a>`
-  );
-  parts.push(`<span class="here">${escapeHtml(node.front.title)}</span>`);
-  return parts.join('<span class="sep">›</span>');
 }
 
 function renderPrevNextHtml(node, navPages) {
@@ -966,55 +955,86 @@ function renderPrevNextHtml(node, navPages) {
   return `<nav class="page-nav">${left}${right}</nav>`;
 }
 
-// ── Reading bar, contents, and hub (Plans/unified-latin-reading-plan.md, B2–B3)
-// One compact bar, sticky at the top of every page of a work in a
-// collection, with two questions on it. Where am I in this text? — the
-// location control ("Metamorphoses 1.450–477 ▾") opens the text's contents,
-// a <dialog> (going elsewhere in the text). What else is there? — the
-// collection's button ("Latin") opens the hub in the popover: this text's
-// notes, the collection's sections (language help, its other texts…), and
-// Library. ‹ › sit between. Every control is a plain link first; reading.js
-// turns the location control into the contents dialog and hides the bar while
-// the reader scrolls down.
+// ── Reading bar, contents, and hub (Plans/unified-latin-reading-plan.md, B2–B3, D1)
+// One compact bar, sticky at the top of every page of every book, with two
+// questions on it. Where am I in this text? — the location control
+// ("Metamorphoses 1.450–477 ▾") opens the book's contents, a <dialog> (going
+// elsewhere in the book). What else is there? — the hub button opens the hub
+// in the popover: this text's notes, its collection's sections (language
+// help, its other texts…) where it has a collection, and Library. The button
+// is named for the collection ("Latin"), else "About". ‹ › sit between. Every
+// control is a plain link first; reading.js turns the location control into
+// the contents dialog and hides the bar while the reader scrolls down.
 function barIcon(d) {
   return `<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
-// The locator as the bar shows it — the lines, without the work's name:
-// "Met. 1.450–477" → "1.450–477", "Hortus 7–19 · The Garden II" → "7–19".
-function shortLocator(node) {
+// Where the page is, as the bar shows it: a passage's lines without the
+// work's name ("Met. 1.450–477" → "1.450–477"); else the part of the book it
+// sits in ("Tensors", "Book III") — the page's own title is its heading just
+// below. `title` marks a name, which may ellipsize.
+function barPlace(node) {
   const loc = (node.front.locator ?? '').split(' · ')[0].replace(/^[^\d]*/, '');
-  if (loc) return loc;
-  if (!node.parent) return 'Contents';
-  return node.front.notes ? 'Notes' : node.front.title;
+  if (loc) return { text: loc, title: false };
+  if (!node.parent) return { text: 'Contents', title: false };
+  if (node.front.notes) return { text: 'Notes', title: false };
+  let part = node;
+  while (part.parent && part.parent.parent) part = part.parent;
+  return { text: part.front.title, title: true };
 }
 
-function renderReadingBar({ node, navPages, collection, hasHub }) {
+// The book the page belongs to, as the bar names it.
+function barWork(root, collection) {
+  const fromCollection = collection?.works.find((w) => w.slug === root.slug);
+  return fromCollection ?? {
+    slug: root.slug,
+    title: root.front.title,
+    short_title: root.front.short_title ?? root.front.title,
+    html_path: htmlPathFor(root),
+  };
+}
+
+function renderReadingBar({ node, root, navPages, collection, hubLabel }) {
   const here = htmlPathFor(node);
   const rel = (p) => escapeAttr(relativeFrom(here, p));
-  const work = collection.works.find((w) => w.slug === node.pathSegments[0]);
+  const work = barWork(root, collection);
   const entry = navPages.find((p) => p.html_path === here) ?? {};
-  const where = shortLocator(node);
+  const place = barPlace(node);
+  const hasContents = navPages.length > 1;
   const step = (to, cls, label, icon) => (to
     ? `<a class="bar-btn ${cls}" href="${rel(to.html_path)}" aria-label="${escapeAttr(`${label}: ${to.title}`)}">${barIcon(icon)}</a>`
     : `<span class="bar-btn ${cls}" aria-hidden="true">${barIcon(icon)}</span>`);
-  // The hub button: a plain link to the collection page without JS.
-  const hub = hasHub
-    ? `<a class="bar-hub study-button" href="${rel(collection.html_path)}" popovertarget="note-hub" aria-label="${escapeAttr(`${collection.title}: notes, language, texts`)}">${barIcon('M3 5.5c2.5-1 5-1 7 .5v10c-2-1.5-4.5-1.5-7-.5zM17 5.5c-2.5-1-5-1-7 .5v10c2-1.5 4.5-1.5 7-.5z')}<span class="bar-hub-label">${escapeHtml(collection.title)}</span></a>`
-    : '';
+  // The hub button: a plain link up (collection page, else the library)
+  // without JS.
+  const hub = `<a class="bar-hub study-button" href="${rel(collection ? collection.html_path : 'index.html')}" popovertarget="note-hub" aria-label="${escapeAttr(hubLabel)}">${barIcon('M3 5.5c2.5-1 5-1 7 .5v10c-2-1.5-4.5-1.5-7-.5zM17 5.5c-2.5-1-5-1-7 .5v10c2-1.5 4.5-1.5 7-.5z')}<span class="bar-hub-label">${escapeHtml(hubLabel)}</span></a>`;
+  const whereInner = `<span class="bar-work">${escapeHtml(work.short_title)}</span>` +
+    (node === root && !hasContents ? '' : `<span class="bar-lines${place.title ? ' bar-place-title' : ''}">${escapeHtml(place.text)}</span>`);
+  const where = hasContents
+    ? `<a class="bar-where" href="${rel(work.html_path)}" data-navigator aria-label="${escapeAttr(`${work.short_title}, ${place.text} — contents`)}">${whereInner}<span class="bar-caret" aria-hidden="true">▾</span></a>`
+    : `<span class="bar-where">${whereInner}</span>`;
   const bar = `<nav class="reading-bar" aria-label="Reading">
-  <a class="bar-where" href="${rel(work.html_path)}" data-navigator aria-label="${escapeAttr(`${work.short_title}, ${where} — contents`)}"><span class="bar-work">${escapeHtml(work.short_title)}</span><span class="bar-lines">${escapeHtml(where)}</span><span class="bar-caret" aria-hidden="true">▾</span></a>
+  ${where}
   <span class="bar-spacer"></span>
-  ${step(entry.prev, 'bar-prev', 'Previous', 'M12.5 4.5 7 10l5.5 5.5')}
-  ${step(entry.next, 'bar-next', 'Next', 'M7.5 4.5 13 10l-5.5 5.5')}
+  ${hasContents ? step(entry.prev, 'bar-prev', 'Previous', 'M12.5 4.5 7 10l5.5 5.5') : ''}
+  ${hasContents ? step(entry.next, 'bar-next', 'Next', 'M7.5 4.5 13 10l-5.5 5.5') : ''}
   ${hub}
 </nav>`;
-  // Contents: this text only — its contents page and its passages. The notes
-  // page is commentary, reached from the hub, not a passage.
-  const passages = navPages.filter((p) => p.html_path === work.html_path || p.locator).map((p) =>
-    `<li><a href="${rel(p.html_path)}"${p.html_path === here ? ' aria-current="page"' : ''}>
-      <span class="nav-item-title">${escapeHtml(p.html_path === work.html_path ? 'Contents' : p.title)}</span>${p.locator ? `<span class="nav-item-sub">${escapeHtml(p.locator)}</span>` : ''}
-    </a></li>`).join('\n');
+  if (!hasContents) return bar;
+  // Contents: this book only — its contents page, then its tree. Branches
+  // (parts, chapters) nest; the one holding this page is open, the rest
+  // closed. A notes page is commentary, reached from the hub, not listed.
+  const byPath = new Map(navPages.map((p) => [p.html_path, p]));
+  const holds = (it) => it.html_path === here || (it.items ?? []).some(holds);
+  const row = (it, label) => {
+    const p = byPath.get(it.html_path) ?? {};
+    return `<a href="${rel(it.html_path)}"${it.html_path === here ? ' aria-current="page"' : ''}>
+      <span class="nav-item-title">${escapeHtml(label ?? it.title)}</span>${p.locator ? `<span class="nav-item-sub">${escapeHtml(p.locator)}</span>` : ''}
+    </a>`;
+  };
+  const tree = (items) => items.filter((it) => !byPath.get(it.html_path)?.notes).map((it) => (it.items?.length
+    ? `<li class="nav-branch"><details${holds(it) ? ' open' : ''}><summary>${row(it)}</summary><ol class="nav-list">${tree(it.items)}</ol></details></li>`
+    : `<li>${row(it)}</li>`)).join('\n');
+  const structure = structureFor(root);
   // autofocus on the dialog: opening it from a tap mustn't put a focus ring
   // on its first link.
   const navigator = `<dialog class="navigator" aria-label="${escapeAttr(`${work.title}: contents`)}" tabindex="-1" autofocus>
@@ -1023,33 +1043,44 @@ function renderReadingBar({ node, navPages, collection, hasHub }) {
     <button class="bar-btn nav-close" type="button" aria-label="Close">${barIcon('M5 5l10 10M15 5 5 15')}</button>
   </div>
   <ol class="nav-list">
-${passages}
+<li>${row(structure, 'Contents')}</li>
+${tree(structure.items ?? [])}
   </ol>
 </dialog>`;
   return bar + '\n' + navigator;
 }
 
-// The hub (`note-hub`, a popover note source): "This text" first (its About
-// note and its notes, from the book), then the collection's own sections
-// (`hub` in its manifest: guide entries and Reference Grammar sections open in
-// the popover; pages and works go elsewhere, marked with →), then Library.
+// The hub's "This text" rows: the About note, and the notes — as the Latin
+// books' popover list (guide-notes) or the book's notes page.
+function hubThisText({ notesDict, notesPath, here }) {
+  const rows = [];
+  if (notesDict?.['about-this-text']) rows.push({ key: 'about-this-text', label: 'About this text' });
+  if (notesDict?.['guide-notes']) rows.push({ key: 'guide-notes', label: 'Notes', desc: 'the commentary on this text' });
+  else if (notesPath && notesPath !== here) rows.push({ page: notesPath, label: 'Notes' });
+  return rows;
+}
+
+// The hub (`note-hub`, a popover note source): "This text" first, then the
+// collection's own sections (`hub` in its manifest: guide entries and
+// Reference Grammar sections open in the popover; pages and works go
+// elsewhere, marked with →) where the book has a collection, then Library.
 // Rows that open something here are note links; rows that leave are links.
-function renderHubHtml({ node, collection, notesDict, referenceTitle }) {
+function renderHubHtml({ node, root, collection, notesDict, notesPath, hubLabel, referenceTitle }) {
   const here = htmlPathFor(node);
   const rel = (p) => escapeAttr(relativeFrom(here, p));
-  const work = collection.works.find((w) => w.slug === node.pathSegments[0]);
+  const work = barWork(root, collection);
   const row = (main, desc) => `<li>${main}${desc ? ` <span class="study-desc">${escapeHtml(desc)}</span>` : ''}</li>`;
   const go = (href, label, sub = '') => `<a class="hub-go" href="${href}">${escapeHtml(label)}${sub}</a>`;
   const workRow = (w) => (w.slug === work.slug
     ? row(`<span class="hub-current">${escapeHtml(w.title)}</span>`, 'reading')
     : `<li>${go(rel(w.html_path), w.title,
       ` <span class="continue study-desc" data-work="${escapeAttr(w.slug)}" hidden>continue: <span class="continue-title"></span></span>`)}</li>`);
-  const thisText = [];
-  if (notesDict?.['about-this-text']) thisText.push(row(noteButton('about-this-text', 'About this text')));
-  if (notesDict?.['guide-notes']) thisText.push(row(noteButton('guide-notes', 'Notes'), 'the commentary on this text'));
+  const thisText = hubThisText({ notesDict, notesPath, here }).map((r) => (r.key
+    ? row(noteButton(r.key, r.label), r.desc)
+    : row(go(rel(r.page), r.label))));
   const sections = [];
   if (thisText.length) sections.push(['This text', thisText]);
-  for (const sec of collection.hub) {
+  for (const sec of collection?.hub ?? []) {
     const items = sec.items.flatMap((it) => {
       if (it.guide) {
         const key = `guide-${it.guide}`;
@@ -1067,8 +1098,8 @@ function renderHubHtml({ node, collection, notesDict, referenceTitle }) {
   const body = sections.map(([title, items]) =>
     `${title ? `<h4 class="hub-section">${escapeHtml(title)}</h4>` : '<hr class="hub-rule">'}
 <ul class="study-list hub-list">${items.join('')}</ul>`).join('\n');
-  return `<aside hidden id="note-hub" class="note-popover-source" data-label="${escapeAttr(collection.title)}">
-  <h3 class="note-title">${escapeHtml(collection.title)}</h3>
+  return `<aside hidden id="note-hub" class="note-popover-source" data-label="${escapeAttr(hubLabel)}">
+  <h3 class="note-title">${escapeHtml(hubLabel)}</h3>
 ${body}
 </aside>`;
 }
@@ -1209,7 +1240,12 @@ export function popoverHostHtml() {
 </aside>`;
 }
 
-function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNotesPage, vocabDict, studyPage, collection }) {
+function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNotesPage, vocabDict, studyPage, collection, notesPath = null }) {
+  // The book this page belongs to (its root node; a single-page piece is its
+  // own root), for the reading bar and the hub.
+  let root = node;
+  while (root.parent) root = root.parent;
+  const hubLabel = collection ? collection.title : 'About';
   const title = node.front.title;
   const author = inheritedField(node, 'author') ?? '';
   const date = formatDate(inheritedField(node, 'date'));
@@ -1249,6 +1285,10 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   if ((referencedLemmas.size > 0 || studyPage) && notesDict) {
     for (const key of Object.keys(notesDict)) env.referencedNotes.add(key);
   }
+  // The hub's This text rows must have their notes on the page.
+  for (const r of hubThisText({ notesDict, notesPath, here: htmlPathFor(node) })) {
+    if (r.key) env.referencedNotes.add(r.key);
+  }
 
   // Emit hidden note-source asides for all reachable notes (body-text refs
   // plus the grammar notes added above). Note hrefs are authored relative to
@@ -1268,9 +1308,9 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
     }).filter(Boolean).join('\n');
     if (popovers) body += `\n<div class="note-popovers">\n${popovers}\n</div>`;
   }
-  // The single popover host — see popoverHostHtml.
-  const havePopovers = referencedLemmas.size > 0 || env.referencedNotes.size > 0 || !!env.referencedPassages?.size;
-  if (havePopovers) body += `\n${popoverHostHtml()}`;
+  // The single popover host — see popoverHostHtml. Every book page has one:
+  // the reading bar's hub opens in it.
+  body += `\n${popoverHostHtml()}`;
 
   const here = htmlPathFor(node);
   const assetPrefix = assetPrefixFor(here);
@@ -1279,17 +1319,10 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   // that we know this page's assetPrefix.
   body = resolveAgLinks(body, assetPrefix);
 
-  const hasStudy = !!(studyPage && havePopovers && notesDict?.['guide-study']);
-  // A work in a collection reads under the reading bar — its contents and its
-  // hub replace the site header, the breadcrumb, and the Study pill.
-  const readingBar = collection ? renderReadingBar({ node, navPages, collection, hasHub: hasStudy }) : '';
-  if (readingBar && hasStudy) {
-    body += '\n' + resolveAgLinks(renderHubHtml({ node, collection, notesDict, referenceTitle: 'Reference Grammar' }), assetPrefix);
-  }
-  const breadcrumbHtml = readingBar ? '' : `<nav class="breadcrumb">${renderBreadcrumbHtml(node)}</nav>`;
-  const studyHtml = hasStudy && !readingBar
-    ? '<button class="study-button" type="button" popovertarget="note-guide-study">Study</button>'
-    : '';
+  // Every book reads under the reading bar — its contents and its hub replace
+  // the site header, the breadcrumb, and the Study pill.
+  const readingBar = renderReadingBar({ node, root, navPages, collection, hubLabel });
+  body += '\n' + resolveAgLinks(renderHubHtml({ node, root, collection, notesDict, notesPath, hubLabel, referenceTitle: 'Reference Grammar' }), assetPrefix);
   const prevNextHtml = isStandaloneLeaf ? '' : renderPrevNextHtml(node, navPages);
 
   // Attribution footer: the piece's (inherited) credit line plus this page's
@@ -1339,8 +1372,6 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
     tags: tagsHtml,
     body,
     assetPrefix,
-    breadcrumb: breadcrumbHtml,
-    study: studyHtml,
     pagenav: prevNextHtml,
     attribution: attributionHtml,
   });
@@ -1924,7 +1955,13 @@ export async function build() {
           vocabDict,
           studyPage: usesLatin,
           collection: piece.front.collection ? collections[piece.front.collection] : null,
+          notesPath: notesLeaf ? htmlPathFor(notesLeaf) : null,
         });
+        // One reading model (ux-standards.md): every book page reads under
+        // the reading bar, never the old breadcrumb.
+        if (!html.includes('class="reading-bar"') || html.includes('<nav class="breadcrumb">')) {
+          throw new Error(`${here}: a book page without the reading bar, or with a breadcrumb.`);
+        }
         await fs.writeFile(outFile, html);
       }
 
@@ -1935,6 +1972,15 @@ export async function build() {
       // Book-level Latin flag — lets iOS gate the 5 MB lexicon injection so it
       // only parses on books that actually have Latin passages (currently Ovid).
       nav.uses_latin = usesLatin;
+      // The hub button's name, where the hub has more than Library (iOS shows
+      // it then; it already has its own way back to the library).
+      const hasThisText = !!(notesLeaf || editorialNotes?.['about-this-text']);
+      if (piece.front.collection || hasThisText) {
+        nav.hub_label = piece.front.collection ? collections[piece.front.collection].title : 'About';
+      }
+      if (!piece.front.short_title) {
+        console.warn(`${piece.slug}: no short_title — the reading bar shows the full title.`);
+      }
       // The book's collection and its sibling works — carried for clients
       // (the planned reading bar and iOS collection level); unused today.
       if (piece.front.collection) nav.collection = collections[piece.front.collection];

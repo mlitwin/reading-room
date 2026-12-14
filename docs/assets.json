@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T21:20:34.739Z",
+  "generated_at": "2026-12-14T21:25:53.561Z",
   "files": [
     {
       "path": "_language/latin/grammar/index.html",
@@ -288,7 +288,7 @@
     },
     {
       "path": "assets/concordance/marvell-hortus.json",
-      "sha256": "373dec6ae119fec2dbe5a78e0b1941d3bec8ffd3c850602b0f5aede266a7efa3",
+      "sha256": "519019186cdadb15b3c9f8f55a00de38a5ddac296e1d0cb1e36fa32837d6c647",
       "size": 62828
     },
     {
@@ -298,7 +298,7 @@
     },
     {
       "path": "assets/concordance/ovid-metamorphoses.json",
-      "sha256": "5b98009417dd8832c0fecb281d339b94a14edda866930f68d1b99161e7c7724f",
+      "sha256": "97ddc055545601507433b4690c3913f9bd29d4ca27a6696daaf008d82164c651",
       "size": 1068844
     },
     {
@@ -643,7 +643,7 @@
     },
     {
       "path": "assets/latin-glossary.json",
-      "sha256": "e09aabb8465f7fd760145d1d00a3c21c4baf2bf7ac4f7d13ae0a61e05f519d77",
+      "sha256": "4d840b85e0ff241074b24960412522dd3716204214aebe1eace09b87ea4197b3",
       "size": 10750304
     },
     {
@@ -663,7 +663,7 @@
     },
     {
       "path": "assets/latin-reference-notes.json",
-      "sha256": "b3630f9e90ca2088f02cfcc5aee3ff3304958f3184f89bfe15e2017ced692dfc",
+      "sha256": "9e81f10007d7fc82f0344fe8b4d31e03665df8915f6f908eb38dc193e3b18ddd",
       "size": 2404816
     },
     {
@@ -693,17 +693,17 @@
     },
     {
       "path": "assets/reader.css",
-      "sha256": "d97d5bef78b05b04a4c30e82ac64bfe859817e59aed05edc41f592f23d5ca2ac",
-      "size": 66514
+      "sha256": "cb0f407844a40bb8af13c22476ceb91d0a6881a38696e6a47ccfa3328a20ab69",
+      "size": 67656
     },
     {
       "path": "assets/reading-room-data.js",
-      "sha256": "33dd9ae5432956d02f793f6e89e1ec08573fc01021375097b142b7735f30cb66",
+      "sha256": "a10448a87fe9f9e1a78e13621e264ed46a0e2320dc8958081646c901844549f6",
       "size": 11907633
     },
     {
       "path": "assets/reading-room-data.json",
-      "sha256": "66b0816d240fcf1220d8026dd02c13c78f9766dc7bfe361e802865f4dc55facd",
+      "sha256": "ad20fff87f42f378e9d48b74634abc72178e39a43ae30a286e01ea511ac2d353",
       "size": 11907607
     },
     {
@@ -723,7 +723,7 @@
     },
     {
       "path": "index.json",
-      "sha256": "d47148017351335c38b8fc6d3e72d480faa911bc93e39cd563d3e59be9da1a34",
+      "sha256": "45c9141956d9b2314e93873b52ece94598c8e93639a0f54a52d92892c970b83a",
       "size": 39411
     },
     {
@@ -733,23 +733,23 @@
     },
     {
       "path": "marvell-hortus/book1-01.html",
-      "sha256": "37a9790f03dac6516e947a7cd4c304e6a7ebc2c3cf7db284f42f8e5d37d675bd",
-      "size": 123963
+      "sha256": "5eb0029058c871936ed6f55bc9aebd9f6e5baeb2ebe81a2199b87c035019f319",
+      "size": 123939
     },
     {
       "path": "marvell-hortus/book1-02.html",
-      "sha256": "7857215dcf3ea7cd3a30d1fc3a871474c1cdbffe8e04a7ecf4519923bb3577f2",
-      "size": 133365
+      "sha256": "eacf8fb8df3685ac0259c1fcb9baf4eb0c20be9f049a0d60741564e23a181412",
+      "size": 133341
     },
     {
       "path": "marvell-hortus/book1-03.html",
-      "sha256": "bb0c15119850a0b5e66f1461f6f425336214816937f08f4e7a948fd2bbae2351",
-      "size": 129665
+      "sha256": "ec4673d0147b0752753cad5e14aa7b508d08cab912e5f46dce2ec2577fe0da08",
+      "size": 129641
     },
     {
       "path": "marvell-hortus/book1-04.html",
-      "sha256": "df6823754d2ab345156e7adeff433f7efb47d28d0b9b7a9d1e5401172a6554af",
-      "size": 160349
+      "sha256": "3801c5fea854cfcb1bea57478ac67160233094911562347394555ed99270a488",
+      "size": 160325
     },
     {
       "path": "marvell-hortus/book1-05.html",
@@ -773,173 +773,173 @@
     },
     {
       "path": "marvell-hortus/book1-09.html",
-      "sha256": "a7d16f0b6a4d437f343509c4bae3dfd3304af40482dfd85bde19b8a27fe0df68",
-      "size": 128915
+      "sha256": "fd10c3adccb4fb2d8be9f2dc99851873ce6d19dc0086c1e33d404562e6af44f7",
+      "size": 128891
     },
     {
       "path": "marvell-hortus/index.html",
-      "sha256": "9b072daef4472f173c49fcfea79717b7d4aea3f3112fc291ebde44d1354fa35b",
-      "size": 116989
+      "sha256": "b1383c21133fdee35b89d4ad1a7cb6cedfa1115173d7f0f933f3fa9dcd4a994e",
+      "size": 116965
     },
     {
       "path": "marvell-hortus/nav.json",
-      "sha256": "57d54bd4884a04081acddaa233be11530aa756836798d541bea67f9896e33926",
-      "size": 6524
+      "sha256": "ede1d465e02868d5ad6102c71753c389247e97861821b88fa176112ab7ecfccb",
+      "size": 6569
     },
     {
       "path": "marvell-hortus/notes.html",
-      "sha256": "96f8f2573872f75b842f9e1d8165eceda5dbe5a785a677dfb5fac7feb4c92801",
-      "size": 117244
+      "sha256": "fcbb0339559674da8ae88d1db963b591fecdc7ec7101d21bfb29f3d23bb49050",
+      "size": 117220
     },
     {
       "path": "milton-history-of-britain/book-1.html",
-      "sha256": "ba4ff1cffd3b1ba734f3dc275ff8d2d1d169210fb811efbd9bfe7ba0d35b72f8",
-      "size": 156781
+      "sha256": "56ade1a194b6ef7a2c0fb5806fba8357144ceaf2610b439fa1c30c9d3d0a9789",
+      "size": 162131
     },
     {
       "path": "milton-history-of-britain/book-2.html",
-      "sha256": "895dc1a49a22e60470551c3d1164cd51e405f6035c568076e28c40933280a4f7",
-      "size": 455773
+      "sha256": "90e5d06922a36bdf43c39d43146d12c1ac898a1c94ec98c568580f6df112c212",
+      "size": 461113
     },
     {
       "path": "milton-history-of-britain/book-3.html",
-      "sha256": "6a4b7f166172e39b5b9c4e267cdde347c6aac2f392739fdb575868fd8df0eb6b",
-      "size": 247238
+      "sha256": "bc420a3d14b0392cccaacbe5af2c0279857a5caf29409bb531d54f1e51075bf2",
+      "size": 252606
     },
     {
       "path": "milton-history-of-britain/book-4.html",
-      "sha256": "0ada3c6f9dfd500ce016044f6c308eef0423814780f36c9a95616ad98c695b6e",
-      "size": 369289
+      "sha256": "d7d805ee70786ba5e548ffb761831ed6f935da0453f3de20d2277baaf19cb197",
+      "size": 374661
     },
     {
       "path": "milton-history-of-britain/book-5/alfred.html",
-      "sha256": "432063976d7d146d1bd48867558ae137f581894a580f16fd7897f865544426f8",
-      "size": 67506
+      "sha256": "fae941515c988c8c412db4f6f956686ac07fdebc5d932ca203c9a428423093d9",
+      "size": 72776
     },
     {
       "path": "milton-history-of-britain/book-5/athelstan.html",
-      "sha256": "b359a6ec0dbc7783f66e43ec5c55aaac77a75159710671076516c55a7ebc8bdd",
-      "size": 46650
+      "sha256": "bfc425434470f5c50ef1454d0c54de0a86e85a15be419506df24e71019fac2a1",
+      "size": 51913
     },
     {
       "path": "milton-history-of-britain/book-5/ecbert.html",
-      "sha256": "42449273fab8862989c7af4fa27f852dea7e24ad65e0da24905e281af09dcdd2",
-      "size": 10724
+      "sha256": "b11357238ff61a205fc945f5eba6b59a8f6bd8f6dd0730641c9b1e4adc6be408",
+      "size": 15975
     },
     {
       "path": "milton-history-of-britain/book-5/edgar.html",
-      "sha256": "23feb4fe8d9c11a47efd29edff1ebdd3ff870d58456c2b59cdd03fa28c114eb8",
-      "size": 33215
+      "sha256": "9c05fd1625075c0138fd9b081bc515fbf68731657e36ea33eb78754daa91905c",
+      "size": 38468
     },
     {
       "path": "milton-history-of-britain/book-5/edmund.html",
-      "sha256": "a929efed907009a5125766be408b504c109e32ba9d8d2c5c5838a2372de99aaf",
-      "size": 14148
+      "sha256": "b20c237f7ec77428c07cd9a4b80baef03cf3d6b6bca68d22efbce0cf9161ae9f",
+      "size": 19398
     },
     {
       "path": "milton-history-of-britain/book-5/edred.html",
-      "sha256": "e99d54150f0c15bb4cea4195fd2034852e20de275e4d6a01e319e671393957d7",
-      "size": 10529
+      "sha256": "42ddbffefdcc756efd9e8eee7b5309238fbe940aefa629fc7ecfc986568be913",
+      "size": 15772
     },
     {
       "path": "milton-history-of-britain/book-5/edward-the-elder.html",
-      "sha256": "517649d4df14cf37d4fd13a7fc4ca7c9304987b596ad12ff5966cc66cddb947a",
-      "size": 49313
+      "sha256": "4912e29fcb57d1b455d4d4ca405486604399b411254fcc09b3d953ed8e05e51b",
+      "size": 54555
     },
     {
       "path": "milton-history-of-britain/book-5/edwi.html",
-      "sha256": "54f0248e001eff4f67031551ae52dddc5533425249902f5cc8edb3b75018ecaf",
-      "size": 13036
+      "sha256": "17020e35b12d30d9722012b2525132d65c6a18406168baf66b3c87edd81c316b",
+      "size": 18280
     },
     {
       "path": "milton-history-of-britain/book-5/ethelbald-and-ethelbert.html",
-      "sha256": "928c75c6477a452e908f5fc049f714a9ec0b70072bb6b9c30f8c28d343db0570",
-      "size": 8100
+      "sha256": "18d9478feadbefb7788f7c7e8567e793c6d6e4c6c2c51503223cdd14c749d5b4",
+      "size": 13352
     },
     {
       "path": "milton-history-of-britain/book-5/ethelbert-alone.html",
-      "sha256": "e6bf470b987846b8b67abf0b9a6fe629b39b6e09519cc543168e8a17304270ae",
-      "size": 6770
+      "sha256": "304fa51608bf9f77998e23452971f93a22b17188946d46f983cace5488605f81",
+      "size": 12046
     },
     {
       "path": "milton-history-of-britain/book-5/ethelred.html",
-      "sha256": "8b10ffd89b2e9b2df31330866e9c035ea8afda459a7f70279cb1cf77b518fe57",
-      "size": 27524
+      "sha256": "0346fbf018138d8187c3187c36bd5de2e2f4f7d27bf93a26dc682124b6e2a375",
+      "size": 32786
     },
     {
       "path": "milton-history-of-britain/book-5/ethelwolf.html",
-      "sha256": "71c351e9678e4ff9b8aecaee77ecf272e35987536e23bdf8cc860cf373f20dbf",
-      "size": 36747
+      "sha256": "2442369c28c67bad740be67018ad7cab3875d27070207f63c9453fef1be5b5b3",
+      "size": 42025
     },
     {
       "path": "milton-history-of-britain/book-5/index.html",
-      "sha256": "f901484a13e936ff49e772b10c369f48249ed19e12742b1bb12ef29e3e8d8e6d",
-      "size": 10535
+      "sha256": "9426706a4ed48e910cd874e9a5322f8e0cd282cc2b7d26e2cd4cf25e16b658d1",
+      "size": 15844
     },
     {
       "path": "milton-history-of-britain/book-6/canute-or-knute.html",
-      "sha256": "c9089ee9e6af2f41bd3b6b3fda7fa149d292774930400a259e2db5dff07adf17",
-      "size": 43266
+      "sha256": "d6dfb2f8cda6a18b7610c535a7b1d39f15044043fe49c9dddfa295eb6dbc309b",
+      "size": 48561
     },
     {
       "path": "milton-history-of-britain/book-6/edmund-ironside.html",
-      "sha256": "e55359856caec671eb625e6a8becf100b7053f47191308501bd5d6373605a1bc",
-      "size": 27608
+      "sha256": "f7e94aed52a4abb1e66c8a900abe770252b0c1bc9c4160e43c3ae8275fecade4",
+      "size": 32909
     },
     {
       "path": "milton-history-of-britain/book-6/edward-the-confessor.html",
-      "sha256": "92475a352914cba3024c1632e7b69d73c9558a771abb9ef6cc201b1c5c698ce8",
-      "size": 101975
+      "sha256": "6bb94d9c45e6198c95a3e18399f80e1e51f73e5d5df4c8d816ac4eeb47d900dc",
+      "size": 107294
     },
     {
       "path": "milton-history-of-britain/book-6/edward-the-younger.html",
-      "sha256": "511332d378b1d1978e40c4c048c0e32e7b0220beaaa0fdd9454db8590e7f76f9",
-      "size": 13535
+      "sha256": "0989ab810ccf38927af6b3d7276d61d224196fdd85a8169a1cd8eb1051696aab",
+      "size": 18814
     },
     {
       "path": "milton-history-of-britain/book-6/ethelred.html",
-      "sha256": "c6c9a39a2798243bc33b61dbb14a38b4b080087ab095d8d6af0083fd48e443ac",
-      "size": 120868
+      "sha256": "3c246b46e55c17bd96772547ea772a2cbc8b2ae15b2ee2ef6e6e6df4d72311de",
+      "size": 126195
     },
     {
       "path": "milton-history-of-britain/book-6/hardecnute.html",
-      "sha256": "6a46b1b404d0a1a1397f6bd42b1d63fb0c923fd48e076fc424811bfc1bc2763a",
-      "size": 23255
+      "sha256": "b57c115f50be0fcb3521ecc72176e67cd7916a1a5e08acb876b3d629e1159f8b",
+      "size": 28566
     },
     {
       "path": "milton-history-of-britain/book-6/harold-son-of-earl-godwin.html",
-      "sha256": "88eb294909071e1b8431f3f388fed147b8c9991657684773e62f5b40cf6eb74d",
-      "size": 42002
+      "sha256": "ff240042fb36cd49434916ccba321d5793fed7231c15007ee6d4a37c2f189acc",
+      "size": 47346
     },
     {
       "path": "milton-history-of-britain/book-6/harold.html",
-      "sha256": "2c78f683485f06949de8d8b79a92c92529d83ab6b744b96794f6454feccdc4d2",
-      "size": 20387
+      "sha256": "3d323465de2d7c1a7d28c6b74226ffe7dc51e932f833f294c23cc02583868b15",
+      "size": 25701
     },
     {
       "path": "milton-history-of-britain/book-6/index.html",
-      "sha256": "7fcb4bff82d2896af724b990252ac61d1fa6788ff43ef723b3b69a2730c7c35e",
-      "size": 3149
+      "sha256": "0ff34d58a905591cc68f2c4b1f10e7101e2c39aa9b3fb9a2c8eeae3886028d9d",
+      "size": 9729
     },
     {
       "path": "milton-history-of-britain/character-1681.html",
-      "sha256": "bcb7c2fb7d9c4dcdb79b0d5fd3f0b75a333a11870555936978359ca50c0d00bc",
-      "size": 40983
+      "sha256": "063ecbea930b02fdcc5a7a7717cc035fd262bcab0dd613a0aa196ec20c5f9fef",
+      "size": 46382
     },
     {
       "path": "milton-history-of-britain/digression-ms.html",
-      "sha256": "bb0e3b0383a231cd31b7aa0319f98292e07fd0044f66c6de01e69911811f652a",
-      "size": 65030
+      "sha256": "49342eece5da8b91ce41a88889fa01595187a211c6ae7728163180df9c2b0e6e",
+      "size": 70391
     },
     {
       "path": "milton-history-of-britain/index.html",
-      "sha256": "8bffb0161e354b73fea081fbd69fd2f2fd61d8f82fa15598000f81e6617bdbcd",
-      "size": 6687
+      "sha256": "f6394a16753c4fc0644131decca7101c2a89dd01bca7261c4fa1c76c4cae9c0c",
+      "size": 13261
     },
     {
       "path": "milton-history-of-britain/introduction.html",
-      "sha256": "ebfaaa7d702f69a356b28b5159c283e003090ccf732d289168a776063dbb3ad0",
-      "size": 11123
+      "sha256": "febc818bf0c25678f10d096a477f2532d58fc6a68430c341c226add5bd6c5c59",
+      "size": 17691
     },
     {
       "path": "milton-history-of-britain/nav.json",
@@ -948,38 +948,38 @@
     },
     {
       "path": "notes-on-sorting/algorithms/index.html",
-      "sha256": "8aaa11f82a21c55b8836aeb1d85f58959e84394073c72241f7393225e25ee630",
-      "size": 3119
+      "sha256": "624e9a94bd4fb2bc5c9f7c3e91e198f2e897604e7a3456e23d5342dc61ef4c2f",
+      "size": 7216
     },
     {
       "path": "notes-on-sorting/algorithms/mergesort.html",
-      "sha256": "405dfa3ac9d7b4d0813270977d3057baaec7638b6ff26e59099401354d4a0a47",
-      "size": 4999
+      "sha256": "5980705103569642bb14f3fd12f554e769145f15d6d8513d7aea0e0b6c22edf1",
+      "size": 8991
     },
     {
       "path": "notes-on-sorting/algorithms/quicksort.html",
-      "sha256": "cd48adbc5a7b7a937303b468cdb9775d232dbd0540f82e77a79f3764ac4539c4",
-      "size": 6129
+      "sha256": "54b3e1c4ee6ac9373b96facdb665fb1137080415a0d564d30129b4a891e42d3f",
+      "size": 10146
     },
     {
       "path": "notes-on-sorting/fundamentals/complexity.html",
-      "sha256": "0116a9ee6976ea68bd094e0b414b1dc0b81cba4b1815255f5608175f077fec68",
-      "size": 10769
+      "sha256": "3a2c0c37ed4468aabddba147575f2d550017f0db29139487cb2b2f4987680031",
+      "size": 14782
     },
     {
       "path": "notes-on-sorting/fundamentals/index.html",
-      "sha256": "026ec9325cd1fd57f7dfc4e0d530c1b14d6b803686b186766c0da530c03f6f5e",
-      "size": 2282
+      "sha256": "0b7dbe633dcbb343aa41bc8aedd1b1dfaf1d6a88d00e740a28d677192644b1fe",
+      "size": 6367
     },
     {
       "path": "notes-on-sorting/fundamentals/stability.html",
-      "sha256": "52d328b8024b84e0a44d936d7d2ccbd013b0e9e8d07f99f3a3e5c39dea69784d",
-      "size": 3591
+      "sha256": "e557527050ea14567f0d5313945ea300225f3a83cfc825eba7e31ba82c76150a",
+      "size": 7619
     },
     {
       "path": "notes-on-sorting/index.html",
-      "sha256": "8464bcb1beefacb3155a78da7ba071c8e21c91f218688357f44876fb3a55b3c7",
-      "size": 2219
+      "sha256": "f2e3e88fb464f5d5541ab577aabb67184dd2455b39dac2e40156ed6d9d40ddd6",
+      "size": 6338
     },
     {
       "path": "notes-on-sorting/nav.json",
@@ -988,233 +988,233 @@
     },
     {
       "path": "ovid-metamorphoses/book1-01.html",
-      "sha256": "897c79afe1c5ceb356d48d05614b79ceb1c3aa23ae87f505505bf67f1e8e7733",
-      "size": 151241
+      "sha256": "b0c8420a6ef632dcf99df4aa6dcb510a7bd23582d1a5425d03a12a65598a7121",
+      "size": 151217
     },
     {
       "path": "ovid-metamorphoses/book1-02.html",
-      "sha256": "d221dcd57dee968df393c4c1fc05c1df501211061c56b38fdfc7613a645edd3a",
-      "size": 156635
+      "sha256": "a2abec649dc69afdfd53f4818f58a9b62d91dc45df29c644a7aa95410373e8c7",
+      "size": 156611
     },
     {
       "path": "ovid-metamorphoses/book1-03.html",
-      "sha256": "a45f6023481580967063d40de0b2939401def6fa35349e554da030f948dd7e02",
-      "size": 161896
+      "sha256": "3518878b5f69133a944b65dc9d52b9ccc5d07a8dcf6f607692758f2fb7a83410",
+      "size": 161872
     },
     {
       "path": "ovid-metamorphoses/book1-04.html",
-      "sha256": "19898ef783319179b513889df4756a0c81946f01c9d880b821025e5bf3114de7",
-      "size": 163810
+      "sha256": "ce517456b5d12795a9a39578db54548e2baae4d9dd0643c434033f13b7a2ab25",
+      "size": 163786
     },
     {
       "path": "ovid-metamorphoses/book1-05.html",
-      "sha256": "9f284cbe516cc7cd61827a18c79747d0734bbfe9929e628d2a40df2dd1a7653f",
-      "size": 160756
+      "sha256": "a3799db473e8bf86ffb56e4cff9835e3a48189147c5ad342bba44e2f3fbb1009",
+      "size": 160732
     },
     {
       "path": "ovid-metamorphoses/book1-06.html",
-      "sha256": "b5e07acdb846ffe7f3303dbe0bc4bc669067dcfe30180b170526b5525c8bf069",
-      "size": 152997
+      "sha256": "68b620712ba6c8044e11d7d7d922f6678e9ea4674579a2b392ebf9d899457922",
+      "size": 152973
     },
     {
       "path": "ovid-metamorphoses/book1-07.html",
-      "sha256": "67c4453a1f291666187c5e87e46be66d2f179667a802f4b0e285253d0d4e3bab",
-      "size": 164346
+      "sha256": "1ba50ad5ab122a369c8371e654fe563e98ba4eee86456b833c76af04ba31df1a",
+      "size": 164322
     },
     {
       "path": "ovid-metamorphoses/book1-08.html",
-      "sha256": "02bc63d9fce1fd6bea5229706f973ea103843f72cc0a9db432ad6077056d005c",
-      "size": 159862
+      "sha256": "86dc746f0505858937ffa1817b26b0e633f343ef8d776058e5d70986599fd982",
+      "size": 159838
     },
     {
       "path": "ovid-metamorphoses/book1-09.html",
-      "sha256": "9cb1a34487bae74fee747dcf1c82a90ed1d3468ff9a55e8429a69c35c15948ba",
-      "size": 163191
+      "sha256": "507694fa9532325d1fb153c72259d7db1fa8d08379ab662ba0b1c218ead8a8bc",
+      "size": 163167
     },
     {
       "path": "ovid-metamorphoses/book1-10.html",
-      "sha256": "cad2877937d1771a28701b8e15f8b70d7615d760a56562520e4b444136df01df",
-      "size": 155407
+      "sha256": "3693f274f1773477a7adace02a11f1eac83e4d678b0b97862808aa07c7984bc9",
+      "size": 155383
     },
     {
       "path": "ovid-metamorphoses/book1-11.html",
-      "sha256": "c244d2f51f935ea32410a4f0a9448ebf9204b21f227d7664562d192c15c4e27f",
-      "size": 161870
+      "sha256": "41ab1b7289bb82a3d3e13dd92342ec7cddb26bb7cf8a1813cfcaad8c18bb9355",
+      "size": 161846
     },
     {
       "path": "ovid-metamorphoses/book1-12.html",
-      "sha256": "dff7d28be6a4feca0c19092201346c67e5d3aa30cdcfabaf0ecadd2cca349670",
-      "size": 157326
+      "sha256": "0c4479f5a2fe80fbb76b17a6abc0d06e34080804e106ec67a4d6701a4366f624",
+      "size": 157302
     },
     {
       "path": "ovid-metamorphoses/book1-13.html",
-      "sha256": "4acac001e503acf3b39758129efe04acd0eece6b67b7127ca6d03ecba36ffea6",
-      "size": 162349
+      "sha256": "afe7c17491d9da4c2d04d3a993cf5264ed716b7cd70762abc47803e0fd10ec9d",
+      "size": 162325
     },
     {
       "path": "ovid-metamorphoses/book1-14.html",
-      "sha256": "11abb3e920c70912c5d5a5098f07f5e3bf7fc0f34944fd5018f6c7b679f42870",
-      "size": 164398
+      "sha256": "386150510703c36a9283f61bc922ea561b8b9122491f492a37fbeaaf51a12bcb",
+      "size": 164374
     },
     {
       "path": "ovid-metamorphoses/book1-15.html",
-      "sha256": "b50e4bd78e74388f280a93b9eb8a26086b5bd8fcafa621ed50022020e3a2a4a9",
-      "size": 155533
+      "sha256": "e26b25b21691b8de0922bec45e7fcf7312bcbfd5a976cd38c1c1974051133b71",
+      "size": 155509
     },
     {
       "path": "ovid-metamorphoses/book1-16.html",
-      "sha256": "400e562f6f15c92685caf09ec759f930a2ffbce4a569f88edbef6494282a5950",
-      "size": 166882
+      "sha256": "407904278a6b22ee1ad8876ba4f00c228ecda9ac5fe9b716b3fb5f0f75ddd461",
+      "size": 166858
     },
     {
       "path": "ovid-metamorphoses/book1-17.html",
-      "sha256": "1ad7a6654d7d68a8da1375acd2e4150c3cbe39d2661e963aa9777bf6f6de5502",
-      "size": 159887
+      "sha256": "a13116002f16b9ff552a27ca719c5597c5944836e93297aa42fa9756f30cf4b0",
+      "size": 159863
     },
     {
       "path": "ovid-metamorphoses/book1-18.html",
-      "sha256": "759c8a55232fa516aa0dc1bd3c985ede4e8045c95cd5593bc56a020041a356ba",
-      "size": 165982
+      "sha256": "18722ea555a3358a570f481390104c59a322fb241044dbc7f4373d06f03379d4",
+      "size": 165958
     },
     {
       "path": "ovid-metamorphoses/book1-19.html",
-      "sha256": "a7bf571bccff87fb26ba2992273686d1d311e67dd632698113acdf0a8cd283ba",
-      "size": 149559
+      "sha256": "980670a89356232dae6cb93f88b0af3ad07b8f5ead82bf694de356c1ccffc771",
+      "size": 149535
     },
     {
       "path": "ovid-metamorphoses/book1-20.html",
-      "sha256": "23355e7176423a24bc78b98388e56ef323d8026bc9cc03bbfde5a420b54aa835",
-      "size": 180372
+      "sha256": "c888e03b5f910eef01af4ee287fa0b2424588338e39b3b0e4f03d5685e84634d",
+      "size": 180348
     },
     {
       "path": "ovid-metamorphoses/book1-21.html",
-      "sha256": "f2b079f30f9da8e0f9bb98aca1e363b8812b918173f7bb97c3026e3e8b8aa541",
-      "size": 169827
+      "sha256": "1cbefab5434175b3849669006a2cb40e0b708b55d164392739e8c4f1d8a98c02",
+      "size": 169803
     },
     {
       "path": "ovid-metamorphoses/book1-22.html",
-      "sha256": "9b6eabd148f4b890c0df813275018eb45c62b9b2aa9a170bd95c3b3dd61d03e5",
-      "size": 154819
+      "sha256": "56d9c1078421588c4e40d1040891a1f7065c53fef3f6b636d7a82df07ccd43c8",
+      "size": 154795
     },
     {
       "path": "ovid-metamorphoses/book1-23.html",
-      "sha256": "395c9cac932d91df998c7953566ef71a5fc89bc0cc5286edc3f10830e34e778f",
-      "size": 167966
+      "sha256": "3fcf93063bbe35d311fbea300e81d13c7b43499e4a5ca00763f0982d61573a20",
+      "size": 167942
     },
     {
       "path": "ovid-metamorphoses/book1-24.html",
-      "sha256": "ac87afec870386dda822f4421740b0474e470a4a6fccf19b558b38a4f7f727d4",
-      "size": 159283
+      "sha256": "32d43765f499659174867104eacc961699834cea769c3409caf96e070b3fd48f",
+      "size": 159259
     },
     {
       "path": "ovid-metamorphoses/book1-25.html",
-      "sha256": "e9890f37c3384416238104314fecd48cdbee4bc3eb0705f20999cc35a197ae88",
-      "size": 154703
+      "sha256": "b553275558128ac665348e0b0202de40b4972d8863f68f43e7b619d326cf64a9",
+      "size": 154679
     },
     {
       "path": "ovid-metamorphoses/book1-26.html",
-      "sha256": "de79a5884d8dd109df4889fa4e977220398d5d518923f7d048dbc509d78bf7aa",
-      "size": 175840
+      "sha256": "f671ce39aaf587851e63749b9e9439c480bb72ecb96d9b99056ceed74b867a28",
+      "size": 175816
     },
     {
       "path": "ovid-metamorphoses/book1-27.html",
-      "sha256": "f08c7d8194697b5554d025a1cf0b73035e6980ce707c273be3f002ae43b1d37d",
-      "size": 159658
+      "sha256": "47397060f1415b305db288aee6f5291108da35d9ddff062948bcbeeeddb17ffa",
+      "size": 159634
     },
     {
       "path": "ovid-metamorphoses/book1-28.html",
-      "sha256": "961b4fed513d07ab7a89799f33f0f0f656deef78cf487b7f9c337596edd5011f",
-      "size": 153603
+      "sha256": "6d3a5968573c9a598576a0e9a3727bef0c7df1c01aa58373dce930c0a138a7cc",
+      "size": 153579
     },
     {
       "path": "ovid-metamorphoses/index.html",
-      "sha256": "5b49b4e3432c9fe1f1e5bb942bf5c149432be67ceaa1f943f528c669d115fd7b",
-      "size": 121576
+      "sha256": "7a469d12314a685ca9cac6435767e4fcaaeb175cb332e0dcc806d2d1420a3091",
+      "size": 121552
     },
     {
       "path": "ovid-metamorphoses/nav.json",
-      "sha256": "22869616c7004393112b3dfba51c846be4ef01f46aac84d4e50d60041e57a147",
-      "size": 20914
+      "sha256": "a8f82ea18e42aa0fdc4489945f21ca6d731c0b7d025f72ea73d3fb33f9951ca4",
+      "size": 20959
     },
     {
       "path": "ovid-metamorphoses/notes.html",
-      "sha256": "1f780b7e0f24596b55f8757cd07b6f5b312f9d610bb59edc33ee4c7d39981a40",
-      "size": 119913
+      "sha256": "cc881cde805e771eddd723373339911caaa1c9f9324d89ea7b17236244abc604",
+      "size": 119889
     },
     {
       "path": "shahnameh-study-guide/characters/heroes-of-sistan.html",
-      "sha256": "b590cf8da55fbc5eb0fc73a58ff913aa25f324a9b16d9bd0d1ef8e0c6b7f3d0a",
-      "size": 4311
+      "sha256": "f154c7346292bb66f356ddcde25228a982e7953b831f5a32220e7f606858446b",
+      "size": 9567
     },
     {
       "path": "shahnameh-study-guide/characters/index.html",
-      "sha256": "0814c41140aa2f09a8cac02762baae64a22b8e8c42e5613126339592b4366cbe",
-      "size": 3125
+      "sha256": "8f7dca3676bf98cc75b11c679af72b224db2d747f5b012aa3cec7ad5b2fd0faf",
+      "size": 8490
     },
     {
       "path": "shahnameh-study-guide/characters/kayanian-shahs.html",
-      "sha256": "699eaed2d6b6f93b3b05c106b4f94b1f5358748122767320be0b1f79b71d591a",
-      "size": 4468
+      "sha256": "db14190284d07ca2bbef82be868039a652916f584e1fbe8dbb23d60d81096aed",
+      "size": 9715
     },
     {
       "path": "shahnameh-study-guide/characters/primordial-kings.html",
-      "sha256": "cda9c0f27a6c75dd29c08aa967a342c5706e7f22d77f04476c246a65e50af085",
-      "size": 4383
+      "sha256": "e02d1c7d13462f5fd0f0b337de2f133ddb0f3e1c4e8975a9de07e0ae65c3a793",
+      "size": 9636
     },
     {
       "path": "shahnameh-study-guide/characters/turan.html",
-      "sha256": "844659ac9c74b351cae88bee4361b49feba568bfd64155ccf19d3b20b6219f8b",
-      "size": 4161
+      "sha256": "e18b580cef9b4304ebc879023778f9e6a9be27a799662f9ebe801ec9a14e8c04",
+      "size": 9453
     },
     {
       "path": "shahnameh-study-guide/historicised-view/eskandar-the-persian.html",
-      "sha256": "2d5288127d8123a8a908daa2af28b0215cfd88f9035b00f2c75dd172b9e173f8",
-      "size": 3976
+      "sha256": "ab06d72945555c156a84819d39d96b6ce3a3635c8a431e61079622e04f7fdccf",
+      "size": 9218
     },
     {
       "path": "shahnameh-study-guide/historicised-view/index.html",
-      "sha256": "77eeb1ad3a86a8c4cf3c3f8b5bcad3674e26eedb0be350a2be3e376d18fe9ca6",
-      "size": 3503
+      "sha256": "7a5ac14db170001e9b9f3196ce503748ae9b3a22dbc915771fb5dd6058a5e7f6",
+      "size": 8808
     },
     {
       "path": "shahnameh-study-guide/historicised-view/missing-achaemenids.html",
-      "sha256": "8b5fc379975f313415b6e62580d8569ee8e39f2e916b6e6ed4025d08e0f19f9e",
-      "size": 4048
+      "sha256": "a89efd14304c1516485d7e9dfc36783252944ad74f521636b8703556ff44f10d",
+      "size": 9287
     },
     {
       "path": "shahnameh-study-guide/historicised-view/mythical-time.html",
-      "sha256": "35f60973d52f4e8e3335b6ca8b087e1d38f0a2fd8087fb679d1564607376be98",
-      "size": 3821
+      "sha256": "c655d3076693cd4b008ab52795f5940199b1051dab651f4e38ffa5c1471eca92",
+      "size": 9083
     },
     {
       "path": "shahnameh-study-guide/historicised-view/parthian-gap.html",
-      "sha256": "0879cae4a66a590f63d2b2963f0909f017af83b8eafa65aada215be3d8e8bd0b",
-      "size": 4145
+      "sha256": "a9aa2b84e8ffad8804c5939dfbcf0d4d5a3343eaba50ff74630f47b67c0e1933",
+      "size": 9357
     },
     {
       "path": "shahnameh-study-guide/index.html",
-      "sha256": "8167435d3eafeb141468db74e918738479f294ba3afeb75664c14ecb982ea8e8",
-      "size": 3404
+      "sha256": "b56db30c7f1ac2d0a1aafe2d40dd688c320f246d13217960f3142f92cf1d00c7",
+      "size": 8751
     },
     {
       "path": "shahnameh-study-guide/introduction/ferdowsi-and-islam.html",
-      "sha256": "6fb240e3894d7cb84d26d7229bf773044e2b8d1720db657f24ff38d54b395dc8",
-      "size": 3935
+      "sha256": "88b553028b8d6048465208dcebf5008cb040ddeae03b8b781f7f80b31b07c6c8",
+      "size": 9203
     },
     {
       "path": "shahnameh-study-guide/introduction/index.html",
-      "sha256": "d26051d828a550255741c8bd5e36ad81de5af7c51974f3872118e1236a2f536c",
-      "size": 2595
+      "sha256": "177a8a9901ca42b2218ddbde1a4123cb30172d9c233b494ab7d4b207b6a05315",
+      "size": 7941
     },
     {
       "path": "shahnameh-study-guide/introduction/iran.html",
-      "sha256": "fa5e8fa22aedd641c3ccfb26941ea378e7fda5aec7049d55a0e2e1efde612ace",
-      "size": 3714
+      "sha256": "562087309e53e019e34ccaef8492a859c59b835160c867a6e072efe31d775fdd",
+      "size": 8982
     },
     {
       "path": "shahnameh-study-guide/introduction/zoroastrianism.html",
-      "sha256": "dea7b8a910fe4757c6615cb905b04715a2bde1ed53a01c95c0c08986734367bd",
-      "size": 3979
+      "sha256": "fa34e672abdb4800f79445d578f1be11d948ad0c9536b6eec56b2dd859b568ed",
+      "size": 9259
     },
     {
       "path": "shahnameh-study-guide/nav.json",
@@ -1223,128 +1223,128 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/connection-and-curvature/covariant-derivative.html",
-      "sha256": "4ac97541a5f73a52af54a363303843b4c79fa9451785163a05bd4712c1348d65",
-      "size": 156411
+      "sha256": "c5110734fa126f4b47bb35272e77e7ed6768193650838b6569af9cf99c325b88",
+      "size": 168987
     },
     {
       "path": "tensor-calculus-on-manifolds/connection-and-curvature/geodesic-deviation.html",
-      "sha256": "9f6ac364a9f0776c35cdd5e21421ccc77588726efc4493507f3dd296021795c0",
-      "size": 266089
+      "sha256": "cd21c49c742b386589153c31fc0b281df1a2e082c79554984046f782c55ae624",
+      "size": 278699
     },
     {
       "path": "tensor-calculus-on-manifolds/connection-and-curvature/index.html",
-      "sha256": "004c972abef5a4ce826f8908d65b433ce684ca20a4fdd15ef5a055404f07b2d0",
-      "size": 437286
+      "sha256": "7ef3c72d9b2fc3a5ed22d4fc6d6e7192e22c949f1bbdcb5ef7efb95972240ff0",
+      "size": 449976
     },
     {
       "path": "tensor-calculus-on-manifolds/connection-and-curvature/killing-vectors.html",
-      "sha256": "f3aecaf263210d1894190f34be77259d5bf147c1f7d2075777ba33dd969ffd63",
-      "size": 288150
+      "sha256": "71da307612a77230a16aa128c0541ea0e41c79da0e302dd8dbc66245281f4345",
+      "size": 300799
     },
     {
       "path": "tensor-calculus-on-manifolds/connection-and-curvature/on-the-sphere.html",
-      "sha256": "307a158aa20a8cd9bbb05d77c92893c60f4c7db01e19d0f48652dbd17bdae3e0",
-      "size": 377557
+      "sha256": "1fc5da1eb53fa839fcea2f6c5ad5ed4ea907eb3803c6e1055603fc14fc24dff9",
+      "size": 390174
     },
     {
       "path": "tensor-calculus-on-manifolds/connection-and-curvature/the-connection.html",
-      "sha256": "56ec9acb8135b7b5fb69e16b924dc8c408721e1f90e49a6bf91eeb7927c68a21",
-      "size": 331717
+      "sha256": "42541a1249d2ca1a7de8d448c8dbe80f0c16b3bfc80fb6b80ba5bc57d898d8c1",
+      "size": 344354
     },
     {
       "path": "tensor-calculus-on-manifolds/connection-and-curvature/torsion-and-curvature.html",
-      "sha256": "98e951a9eb31bf38a9eb93c5c737874c0867b57c81db6d9f3924d28fbdacc026",
-      "size": 498039
+      "sha256": "b878d2ba9626d3aa9d30f173461498f32ad1407a713f13d68e603cc1d79c2044",
+      "size": 510644
     },
     {
       "path": "tensor-calculus-on-manifolds/coordinate-systems/a-tensor-on-the-sphere.html",
-      "sha256": "7b90e483d5075b5dc03efe54dd63a4a02ed25e91fb596913030a0d09d402c35c",
-      "size": 72731
+      "sha256": "41aa06e4accacb9b5825d3287f0dc18f90b93ca3488e5d6abab913f7795934c8",
+      "size": 85377
     },
     {
       "path": "tensor-calculus-on-manifolds/coordinate-systems/changing-charts.html",
-      "sha256": "3fa5e5d386706cafe8eafc1c6ccf4a790932f387361a39047ebe0d155ca1bd68",
-      "size": 223579
+      "sha256": "7440754f29744b31fff74651d4a1a6128aa2421ded1214835254d60eb4639018",
+      "size": 236230
     },
     {
       "path": "tensor-calculus-on-manifolds/coordinate-systems/index.html",
-      "sha256": "138b2d772778af96cc37bcb386f2a33475fb2bc0c54ac05788bea5f3eb9e2090",
-      "size": 26125
+      "sha256": "b383d6cb2dff2618b413e837bb68ca3e82f1324dbe0d4d774c60c91a71b7d962",
+      "size": 40068
     },
     {
       "path": "tensor-calculus-on-manifolds/coordinate-systems/skew-coordinates.html",
-      "sha256": "f40ee43c14183d7907670b1b91b92eb0a210b72c2236b9baa2fad02ea53f7f2c",
-      "size": 210892
+      "sha256": "1993c1277922494830f00f19e0f297decd7287a44675be46b0112a302b22f1f6",
+      "size": 223534
     },
     {
       "path": "tensor-calculus-on-manifolds/coordinate-systems/standard-coordinates.html",
-      "sha256": "0e57852d450569fb5a190f907c65d7d9b501a5962e01c07ad88a9b9dbc090f5c",
-      "size": 172470
+      "sha256": "ca18ce3076e222330f8f9db3c6bc9dd710027e028aca1ce99c615c6a237efe1e",
+      "size": 185120
     },
     {
       "path": "tensor-calculus-on-manifolds/coordinate-systems/the-round-metric.html",
-      "sha256": "4e6d27937b6112b1e97a0e833b180a07609e0cda7eebc5e4d36581e91b7af054",
-      "size": 240361
+      "sha256": "fc6f85db4ea5180d7526439ad7641d1d4628b9840f0578fe1a7e34fa0a31e759",
+      "size": 253030
     },
     {
       "path": "tensor-calculus-on-manifolds/coordinate-systems/the-sphere-and-two-charts.html",
-      "sha256": "9f8ceb7fe2d8bda204ed193d8f73c341920f356d548110dbe711c6ed9f8aba8c",
-      "size": 143729
+      "sha256": "2f62d7ef4797531b89ab11e0a4fa8015597ce1034af1c7c1c74b45adc5aa6450",
+      "size": 156369
     },
     {
       "path": "tensor-calculus-on-manifolds/coordinate-systems/the-stereographic-chart.html",
-      "sha256": "c6d6c9a0b98e7e8410604d8a8251e3c9e692a55fe14430b56949576304b08f08",
-      "size": 93929
+      "sha256": "2547808af233fa6beee06b5415437bb852c5f123a7d8ddc1a95770984651e21a",
+      "size": 106556
     },
     {
       "path": "tensor-calculus-on-manifolds/de-rham/cohomology.html",
-      "sha256": "979a9f6ca570094e63068d4ec557a7c77c842a7e73ec4df122b9d8ad159f32b0",
-      "size": 131386
+      "sha256": "2a82d31ae7937c40dfd39ea2922cdc7d468275015fba333fa4cc6481212fc5bb",
+      "size": 144141
     },
     {
       "path": "tensor-calculus-on-manifolds/de-rham/index.html",
-      "sha256": "65507ace330a1d46419f591ab25746de9893ebce7fd872ec73eae9f7cb811ae3",
-      "size": 98462
+      "sha256": "2b867780ef00285a1baa3400c6031a47884bc97fea1f05f879804c2f36daad4e",
+      "size": 111314
     },
     {
       "path": "tensor-calculus-on-manifolds/de-rham/poincare-lemma.html",
-      "sha256": "8f1c2a13a925ae8161cb41ffd633269cd572a573a0477f253008d7a3412266d6",
-      "size": 78524
+      "sha256": "bf2467582d41f54b50d5672054a53c16c2f473598372cba7d3c828550b2d85b7",
+      "size": 91299
     },
     {
       "path": "tensor-calculus-on-manifolds/differential-forms/closed-and-exact.html",
-      "sha256": "0cf1bff8fb31945a3683b1b381d6dc81073e99eafe2bb3daa108383cd6f83ef2",
-      "size": 53127
+      "sha256": "8cda2e3e68b37814f890934b05650827bf4c00cce45236aaa0516d40cea541fd",
+      "size": 65862
     },
     {
       "path": "tensor-calculus-on-manifolds/differential-forms/exterior-derivative-and-pullback.html",
-      "sha256": "fabc4f423754ecb15b155e98f195f2e42587fbe0c5678f2b4091d287c8ba8558",
-      "size": 373295
+      "sha256": "61c1b52dae6113969482dd1b6ec84740a29c4221d7b34ccf4199880dee1216d3",
+      "size": 386009
     },
     {
       "path": "tensor-calculus-on-manifolds/differential-forms/index.html",
-      "sha256": "d232afc7433c92787b718b64b770b3c3817e9170bb29cbd3d0533f270b96d260",
-      "size": 243825
+      "sha256": "4e8a3fb72d3bd9de3f38905af93b91ab69f2efd47db6415670f3b1a1f7b61181",
+      "size": 256641
     },
     {
       "path": "tensor-calculus-on-manifolds/differential-forms/k-forms-and-wedge.html",
-      "sha256": "c59fc664478c2e417cf52eb83195241e5121a9566e0bb1f10401ef6857a9fd91",
-      "size": 109917
+      "sha256": "99d32dd51f3341dea864cfca180afb76797b92ee198e5c08b6ada1e179847925",
+      "size": 122637
     },
     {
       "path": "tensor-calculus-on-manifolds/fields-and-stress-energy/index.html",
-      "sha256": "cb272290a914131135b3bfe73141ad19d26adb2c3192c56195051e91cd680e1d",
-      "size": 36795
+      "sha256": "48c2842bdce859b7b373a568408e8d6a8710057d8db55734f519707cf7b50a3c",
+      "size": 49636
     },
     {
       "path": "tensor-calculus-on-manifolds/fields-and-stress-energy/lagrangian-field-theory.html",
-      "sha256": "15628dbe4b4f4e0539615628a6314cfd8ef370d632f9032e8cc65319e088e2ed",
-      "size": 153234
+      "sha256": "f20a47b67536a561c12bd2f88c56ba155e7179586793e6121a03b05f05f30201",
+      "size": 165962
     },
     {
       "path": "tensor-calculus-on-manifolds/fields-and-stress-energy/stress-energy-tensor.html",
-      "sha256": "0588d167e94d0af1464dbfce64a43859c212a8228934105536ea31fc439c3fb6",
-      "size": 286202
+      "sha256": "21d7a7dd69abbb338e1535f721f80d1d0587881a8307673f49f39251fab0f5d4",
+      "size": 298941
     },
     {
       "path": "tensor-calculus-on-manifolds/figures/chart-change-jacobian.svg",
@@ -1378,233 +1378,233 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/general-relativity/einstein-cartan.html",
-      "sha256": "a4535168c4781dd8b305244af11bcf21e37e530473dc1f2d08c117f630560f5f",
-      "size": 282332
+      "sha256": "d6b48e85793116a8c2f9ed633b8201a2dfd024543959737a240a577dc46cf891",
+      "size": 295004
     },
     {
       "path": "tensor-calculus-on-manifolds/general-relativity/einstein-equations.html",
-      "sha256": "a59a663a6c226f10659a7c0c470c87275bc629fc6ffdf074fc8e4cab17392930",
-      "size": 419963
+      "sha256": "75bfcc7390a085080f3bdae9136040b9c0e25db82284079969b603b1ce7401cd",
+      "size": 432644
     },
     {
       "path": "tensor-calculus-on-manifolds/general-relativity/index.html",
-      "sha256": "d00b34f5a2dee4dfb811332ed3f78df3c3fabe6c48ab662ba8437244741c8311",
-      "size": 123094
+      "sha256": "8322dbaabd507b7d9048d37bf3968f16abcc29722df199a4b7c46cb8865c39d6",
+      "size": 135879
     },
     {
       "path": "tensor-calculus-on-manifolds/general-relativity/newton-cartan.html",
-      "sha256": "63617037ac2ec20078119f292ad9cafad2c74e39cf12f919cebb6e3584ab1eed",
-      "size": 164141
+      "sha256": "80187805f9536955236766baef5837490a8c080b1138d1770d4d3585e6c90f2d",
+      "size": 176783
     },
     {
       "path": "tensor-calculus-on-manifolds/general-relativity/newtonian-limit.html",
-      "sha256": "b54fc6d88c271be1c884362d14809f069fc050c64b6d74dad53a89e451c165b2",
-      "size": 350046
+      "sha256": "8e58c09716d97e6217f6937b7ae5cf41b3695a285f6e75a432be4892a9b839f0",
+      "size": 362738
     },
     {
       "path": "tensor-calculus-on-manifolds/general-relativity/schwarzschild.html",
-      "sha256": "2ef08cb28cc460e8bfafc8b1735bef2ef71f35704372538cc953f07757e2b000",
-      "size": 373013
+      "sha256": "081e00d95fef8101c8600a64a3193d4e21e2b2e5d016adbcb4a18a4aa6e92ba9",
+      "size": 385679
     },
     {
       "path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/index.html",
-      "sha256": "007065a0620895505e5927bbeae024ced13a86bcc2d6e170287cd99be5d212d0",
-      "size": 101251
+      "sha256": "b7cddc9fd47c58e8a703d8b946cce7cb35fe358d29a588d1ec22e77fb466815c",
+      "size": 114133
     },
     {
       "path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/legendre-and-hamiltons-equations.html",
-      "sha256": "c56aeb9e435e86723671bdb3b72173a4a0a666d41d2d78e921ae4704a069559c",
-      "size": 225755
+      "sha256": "a86561231afb5693aedc6401fa0169001b291fbe8f855ffa9e2a60ffdfdb2e2d",
+      "size": 238478
     },
     {
       "path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/phase-space-and-symplectic-form.html",
-      "sha256": "adc3d81df9b0d101d1fa8e1d90631cd12d6e675949bf767d50bc98d1affde835",
-      "size": 312156
+      "sha256": "a9a71e67fd214708613ad45eb3d3f5e4599cc4ba21640c156f5a45368388cc5d",
+      "size": 324941
     },
     {
       "path": "tensor-calculus-on-manifolds/index.html",
-      "sha256": "2fcc213c77f36d5358695f41a6badf261d388398af4195a611b2c3772e6f591f",
-      "size": 249752
+      "sha256": "b5df82fca926c0d46f5d90053f47bee3bce24a388b4a4444c23e94ae5d76c917",
+      "size": 262392
     },
     {
       "path": "tensor-calculus-on-manifolds/integration/index.html",
-      "sha256": "b0c7e36a09039b35678fd83d2621b3acacdc66412dec6b196fd9e93998facab7",
-      "size": 108060
+      "sha256": "d4a60363c1a9949b5f3cc4965e9f60f6686706522eb315d0f24640d55c2ac90e",
+      "size": 120910
     },
     {
       "path": "tensor-calculus-on-manifolds/integration/orientation-and-integration.html",
-      "sha256": "ce27af3a564b3eb5c74b5675e79889952d98ef47fc6d801fe842d3780b3251f7",
-      "size": 240522
+      "sha256": "56043b900bc2c63ff16452475bf90464b2593d86cff67f9f375b7c2435809704",
+      "size": 253246
     },
     {
       "path": "tensor-calculus-on-manifolds/integration/stokes-theorem.html",
-      "sha256": "eec60279a2803a769ff85936be4ce1f63e18c294673968b7ed4c0f0d9db11218",
-      "size": 284310
+      "sha256": "c5509fdea060d019066ea145de52ef4eccf8438ec49e104c187fe2c0629c3a01",
+      "size": 297082
     },
     {
       "path": "tensor-calculus-on-manifolds/integration/volume-form-and-hodge-star.html",
-      "sha256": "473a9e799226d264bdb6b75f3d3f2176da18177a6b9cc0bc1ed88728229c9be8",
-      "size": 209279
+      "sha256": "3ed7fecf3ead1fb67f6f0f994ee5000e15bd3715ef4e3feae7cf0119cc023a83",
+      "size": 222024
     },
     {
       "path": "tensor-calculus-on-manifolds/lagrangian-mechanics/action-and-euler-lagrange.html",
-      "sha256": "115e942931c74ee1ae7d37ff94e99ebd124e9c62b41413f00024fe508bcb4207",
-      "size": 176359
+      "sha256": "4391a0a0fdbdfcbfe638d8ce26a43f1586e7cb6616b5d3085e091bacdb352734",
+      "size": 188990
     },
     {
       "path": "tensor-calculus-on-manifolds/lagrangian-mechanics/constraints-and-examples.html",
-      "sha256": "41ef36772a28968c26a2a5a76578cde40aa97e40ce1cd588e1722fc2ebdef340",
-      "size": 298177
+      "sha256": "8f518d4b8e73204dae2e9475409d5685acce215d1532db16918ce6eaa39347c3",
+      "size": 310844
     },
     {
       "path": "tensor-calculus-on-manifolds/lagrangian-mechanics/covariant-newton.html",
-      "sha256": "b4b10b1dbdaf8becb12cd4a7e7eb4d7c06bc92e901f37452c680e71ab971f8ab",
-      "size": 408495
+      "sha256": "c515d63cda5e291eb29bda2aee5495f8557cbe0651491c1b3995c925328c81b6",
+      "size": 421201
     },
     {
       "path": "tensor-calculus-on-manifolds/lagrangian-mechanics/index.html",
-      "sha256": "4bb04d7b198b2f0158f4ceafd075bb076a1d727192ff20c76e9dde8f3d6dd924",
-      "size": 340063
+      "sha256": "322d443f2ec61212d314d0f931930e5090171201be2ff35b3f4331549ddd379e",
+      "size": 352806
     },
     {
       "path": "tensor-calculus-on-manifolds/lagrangian-mechanics/kinetic-metric.html",
-      "sha256": "cd5b0734e0b6400d227455fbb2b5fda53ce214e5652a695419e793efe204fbe2",
-      "size": 183695
+      "sha256": "ea0216776e9ded5ba20878b58910a427048ddc689a03e4cef1eb1699d41c9905",
+      "size": 196389
     },
     {
       "path": "tensor-calculus-on-manifolds/lagrangian-mechanics/newtonian-mechanics.html",
-      "sha256": "54cb95718a608eac2aeb90284a3f2081b923b1adc4791db445b47c11175902ae",
-      "size": 226045
+      "sha256": "d11e35346922c2f8f7eeb2df6cb2910ac74e960ee7ce2d16ccbda5c9bc101029",
+      "size": 238691
     },
     {
       "path": "tensor-calculus-on-manifolds/manifolds/charts-and-smooth-maps.html",
-      "sha256": "c1153dc4b4f68d9bbc2355e488c1f37456aa4ff0d3059c0ee306f4d21baf933e",
-      "size": 229224
+      "sha256": "de79d7bae66d1b1b520c5450e156ce6c76b9ec3f165b3a409a2cdcbc07607fb5",
+      "size": 241923
     },
     {
       "path": "tensor-calculus-on-manifolds/manifolds/cotangent-space.html",
-      "sha256": "7ce2731daf435bc65b98ada13141dd5aa4591ddcb3266813cdea58012e6c4947",
-      "size": 191902
+      "sha256": "7470c92a90262880035a55b711a47abb65e130468e0e2e1fe2898c70783229b0",
+      "size": 204613
     },
     {
       "path": "tensor-calculus-on-manifolds/manifolds/index.html",
-      "sha256": "df37e6e53a11ebd842d9c63190c2153e8a00257318330cd6ec0c455fe5ec5980",
-      "size": 262193
+      "sha256": "2f5a24c43c6547da432ba45f9f713a304453334f8c8548eeb5ddcc693c440966",
+      "size": 275022
     },
     {
       "path": "tensor-calculus-on-manifolds/manifolds/tangent-space.html",
-      "sha256": "457bbe92d31917855f1d4d8fa7eb40470a76492a3243e820474d6bbdb028c69c",
-      "size": 135324
+      "sha256": "24546953ac0adfd5e9dc24e95a87fbdba56325a9dd48bcddc7a826ab095b54ec",
+      "size": 148094
     },
     {
       "path": "tensor-calculus-on-manifolds/metric/index.html",
-      "sha256": "e6b590750d6944401a4687baf683bb184d653406a5abe1af8d2e99aa46005b36",
-      "size": 148646
+      "sha256": "31ef4c2fda297bc2f99e958def20b29cb00b6af2e8609d5f775150d882865396",
+      "size": 161503
     },
     {
       "path": "tensor-calculus-on-manifolds/metric/raising-and-lowering.html",
-      "sha256": "8887e31039d776bc4ce28b9eadb0e10a177c4db05e1f8b482b9ed6a11982173c",
-      "size": 165408
+      "sha256": "451ad3e6ac0e5126871b149ddf869337057a5679e4df9ae121c7d67ea8f0c78b",
+      "size": 178193
     },
     {
       "path": "tensor-calculus-on-manifolds/metric/the-metric-tensor.html",
-      "sha256": "020476bac80913f8f37fadf2c63e13725c0441277a7c8c620fa5cdcf75472a84",
-      "size": 304421
+      "sha256": "ebd0124d60aa2b5dd698bbaaf7157e945ed691d54922aae891a31c3a677ab210",
+      "size": 317171
     },
     {
       "path": "tensor-calculus-on-manifolds/nav.json",
-      "sha256": "074858363d6c81a75fd804616f3e1b92af984aab0e71834107ddc869d3e919cc",
-      "size": 62584
+      "sha256": "001110ef97edfeccb78918ea00261f3a1821b1fcea768ed68fd74598572e239c",
+      "size": 62629
     },
     {
       "path": "tensor-calculus-on-manifolds/notation.html",
-      "sha256": "11c6276aabb718f7b6fee1f6579dbdceb3b4442cc32af1b025518e315a3192c2",
-      "size": 301446
+      "sha256": "cc12138015c1a755439d463ab56c85003136ffd64c6c2e34428c018e4eace265",
+      "size": 314131
     },
     {
       "path": "tensor-calculus-on-manifolds/notes.html",
-      "sha256": "9d9859469b21ccfa684cc0e9351d15e775580d1d6f46f444920bd21b6fa9df23",
-      "size": 1503497
+      "sha256": "cdce418d8e5091a75f046a166de1f9d5c549721aeafc43d57eb75a121e650d56",
+      "size": 1515949
     },
     {
       "path": "tensor-calculus-on-manifolds/special-relativity/index.html",
-      "sha256": "da7c530de8f831254b979dd110893b413b98f78906a27a2653b6bfa3d9812fa5",
-      "size": 214859
+      "sha256": "f71c129dab4fe361dc0770fa8c09fa2c9900fa2538514948734e8edc44842a00",
+      "size": 227682
     },
     {
       "path": "tensor-calculus-on-manifolds/special-relativity/minkowski-spacetime.html",
-      "sha256": "fc3eead37a3e459ce017744fc08794888a33e24f7f82e138e82da3f8ac037cfd",
-      "size": 259891
+      "sha256": "b25ba595e6e30be44c2e062a9d34af3692c1aca5caefe637e85133bd09be3540",
+      "size": 272625
     },
     {
       "path": "tensor-calculus-on-manifolds/special-relativity/relativistic-particle.html",
-      "sha256": "e83b5327aaec69736ec63875e8254e72b92d71f8ef82e358c1bbb9c2bbc7f46b",
-      "size": 119217
+      "sha256": "386423121a639d7f15fbe678a7596eb03dfd6339b4b24f4d35070549a9f6fc89",
+      "size": 131973
     },
     {
       "path": "tensor-calculus-on-manifolds/symmetry-and-noether/examples.html",
-      "sha256": "f9b20eaedf10f78f400cae8ac16cb5ff8151af4778ead396c2c21aaacdc6dd14",
-      "size": 244171
+      "sha256": "f80ec70b544a1e3c10d29b331e8ca7fa6f519d58d73d8e136accebc105dd0ce3",
+      "size": 256889
     },
     {
       "path": "tensor-calculus-on-manifolds/symmetry-and-noether/index.html",
-      "sha256": "60548d244ed051782e01a7667855ae80419776510266bc43daada53da4c2b55a",
-      "size": 217593
+      "sha256": "43fa2583b00bb2f9057a322cab8f7466194240e00aada6b0d1ff3e2f1c015f6e",
+      "size": 230410
     },
     {
       "path": "tensor-calculus-on-manifolds/symmetry-and-noether/noethers-theorem.html",
-      "sha256": "0b2839340aec68eaf7e2efeab65a2afb82e9b38bfdadbf627040eddb04bfcb85",
-      "size": 378873
+      "sha256": "bb81bb7dec7cfd50aaf19472d3b2416d327cb4767899c0d763d8505d72a97988",
+      "size": 391603
     },
     {
       "path": "tensor-calculus-on-manifolds/symmetry-and-noether/rigid-body.html",
-      "sha256": "d2d4b2a62259576aa667fc2c0568f440f9231a0b18332e2a1e9f981e927528b9",
-      "size": 80116
+      "sha256": "d3a2f42420151a26cdeffe4361a51f48b70faf9f6339d7c5eaf0c1f55a1867fa",
+      "size": 94011
     },
     {
       "path": "tensor-calculus-on-manifolds/symmetry-and-noether/symmetry-and-the-sphere.html",
-      "sha256": "589141f675a60e3c1410403e9dbc810b86df89f03879c86c0ad8fb909e0a7318",
-      "size": 249700
+      "sha256": "cc5df75596013d0484cd063edfe60bf4a9a100ad96fed5a470da8993b04b97e6",
+      "size": 262356
     },
     {
       "path": "tensor-calculus-on-manifolds/tensors/co-contra-vs-k-forms.html",
-      "sha256": "554eb11be493a97f8aa706bdf275e73cd151782b27d5bde65147ada5fd77d962",
-      "size": 392326
+      "sha256": "e0f83a3832f0baa9c5b0883264db4641dcb7c3b5ab582d73dc8710c521caf6d9",
+      "size": 405089
     },
     {
       "path": "tensor-calculus-on-manifolds/tensors/coordinate-components.html",
-      "sha256": "01e97fab1f3596ee3a217a36473445a479c4119a219c42a9f83ec39ead418971",
-      "size": 119887
+      "sha256": "6e124fe78f20062b9a7e229d0eb6afde31702b22fb01a28e8daf50e5fc9fcdf4",
+      "size": 132625
     },
     {
       "path": "tensor-calculus-on-manifolds/tensors/index.html",
-      "sha256": "058f46f440611b5f10324c8aac88dc89b9ee3d4a71eda49edc838618e320c095",
-      "size": 72892
+      "sha256": "95f314b1e973b161ec4a684b63927f89c169492f04dc24b4ce255139c81531cb",
+      "size": 85740
     },
     {
       "path": "tensor-calculus-on-manifolds/tensors/multilinear-and-rank.html",
-      "sha256": "d2ac1fea687006577541c5410c00727dabbacd8cc96834c01c181b9ee9373d66",
-      "size": 298453
+      "sha256": "75d9f1daa880b1050fd48bf6c72a9ee692df88ae669343242ffc14f7b0b02f36",
+      "size": 311205
     },
     {
       "path": "tensor-calculus-on-manifolds/vector-fields-and-flows/flows-and-lie-bracket.html",
-      "sha256": "e3c29e35abf9e50549a652657f4b1928a0c46cd1aa5354b2f8f1763098a71007",
-      "size": 234710
+      "sha256": "8f701f61e493631f6fabf25f18dfe1364d3ae8040898051cbca8daf1722e0fb6",
+      "size": 247386
     },
     {
       "path": "tensor-calculus-on-manifolds/vector-fields-and-flows/index.html",
-      "sha256": "6b0f94c7e94d0c6e9efb2b1a4964a7139ba062a9ceb30cc7fe5247d5a72c955c",
-      "size": 213229
+      "sha256": "bce61e806a80161fbb117564c2dc167a7c1ae495e8c9e2bd86ea226e72fa52fc",
+      "size": 226028
     },
     {
       "path": "tensor-calculus-on-manifolds/vector-fields-and-flows/lie-derivative.html",
-      "sha256": "c995ea113347f0d5864dbdc5054f96ca3655334d1196ab6ff6b3ced91ecf3d6c",
-      "size": 240500
+      "sha256": "3ed8ece87252e12851bf08eddeea15ed60d90be8578c2eba5a85d56fdf0f5779",
+      "size": 253224
     },
     {
       "path": "tensor-calculus-on-manifolds/vector-fields-and-flows/vector-fields.html",
-      "sha256": "a403ec830110a9a3f10fc842a8e549db4579c8516f6d971afb5fec80486516f5",
-      "size": 64866
+      "sha256": "28af78921e50902d2fda01b38e86a821a3d5717103487aedb6da41c913215b8e",
+      "size": 77574
     }
   ]
 }
