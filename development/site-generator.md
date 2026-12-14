@@ -27,7 +27,8 @@ WKWebView).
   They are skipped by the book-listing pass.
 
 - `content/_collections/<id>.md` groups related books (**works**) read
-  together — today `latin` (Ovid, Hortus). Its front matter lists the
+  together — today `latin` (Ovid, Hortus) and `mathematical-physics` (the
+  tensor book). Its front matter lists the
   works in reading order and the shared `study` pages (`{ title, html_path }`);
   its body is the collection's introduction. Each work's `index.md` names it
   (`collection: latin`); the build fails unless both sides agree and
@@ -43,7 +44,15 @@ WKWebView).
   (`ref: contents`, with a title), a page (`page:` + title), one work
   (`work:`), or all of them (`works: all`); a guide entry may carry its
   `title` (the app labels it with that). Zod-validated, and a `guide:` entry
-  the page lacks is a build error.
+  the page lacks is a build error. `requires: [conventions]` makes every
+  work declare that front-matter key; the build fails on a work that doesn't.
+- A mathematical text declares `conventions` in its `index.md`: `signature`
+  (`mostly-plus` / `mostly-minus`), `sign_class` (MTW's three signs, `"+++"`),
+  `symplectic` (`arnold` / `abraham-marsden`) and `units` (`c`, `G`, `hbar`:
+  `1` or `explicit`). These are the signs its formulas assume. See
+  mathematical-physics-unification.md §3.
+- `content/_language/math/` holds what the mathematical texts share. Today
+  that is `macros.json`, the KaTeX macro table.
 - Every text with a `manuscript.latin.json` is citable by line (`text:`
   links; see navigation-and-popovers.md). The build also writes
   `assets/latin-texts.json` (+ `.js`): each text's name, citation pattern,

@@ -5,6 +5,8 @@ summary: Geometry, mechanics and gravity in one tensor language, with one shared
 # index.md front matter (`collection: mathematical-physics`). The quantum
 # book joins here (development/mathematical-physics-unification.md).
 works: [tensor-calculus-on-manifolds]
+# Each text states the sign and unit conventions its formulas assume.
+requires: [conventions]
 # The title menu, after Library and Mathematical Physics: the texts, then the
 # notation they share.
 menu:

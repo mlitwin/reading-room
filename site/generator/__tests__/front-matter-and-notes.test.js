@@ -66,3 +66,16 @@ test('Milton notes.json validates', () => {
   const res = NotesJsonSchema.safeParse(JSON.parse(fs.readFileSync(file, 'utf8')));
   assert.equal(res.success, true, res.success ? '' : JSON.stringify(res.error.issues.slice(0, 3)));
 });
+
+test('conventions: signs and units a mathematical text assumes', () => {
+  const ok = (conventions) => PieceSchema.safeParse({ title: 't', conventions }).success;
+  assert.equal(ok({ signature: 'mostly-plus', sign_class: '+++', symplectic: 'arnold', units: { c: 1, G: 1 } }), true);
+  assert.equal(ok({ symplectic: 'abraham-marsden', units: { hbar: 'explicit' } }), true);
+  assert.equal(ok({ signature: 'mostly-minus', sign_class: '+++' }), false, 'signature contradicts sign_class');
+  assert.equal(ok({ sign_class: '++' }), false);
+  assert.equal(ok({ units: { c: 2 } }), false);
+  assert.equal(ok({ units: { k: 1 } }), false);
+  assert.equal(ok({ symplectic: 'souriau' }), false);
+  assert.equal(CollectionSchema.safeParse({ title: 'c', works: ['a'], requires: ['conventions'] }).success, true);
+  assert.equal(CollectionSchema.safeParse({ title: 'c', works: ['a'], requires: ['date'] }).success, false);
+});

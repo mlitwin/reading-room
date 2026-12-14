@@ -763,6 +763,9 @@ async function loadCollections(pieces) {
         if (piece.front.collection !== id) {
           throw new Error(`${abs}: lists "${slug}", but its index.md does not say \`collection: ${id}\`.`);
         }
+        for (const key of front.requires ?? []) {
+          if (piece.front[key] === undefined) throw new Error(`${piece.absPath}: works in collection "${id}" must declare \`${key}\` in front matter.`);
+        }
         return {
           slug,
           title: piece.front.title,

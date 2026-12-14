@@ -2,6 +2,12 @@
 title: Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity
 short_title: Tensor Calculus
 collection: mathematical-physics
+# Stated with sources on the notation page and in chapters 8, 11, 13 and 15.
+conventions:
+  signature: mostly-plus
+  sign_class: "+++"
+  symplectic: arnold
+  units: { c: 1, G: 1 }
 author: Matthew Litwin
 date: 2026-06-23
 tags: [mathematics, physics, manifolds, tensors, differential-geometry, classical-mechanics, lagrangian, hamiltonian, general-relativity]

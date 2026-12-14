@@ -15,6 +15,27 @@ const latinPronunciation = z.union([
     .refine((a) => new Set(a).size === a.length, 'systems must not repeat'),
 ]).optional();
 
+// The sign and unit conventions a mathematical text's formulas assume
+// (development/mathematical-physics-unification.md §3). Formula cards and the
+// math checks read them; a page never mixes conventions.
+//   signature   Lorentzian signature: mostly-plus (−,+,+,+) or mostly-minus.
+//   sign_class  MTW's endpaper classification: the signs of the metric,
+//               Riemann and Einstein conventions; MTW itself is "+++".
+//   symplectic  arnold: ω = dp ∧ dq, ι_{X_H}ω = −dH;
+//               abraham-marsden: ω = dq ∧ dp, ι_{X_H}ω = +dH.
+//   units       per constant: 1 (set to one) or explicit; omit a constant
+//               the text doesn't use.
+const unitSetting = z.union([z.literal(1), z.literal('explicit')]);
+const mathConventions = z.object({
+  signature: z.enum(['mostly-plus', 'mostly-minus']).optional(),
+  sign_class: z.string().regex(/^[+-]{3}$/, 'sign_class is three signs, e.g. "+++"').optional(),
+  symplectic: z.enum(['arnold', 'abraham-marsden']).optional(),
+  units: z.object({ c: unitSetting, G: unitSetting, hbar: unitSetting }).partial().strict().optional(),
+}).strict().refine(
+  (c) => !(c.signature && c.sign_class) || (c.signature === 'mostly-plus') === (c.sign_class[0] === '+'),
+  'signature and the first sign of sign_class disagree',
+).optional();
+
 // Piece: top-level library entry. Either a loose .md at content/ root, or a
 // folder's index.md. Surfaces in the library list.
 export const PieceSchema = z.object({
@@ -29,6 +50,7 @@ export const PieceSchema = z.object({
   attribution: z.string().optional(),
   source: z.string().url().optional(),
   latin_pronunciation: latinPronunciation,
+  conventions: mathConventions,
   // The language the book is read in. `latin` gives every page the study
   // surface (Study button, guide entries, reference grammar in the popover).
   // Optional: a book with Latin-passage spans is detected as Latin anyway.
@@ -67,6 +89,9 @@ export const CollectionSchema = z.object({
     title: z.string().min(1),
     items: z.array(MenuItemSchema).min(1),
   }).strict()).optional(),
+  // Front matter every work must declare (e.g. `conventions` for the
+  // mathematical texts, so cards and checks know each text's signs).
+  requires: z.array(z.enum(['conventions', 'latin_pronunciation'])).optional(),
 }).strict();
 
 export function validateCollection(filePath, data) {
