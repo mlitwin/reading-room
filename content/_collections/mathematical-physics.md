@@ -7,6 +7,9 @@ summary: Geometry, mechanics and gravity in one tensor language, with one shared
 works: [tensor-calculus-on-manifolds]
 # Each text states the sign and unit conventions its formulas assume.
 requires: [conventions]
+study:
+  - title: Formulary
+    html_path: _language/math/formulary/index.html
 # The title menu, after Library and Mathematical Physics: the texts, then the
 # notation they share.
 menu:
@@ -15,6 +18,9 @@ menu:
       - works: all
   - title: Notation
     items:
+      - page: _language/math/formulary/index.html
+        title: Formulary
+        desc: every shared concept and formula
       - page: tensor-calculus-on-manifolds/notation.html
         title: Notation and conventions
         desc: indices, signature, typefaces, the Greek alphabet

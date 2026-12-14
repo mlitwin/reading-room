@@ -177,4 +177,45 @@ final class ReaderTopBarUITests: XCTestCase {
         let verse = app.webViews.firstMatch.buttons["Neve"].firstMatch
         XCTAssertTrue(verse.exists && verse.isHittable, "1.151, the episode's first verse, is in view")
     }
+
+    /// Open the tensor book from the library (Mathematical Physics).
+    private func openTensors(_ app: XCUIApplication) {
+        sleep(6)
+        let title = app.navigationBars.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Tensor Calculus'")).firstMatch
+        if title.exists { return }
+        // The app reopens where it was left: back out to the library.
+        if !app.navigationBars["Reading Room"].exists {
+            app.navigationBars.buttons.element(boundBy: 0).tap() // a reader's title menu, or Back
+            sleep(1)
+            if app.buttons["Library"].exists { app.buttons["Library"].tap() }
+        }
+        let collection = app.staticTexts["Mathematical Physics"].firstMatch
+        if !collection.waitForExistence(timeout: 20) { print("NO COLLECTION:\n\(app.debugDescription)") }
+        XCTAssertTrue(collection.exists, "library shows Mathematical Physics")
+        collection.tap()
+        let book = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Tensor Calculus on Manifolds'")).firstMatch
+        XCTAssertTrue(book.waitForExistence(timeout: 5))
+        book.tap()
+        XCTAssertTrue(title.waitForExistence(timeout: 10), "reader title is the short title")
+    }
+
+    /// A menu page outside the book (the Formulary) opens over it; Back
+    /// returns to the book. A menu page inside it (Notation) opens in place.
+    func testTitleMenuOpensFormularyAndNotation() {
+        let app = XCUIApplication()
+        app.launch()
+        openTensors(app)
+        openTitleMenu(app, "Tensor Calculus")
+        XCTAssertTrue(app.buttons["Formulary"].waitForExistence(timeout: 3), "title menu: Formulary")
+        app.buttons["Formulary"].tap()
+        let entry = app.webViews.firstMatch.staticTexts["Killing vector"].firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout: 10), "the Formulary page is showing")
+        // The system Back (a study page is not a book) returns to the book.
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        sleep(2)
+        openTitleMenu(app, "Tensor Calculus")
+        app.collectionViews.buttons["Notation and conventions"].firstMatch.tap() // the menu row
+        let heading = app.webViews.firstMatch.staticTexts["Greek alphabet"].firstMatch
+        XCTAssertTrue(heading.waitForExistence(timeout: 10), "the notation page is showing")
+    }
 }

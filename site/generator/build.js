@@ -11,6 +11,7 @@ import { validatePiece, validateNode, validateNotesJson, validateCollection } fr
 import { buildGlossary } from './build-glossary.js';
 import { buildConcordance } from './build-concordance.js';
 import { buildGrammarPage } from './build-grammar-page.js';
+import { buildFormularyPage, FORMULARY_HTML_PATH } from './build-formulary-page.js';
 import { buildReferenceGrammar } from './build-reference-grammar.js';
 import { indexReferenceGrammar } from './lib/reference-grammar.js';
 import { guideSections } from './lib/grammar-guide.js';
@@ -531,6 +532,36 @@ function guideNotesDict({ grammar, pronunciationHtml, editorialNotes }) {
 // `{ key → { title, html } }` (see NotesJsonSchema). Same notesDict shape as
 // extractNotes; `note:` links in the HTML become popover buttons, and every
 // such reference must resolve within the file or to extraKnownSlugs.
+// The Formulary: content/_language/math/formulary.md, the concepts and
+// formulas the mathematical texts share (development/mathematical-physics-
+// unification.md §2). Same shape as a notes page: one H2 per entry. Merged
+// into the notes of every book that declares `conventions`, in one namespace
+// with each book's own notes. Its links are authored relative to the file;
+// they are rebased here to the book-root convention every note follows
+// (relocateNoteLinks shifts them to each host page).
+const FORMULARY_MD = path.join(CONTENT_DIR, '_language', 'math', 'formulary.md');
+async function loadFormulary() {
+  if (!(await fileExists(FORMULARY_MD))) return null;
+  const { data, content } = await readMarkdownFile(FORMULARY_MD);
+  const entries = extractNotes(content, FORMULARY_MD);
+  for (const e of Object.values(entries)) {
+    e.html = e.html.replace(/href="\.\.\/\.\.\//g, 'href="../');
+    e._source = 'formulary';
+  }
+  const { intro } = splitIntro(content);
+  return {
+    title: data.title ?? 'Formulary',
+    introHtml: md.render(intro, { filePath: FORMULARY_MD }).trim().replace(/href="\.\.\/\.\.\//g, 'href="../'),
+    entries,
+  };
+}
+
+// The markdown before a notes page's first H2.
+function splitIntro(content) {
+  const at = content.search(/^## /m);
+  return { intro: at < 0 ? content : content.slice(0, at) };
+}
+
 async function loadJsonNotes(pieceAbsDir, extraKnownSlugs = null) {
   const file = path.join(pieceAbsDir, 'notes.json');
   if (!(await fileExists(file))) return null;
@@ -1795,9 +1826,27 @@ export async function build() {
   // grammar terms; notes.md remains source of truth for editorial commentary.
   const grammarDict = grammar ? grammarNotesDict(grammar) : {};
   const indexEntries = [];
+  const formulary = await loadFormulary();
 
   const pageTpl = await fs.readFile(path.join(TEMPLATES_DIR, 'page.html'), 'utf8');
   const indexTpl = await fs.readFile(path.join(TEMPLATES_DIR, 'index.html'), 'utf8');
+
+  // The Formulary's own page, a study page of the collection that lists it.
+  if (formulary) {
+    const collection = Object.values(collections).find((c) => c.study.some((st) => st.html_path === FORMULARY_HTML_PATH));
+    await buildFormularyPage({ formulary, outDir: DOCS_DIR, applyTemplate, pageTpl, relocateNoteLinks, collection });
+    indexEntries.push({
+      slug: '_language/math/formulary',
+      title: formulary.title,
+      author: null,
+      date: null,
+      tags: ['mathematics', 'physics', 'reference'],
+      summary: 'The concepts and formulas the mathematical texts share, each with its full treatment linked.',
+      html_path: FORMULARY_HTML_PATH,
+      // One page, not a book: the app gives it the system Back, no pager.
+      single_page: true,
+    });
+  }
 
   // Parse the reference grammar first (if present) so `ag:`/`ref:` links —
   // in the guide, piece text, and notes — resolve against it.
@@ -1906,6 +1955,9 @@ export async function build() {
         ...Object.keys(grammarDict),
         ...[...GUIDE_FIXED_IDS, ...(grammar?.categories ?? []).map((c) => c.id)].map((id) => `guide-${id}`),
       ]);
+      // A mathematical text (it declares `conventions`) reads the Formulary.
+      const formularyNotes = piece.front.conventions && formulary ? formulary.entries : null;
+      if (formularyNotes) for (const k of Object.keys(formularyNotes)) grammarSlugs.add(k);
       const pageNotes = notesLeaf ? extractNotes(notesLeaf.content, notesLeaf.absPath, grammarSlugs) : null;
       const dataNotes = await loadJsonNotes(path.dirname(piece.absPath), grammarSlugs);
       let editorialNotes = pageNotes || dataNotes;
@@ -1915,6 +1967,13 @@ export async function build() {
           throw new Error(`${piece.slug}: note key(s) defined in both the notes page and notes.json: ${dup.slice(0, 5).join(', ')}`);
         }
         editorialNotes = { ...pageNotes, ...dataNotes };
+      }
+      if (formularyNotes) {
+        const dup = Object.keys(editorialNotes ?? {}).filter((k) => formularyNotes[k]);
+        if (dup.length) {
+          throw new Error(`${piece.slug}: note key(s) defined both in the book and in the Formulary (one namespace): ${dup.slice(0, 5).join(', ')}. Rename the book's note or edit the Formulary entry.`);
+        }
+        editorialNotes = { ...formularyNotes, ...(editorialNotes ?? {}) };
       }
 
       // Merge grammar notes in. Grammar wins on slug collision; warn so the

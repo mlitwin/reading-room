@@ -8,7 +8,14 @@
 >
 > Every formula already parsed strictly. The lint found loose spatial index
 > positions in the Newtonian limit and Newton–Cartan pages; those are fixed,
-> so M3–M5 went straight to errors. Next: Phase B (the formulary).
+> so M3–M5 went straight to errors.
+>
+> **B1 done:** the tensor book's 72 general notes are now the Formulary
+> (`content/_language/math/formulary.md`), read by every mathematical text,
+> plus its own page and a study page in the app. Popovers are unchanged on
+> every page (snapshot-compared). It stays markdown, a notes page, rather
+> than §2.1's JSON: structured fields (renderings, spec) come with B3 and C.
+> Next: B2.
 >
 > **Original status: proposal.** It extends the
 > Unified Latin Reading Plan (`Plans/unified-latin-reading-plan.md`, local) to the math and

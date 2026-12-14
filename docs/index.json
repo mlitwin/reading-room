@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T23:31:45.175Z",
+  "generated_at": "2026-12-14T23:48:27.790Z",
   "pieces": [
     {
       "slug": "milton-history-of-britain",
@@ -951,6 +951,21 @@
       }
     },
     {
+      "slug": "_language/math/formulary",
+      "title": "Formulary",
+      "author": null,
+      "date": null,
+      "tags": [
+        "mathematics",
+        "physics",
+        "reference"
+      ],
+      "summary": "The concepts and formulas the mathematical texts share, each with its full treatment linked.",
+      "html_path": "_language/math/formulary/index.html",
+      "single_page": true,
+      "collection": "mathematical-physics"
+    },
+    {
       "slug": "_language/latin/guide",
       "title": "Latin Reader's Guide",
       "author": null,
@@ -1059,7 +1074,12 @@
           "html_path": "tensor-calculus-on-manifolds/index.html"
         }
       ],
-      "study": [],
+      "study": [
+        {
+          "title": "Formulary",
+          "html_path": "_language/math/formulary/index.html"
+        }
+      ],
       "menu": [
         {
           "title": "Texts",
@@ -1072,6 +1092,11 @@
         {
           "title": "Notation",
           "items": [
+            {
+              "page": "_language/math/formulary/index.html",
+              "title": "Formulary",
+              "desc": "every shared concept and formula"
+            },
             {
               "page": "tensor-calculus-on-manifolds/notation.html",
               "title": "Notation and conventions",

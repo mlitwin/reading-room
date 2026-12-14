@@ -1833,7 +1833,12 @@
         "html_path": "tensor-calculus-on-manifolds/index.html"
       }
     ],
-    "study": [],
+    "study": [
+      {
+        "title": "Formulary",
+        "html_path": "_language/math/formulary/index.html"
+      }
+    ],
     "menu": [
       {
         "title": "Texts",
@@ -1846,6 +1851,11 @@
       {
         "title": "Notation",
         "items": [
+          {
+            "page": "_language/math/formulary/index.html",
+            "title": "Formulary",
+            "desc": "every shared concept and formula"
+          },
           {
             "page": "tensor-calculus-on-manifolds/notation.html",
             "title": "Notation and conventions",

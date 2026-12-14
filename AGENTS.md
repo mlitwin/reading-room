@@ -39,6 +39,12 @@ the move. `make reference-check` checks the built pages.
 is legacy, read only by older `site/latin` tools. Manuscript `book*.md` is
 gitignored — commit the JSON, not the markdown.
 
+`content/_language/math/formulary.md` is the Formulary: the concepts and
+formulas the mathematical texts share, one entry per concept, opened in place
+by `note:` links in any book that declares `conventions`. Keep entries
+context-general; a book's own matter goes in its notes page. `macros.json`
+beside it is the KaTeX macro table.
+
 ## Build, validate, test
 
 ```

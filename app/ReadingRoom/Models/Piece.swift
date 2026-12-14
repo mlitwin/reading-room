@@ -13,18 +13,22 @@ struct Piece: Identifiable, Codable, Hashable {
     let collection: String?
     /// The book's name where space is short (the reader's title menu).
     let shortTitle: String?
+    /// A page at `<slug>/index.html` that is not a book: no nav.json, the
+    /// system Back (a study page such as the Formulary).
+    var singlePage: Bool? = nil
 
     var id: String { slug }
 
     // A Book is a folder Piece rendered at `<slug>/index.html`; its nav.json
     // lives at `<slug>/nav.json`. Single-doc Pieces render at `<slug>.html`
-    // and have no nav.json.
-    var isBook: Bool { htmlPath.hasSuffix("/index.html") }
+    // (or say `single_page`) and have no nav.json.
+    var isBook: Bool { htmlPath.hasSuffix("/index.html") && singlePage != true }
 
     enum CodingKeys: String, CodingKey {
         case slug, title, author, date, tags, summary, collection
         case htmlPath = "html_path"
         case shortTitle = "short_title"
+        case singlePage = "single_page"
     }
 }
 

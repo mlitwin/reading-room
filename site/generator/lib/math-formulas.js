@@ -50,22 +50,33 @@ export function extractFormulas(markdown) {
 }
 
 // Every formula in the books that declare `conventions` (the mathematical
-// texts): Array<{ book, file (repo-relative), line, tex, display }>.
+// texts) and in their shared layer, _language/math/ (the Formulary):
+// Array<{ book, file (repo-relative), line, tex, display, text }>.
 export async function collectMathFormulas(contentDir) {
   const out = [];
+  const shared = path.join(contentDir, '_language', 'math');
+  try { await fs.access(shared); } catch { return collectBooks(contentDir, out); }
+  for (const file of await walk(shared)) await collectFile(file, '_language/math', contentDir, out);
+  return collectBooks(contentDir, out);
+}
+
+async function collectFile(file, book, contentDir, out) {
+  const raw = await fs.readFile(file, 'utf8');
+  const body = matter(raw).content;
+  const offset = raw.split('\n').length - body.split('\n').length;
+  for (const f of extractFormulas(body)) {
+    out.push({ book, file: path.relative(path.dirname(contentDir), file), ...f, line: f.line + offset });
+  }
+}
+
+async function collectBooks(contentDir, out) {
   for (const entry of (await fs.readdir(contentDir, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
     if (!entry.isDirectory() || entry.name.startsWith('_')) continue;
     const index = path.join(contentDir, entry.name, 'index.md');
     let front;
     try { front = matter(await fs.readFile(index, 'utf8')).data; } catch { continue; }
     if (!front.conventions) continue;
-    for (const file of await walk(path.join(contentDir, entry.name))) {
-      const body = matter(await fs.readFile(file, 'utf8')).content;
-      const offset = (await fs.readFile(file, 'utf8')).split('\n').length - body.split('\n').length;
-      for (const f of extractFormulas(body)) {
-        out.push({ book: entry.name, file: path.relative(path.dirname(contentDir), file), ...f, line: f.line + offset });
-      }
-    }
+    for (const file of await walk(path.join(contentDir, entry.name))) await collectFile(file, entry.name, contentDir, out);
   }
   return out;
 }
