@@ -105,9 +105,16 @@ contents by them, each heading linked to its rubric.
 `md` is a configured `markdown-it` instance with:
 
 - **KaTeX** (`@vscode/markdown-it-katex`) for `$…$` / `$$…$$` math, with a shared
-  macro table (`KATEX_MACROS` in `build.js`): `\tens{x}` (index-free tensor, bold
-  italic), `\Lie` (Lie derivative £), `\Tor`. Author through these rather than
-  raw `\boldsymbol`, so typeface conventions stay switchable in one place.
+  macro table (`content/_language/math/macros.json`, loaded by `lib/math.js`):
+  `\tens{x}` (index-free tensor, bold italic), `\Lie` (Lie derivative £), `\Tor`.
+  Author through these rather than raw `\boldsymbol`, so typeface conventions
+  stay switchable in one place.
+- **Strict math.** A formula that doesn't parse, uses an undefined macro, or
+  puts non-LaTeX text in math mode fails the build, naming the file and the
+  formula. The plugin would otherwise render red text and carry on.
+  `failOnMathErrors` turns its caught errors into exceptions. The one HTML
+  extension admitted is `\htmlData`, which formula and symbol tags will use;
+  `trust` allows only that command.
 - **highlight.js** for fenced code blocks.
 - `html: true` — the Latin-passage books inject a raw `<div class="latin-passage">`
   of `<span data-matches="…">` tokens straight into their markdown. The trust

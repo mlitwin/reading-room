@@ -14,6 +14,7 @@ import { buildGrammarPage } from './build-grammar-page.js';
 import { buildReferenceGrammar } from './build-reference-grammar.js';
 import { indexReferenceGrammar } from './lib/reference-grammar.js';
 import { guideSections } from './lib/grammar-guide.js';
+import { katexOptions, failOnMathErrors } from './lib/math.js';
 import { emitReferenceNotes } from './build-reference-notes.js';
 import { renderPronunciationSection } from './build-pronunciation-section.js';
 import { foldRedirects, renderLine, chapterFilename, citeSection } from './build-manuscript-md.js';
@@ -59,14 +60,10 @@ const md = new MarkdownIt({
     return `<pre><code class="hljs">${md.utils.escapeHtml(str)}</code></pre>`;
   },
 });
-// Semantic math macros shared by every book. Authoring through these keeps
-// typeface conventions (see the tensor book's notation page) in one place.
-const KATEX_MACROS = {
-  '\\tens': '\\boldsymbol{#1}',          // index-free vector / form / tensor
-  '\\Lie': '\\pounds',                   // Lie derivative (MTW)
-  '\\Tor': '\\operatorname{Tor}',        // index-free torsion
-};
-md.use(katex.default ?? katex, { macros: KATEX_MACROS });
+// Semantic math macros (content/_language/math/macros.json) and strict
+// parsing: see lib/math.js.
+md.use(katex.default ?? katex, katexOptions());
+failOnMathErrors(md);
 
 // Inter-doc links + `note:` references. Iterates inline tokens and rewrites
 // link_open hrefs (and tags note: links via .meta so the renderer rules

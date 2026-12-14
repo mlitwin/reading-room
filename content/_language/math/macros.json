@@ -1,0 +1,6 @@
+{
+  "_comment": "Semantic math macros shared by every book (KaTeX `macros`). The build and the math lints both read this file, so the meaning of a macro is defined once. Typeface conventions: the tensor book's notation page.",
+  "\\tens": "\\boldsymbol{#1}",
+  "\\Lie": "\\pounds",
+  "\\Tor": "\\operatorname{Tor}"
+}
