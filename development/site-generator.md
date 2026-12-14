@@ -22,8 +22,19 @@ WKWebView).
   ordered by a numeric filename prefix (`03-foo.md` sorts before `10-bar.md`),
   then alphabetically. The prefix is stripped to form the URL slug.
 - Names beginning with `_` are shared resources, not books: `_language/latin/`
-  (grammar + lexicon + reference grammar) and `_latin-lexicon/` (per-lemma
-  dictionary cards). They are skipped by the book-listing pass.
+  (grammar + lexicon + reference grammar) and `_latin-lexicon/` (legacy
+  per-lemma cards, read only by older `site/latin` tools — not by the build).
+  They are skipped by the book-listing pass.
+
+- `content/_collections/<id>.md` groups related books (**works**) read
+  together — today `latin-poetry` (Ovid, Hortus). Its front matter lists the
+  works in reading order and the shared `study` pages (`{ title, html_path }`);
+  its body is the collection's introduction. Each work's `index.md` names it
+  (`collection: latin-poetry`); the build fails unless both sides agree and
+  every study page is built. Collections are carried in `index.json`
+  (`collections[]`, and `collection` on each work) and in each work's
+  `nav.json` (`collection`: title, intro, works, study) — data for the planned
+  reading bar and iOS collection level; nothing renders them yet.
 
 Each page produces one HTML file. A book also emits `docs/<slug>/nav.json`
 (navigation chrome for the iOS app) and, for chapter-formatted Latin texts, a
@@ -53,8 +64,13 @@ beside its `index.md` — `{ key → { title, html } }`, Zod-validated by
 `NotesJsonSchema` — for large imported apparatus; keys must not collide with
 the notes page.
 
-Chapter pages of the manuscript books also carry `lines: [start, end]`, but that
-is written by the manuscript-md generator, not authored by hand.
+Chapter pages of the manuscript books also carry `lines: [start, end]` and a
+`locator` ("Met. 1.450–477", "Hortus 7–19 · The Garden II"), written by the
+manuscript-md generator, not authored by hand. The locator comes from each
+manuscript's `cite` pattern (`{book}`, `{lines}`, `{chapter}`,
+`{chapter_roman}`); a facing poem with its own `cite` is appended, a
+translation without one is not. Page titles are the sections' `title`: for a
+poem's own units, its incipit.
 
 ## Rendering
 

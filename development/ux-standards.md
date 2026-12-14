@@ -133,6 +133,23 @@ Motion is brief and decorative only; `prefers-reduced-motion` turns it off.
   acceptable, horizontal page scroll is not).
 - The popover body scrolls; chrome stays put. Each trail step keeps its own
   scroll position.
+- A Latin passage page leads with the verse: its header is the passage title
+  (the incipit, for a poem's own units) and its locator (*Met.* 1.450–477), no
+  byline, date, or tags. At 390 px the first line of Latin sits in the top
+  third of the first screen. A book's index page names the poet, not the
+  editor.
+- Verse is one block per line (`.verse-line`, carrying `data-n`). A line too
+  long for the screen wraps with a hanging indent, so a continuation never
+  reads as a new verse. Every fifth line number sits in the right margin:
+  muted, UI face, not tappable, hidden from assistive tech. They are the
+  text's own numbers (Met. 1.450), matching the locator.
+- A passage's English (a translation, or a parallel poem like *The Garden*)
+  is the **facing text**: the locator row carries a **Latin | Latin +
+  English** switch (`facing.js`), remembered site-wide, applied before first
+  paint, defaulting to both. At ≥ 900 px the two sit side by side; on a phone
+  the English follows the Latin. A parallel poem is set as verse with its own
+  line numbers; a prose translation stays prose. A page with no Latin (Garden
+  V–VIII) has no switch: its English is the text.
 
 ## Accessibility
 

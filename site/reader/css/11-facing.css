@@ -1,0 +1,53 @@
+/* Facing text (site/reader/facing.js): the English beside a Latin passage,
+   shown or hidden by the reader; side by side on a wide screen. */
+
+.facing-toggle {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.facing-system {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding: 0.25rem 0.75rem;
+  color: var(--muted);
+}
+.facing-system[aria-pressed="true"] {
+  background: var(--tag-bg);
+  color: var(--fg);
+}
+.facing-system:active { background: var(--tap-tint); }
+
+[data-facing="latin"] .facing-text { display: none; }
+
+/* Wide: Latin and English in two columns; everything else (notes on the
+   passage, the page's popover sources) spans below at reading width. */
+@media (min-width: 900px) {
+  html:not([data-facing="latin"]) article:has(.facing-text) {
+    max-width: 64rem;
+  }
+  html:not([data-facing="latin"]) .body:has(> .facing-text) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+  html:not([data-facing="latin"]) .body:has(> .facing-text) > * {
+    grid-column: 1 / -1;
+    max-width: 38rem;
+  }
+  html:not([data-facing="latin"]) .body:has(> .facing-text) > .latin-passage {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+    margin-top: 0;
+  }
+  html:not([data-facing="latin"]) .body:has(> .facing-text) > .facing-text {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+  }
+  html:not([data-facing="latin"]) .facing-text > :first-child { margin-top: 0.6rem; }
+}

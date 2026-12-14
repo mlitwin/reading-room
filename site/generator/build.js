@@ -7,7 +7,7 @@ import matter from 'gray-matter';
 import MarkdownIt from 'markdown-it';
 import hljs from 'highlight.js';
 import katex from '@vscode/markdown-it-katex';
-import { validatePiece, validateNode, validateNotesJson } from './schema.js';
+import { validatePiece, validateNode, validateNotesJson, validateCollection } from './schema.js';
 import { buildGlossary } from './build-glossary.js';
 import { buildConcordance } from './build-concordance.js';
 import { buildGrammarPage } from './build-grammar-page.js';
@@ -544,56 +544,26 @@ function transitiveNoteClosure(directRefs, notesDict) {
   return visited;
 }
 
-// Library-wide Latin lexicon. Lives at `content/_latin-lexicon/<lemma>.json`
-// (the leading underscore keeps it out of the book-listing pass). Loaded once
-// per build; per-book `vocabulary/` directories overlay on top for the rare
-// Ovid-specific gloss-set or similar.
+// The Latin lexicon: content/_language/latin/lexicon.json, the one source of
+// truth for every Latin text (a lemma is the same card wherever it occurs).
+// Loaded once per build; a book's `vocabulary/` directory may overlay cards a
+// single text truly needs privately (none today — see latin-support.md).
 let _sharedLexicon = null;
 let _consolidatedLexiconDoc = null;
 async function loadSharedLexicon() {
   if (_sharedLexicon !== null) return _sharedLexicon;
-
-  // Prefer the consolidated lexicon (Phase 2 output). Fall back to per-lemma
-  // files for backwards compatibility (e.g., partial repo checkouts during
-  // editorial work). When the consolidated form is present, it is the source
-  // of truth — per-lemma files are no longer read.
-  if (await fileExists(CONSOLIDATED_LEXICON)) {
-    const raw = await fs.readFile(CONSOLIDATED_LEXICON, 'utf8');
-    let doc;
-    try {
-      doc = JSON.parse(raw);
-    } catch (err) {
-      throw new Error(`${CONSOLIDATED_LEXICON}: invalid JSON — ${err.message}`, { cause: err });
-    }
-    const out = {};
-    for (const lemma of doc.lemmata) {
-      out[lemma.id] = lemma;
-    }
-    _consolidatedLexiconDoc = doc;
-    _sharedLexicon = out;
-    return out;
+  const raw = await fs.readFile(CONSOLIDATED_LEXICON, 'utf8');
+  let doc;
+  try {
+    doc = JSON.parse(raw);
+  } catch (err) {
+    throw new Error(`${CONSOLIDATED_LEXICON}: invalid JSON — ${err.message}`, { cause: err });
   }
-
-  // Legacy path: read per-lemma files from content/_latin-lexicon/.
-  const dir = path.join(CONTENT_DIR, '_latin-lexicon');
   const out = {};
-  if (!(await fileExists(dir))) {
-    _sharedLexicon = out;
-    return out;
+  for (const lemma of doc.lemmata) {
+    out[lemma.id] = lemma;
   }
-  for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
-    if (!entry.isFile() || !entry.name.endsWith('.json')) continue;
-    const raw = await fs.readFile(path.join(dir, entry.name), 'utf8');
-    let card;
-    try {
-      card = JSON.parse(raw);
-    } catch (err) {
-      throw new Error(`_latin-lexicon/${entry.name}: invalid JSON — ${err.message}`, { cause: err });
-    }
-    const key = card.id || entry.name.replace(/\.json$/, '');
-    out[key] = card;
-  }
-  _consolidatedLexiconDoc = { language_id: 'latin', lemmata: Object.values(out) };
+  _consolidatedLexiconDoc = doc;
   _sharedLexicon = out;
   return out;
 }
@@ -665,7 +635,7 @@ function renderLatinSpans(html, vocabDict, referenced, filePath) {
     if (matches.length === 0) return full;
     for (const m of matches) {
       if (!vocabDict[m.lemma]) {
-        throw new Error(`${filePath}: undefined id "${m.lemma}". Add an entry with id="${m.lemma}" to content/_latin-lexicon/ (shared) or content/<book>/vocabulary/ (override).`);
+        throw new Error(`${filePath}: undefined id "${m.lemma}". Add an entry with id="${m.lemma}" to content/_language/latin/lexicon.json.`);
       }
       referenced.add(m.lemma);
     }
@@ -717,7 +687,7 @@ function assetPrefixFor(htmlPath) {
 async function loadPieces() {
   const out = [];
   const entries = await fs.readdir(CONTENT_DIR, { withFileTypes: true });
-  // `_`-prefixed entries are shared resources (e.g. `_latin-lexicon/`), not books.
+  // `_`-prefixed entries are shared resources (e.g. `_language/`), not books.
   const names = entries.map(e => e.name).filter(n => !n.startsWith('_')).sort(compareEntries);
   for (const name of names) {
     const entry = entries.find(e => e.name === name);
@@ -745,6 +715,49 @@ async function loadPieces() {
       const slug = deriveSlug(name);
       const node = await buildNode(abs, slug, [slug], null, true);
       out.push(node);
+    }
+  }
+  return out;
+}
+
+// Collections: content/_collections/<id>.md, each grouping related books
+// (works) with shared study material. Membership is stated on both sides — the
+// manifest lists its works, each work's index.md names its collection — and
+// must agree. Returns { id → { id, title, summary, intro_html, works, study } }
+// with works resolved to { slug, title, html_path } in manifest order.
+async function loadCollections(pieces) {
+  const dir = path.join(CONTENT_DIR, '_collections');
+  const out = {};
+  if (await fileExists(dir)) {
+    for (const name of (await fs.readdir(dir)).filter((n) => n.endsWith('.md')).sort()) {
+      const abs = path.join(dir, name);
+      const info = await readMarkdownFile(abs);
+      const front = validateCollection(abs, info.data);
+      const id = name.replace(/\.md$/, '');
+      const works = front.works.map((slug) => {
+        const piece = pieces.find((p) => p.slug === slug && p.kind === 'node');
+        if (!piece) throw new Error(`${abs}: work "${slug}" is not a book in content/.`);
+        if (piece.front.collection !== id) {
+          throw new Error(`${abs}: lists "${slug}", but its index.md does not say \`collection: ${id}\`.`);
+        }
+        return { slug, title: piece.front.title, html_path: htmlPathFor(piece) };
+      });
+      out[id] = {
+        id,
+        title: front.title,
+        summary: front.summary ?? '',
+        intro_html: md.render(info.content.trim(), { filePath: abs }).trim(),
+        works,
+        study: front.study ?? [],
+      };
+    }
+  }
+  for (const piece of pieces) {
+    const id = piece.front.collection;
+    if (!id) continue;
+    if (!out[id]) throw new Error(`${piece.absPath}: collection "${id}" has no manifest content/_collections/${id}.md.`);
+    if (!out[id].works.some((w) => w.slug === piece.slug)) {
+      throw new Error(`${piece.absPath}: names collection "${id}", which does not list it among its works.`);
     }
   }
   return out;
@@ -1005,7 +1018,15 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
     ? `<footer class="piece attribution">${attributionParts.map(p => `<p>${p}</p>`).join('')}</footer>`
     : '';
 
-  const tagsHtml = tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('');
+  // Latin books keep the header to the reading: a passage (any page below the
+  // book's index) shows its title and locator, no byline; the index names
+  // the poet only. The date and tags are the library's business.
+  const isLatinBook = !!studyPage;
+  const isPassage = isLatinBook && !!node.parent;
+  const locator = isPassage && node.front.locator
+    ? `    <div class="locator"><span class="locator-text">${escapeHtml(node.front.locator)}</span></div>\n` : '';
+  const showMeta = !isLatinBook;
+  const tagsHtml = showMeta ? tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('') : '';
   // Pronunciation default for the Latin popovers; the reader's own toggle is
   // remembered per book (scope = the book's slug).
   const latinPronunciation = inheritedField(node, 'latin_pronunciation') ?? 'classical';
@@ -1013,8 +1034,10 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
     latinPronunciation,
     latinPronunciationScope: escapeAttr(node.pathSegments[0]),
     title: escapeHtml(title),
-    author: escapeHtml(author),
-    date: escapeHtml(date),
+    headerClass: isPassage ? ' passage' : '',
+    locator,
+    author: isPassage ? '' : escapeHtml(author),
+    date: showMeta ? escapeHtml(date) : '',
     tags: tagsHtml,
     body,
     assetPrefix,
@@ -1269,6 +1292,7 @@ export async function build() {
   await copyContentImages();
 
   const pieces = await loadPieces();
+  const collections = await loadCollections(pieces);
 
   // Derive the language artifacts (glossary + per-text concordances) after
   // pieces are discovered so we know which texts have chapter-file layouts.
@@ -1481,6 +1505,9 @@ export async function build() {
       // Book-level Latin flag — lets iOS gate the 5 MB lexicon injection so it
       // only parses on books that actually have Latin passages (currently Ovid).
       nav.uses_latin = usesLatin;
+      // The book's collection and its sibling works — carried for clients
+      // (the planned reading bar and iOS collection level); unused today.
+      if (piece.front.collection) nav.collection = collections[piece.front.collection];
 
       // nav.json at docs/<slug>/nav.json
       const navOut = path.join(DOCS_DIR, piece.slug, 'nav.json');
@@ -1492,6 +1519,7 @@ export async function build() {
         date: date || null,
         tags, summary,
         html_path: htmlPathFor(piece),
+        ...(piece.front.collection ? { collection: piece.front.collection } : {}),
         structure: structureFor(piece),
       });
     }
@@ -1501,8 +1529,21 @@ export async function build() {
 
   await fs.writeFile(
     path.join(DOCS_DIR, 'index.json'),
-    JSON.stringify({ generated_at: new Date().toISOString(), pieces: indexEntries }, null, 2)
+    JSON.stringify({
+      generated_at: new Date().toISOString(),
+      pieces: indexEntries,
+      collections: Object.values(collections),
+    }, null, 2)
   );
+
+  // A collection's study links must land on built pages.
+  for (const c of Object.values(collections)) {
+    for (const st of c.study) {
+      if (!(await fileExists(path.join(DOCS_DIR, st.html_path)))) {
+        throw new Error(`content/_collections/${c.id}.md: study page "${st.html_path}" was not built.`);
+      }
+    }
+  }
 
   const listHtml = renderLibraryListHtml(indexEntries);
   const landingHtml = applyTemplate(indexTpl, { list: listHtml, assetPrefix: './' });

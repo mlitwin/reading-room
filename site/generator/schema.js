@@ -25,7 +25,30 @@ export const PieceSchema = z.object({
   // surface (Study button, guide entries, reference grammar in the popover).
   // Optional: a book with Latin-passage spans is detected as Latin anyway.
   language: z.enum(['latin']).optional(),
+  // The collection this book belongs to: a manifest in content/_collections/
+  // (e.g. `latin-poetry`), which lists it among its works.
+  collection: z.string().regex(/^[a-z0-9-]+$/, 'collection is a manifest slug').optional(),
 }).passthrough();
+
+// Collection: content/_collections/<id>.md — a group of related books (works)
+// read together, with shared study material. The body is its introduction.
+export const CollectionSchema = z.object({
+  title: z.string().min(1, 'title is required'),
+  summary: z.string().optional(),
+  works: z.array(z.string().min(1)).min(1, 'a collection lists its works'),
+  study: z.array(z.object({
+    title: z.string().min(1),
+    html_path: z.string().min(1),
+  }).strict()).optional(),
+}).strict();
+
+export function validateCollection(filePath, data) {
+  const result = CollectionSchema.safeParse(data ?? {});
+  if (!result.success) {
+    throw new Error(`${filePath}: collection front matter validation failed:\n${formatIssues(result.error.issues)}`);
+  }
+  return result.data;
+}
 
 // Node: anything inside a Book — section index.md or a leaf chapter .md.
 // No `tags` (tags live on the Book, not its sub-pages).

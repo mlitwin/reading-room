@@ -17,7 +17,7 @@ and renders — there is one content pipeline and two front ends over it.
 ```
 content/                markdown + JSON sources (the canonical content)
   _language/latin/       grammar.json, lexicon.json, reference-grammar.json
-  _latin-lexicon/        per-lemma dictionary cards (legacy, superseded by lexicon.json)
+  _latin-lexicon/        per-lemma dictionary cards (legacy; the build reads lexicon.json)
   <book>/                one directory per book (index.md, chapters, notes.md, …)
 site/
   generator/            Node ESM static-site build (build.js, validate.js, schema/, …)

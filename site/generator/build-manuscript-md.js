@@ -27,12 +27,36 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, '..', '..');
 const DEFAULT_OUT_ROOT = join(__dirname, '.build', 'manuscript-md');
 
-function emitYamlFrontmatter(section) {
+function emitYamlFrontmatter(section, locator) {
   const lines = ['---'];
   if (section.title) lines.push(`title: "${section.title.replace(/"/g, '\\"')}"`);
   if (section.line_range) lines.push(`lines: [${section.line_range[0]}, ${section.line_range[1]}]`);
+  if (locator) lines.push(`locator: "${locator.replace(/"/g, '\\"')}"`);
   lines.push('---');
   return lines.join('\n');
+}
+
+const ROMAN = [['M', 1000], ['CM', 900], ['D', 500], ['CD', 400], ['C', 100], ['XC', 90],
+  ['L', 50], ['XL', 40], ['X', 10], ['IX', 9], ['V', 5], ['IV', 4], ['I', 1]];
+function roman(n) {
+  let out = '';
+  for (const [sym, val] of ROMAN) while (n >= val) { out += sym; n -= val; }
+  return out;
+}
+
+// A section's citation from its manuscript's `cite` pattern ("Met. {book}.{lines}"
+// → "Met. 1.452–477"), or null when the manuscript has no pattern or the pattern
+// needs a line range the section lacks.
+export function citeSection(pattern, section) {
+  if (!pattern || !section) return null;
+  if (pattern.includes('{lines}') && !section.line_range) return null;
+  const [book, chapter = ''] = section.path.split('.');
+  const [a, b] = section.line_range ?? [];
+  return pattern
+    .replace('{book}', book)
+    .replace('{lines}', a === b ? `${a}` : `${a}–${b}`)
+    .replace('{chapter_roman}', chapter ? roman(Number(chapter)) : '')
+    .replace('{chapter}', String(Number(chapter)));
 }
 
 function emitSpan(tok) {
@@ -93,16 +117,35 @@ function renderLine(line) {
 // and emit no latin-passage block. `facingHeading` labels the facing-language
 // block ("Translation" for a real translation, "The Garden" for a parallel
 // poem); it comes from the english manuscript's top-level `facing_heading`.
-function emitChapter(latinSection, englishSection, latinLines, facingHeading) {
+const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// A facing poem's own lines (Marvell's The Garden), as verse — one block per
+// line with its number, like the Latin. A prose translation has no lines.
+function renderFacingVerse(englishLines) {
+  const out = ['<div class="facing-verse">'];
+  for (const line of englishLines) {
+    const text = line.tokens.map((t) => t.text ?? t.surface ?? '').join('');
+    out.push(`<span class="verse-line" data-n="${line.n}">${escapeHtml(text)}</span>`);
+  }
+  out.push('</div>');
+  return out.join('\n');
+}
+
+function emitChapter(latinSection, englishSection, latinLines, facingHeading, cites = {}, englishLines = []) {
   const frontmatterSection = latinSection ?? englishSection;
-  const lines = [emitYamlFrontmatter(frontmatterSection), ''];
+  // Locator: the Latin's citation, then the facing poem's where it has one of
+  // its own ("Hortus 7–19 · The Garden II"); a translation has none.
+  const locator = [citeSection(cites.latin, latinSection), citeSection(cites.english, englishSection)]
+    .filter(Boolean).join(' · ');
+  const lines = [emitYamlFrontmatter(frontmatterSection, locator), ''];
 
   if (latinLines.length > 0) {
+    // One block per verse, carrying its line number: a wrapped verse keeps a
+    // hanging indent and the margin numbers every fifth line (04-popover.css).
+    // The wrapper has no data-matches, so the span parsers skip it.
     lines.push('<div class="latin-passage">');
-    for (let i = 0; i < latinLines.length; i += 1) {
-      const rendered = renderLine(latinLines[i]);
-      if (i < latinLines.length - 1) lines.push(`${rendered}<br>`);
-      else lines.push(rendered);
+    for (const line of latinLines) {
+      lines.push(`<span class="verse-line" data-n="${line.n}">${renderLine(line)}</span>`);
     }
     lines.push('</div>', '');
   } else if (englishSection) {
@@ -110,8 +153,14 @@ function emitChapter(latinSection, englishSection, latinLines, facingHeading) {
     lines.push('*No Latin counterpart in Hortus.*', '');
   }
 
+  // Beside Latin, the English is the facing text the reader can hide or set
+  // alongside (site/reader/facing.js); on a page with no Latin it is the text.
   if (englishSection?.translation) {
-    lines.push(`## ${facingHeading}`, '', englishSection.translation, '');
+    const facing = latinLines.length > 0;
+    if (facing) lines.push('<section class="facing-text" lang="en">', '');
+    const text = englishLines.length > 0 ? renderFacingVerse(englishLines) : englishSection.translation;
+    lines.push(`## ${facingHeading}`, '', text, '');
+    if (facing) lines.push('</section>', '');
   }
   if (latinSection?.notes) {
     lines.push('## Notes on the passage', '', latinSection.notes, '');
@@ -169,6 +218,11 @@ export async function buildManuscriptMd(textSlug, outDir, contentDir = join(REPO
   }
   // Stable line order: by `n` ascending within each section.
   for (const arr of linesBySection.values()) arr.sort((a, b) => a.n - b.n);
+  const englishLinesBySection = new Map();
+  for (const line of [...english.lines].sort((a, b) => a.n - b.n)) {
+    if (!englishLinesBySection.has(line.section)) englishLinesBySection.set(line.section, []);
+    englishLinesBySection.get(line.section).push(line);
+  }
 
   // Page off the union of latin + english chapter paths, in path order, so a
   // movement present in only one language still gets a page.
@@ -184,7 +238,8 @@ export async function buildManuscriptMd(textSlug, outDir, contentDir = join(REPO
     const lines = linesBySection.get(path) ?? [];
     const englishSection = englishByPath.get(path);
     if (lines.length === 0 && !englishSection) continue;
-    const md = emitChapter(latinSection, englishSection, lines, facingHeading);
+    const md = emitChapter(latinSection, englishSection, lines, facingHeading,
+      { latin: latin.cite, english: english.cite }, englishLinesBySection.get(path) ?? []);
     const outPath = join(outDir, chapterFilename(path));
     await writeFile(outPath, md, 'utf8');
     written.push(outPath);

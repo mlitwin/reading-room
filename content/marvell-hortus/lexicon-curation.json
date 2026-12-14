@@ -1,5 +1,5 @@
 {
-  "_comment": "Curation source for Marvell Hortus lemmas absent from the shared lexicon. The builder (site/marvell/build_manuscripts.py) reads this to assign correct POS (hence lemma id), gloss, gender, and head, and to override the primary lemma + parse codes for surfaces Morpheus mis-analysed. Paradigms are a later curation pass (L8 warning backlog). Keep vocabulary/ cards derived — edit here, not there.",
+  "_comment": "Curation source for Marvell Hortus lemmas absent from the shared lexicon. The builder (site/marvell/build_manuscripts.py) reads this to assign correct POS (hence lemma id), gloss, gender, and head, and to override the primary lemma + parse codes for surfaces Morpheus mis-analysed. Ingest-time input only: its cards were promoted into content/_language/latin/lexicon.json (2026-12-14) and are edited there now; this file no longer describes them.",
   "lemmata": {
     "Apollo":    {"pos": "noun", "gender": "masc", "glosses": ["Apollo", "god of poetry, prophecy, and the sun"], "head": "Apollo, -inis, m."},
     "Chloe":     {"pos": "noun", "gender": "fem", "glosses": ["Chloe (a girl's name)"], "head": "Chloe, -es, f."},
