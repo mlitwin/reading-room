@@ -22,8 +22,9 @@ WKWebView).
   ordered by a numeric filename prefix (`03-foo.md` sorts before `10-bar.md`),
   then alphabetically. The prefix is stripped to form the URL slug.
 - Names beginning with `_` are shared resources, not books: `_language/latin/`
-  (grammar + lexicon + reference grammar) and `_latin-lexicon/` (per-lemma
-  dictionary cards). They are skipped by the book-listing pass.
+  (grammar + lexicon + reference grammar) and `_latin-lexicon/` (legacy
+  per-lemma cards, read only by older `site/latin` tools — not by the build).
+  They are skipped by the book-listing pass.
 
 Each page produces one HTML file. A book also emits `docs/<slug>/nav.json`
 (navigation chrome for the iOS app) and, for chapter-formatted Latin texts, a

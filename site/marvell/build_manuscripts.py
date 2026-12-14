@@ -8,7 +8,12 @@ content/marvell-hortus/:
   manuscript.english.json   The Garden, 9 stanzas as movements (with line nums)
   correspondences.json      asymmetric latin<->english alignment (gaps + lacuna)
   vocabulary/<id>.json       skeleton cards for lemmas absent from the shared
-                            consolidated lexicon (Option 1: seed then curate)
+                            lexicon — promote them into lexicon.json (the 109
+                            Hortus cards were, 2026-12-14; a rerun writes none)
+
+The committed manuscripts have been hand-edited since ingest (retags, parse
+lists, titles): rerunning this overwrites them. Treat it as the original
+ingest, not a build step (see Plans/unified-latin-reading-plan.md, A2).
 
 Inputs:
   .tmp/hortus-apparatus.json          Morpheus apparatus (run with --overrides)

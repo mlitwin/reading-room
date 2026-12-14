@@ -544,56 +544,26 @@ function transitiveNoteClosure(directRefs, notesDict) {
   return visited;
 }
 
-// Library-wide Latin lexicon. Lives at `content/_latin-lexicon/<lemma>.json`
-// (the leading underscore keeps it out of the book-listing pass). Loaded once
-// per build; per-book `vocabulary/` directories overlay on top for the rare
-// Ovid-specific gloss-set or similar.
+// The Latin lexicon: content/_language/latin/lexicon.json, the one source of
+// truth for every Latin text (a lemma is the same card wherever it occurs).
+// Loaded once per build; a book's `vocabulary/` directory may overlay cards a
+// single text truly needs privately (none today — see latin-support.md).
 let _sharedLexicon = null;
 let _consolidatedLexiconDoc = null;
 async function loadSharedLexicon() {
   if (_sharedLexicon !== null) return _sharedLexicon;
-
-  // Prefer the consolidated lexicon (Phase 2 output). Fall back to per-lemma
-  // files for backwards compatibility (e.g., partial repo checkouts during
-  // editorial work). When the consolidated form is present, it is the source
-  // of truth — per-lemma files are no longer read.
-  if (await fileExists(CONSOLIDATED_LEXICON)) {
-    const raw = await fs.readFile(CONSOLIDATED_LEXICON, 'utf8');
-    let doc;
-    try {
-      doc = JSON.parse(raw);
-    } catch (err) {
-      throw new Error(`${CONSOLIDATED_LEXICON}: invalid JSON — ${err.message}`, { cause: err });
-    }
-    const out = {};
-    for (const lemma of doc.lemmata) {
-      out[lemma.id] = lemma;
-    }
-    _consolidatedLexiconDoc = doc;
-    _sharedLexicon = out;
-    return out;
+  const raw = await fs.readFile(CONSOLIDATED_LEXICON, 'utf8');
+  let doc;
+  try {
+    doc = JSON.parse(raw);
+  } catch (err) {
+    throw new Error(`${CONSOLIDATED_LEXICON}: invalid JSON — ${err.message}`, { cause: err });
   }
-
-  // Legacy path: read per-lemma files from content/_latin-lexicon/.
-  const dir = path.join(CONTENT_DIR, '_latin-lexicon');
   const out = {};
-  if (!(await fileExists(dir))) {
-    _sharedLexicon = out;
-    return out;
+  for (const lemma of doc.lemmata) {
+    out[lemma.id] = lemma;
   }
-  for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
-    if (!entry.isFile() || !entry.name.endsWith('.json')) continue;
-    const raw = await fs.readFile(path.join(dir, entry.name), 'utf8');
-    let card;
-    try {
-      card = JSON.parse(raw);
-    } catch (err) {
-      throw new Error(`_latin-lexicon/${entry.name}: invalid JSON — ${err.message}`, { cause: err });
-    }
-    const key = card.id || entry.name.replace(/\.json$/, '');
-    out[key] = card;
-  }
-  _consolidatedLexiconDoc = { language_id: 'latin', lemmata: Object.values(out) };
+  _consolidatedLexiconDoc = doc;
   _sharedLexicon = out;
   return out;
 }
@@ -665,7 +635,7 @@ function renderLatinSpans(html, vocabDict, referenced, filePath) {
     if (matches.length === 0) return full;
     for (const m of matches) {
       if (!vocabDict[m.lemma]) {
-        throw new Error(`${filePath}: undefined id "${m.lemma}". Add an entry with id="${m.lemma}" to content/_latin-lexicon/ (shared) or content/<book>/vocabulary/ (override).`);
+        throw new Error(`${filePath}: undefined id "${m.lemma}". Add an entry with id="${m.lemma}" to content/_language/latin/lexicon.json.`);
       }
       referenced.add(m.lemma);
     }
@@ -717,7 +687,7 @@ function assetPrefixFor(htmlPath) {
 async function loadPieces() {
   const out = [];
   const entries = await fs.readdir(CONTENT_DIR, { withFileTypes: true });
-  // `_`-prefixed entries are shared resources (e.g. `_latin-lexicon/`), not books.
+  // `_`-prefixed entries are shared resources (e.g. `_language/`), not books.
   const names = entries.map(e => e.name).filter(n => !n.startsWith('_')).sort(compareEntries);
   for (const name of names) {
     const entry = entries.find(e => e.name === name);

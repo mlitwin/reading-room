@@ -17,9 +17,10 @@ All under `content/_language/latin/` (the `_` keeps them out of the book pass):
 | `lexicon.json` | the **dictionary** — one card per lemma (headword, pos, principal parts / paradigm, glosses, notes). `lemmata[]`, keyed by stable id like `fero_v`, `animus_n` |
 | `reference-grammar.json` | the **Reference Grammar** — a toc tree plus 642 §-sections (paradigm tables, cross-refs), seeded once from vendored Allen & Greenough TEI and edited by hand since |
 
-`content/_latin-lexicon/<lemma>.json` holds the older per-lemma card files.
-`lexicon.json` is now the source of truth; the per-lemma files are a legacy
-fallback the build reads only when the consolidated file is absent.
+`lexicon.json` is the one dictionary for every Latin text: a lemma is the same
+card in Ovid and in Hortus. `content/_latin-lexicon/<lemma>.json` holds the
+older per-lemma card files; the build no longer reads them (some older
+`site/latin` pipeline tools still do).
 
 ## Source material — where the data comes from
 
@@ -391,8 +392,10 @@ places the accent by the classical penult rule.
 
 ## Per-book vocabulary overlays
 
-A book may add text-specific cards in its own `vocabulary/*.json` (e.g. Marvell's
-Hortus vocabulary). These overlay the shared lexicon into the runtime
+A book may add text-specific cards in its own `vocabulary/*.json`. None does
+today: Marvell's Hortus vocabulary (109 cards) was promoted into `lexicon.json`
+on 2026-12-14, since its words are ordinary Latin that any text may use. Keep
+the mechanism for a card one text truly needs privately. Overlays the shared lexicon into the runtime
 `lexicon.json` **and** into the derived glossary, so the C-invariants
 cross-check overlay-backed tokens like any others. Because the runtime map is a single flat global namespace, the
 build enforces: an overlay id may be defined by at most one book (unless

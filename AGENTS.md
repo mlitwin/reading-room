@@ -34,8 +34,9 @@ popovers. Keep published URLs stable: a section that moves page fails
 validation (R9) until `npm run reference:baseline` is rerun and committed with
 the move. `make reference-check` checks the built pages.
 
-`content/_language/latin/lexicon.json` is the source of truth for the dictionary;
-`content/_latin-lexicon/*.json` is a legacy fallback. Manuscript `book*.md` is
+`content/_language/latin/lexicon.json` is the dictionary for every Latin text
+(one card per lemma, shared by Ovid and Hortus); `content/_latin-lexicon/*.json`
+is legacy, read only by older `site/latin` tools. Manuscript `book*.md` is
 gitignored — commit the JSON, not the markdown.
 
 ## Build, validate, test
@@ -68,9 +69,9 @@ make reference-check  # built Reference Grammar: links, anchors, nav, popover as
   slug); `_`-prefixed names are shared resources, not books.
 - Latin study text is authored as `<span data-matches="lemma:parse,…">` tokens;
   cards stay **word-general** (passage commentary goes in the page's Notes, not
-  the card). New lemmas go in `lexicon.json` (shared) or a book's `vocabulary/`
-  overlay (text-specific, single global namespace — the build enforces no
-  collisions/shadowing).
+  the card). New lemmas go in `lexicon.json`. A book's `vocabulary/` overlay
+  exists for a card one text truly needs privately (none today; single global
+  namespace — the build enforces no collisions/shadowing).
 - The Latin content pipeline (TEI → apparatus → spans → cards) is Python under
   `site/latin/`, driven by the `latin-*` Make targets. See its README before
   running any stage; Morpheus setup is in `site/latin/INSTALL.md`.
