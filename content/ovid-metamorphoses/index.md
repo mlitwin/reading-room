@@ -32,8 +32,8 @@ Ovid's *Metamorphoses* (c. 8 CE) tells the myths of Greece and Rome as one long 
 17. [Apollo and Daphne; Her Vow of Virginity](book1-17.md) — *Met.* 1.450–477
 18. [Daphne Pursued](book1-18.md) — *Met.* 1.478–508
 19. [Apollo's Appeal](book1-19.md) — *Met.* 1.509–527
-20. [The Chase; Daphne's Prayer](book1-20.md) — *Met.* 1.528–556
-21. [Daphne Transformed; Apollo's Lament](book1-21.md) — *Met.* 1.557–592
+20. [The Chase; Daphne's Prayer](book1-20.md) — *Met.* 1.528–557
+21. [Daphne Transformed; Apollo's Lament](book1-21.md) — *Met.* 1.558–592
 22. [Jupiter and Io](book1-22.md) — *Met.* 1.593–617
 23. [Io Transformed; Juno's Jealousy](book1-23.md) — *Met.* 1.618–651
 24. [Io Recognised by Her Father Inachus](book1-24.md) — *Met.* 1.652–677
