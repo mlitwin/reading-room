@@ -26,6 +26,16 @@ WKWebView).
   per-lemma cards, read only by older `site/latin` tools — not by the build).
   They are skipped by the book-listing pass.
 
+- `content/_collections/<id>.md` groups related books (**works**) read
+  together — today `latin-poetry` (Ovid, Hortus). Its front matter lists the
+  works in reading order and the shared `study` pages (`{ title, html_path }`);
+  its body is the collection's introduction. Each work's `index.md` names it
+  (`collection: latin-poetry`); the build fails unless both sides agree and
+  every study page is built. Collections are carried in `index.json`
+  (`collections[]`, and `collection` on each work) and in each work's
+  `nav.json` (`collection`: title, intro, works, study) — data for the planned
+  reading bar and iOS collection level; nothing renders them yet.
+
 Each page produces one HTML file. A book also emits `docs/<slug>/nav.json`
 (navigation chrome for the iOS app) and, for chapter-formatted Latin texts, a
 concordance under `docs/assets/concordance/`.

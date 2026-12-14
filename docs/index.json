@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T18:56:06.135Z",
+  "generated_at": "2026-12-14T18:57:35.564Z",
   "pieces": [
     {
       "slug": "milton-history-of-britain",
@@ -186,6 +186,7 @@
       ],
       "summary": "Marvell's Latin poem \"Hortus\" with his English \"The Garden\" alongside — two poems on one theme, not a translation.",
       "html_path": "marvell-hortus/index.html",
+      "collection": "latin-poetry",
       "structure": {
         "slug": "marvell-hortus",
         "title": "Marvell: Hortus / The Garden",
@@ -658,6 +659,7 @@
       ],
       "summary": "Book 1 of Ovid's Metamorphoses, from the chaos before creation to Io, with Miller's English after each passage.",
       "html_path": "ovid-metamorphoses/index.html",
+      "collection": "latin-poetry",
       "structure": {
         "slug": "ovid-metamorphoses",
         "title": "Ovid's Metamorphoses",
@@ -984,6 +986,36 @@
       ],
       "summary": "The full Latin reference grammar — paradigms, syntax, and prosody — after Allen & Greenough’s New Latin Grammar (1903), deep-linkable by § section.",
       "html_path": "_language/latin/reference/index.html"
+    }
+  ],
+  "collections": [
+    {
+      "id": "latin-poetry",
+      "title": "Latin Poetry",
+      "summary": "Latin poems read word by word, sharing one dictionary and one grammar.",
+      "intro_html": "<p>Latin poems to read in the original. Tap any word for its dictionary entry, its form, and its place in the grammar; the texts share one dictionary, so a word you learn in Ovid is the same card in Marvell.</p>",
+      "works": [
+        {
+          "slug": "ovid-metamorphoses",
+          "title": "Ovid's Metamorphoses",
+          "html_path": "ovid-metamorphoses/index.html"
+        },
+        {
+          "slug": "marvell-hortus",
+          "title": "Marvell: Hortus / The Garden",
+          "html_path": "marvell-hortus/index.html"
+        }
+      ],
+      "study": [
+        {
+          "title": "Latin Reader's Guide",
+          "html_path": "_language/latin/guide/index.html"
+        },
+        {
+          "title": "Reference Grammar",
+          "html_path": "_language/latin/reference/index.html"
+        }
+      ]
     }
   ]
 }

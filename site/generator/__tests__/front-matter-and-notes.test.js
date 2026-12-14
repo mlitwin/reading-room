@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import matter from 'gray-matter';
 
-import { NotesJsonSchema, PieceSchema, NodeSchema } from '../schema.js';
+import { NotesJsonSchema, PieceSchema, NodeSchema, CollectionSchema } from '../schema.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -25,6 +26,21 @@ test('NotesJsonSchema rejects non-id-safe keys, missing titles, extra fields', (
 test('attribution / source front matter: string + URL', () => {
   assert.equal(PieceSchema.safeParse({ title: 't', attribution: 'From *X*', source: 'https://e.org/a' }).success, true);
   assert.equal(NodeSchema.safeParse({ title: 't', source: 'not a url' }).success, false);
+});
+
+test('collection: a book names a manifest slug; a manifest lists works', () => {
+  assert.equal(PieceSchema.safeParse({ title: 't', collection: 'latin-poetry' }).success, true);
+  assert.equal(PieceSchema.safeParse({ title: 't', collection: 'Latin Poetry' }).success, false);
+  assert.equal(CollectionSchema.safeParse({ title: 'Latin Poetry', works: ['ovid-metamorphoses'] }).success, true);
+  assert.equal(CollectionSchema.safeParse({ title: 'Latin Poetry', works: [] }).success, false);
+  assert.equal(CollectionSchema.safeParse({ title: 'x', works: ['a'], study: [{ title: 'G' }] }).success, false);
+});
+
+test('Latin Poetry manifest validates', () => {
+  const raw = fs.readFileSync(path.join(here, '..', '..', '..', 'content', '_collections', 'latin-poetry.md'), 'utf8');
+  const result = CollectionSchema.safeParse(matter(raw).data);
+  assert.equal(result.success, true, JSON.stringify(result.error?.issues));
+  assert.deepEqual(result.data.works, ['ovid-metamorphoses', 'marvell-hortus']);
 });
 
 test('Milton notes.json validates', () => {

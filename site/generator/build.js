@@ -7,7 +7,7 @@ import matter from 'gray-matter';
 import MarkdownIt from 'markdown-it';
 import hljs from 'highlight.js';
 import katex from '@vscode/markdown-it-katex';
-import { validatePiece, validateNode, validateNotesJson } from './schema.js';
+import { validatePiece, validateNode, validateNotesJson, validateCollection } from './schema.js';
 import { buildGlossary } from './build-glossary.js';
 import { buildConcordance } from './build-concordance.js';
 import { buildGrammarPage } from './build-grammar-page.js';
@@ -720,6 +720,49 @@ async function loadPieces() {
   return out;
 }
 
+// Collections: content/_collections/<id>.md, each grouping related books
+// (works) with shared study material. Membership is stated on both sides — the
+// manifest lists its works, each work's index.md names its collection — and
+// must agree. Returns { id → { id, title, summary, intro_html, works, study } }
+// with works resolved to { slug, title, html_path } in manifest order.
+async function loadCollections(pieces) {
+  const dir = path.join(CONTENT_DIR, '_collections');
+  const out = {};
+  if (await fileExists(dir)) {
+    for (const name of (await fs.readdir(dir)).filter((n) => n.endsWith('.md')).sort()) {
+      const abs = path.join(dir, name);
+      const info = await readMarkdownFile(abs);
+      const front = validateCollection(abs, info.data);
+      const id = name.replace(/\.md$/, '');
+      const works = front.works.map((slug) => {
+        const piece = pieces.find((p) => p.slug === slug && p.kind === 'node');
+        if (!piece) throw new Error(`${abs}: work "${slug}" is not a book in content/.`);
+        if (piece.front.collection !== id) {
+          throw new Error(`${abs}: lists "${slug}", but its index.md does not say \`collection: ${id}\`.`);
+        }
+        return { slug, title: piece.front.title, html_path: htmlPathFor(piece) };
+      });
+      out[id] = {
+        id,
+        title: front.title,
+        summary: front.summary ?? '',
+        intro_html: md.render(info.content.trim(), { filePath: abs }).trim(),
+        works,
+        study: front.study ?? [],
+      };
+    }
+  }
+  for (const piece of pieces) {
+    const id = piece.front.collection;
+    if (!id) continue;
+    if (!out[id]) throw new Error(`${piece.absPath}: collection "${id}" has no manifest content/_collections/${id}.md.`);
+    if (!out[id].works.some((w) => w.slug === piece.slug)) {
+      throw new Error(`${piece.absPath}: names collection "${id}", which does not list it among its works.`);
+    }
+  }
+  return out;
+}
+
 async function buildNode(absDir, slug, pathSegments, parent, isPieceRoot) {
   const idx = path.join(absDir, 'index.md');
   const info = await readMarkdownFile(idx);
@@ -1249,6 +1292,7 @@ export async function build() {
   await copyContentImages();
 
   const pieces = await loadPieces();
+  const collections = await loadCollections(pieces);
 
   // Derive the language artifacts (glossary + per-text concordances) after
   // pieces are discovered so we know which texts have chapter-file layouts.
@@ -1461,6 +1505,9 @@ export async function build() {
       // Book-level Latin flag — lets iOS gate the 5 MB lexicon injection so it
       // only parses on books that actually have Latin passages (currently Ovid).
       nav.uses_latin = usesLatin;
+      // The book's collection and its sibling works — carried for clients
+      // (the planned reading bar and iOS collection level); unused today.
+      if (piece.front.collection) nav.collection = collections[piece.front.collection];
 
       // nav.json at docs/<slug>/nav.json
       const navOut = path.join(DOCS_DIR, piece.slug, 'nav.json');
@@ -1472,6 +1519,7 @@ export async function build() {
         date: date || null,
         tags, summary,
         html_path: htmlPathFor(piece),
+        ...(piece.front.collection ? { collection: piece.front.collection } : {}),
         structure: structureFor(piece),
       });
     }
@@ -1481,8 +1529,21 @@ export async function build() {
 
   await fs.writeFile(
     path.join(DOCS_DIR, 'index.json'),
-    JSON.stringify({ generated_at: new Date().toISOString(), pieces: indexEntries }, null, 2)
+    JSON.stringify({
+      generated_at: new Date().toISOString(),
+      pieces: indexEntries,
+      collections: Object.values(collections),
+    }, null, 2)
   );
+
+  // A collection's study links must land on built pages.
+  for (const c of Object.values(collections)) {
+    for (const st of c.study) {
+      if (!(await fileExists(path.join(DOCS_DIR, st.html_path)))) {
+        throw new Error(`content/_collections/${c.id}.md: study page "${st.html_path}" was not built.`);
+      }
+    }
+  }
 
   const listHtml = renderLibraryListHtml(indexEntries);
   const landingHtml = applyTemplate(indexTpl, { list: listHtml, assetPrefix: './' });
