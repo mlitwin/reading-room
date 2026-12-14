@@ -81,9 +81,9 @@ Each reader web view loads a `file://` page from the mirror with read access to
 the mirror root (so `../assets` resolves). `ReaderWebHost` injects:
 
 - **Chrome-hiding CSS** — the native app supplies its own nav, so the page's
-  `header.site` / breadcrumb / prev-next — and the web Study button — are
-  hidden. A native **Study** toolbar button (Latin books) calls
-  `window.readingRoom.openStudy()` instead.
+  `header.site` / breadcrumb / prev-next and the reading bar are hidden. The
+  native title menu and contents sheet open the page's notes through
+  `window.readingRoom.openNote()` / `openReference()`.
 - **popover bridge** — reports `#popover-host` open/close to native so the pager
   suspends horizontal paging while a popover is up.
 - **scroll bridge** — debounced `scrollY` for resume.

@@ -132,7 +132,7 @@ numeric prefixes define cascade order) into a single `docs/assets/reader.css`:
 | `01-base.css` | typography, layout, colour (incl. the tap / highlight tokens — see [ux-standards.md](ux-standards.md)), the reading column |
 | `02-index.css` | the library landing page |
 | `03-navigation.css` | breadcrumb + prev/next chrome |
-| `04-popover.css` | the `#popover-host` shell + chrome (home/prev/next/close, breadcrumb row), Study button, guide lists |
+| `04-popover.css` | the `#popover-host` shell + chrome (home/prev/next/close, breadcrumb row), guide lists |
 | `05-card-header.css` | lexicon-card header (lemma, pos chip, parse slot, tabs) |
 | `06-paradigm.css` | the inflection paradigm grid — see [paradigm-grid-pattern.md](paradigm-grid-pattern.md) |
 | `07-card-detail.css` | glosses, notes, card body detail |
