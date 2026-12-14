@@ -102,7 +102,7 @@
    specificity, so each component's own rule overrides any of it. */
 :where(.note-link, .latin-token, .popover-btn, .popover-crumb, .card-tab,
        .card-tab-step, .form-tab, .card-see-also-link, .card-pron-help,
-       .card-pron-system, .other-lemma-chip) {
+       .card-pron-system, .other-lemma-chip, .nav-tab, button.bar-btn) {
   background: none;
   border: 0;
   padding: 0;
@@ -148,8 +148,10 @@ html, body {
   -webkit-text-size-adjust: 100%;
   /* Prevent page-level horizontal scroll when a child (display math,
      a wide code block) exceeds viewport width. Math and code already
-     have their own overflow-x: auto for internal scrolling. */
-  overflow-x: hidden;
+     have their own overflow-x: auto for internal scrolling. `clip`, not
+     `hidden`: hidden makes html/body scroll containers, which breaks the
+     reading bar's position: sticky. */
+  overflow-x: clip;
 }
 
 header.site {
@@ -1839,4 +1841,169 @@ ul.collection-works {
 ul.collection-works a { color: var(--accent); text-decoration: none; }
 @media (hover: hover) {
   ul.collection-works a:hover { text-decoration: underline; }
+}
+/* Reading bar and navigator (Plans/unified-latin-reading-plan.md, B2–B3;
+   development/ux-standards.md "Reading bar"). The bar replaces the site
+   header and breadcrumb on every page of a work in a collection. */
+
+body:has(> .reading-bar) > header.site { display: none; }
+
+.reading-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  height: 44px;
+  padding: 0 max(0.5rem, calc((100% - 38rem) / 2 + 0.5rem));
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+}
+.reading-bar.bar-hidden { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) {
+  .reading-bar { transition: none; }
+}
+/* The bar leads the page now: less space above the passage header. */
+body:has(> .reading-bar) article { margin-top: 1rem; }
+
+.bar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 34px;
+  height: 44px;
+  color: var(--muted);
+  text-decoration: none;
+  border-radius: var(--radius-md);
+}
+span.bar-btn { opacity: 0.3; }
+a.bar-btn:active, button.bar-btn:active { background: var(--tap-tint); }
+@media (hover: hover) {
+  a.bar-btn:hover, button.bar-btn:hover { color: var(--fg); }
+}
+
+.bar-work, .bar-locator {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 0.4rem;
+  color: var(--fg);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--radius-md);
+}
+.bar-work {
+  display: block;
+  padding: 0 0.25rem 0 0.5rem;
+  min-width: 0;
+  line-height: 44px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+.bar-caret { margin-left: 0.2rem; color: var(--muted); font-size: 0.75em; }
+.bar-locator { font-variant-numeric: tabular-nums; color: var(--muted); }
+.bar-work:active, .bar-locator:active { background: var(--tap-tint); }
+@media (hover: hover) {
+  .bar-work:hover, .bar-locator:hover { color: var(--accent); }
+}
+.bar-spacer { flex: 1; }
+.reading-bar .bar-study {
+  float: none;
+  margin: 0 0 0 0.25rem;
+  padding: 0.3rem 0.55rem;
+  flex: none;
+}
+.bar-locator { padding: 0 0.2rem; }
+
+/* The navigator: a panel dropped from the top, over a dimmed page. */
+dialog.navigator {
+  position: fixed;
+  inset: 0 0 auto 0;
+  width: min(100%, 34rem);
+  max-height: min(80vh, 40rem);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  background: var(--bg);
+  color: var(--fg);
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-family: var(--font-ui);
+}
+dialog.navigator::backdrop { background: color-mix(in srgb, var(--fg) 30%, transparent); }
+
+.nav-head {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.5rem 0 1rem;
+  /* Opaque: the list scrolls under it. */
+  background: linear-gradient(var(--surface-subtle), var(--surface-subtle)), var(--bg);
+  border-bottom: 1px solid var(--rule);
+  z-index: 1;
+}
+dialog.navigator:focus { outline: none; }
+.nav-tabs { display: flex; flex: 1; gap: 0.25rem; }
+.nav-tab {
+  height: 44px;
+  padding: 0 0.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.nav-tab[aria-selected="true"] {
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.6em;
+}
+
+.nav-view { padding: 0.25rem 1rem 1rem; }
+.nav-up {
+  margin: 0.6rem 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.nav-up a { color: var(--accent); text-decoration: none; }
+.nav-up .sep { margin: 0 0.4rem; }
+.nav-up .study-button { float: none; margin: 0; }
+
+ol.nav-list, ul.nav-list { list-style: none; margin: 0; padding: 0; }
+.nav-list a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 0.75rem;
+  min-height: 44px;
+  padding: 0.55rem 0.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--fg);
+  text-decoration: none;
+}
+.nav-list li:first-child a { border-top: 0; }
+.nav-list a[aria-current] {
+  background: var(--surface-subtle);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.nav-list a:active { background: var(--tap-tint); }
+@media (hover: hover) {
+  .nav-list a:hover { background: var(--surface-hover); }
+}
+.nav-item-title { font-family: var(--font-text); }
+.nav-item-sub {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
 }
