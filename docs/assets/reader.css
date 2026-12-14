@@ -531,6 +531,7 @@ nav.page-nav .placeholder { visibility: hidden; }
 .latin-passage .verse-line,
 .facing-verse .verse-line {
   display: block;
+  scroll-margin-top: 4rem;   /* a #l548 target clears the reading bar */
   position: relative;
   padding-left: 1.25em;
   text-indent: -1.25em;
@@ -2006,4 +2007,32 @@ ol.nav-list, ul.nav-list { list-style: none; margin: 0; padding: 0; }
   color: var(--muted);
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
+}
+/* Passages (Plans/unified-latin-reading-plan.md, B4): a `text:` link's entry
+   in the popover — the cited Latin, tappable — and a page's "Echoed in" row. */
+
+.passage-preview { margin: 0.75rem 0 0.5rem; }
+.passage-go {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+.passage-go a { color: var(--accent); }
+
+ul.echoes { list-style: none; margin: 0.25rem 0 0; padding: 0; }
+ul.echoes li { padding: 0.3rem 0; }
+.echo-title { color: var(--muted); font-style: italic; }
+
+/* Arriving at a cited line (#l548 from "Read in context"): a soft tint that
+   fades, so the eye finds the line — the response to the reader's own tap. */
+.latin-passage .verse-line:target {
+  animation: line-arrive 2.5s ease-out forwards;
+  border-radius: var(--radius-sm);
+}
+@keyframes line-arrive {
+  0%, 20% { background: var(--tap-tint); }
+  100% { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .latin-passage .verse-line:target { animation: none; background: var(--tap-tint); }
 }

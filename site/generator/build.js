@@ -16,7 +16,7 @@ import { indexReferenceGrammar } from './lib/reference-grammar.js';
 import { guideSections } from './lib/grammar-guide.js';
 import { emitReferenceNotes } from './build-reference-notes.js';
 import { renderPronunciationSection } from './build-pronunciation-section.js';
-import { foldRedirects } from './build-manuscript-md.js';
+import { foldRedirects, renderLine, chapterFilename, citeSection } from './build-manuscript-md.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -114,6 +114,25 @@ md.core.ruler.push('rewrite_md_links', state => {
         continue;
       }
 
+      // text: scheme → a passage of another text (or this one), previewed in
+      // the popover: text:ovid-metamorphoses/1.548-556, text:marvell-hortus/45.
+      const textMatch = href.match(/^text:(.+)$/);
+      if (textMatch) {
+        const passage = resolvePassage(textMatch[1], env.filePath);
+        child.meta = Object.assign({}, child.meta, { passageKey: passage.key });
+        let depth = 1;
+        for (let j = i + 1; j < children.length; j++) {
+          if (children[j].type === 'link_open') depth++;
+          else if (children[j].type === 'link_close' && --depth === 0) {
+            children[j].meta = Object.assign({}, children[j].meta, { passageKey: passage.key });
+            break;
+          }
+        }
+        env.referencedPassages ||= new Map();
+        env.referencedPassages.set(passage.key, passage);
+        continue;
+      }
+
       // Existing inter-doc rewrite: `.md` → `.html`, strip `^\d+-` prefixes.
       if (/^[a-z][a-z0-9+\-.]*:/i.test(href)) continue;
       // A relative link to another source file must resolve: a stale target
@@ -145,10 +164,13 @@ md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
   if (t.meta?.noteKey) {
     return `<button class="note-link" type="button" popovertarget="note-${escapeAttr(t.meta.noteKey)}">`;
   }
+  if (t.meta?.passageKey) {
+    return `<button class="note-link text-link" type="button" popovertarget="${escapeAttr(t.meta.passageKey)}">`;
+  }
   return defaultLinkOpen(tokens, idx, options, env, self);
 };
 md.renderer.rules.link_close = (tokens, idx, options, env, self) => {
-  if (tokens[idx].meta?.noteKey) return '</button>';
+  if (tokens[idx].meta?.noteKey || tokens[idx].meta?.passageKey) return '</button>';
   return defaultLinkClose(tokens, idx, options, env, self);
 };
 
@@ -1003,6 +1025,119 @@ ${study}
   return bar + '\n' + navigator;
 }
 
+// ── Passages: `text:` links (Plans/unified-latin-reading-plan.md, B4)
+// Every text with a manuscript.latin.json can be cited by line:
+// [label](text:<work>/<lines>), lines "548-556", "1.548-556" (book 1), "45".
+// The link opens a *passage* entry in the popover — the cited Latin, every
+// word tappable, its locator, and "Read in context →" to the line on its page —
+// so another text is reachable without leaving this one. Unknown texts or
+// lines, and ranges longer than PASSAGE_MAX, are build errors. Each page a
+// passage cites gets an "Echoed in" row pointing back (TEXT_ECHOES).
+const PASSAGE_MAX = 40;
+let TEXT_INDEX = new Map();   // work slug → { slug, cite, lines: Map(n → line), sections }
+let TEXT_ECHOES = new Map();  // cited page html_path → [{ node, passage }]
+
+async function loadTextIndex(pieces) {
+  const out = new Map();
+  for (const piece of pieces) {
+    if (piece.kind !== 'node') continue;
+    const ms = path.join(path.dirname(piece.absPath), 'manuscript.latin.json');
+    if (!(await fileExists(ms))) continue;
+    const doc = JSON.parse(await fs.readFile(ms, 'utf8'));
+    out.set(piece.slug, {
+      slug: piece.slug,
+      cite: doc.cite ?? '{lines}',
+      lines: new Map(doc.lines.map((l) => [l.n, l])),
+      sections: doc.sections.filter((s) => s.line_range),
+    });
+  }
+  return out;
+}
+
+function resolvePassage(spec, filePath) {
+  const m = spec.match(/^([a-z0-9-]+)\/(?:(\d+)\.)?(\d+)(?:-(\d+))?$/);
+  if (!m) throw new Error(`${filePath}: bad text: link "text:${spec}" (want text:<work>/<lines>, e.g. text:ovid-metamorphoses/1.548-556).`);
+  const [, slug, book = '1', a0, b0] = m;
+  const text = TEXT_INDEX.get(slug);
+  if (!text) throw new Error(`${filePath}: text:${spec} — no Latin text "${slug}".`);
+  const a = Number(a0);
+  const b = Number(b0 ?? a0);
+  const nums = [...text.lines.keys()].filter((n) => n >= a && n <= b && text.lines.get(n).section.split('.')[0] === book);
+  if (!text.lines.has(a) || !text.lines.has(b) || b < a) {
+    throw new Error(`${filePath}: text:${spec} — ${slug} has no line ${!text.lines.has(a) ? a : b}${b < a ? ' (range runs backwards)' : ''}.`);
+  }
+  if (nums.length > PASSAGE_MAX) throw new Error(`${filePath}: text:${spec} — ${nums.length} lines; cite at most ${PASSAGE_MAX}.`);
+  const section = text.sections.find((s) => s.path.split('.')[0] === book && s.line_range[0] <= a && a <= s.line_range[1]);
+  return {
+    key: `passage-${slug}-${book}-${a}-${b}`,
+    slug,
+    lines: nums.sort((x, y) => x - y),
+    locator: citeSection(text.cite, { path: `${book}.00`, line_range: [a, b] }),
+    page: `${slug}/${chapterFilename(section.path).replace(/\.md$/, '.html')}`,
+    anchor: `l${a}`,
+  };
+}
+
+// The hidden source a passage entry renders from (a note source, so the
+// popover's note machinery shows it): the lines as tappable words, no anchors.
+function passageSourceHtml(passage, here, vocabDict, referencedLemmas) {
+  const text = TEXT_INDEX.get(passage.slug);
+  const verse = passage.lines.map((n) =>
+    `<span class="verse-line" data-n="${n}">${renderLine(text.lines.get(n))}</span>`).join('\n');
+  const latin = renderLatinSpans(`<div class="latin-passage passage-preview">\n${verse}\n</div>`, vocabDict, referencedLemmas, null);
+  const href = `${relativeFrom(here, passage.page)}#${passage.anchor}`;
+  return `<aside hidden id="${escapeAttr(passage.key)}" class="note-popover-source passage-source" data-label="${escapeAttr(passage.locator)}">
+  <h3 class="note-title">${escapeHtml(passage.locator)}</h3>
+  ${latin}
+  <p class="passage-go"><a href="${escapeAttr(href)}">Read in context →</a></p>
+</aside>`;
+}
+
+// Pre-pass: every text: link in every page, so a cited page can say where it
+// is echoed before the citing page has been rendered.
+function collectEchoes(pieces) {
+  const out = new Map();
+  for (const piece of pieces) {
+    if (piece.kind !== 'node') continue;
+    for (const node of linearize(piece)) {
+      for (const m of node.content.matchAll(/\]\(text:([^)\s]+)\)/g)) {
+        const passage = resolvePassage(m[1], node.absPath);
+        if (!out.has(passage.page)) out.set(passage.page, []);
+        const list = out.get(passage.page);
+        if (!list.some((e) => e.node === node)) list.push({ node, passage });
+      }
+    }
+  }
+  return out;
+}
+
+// A cited page's "Echoed in" row: each citing page, as a passage of its own
+// lines (or a plain link where the citing page has none).
+function echoesHtml(here, env) {
+  const echoes = TEXT_ECHOES.get(here);
+  if (!echoes?.length) return '';
+  const items = echoes.map(({ node }) => {
+    const from = node.front.locator ? node.front.locator.split(' · ')[0] : node.front.title;
+    const lines = node.front.lines;
+    const work = node.pathSegments[0];
+    if (Array.isArray(lines) && TEXT_INDEX.has(work)) {
+      const back = resolvePassage(`${work}/${lines[0]}-${lines[1]}`, node.absPath);
+      if (back.lines.length <= PASSAGE_MAX) {
+        env.referencedPassages ||= new Map();
+        env.referencedPassages.set(back.key, back);
+        return `<li><button class="note-link text-link" type="button" popovertarget="${escapeAttr(back.key)}">${escapeHtml(from)}</button> <span class="echo-title">${escapeHtml(node.front.title)}</span></li>`;
+      }
+    }
+    return `<li><a href="${escapeAttr(relativeFrom(here, htmlPathFor(node)))}">${escapeHtml(from)}</a> <span class="echo-title">${escapeHtml(node.front.title)}</span></li>`;
+  }).join('\n');
+  return `<details class="secondary" data-kind="echoes">
+<summary>Echoed in</summary>
+<ul class="echoes">
+${items}
+</ul>
+</details>`;
+}
+
 // The single popover host. Persistent chrome — a control row (home, prev/next
 // within the current context, close) over a breadcrumb of the steps taken
 // (filled by cards.js) — wraps a `.popover-body` whose innerHTML is replaced on
@@ -1048,6 +1183,15 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   const referencedLemmas = new Set();
   body = renderLatinSpans(body, vocabDict, referencedLemmas, node.absPath);
 
+  // Pages that cite this one (text: links elsewhere), then the passage
+  // sources every text: link on this page opens.
+  const pagePath = htmlPathFor(node);
+  body += echoesHtml(pagePath, env);
+  if (env.referencedPassages?.size) {
+    body += '\n<div class="note-popovers passage-sources">\n' + [...env.referencedPassages.values()]
+      .map((p) => passageSourceHtml(p, pagePath, vocabDict, referencedLemmas)).join('\n') + '\n</div>';
+  }
+
   // When the page has Latin spans, cards.js will render card HTML at runtime
   // from assets/lexicon.json. Those cards reference grammar notes via
   // popovertarget="note-{key}" buttons. Pre-include the full notesDict so
@@ -1077,7 +1221,7 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
     if (popovers) body += `\n<div class="note-popovers">\n${popovers}\n</div>`;
   }
   // The single popover host — see popoverHostHtml.
-  const havePopovers = referencedLemmas.size > 0 || env.referencedNotes.size > 0;
+  const havePopovers = referencedLemmas.size > 0 || env.referencedNotes.size > 0 || !!env.referencedPassages?.size;
   if (havePopovers) body += `\n${popoverHostHtml()}`;
 
   const here = htmlPathFor(node);
@@ -1449,6 +1593,8 @@ export async function build() {
 
   const pieces = await loadPieces();
   const collections = await loadCollections(pieces);
+  TEXT_INDEX = await loadTextIndex(pieces);
+  TEXT_ECHOES = collectEchoes(pieces);
 
   // Derive the language artifacts (glossary + per-text concordances) after
   // pieces are discovered so we know which texts have chapter-file layouts.

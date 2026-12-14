@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T20:19:09.676Z",
+  "generated_at": "2026-12-14T20:21:33.539Z",
   "files": [
     {
       "path": "_language/latin/grammar/index.html",
@@ -288,7 +288,7 @@
     },
     {
       "path": "assets/concordance/marvell-hortus.json",
-      "sha256": "7d5bbacf802bcfc5cfe7af8518d346e2a2c112a79275f6bfd35b95a1e25093f5",
+      "sha256": "7f600991b090675ff7502adcc847ba07ea2ef27f3c8c985c40821911af8dca26",
       "size": 62828
     },
     {
@@ -298,7 +298,7 @@
     },
     {
       "path": "assets/concordance/ovid-metamorphoses.json",
-      "sha256": "92394d318d75ce435f6d8735a2084acc9723f05ae249dce4fd8b0e58e079d26c",
+      "sha256": "3923d9698fc960226782ae989db6557aa28491250c45445b3611e804eccd4f98",
       "size": 1068844
     },
     {
@@ -643,7 +643,7 @@
     },
     {
       "path": "assets/latin-glossary.json",
-      "sha256": "b9ae96169ae10285f746cf440f31cd0671d1704bfa727bf1a0587a82c4f2e204",
+      "sha256": "697f1392930c80bb991757f24576f9eae13f96fa169bac8194bb6d6e46cee9aa",
       "size": 10750304
     },
     {
@@ -663,7 +663,7 @@
     },
     {
       "path": "assets/latin-reference-notes.json",
-      "sha256": "a163707f9c5f99bf2000aec4f1e3ad26925fb0e4bedb9dbf7dce7aedbcc0236e",
+      "sha256": "502fbc32fb2dad993f3042160ebe6c78719c4c72fc7705779eba25fcf85127ab",
       "size": 2404816
     },
     {
@@ -678,17 +678,17 @@
     },
     {
       "path": "assets/reader.css",
-      "sha256": "61b749cf4e439648586040ae387abf08da55c1474008968837e8d5b9f37af427",
-      "size": 63284
+      "sha256": "e5d78b8d2376a6f06a81741305cb316972707b2fa13b99f978cfaabfea061a08",
+      "size": 64374
     },
     {
       "path": "assets/reading-room-data.js",
-      "sha256": "00008af8d21e7448f773f5f8fef5fdb75cdd8e902f44c826ec9a484817096fcc",
+      "sha256": "4c63c6198179761c31e5e9e71aa04febcb4ad4f1a7c5cf39eb361550a1ca7574",
       "size": 11907633
     },
     {
       "path": "assets/reading-room-data.json",
-      "sha256": "55f4032ef92b2491f16a9b9dd915aed2e729869864c04437a1ba743bcb4ecd4f",
+      "sha256": "fdf0a09ecc6c21754c7492b8494f0fbcd8ebac73ef8f7baf9a4c12cd727f00a5",
       "size": 11907607
     },
     {
@@ -708,7 +708,7 @@
     },
     {
       "path": "index.json",
-      "sha256": "e3503f25bde86c0fb3a9b8ae7cbf871a05915eee828669f9729a7fa90b8d30a2",
+      "sha256": "abcc45a625fa5995fd846afb6dad32b10f1a23793b5165b398c678c77356bbcc",
       "size": 38759
     },
     {
@@ -718,23 +718,23 @@
     },
     {
       "path": "marvell-hortus/book1-01.html",
-      "sha256": "3421e37829641c59af6f1a85eb5f64802762411a4483d087dadcaf22c27c0daa",
-      "size": 123757
+      "sha256": "0cce3823ab6f0eecf9b503c1b39476a5c411c7ec5e294522d80034e4bea8ca43",
+      "size": 123805
     },
     {
       "path": "marvell-hortus/book1-02.html",
-      "sha256": "9a2c16ffa52228e7c12be50262028489e900eda63d654f78a19212705fa4f1fb",
-      "size": 133093
+      "sha256": "d5a93bab2801e986fe28b0ce2cd4333df897a33075b2e877718f1ace7d559a48",
+      "size": 133207
     },
     {
       "path": "marvell-hortus/book1-03.html",
-      "sha256": "ecfb7dc5b2078482096ec5dd0d2b346813a20230baa9327f33bf2b27fabbcd6c",
-      "size": 129408
+      "sha256": "23b04ec21ad65f4b2f959c94a0cfb431044f245f7598ffd9dc01e54f6014f40c",
+      "size": 129507
     },
     {
       "path": "marvell-hortus/book1-04.html",
-      "sha256": "f19196f0fd852cfbd37cec5b288f56a390bd7281058010d926d2e53e416f1132",
-      "size": 138982
+      "sha256": "59cd9f8d25251d6240661f73181f059960da627b0a21fa6e75c5e83015f2a38d",
+      "size": 160191
     },
     {
       "path": "marvell-hortus/book1-05.html",
@@ -758,8 +758,8 @@
     },
     {
       "path": "marvell-hortus/book1-09.html",
-      "sha256": "29c0784b3f66f7968aa7d2c74fe9db8a20e70e1a14ff8acf46e487e1ee0c70ac",
-      "size": 128667
+      "sha256": "e789574b1ac9940c79b234f72008a507333f23062729fea0a0a4da1b16b234c3",
+      "size": 128757
     },
     {
       "path": "marvell-hortus/index.html",
@@ -973,143 +973,143 @@
     },
     {
       "path": "ovid-metamorphoses/book1-01.html",
-      "sha256": "b618821ee0c0f164c78ef02ad44ffabec3a86f796078d88330c8175f02f06381",
-      "size": 150898
+      "sha256": "310ebe568afb66b2c1ea87ec02dbfdd0ceb5d811abd844df180dc0e6be126bce",
+      "size": 151087
     },
     {
       "path": "ovid-metamorphoses/book1-02.html",
-      "sha256": "ed73de2f693070893f721d1af72632267241426e479d3ae743900d9f2a66c222",
-      "size": 156247
+      "sha256": "797ee08453015fd9163187af831b7f68e60f043f19a0507e49f7d3566c2a7d82",
+      "size": 156481
     },
     {
       "path": "ovid-metamorphoses/book1-03.html",
-      "sha256": "8d178c5a600f9085ac54483133c7aeac1975c66f1595c5738c321d2129a050a6",
-      "size": 161481
+      "sha256": "21e047ce2cf292a23b5ef59059964bf9b57152c28fdde7453516a5dd55723f52",
+      "size": 161742
     },
     {
       "path": "ovid-metamorphoses/book1-04.html",
-      "sha256": "6fc81d30f660365813a2de06e2ff60ccede2b680bd2d437bad362842e645228b",
-      "size": 163378
+      "sha256": "922ce6a07f033c2b5050351fa9e1f8a8e3d75362d1885a50fa49c7a73ce5136e",
+      "size": 163656
     },
     {
       "path": "ovid-metamorphoses/book1-05.html",
-      "sha256": "fe93b910bed223038221cab6be7d9892b14e4901ed0fb55ae769d67851e2d2e5",
-      "size": 160302
+      "sha256": "0b17071d5353a7e829c0e0bfc09ab6a3e00b0155879f2b0e8644b1d143c40f12",
+      "size": 160602
     },
     {
       "path": "ovid-metamorphoses/book1-06.html",
-      "sha256": "65b3308ba87127f9c61881ed366da667d49cd161a6892f9b5b3b867db7e3a57a",
-      "size": 152593
+      "sha256": "7e9d4da8ce1f5417d612a4a432943aafbc754abfaef280d84bbf380b1ce4dfe9",
+      "size": 152843
     },
     {
       "path": "ovid-metamorphoses/book1-07.html",
-      "sha256": "dd8a8be07a68ee61f61e53cf302a84fc36c15c13a1af91113aab2737f773e9d3",
-      "size": 163882
+      "sha256": "0e6dd45726cb6b5b6dbe17954d1a80767c77bf4e55b80df6ce3c7df16b4a46bc",
+      "size": 164192
     },
     {
       "path": "ovid-metamorphoses/book1-08.html",
-      "sha256": "0626e1df1b8c3e4347710b0a2af7b338fb3227616254ba9415e1799e63b66d70",
-      "size": 159418
+      "sha256": "381a3d361125c95e641004c2a746120748c2c2af027ed3ce116c90f9100c4667",
+      "size": 159708
     },
     {
       "path": "ovid-metamorphoses/book1-09.html",
-      "sha256": "abb0e1794d9aaf5db8396f3aa99d8a3e10265c32a57989874e1ef9bf953e67ae",
-      "size": 162737
+      "sha256": "03175e8af35e135341a33caaf46be8a87ae4e2647157470a70a99433bf3e0b5c",
+      "size": 163037
     },
     {
       "path": "ovid-metamorphoses/book1-10.html",
-      "sha256": "20f255cb635ea4365b6af2004eb9a3910e5ec3264974eff581534fa4bb288cab",
-      "size": 155003
+      "sha256": "0887371e4e47988bff8a68ab7c0d95fb41925f377905baedbea9299d5f2740aa",
+      "size": 155253
     },
     {
       "path": "ovid-metamorphoses/book1-11.html",
-      "sha256": "3114b7d6c5793d03cf99a3da34678f654e8adbb50c31ecb3816ca14702a0881c",
-      "size": 161416
+      "sha256": "ce0a2610145a236c217c219f05c978659ce9c7fcdba7e03099ad0d0bf03ce186",
+      "size": 161716
     },
     {
       "path": "ovid-metamorphoses/book1-12.html",
-      "sha256": "d0137693e9fddabddf2851f08a79344275a40e99b1120246f25e4b14188a70ae",
-      "size": 156902
+      "sha256": "97e49f06e015a30bf948388456817f2e8baeb820cf678f3b12c22ed2513cb01b",
+      "size": 157172
     },
     {
       "path": "ovid-metamorphoses/book1-13.html",
-      "sha256": "4651b69b3723f26ec4e825a500d452ec976164a11d17b1f8ce772666e41232b9",
-      "size": 161915
+      "sha256": "053ac2e90bc9498f73cac943c2761a41a54dde0c1671387f35709bc782cac9e5",
+      "size": 162195
     },
     {
       "path": "ovid-metamorphoses/book1-14.html",
-      "sha256": "90339a04612929721558db4c1f8e66aa57d08d823d096701dc136eb0828047c9",
-      "size": 163934
+      "sha256": "2b4c2c3bee01d41fde9d595d85eb478043e4a13b42cfc7ca9b832bd801662164",
+      "size": 164244
     },
     {
       "path": "ovid-metamorphoses/book1-15.html",
-      "sha256": "92921967e57855914700f9982b01bca5be34b12d7ce64ef8575522faa3ecce20",
-      "size": 155149
+      "sha256": "94dc3c558004757b6135c01561251c0649106d65eeb2577c7ffa7a4a362874cf",
+      "size": 155379
     },
     {
       "path": "ovid-metamorphoses/book1-16.html",
-      "sha256": "5aaddb9162dc36e54529e903605b227cbbeb26cfa9ea6244bc1f300312078521",
-      "size": 166398
+      "sha256": "50f2afeb0c7f863afa68583483599d2c605705ffb2b37aa7cf44da44b50f94b7",
+      "size": 166728
     },
     {
       "path": "ovid-metamorphoses/book1-17.html",
-      "sha256": "75020accc0885b027ea1325f3747253be2da72d35d8493259e744f31bf66ec40",
-      "size": 159453
+      "sha256": "575593aa04fb4639205a852f4cc8d30cc4c93ff532d71e5d7df6341879e953de",
+      "size": 159733
     },
     {
       "path": "ovid-metamorphoses/book1-18.html",
-      "sha256": "487328ac3bcbbf8d2a76779b9b0b7e29734ced8134bff05697f347aa158dd3ba",
-      "size": 165518
+      "sha256": "ad444c49a43d8ac49f2387c3b2e532d808d205bd47a225d5456c482d49cbc77d",
+      "size": 165828
     },
     {
       "path": "ovid-metamorphoses/book1-19.html",
-      "sha256": "2c47058d9d5cd37a56ece3b4255fa97bbfaad5dbdb545c7b71e32f8edb4e4c32",
-      "size": 149215
+      "sha256": "8b2df9bbe2ccfb4254c66c1d646a413975716f0352417d317017a9f39097587a",
+      "size": 149405
     },
     {
       "path": "ovid-metamorphoses/book1-20.html",
-      "sha256": "03254f889339ec4b9b5001a1d24dd632b9fb30e1cc27f628d0bb9c6bb374dbd1",
-      "size": 162811
+      "sha256": "b3c7f0256f9c08af8144d0db0870f96b1da4850fd0218542dca7ce6df4a8431c",
+      "size": 180218
     },
     {
       "path": "ovid-metamorphoses/book1-21.html",
-      "sha256": "3533cde2cd30a2e3477815331adfa69a17c7aadd8d98cb7c67c853b54ecb7b35",
-      "size": 169323
+      "sha256": "4ba3d8722aa29691c97c00613b211628be237ccc25b138ca50c372fd5b66984c",
+      "size": 169673
     },
     {
       "path": "ovid-metamorphoses/book1-22.html",
-      "sha256": "5fcd8b2af1e14f1d784228a08915474a9e0e676bd882cc0ad026426feb8cc97b",
-      "size": 154415
+      "sha256": "9c80dc0ac57a6c544ec5c03348517ce64565d52357b91a961c229fe0e6a6afe1",
+      "size": 154665
     },
     {
       "path": "ovid-metamorphoses/book1-23.html",
-      "sha256": "06001601766adf77972557dd3c5378292336860d88168e439095951cf872ffd4",
-      "size": 167472
+      "sha256": "080297e480691ce4ef26d44f6d73453031a99bb657b7c492cf611d451515b14e",
+      "size": 167812
     },
     {
       "path": "ovid-metamorphoses/book1-24.html",
-      "sha256": "d85de299c7823dc1f9c595a2bbe6044f2070477088148e15fe9444b19ed55391",
-      "size": 158869
+      "sha256": "bce51a0d8982dae49541a45e0e83cdfdf3b4caec565034986fb3f14ab0c9e6aa",
+      "size": 159129
     },
     {
       "path": "ovid-metamorphoses/book1-25.html",
-      "sha256": "17f73e6e150938cae2fe2ddd209479dc86bce7642b36fd9441cbfa1b55f56389",
-      "size": 154299
+      "sha256": "1e04c8b3502065a80628af5eb69c9fd386ed0fecb36a4e887a623ad7e18a8d1f",
+      "size": 154549
     },
     {
       "path": "ovid-metamorphoses/book1-26.html",
-      "sha256": "4eaeacaa40c5ef8168969d156e35633a2a89cfb8541a94305df338b9a9991ed6",
-      "size": 158279
+      "sha256": "fa1ba00a6469d81127e6ffa2b3ba4fc469d32388ebcb03ede05e50a440fae6a2",
+      "size": 175686
     },
     {
       "path": "ovid-metamorphoses/book1-27.html",
-      "sha256": "96de213a57b96a9d8dea1e8dec9914e52268225f37f503ba8b16a72e922aea6d",
-      "size": 159244
+      "sha256": "2ae5e7f8342c565f11b84c2a3eac0002e6929d99626453d66cf89693c4efe126",
+      "size": 159504
     },
     {
       "path": "ovid-metamorphoses/book1-28.html",
-      "sha256": "bb51db51771c5afb6b06f1ae32a5a8e6b0917daddd446be9be89a3ad2163b702",
-      "size": 153229
+      "sha256": "e523651be1b3537e55215e37a8ce3f6486ee8522e7c048999886938a21ef3965",
+      "size": 153449
     },
     {
       "path": "ovid-metamorphoses/index.html",
