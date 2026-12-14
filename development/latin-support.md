@@ -249,6 +249,15 @@ Cells stored under a non-finite / degree marker prefix (`pap.`, `fap.`,
 `gerundive.`, `ger.`, `comp.`, `superl.`) render as their own labelled
 sections via `renderMarkerGrids()`.
 
+A comparative or superlative is tagged on its positive's card with a degree
+parse (*fecundior* → `fecundus_adj:comp.nom.sg.fem,…`), never with the
+positive's cells, and never filed in `alt_forms` (validation C16).
+`site/latin/degree_forms.py CARD…` adds a card's `comp.`/`superl.` grids —
+declined from Wiktionary's head forms, or from the positive's stem — and
+`macronize_forms.py` pronounces from the same grids. A participle used as an
+adjective with degrees (*ardentior*, *amantior*) gets its own adjective card
+(*ardens_adj*), as the dictionaries give it.
+
 Verb cards group the forms into tabs under the definition, in A&G's fixed
 order, always labelled with the grammars' abbreviations so the row fits a
 phone: Ind · Subj · Imp (finite moods, active and passive side by side) · Inf

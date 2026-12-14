@@ -554,4 +554,41 @@ export const concordanceInvariants = [
       return violations;
     },
   },
+  {
+    id: 'C16',
+    description: "Every reading's lemma yields the token's surface",
+    // C3 and C15 compare a reading's parses with the cells its surface fills,
+    // and pass anything on a surface a card lists only in alt_forms. The
+    // first tagging filed words it couldn't place in the chosen lemma's
+    // alt_forms, so wrong readings passed unchecked: ardentior on ardeo_v
+    // (nom.sg.masc), altior on alo_v, comparatives with their positive's
+    // cells. A reading's lemma must yield the surface, and a reading with
+    // case/person parses must find it in a cell — an alt form vouches only
+    // for the parse "alt". Degree grids: site/latin/degree_forms.py. A
+    // warning while the rest of that first tagging is worked off
+    // (remaining-validate.md); an error once clean, like C15.
+    severity: 'warning',
+    /** @param {Concordance} c */
+    check(c, ctx) {
+      /** @type {Violation[]} */
+      const violations = [];
+      for (const [id, tok] of Object.entries(c.tokens)) {
+        if (tok.pos_hint === 'enclitic') continue;
+        const entry = ctx.glossary.entries[tok.surface];
+        const yielded = new Map((entry?.candidates ?? []).map((x) => [x.lemma_id, x.parses]));
+        for (const cand of tok.candidates) {
+          const parses = yielded.get(cand.lemma_id);
+          const onlyAlt = parses && parses.every((p) => p === 'alt');
+          if (parses && !(onlyAlt && cand.parses.some((p) => p !== 'alt'))) continue;
+          violations.push({
+            path: `tokens.${id}.candidates.${cand.lemma_id}`,
+            message: parses
+              ? `"${tok.raw_surface ?? tok.surface}" is only an alt form of ${cand.lemma_id}, tagged ${cand.parses.slice(0, 2).join(', ')}`
+              : `"${tok.raw_surface ?? tok.surface}" is not a form of ${cand.lemma_id}`,
+          });
+        }
+      }
+      return violations;
+    },
+  },
 ];

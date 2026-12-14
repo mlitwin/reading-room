@@ -3203,7 +3203,10 @@
             "pap.acc.pl.masc",
             "pap.acc.pl.fem"
           ],
-          "pos_hint": "verb"
+          "pos_hint": "verb",
+          "__data_matches": "amo_v:pap.nom.pl.masc,pap.nom.pl.fem,pap.voc.pl.masc,pap.voc.pl.fem,pap.acc.pl.masc,pap.acc.pl.fem;amans_adj:acc.pl.fem,acc.pl.masc,nom.pl.fem,nom.pl.masc,voc.pl.fem,voc.pl.masc",
+          "selected_lemma_id": "amo_v",
+          "selected_by": "parser"
         }
       ]
     },

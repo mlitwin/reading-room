@@ -1576,12 +1576,17 @@
         {
           "kind": "word",
           "surface": "Phoebe",
-          "lemma_id": "Phoebus_n",
+          "lemma_id": "Phoebe_n",
           "parses": [
-            "voc.sg.masc"
+            "nom.sg",
+            "abl.sg",
+            "voc.sg"
           ],
           "stanza": "Phoebus_n",
-          "pos_hint": "noun"
+          "pos_hint": "noun",
+          "__data_matches": "Phoebe_n:nom.sg,abl.sg,voc.sg;Phoebus_n:voc.sg.masc",
+          "selected_lemma_id": "Phoebe_n",
+          "selected_by": "editor"
         },
         {
           "kind": "punct",
@@ -3425,9 +3430,10 @@
           "surface": "densior",
           "lemma_id": "densus_adj",
           "parses": [
-            "nom.sg.masc",
-            "nom.sg.fem",
-            "voc.sg.fem"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "denses",
           "pos_hint": "adj"
@@ -5324,15 +5330,15 @@
         {
           "kind": "word",
           "surface": "ardentior",
-          "lemma_id": "ardeo_v",
+          "lemma_id": "ardens_adj",
           "parses": [
-            "nom.sg.masc",
-            "nom.sg.fem",
-            "voc.sg.masc",
-            "voc.sg.fem"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "ardeo_v",
-          "pos_hint": "verb"
+          "pos_hint": "adj"
         },
         {
           "kind": "ws",
@@ -6158,10 +6164,10 @@
           "surface": "levior",
           "lemma_id": "levis_adj",
           "parses": [
-            "nom.sg.masc",
-            "nom.sg.fem",
-            "voc.sg.masc",
-            "voc.sg.fem"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "levis_adj",
           "pos_hint": "adj"
@@ -6209,9 +6215,10 @@
           "surface": "onerosior",
           "lemma_id": "onerosus_adj",
           "parses": [
-            "nom.sg.masc",
-            "nom.sg.fem",
-            "voc.sg.fem"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "onerosus_adj",
           "pos_hint": "adj"
@@ -8575,14 +8582,14 @@
         {
           "kind": "word",
           "surface": "Sanctius",
-          "lemma_id": "sancio_v",
+          "lemma_id": "sanctus_adj",
           "parses": [
-            "nom.sg.neut",
-            "voc.sg.neut",
-            "acc.sg.neut"
+            "comp.nom.sg.neut",
+            "comp.voc.sg.neut",
+            "comp.acc.sg.neut"
           ],
           "stanza": "sanctus",
-          "pos_hint": "verb"
+          "pos_hint": "adj"
         },
         {
           "kind": "ws",
@@ -8651,9 +8658,9 @@
           "surface": "capacius",
           "lemma_id": "capax_adj",
           "parses": [
-            "nom.sg.neut",
-            "voc.sg.neut",
-            "acc.sg.neut"
+            "comp.nom.sg.neut",
+            "comp.voc.sg.neut",
+            "comp.acc.sg.neut"
           ],
           "stanza": "capax_adj",
           "pos_hint": "adj"
@@ -12940,9 +12947,10 @@
           "surface": "pretiosior",
           "lemma_id": "pretiosus_adj",
           "parses": [
-            "nom.sg.masc",
-            "nom.sg.fem",
-            "voc.sg.fem"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "pretiosus_adj",
           "pos_hint": "adj"
@@ -14089,15 +14097,15 @@
         {
           "kind": "word",
           "surface": "promptior",
-          "lemma_id": "promptus_n",
+          "lemma_id": "promptus_adj",
           "parses": [
-            "nom.sg.masc",
-            "nom.sg.fem",
-            "voc.sg.masc",
-            "voc.sg.fem"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "promo_v",
-          "pos_hint": "noun"
+          "pos_hint": "adj"
         },
         {
           "kind": "ws",
@@ -15721,14 +15729,14 @@
         {
           "kind": "word",
           "surface": "nocentius",
-          "lemma_id": "noceo_v",
+          "lemma_id": "nocens_adj",
           "parses": [
-            "nom.sg.neut",
-            "voc.sg.neut",
-            "acc.sg.neut"
+            "comp.nom.sg.neut",
+            "comp.voc.sg.neut",
+            "comp.acc.sg.neut"
           ],
           "stanza": "noceo_v",
-          "pos_hint": "verb"
+          "pos_hint": "adj"
         },
         {
           "kind": "ws",
@@ -16760,9 +16768,10 @@
           "surface": "securior",
           "lemma_id": "securus_adj",
           "parses": [
-            "nom.sg.masc",
-            "nom.sg.fem",
-            "voc.sg.fem"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "securior",
           "pos_hint": "adj"
@@ -17774,12 +17783,12 @@
           "surface": "avidissima",
           "lemma_id": "avidus_adj",
           "parses": [
-            "nom.pl.neut",
-            "voc.pl.neut",
-            "acc.pl.neut",
-            "abl.sg.fem",
-            "nom.sg.fem",
-            "voc.sg.fem"
+            "superl.nom.sg.fem",
+            "superl.voc.sg.fem",
+            "superl.abl.sg.fem",
+            "superl.nom.pl.neut",
+            "superl.voc.pl.neut",
+            "superl.acc.pl.neut"
           ],
           "stanza": "avidus_adj",
           "pos_hint": "adj"
@@ -19547,9 +19556,10 @@
           "surface": "celsior",
           "lemma_id": "celsus_adj",
           "parses": [
-            "nom.sg.masc",
-            "nom.sg.fem",
-            "voc.sg.fem"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "celsis",
           "pos_hint": "adj"
@@ -20060,14 +20070,12 @@
         {
           "kind": "word",
           "surface": "anxius",
-          "lemma_id": "ango_v",
+          "lemma_id": "anxius_adj",
           "parses": [
-            "nom.sg.neut",
-            "voc.sg.neut",
-            "acc.sg.neut"
+            "nom.sg.masc"
           ],
           "stanza": "anxus",
-          "pos_hint": "verb"
+          "pos_hint": "adj"
         },
         {
           "kind": "ws",
@@ -21943,7 +21951,10 @@
             "pap.dat.pl.neut"
           ],
           "stanza": "ardeo_v",
-          "pos_hint": "verb"
+          "pos_hint": "verb",
+          "__data_matches": "ardeo_v:pap.abl.pl.masc,pap.abl.pl.fem,pap.abl.pl.neut,pap.dat.pl.masc,pap.dat.pl.fem,pap.dat.pl.neut;ardens_adj:abl.pl.fem,abl.pl.masc,abl.pl.neut,dat.pl.fem,dat.pl.masc,dat.pl.neut",
+          "selected_lemma_id": "ardeo_v",
+          "selected_by": "parser"
         },
         {
           "kind": "ws",
@@ -22418,8 +22429,9 @@
           "surface": "minus",
           "lemma_id": "parvus_adj",
           "parses": [
-            "nom.sg.neut",
-            "acc.sg.neut"
+            "comp.nom.sg.neut",
+            "comp.voc.sg.neut",
+            "comp.acc.sg.neut"
           ],
           "stanza": "parue",
           "pos_hint": "adj"
@@ -23582,15 +23594,18 @@
         {
           "kind": "word",
           "surface": "minor",
-          "lemma_id": "mino_v",
+          "lemma_id": "parvus_adj",
           "parses": [
-            "1sg.pres.ind.pass"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "paruus",
-          "pos_hint": "verb",
-          "__data_matches": "mino_v:1sg.pres.ind.pass;minor_v:1sg.pres.ind.pass;parvus_adj:alt",
-          "selected_lemma_id": "mino_v",
-          "selected_by": "parser"
+          "pos_hint": "adj",
+          "__data_matches": "parvus_adj:comp.nom.sg.masc,comp.nom.sg.fem,comp.voc.sg.masc,comp.voc.sg.fem;mino_v:1sg.pres.ind.pass;minor_v:1sg.pres.ind.pass",
+          "selected_lemma_id": "parvus_adj",
+          "selected_by": "editor"
         },
         {
           "kind": "ws",
@@ -25016,7 +25031,10 @@
             "gen.sg.masc"
           ],
           "stanza": "artus_n",
-          "pos_hint": "noun"
+          "pos_hint": "noun",
+          "__data_matches": "artus_n:nom.sg.masc,acc.pl.masc,nom.pl.masc,gen.sg.masc;artus_adj:nom.sg.masc",
+          "selected_lemma_id": "artus_n",
+          "selected_by": "parser"
         }
       ]
     },
@@ -31635,15 +31653,15 @@
         {
           "kind": "word",
           "surface": "altior",
-          "lemma_id": "alo_v",
+          "lemma_id": "altus_adj",
           "parses": [
-            "nom.sg.masc",
-            "nom.sg.fem",
-            "voc.sg.masc",
-            "voc.sg.fem"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "altus",
-          "pos_hint": "verb"
+          "pos_hint": "adj"
         },
         {
           "kind": "ws",
@@ -34008,24 +34026,15 @@
           "surface": "Maxima",
           "lemma_id": "magnus_adj",
           "parses": [
-            "abl.sg.fem",
-            "nom.pl.neut",
-            "voc.pl.neut",
-            "acc.pl.neut",
-            "nom.sg.fem",
-            "voc.sg.fem",
-            "nom.pl.neut",
-            "voc.pl.neut",
-            "acc.pl.neut",
-            "abl.sg.fem",
-            "nom.sg.fem",
-            "voc.sg.fem"
+            "superl.nom.sg.fem",
+            "superl.voc.sg.fem",
+            "superl.abl.sg.fem",
+            "superl.nom.pl.neut",
+            "superl.voc.pl.neut",
+            "superl.acc.pl.neut"
           ],
           "stanza": "magnus_adj",
-          "pos_hint": "adj",
-          "__data_matches": "magnus_adj:abl.sg.fem,nom.pl.neut,voc.pl.neut,acc.pl.neut,nom.sg.fem,voc.sg.fem;multus_pron:nom.pl.neut,voc.pl.neut,acc.pl.neut,abl.sg.fem,nom.sg.fem,voc.sg.fem",
-          "selected_lemma_id": "magnus_adj",
-          "selected_by": "parser"
+          "pos_hint": "adj"
         },
         {
           "kind": "ws",
@@ -35299,15 +35308,15 @@
         {
           "kind": "word",
           "surface": "amantior",
-          "lemma_id": "amo_v",
+          "lemma_id": "amans_adj",
           "parses": [
-            "nom.sg.masc",
-            "nom.sg.fem",
-            "voc.sg.masc",
-            "voc.sg.fem"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "amo_v",
-          "pos_hint": "verb"
+          "pos_hint": "adj"
         },
         {
           "kind": "ws",
@@ -35395,15 +35404,15 @@
         {
           "kind": "word",
           "surface": "metuentior",
-          "lemma_id": "metuo_v",
+          "lemma_id": "metuens_adj",
           "parses": [
-            "nom.sg.masc",
-            "nom.sg.fem",
-            "voc.sg.masc",
-            "voc.sg.fem"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "metuo_v",
-          "pos_hint": "verb"
+          "pos_hint": "adj"
         },
         {
           "kind": "ws",
@@ -40945,7 +40954,10 @@
             "ppp.gen.sg.fem"
           ],
           "stanza": "sanctus",
-          "pos_hint": "verb"
+          "pos_hint": "verb",
+          "__data_matches": "sancio_v:ppp.nom.pl.fem,ppp.voc.pl.fem,ppp.dat.sg.fem,ppp.gen.sg.fem;sanctus_adj:dat.sg.fem,gen.sg.fem,nom.pl.fem,voc.pl.fem",
+          "selected_lemma_id": "sancio_v",
+          "selected_by": "parser"
         }
       ]
     },
@@ -41713,7 +41725,10 @@
             "abl.sg.fem"
           ],
           "stanza": "ars_n",
-          "pos_hint": "noun"
+          "pos_hint": "noun",
+          "__data_matches": "ars_n:abl.sg.fem;artus_adj:voc.sg.masc",
+          "selected_lemma_id": "ars_n",
+          "selected_by": "parser"
         },
         {
           "kind": "ws",
@@ -41799,12 +41814,12 @@
           "surface": "mitissima",
           "lemma_id": "mitis_adj",
           "parses": [
-            "nom.pl.neut",
-            "voc.pl.neut",
-            "acc.pl.neut",
-            "abl.sg.fem",
-            "nom.sg.fem",
-            "voc.sg.fem"
+            "superl.nom.sg.fem",
+            "superl.voc.sg.fem",
+            "superl.abl.sg.fem",
+            "superl.nom.pl.neut",
+            "superl.voc.pl.neut",
+            "superl.acc.pl.neut"
           ],
           "stanza": "mitis_adj",
           "pos_hint": "adj"
@@ -44382,10 +44397,10 @@
           "surface": "mitior",
           "lemma_id": "mitis_adj",
           "parses": [
-            "nom.sg.masc",
-            "nom.sg.fem",
-            "voc.sg.masc",
-            "voc.sg.fem"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "paruus",
           "pos_hint": "adj"
@@ -44738,12 +44753,12 @@
           "surface": "simillima",
           "lemma_id": "similis_adj",
           "parses": [
-            "nom.pl.neut",
-            "voc.pl.neut",
-            "acc.pl.neut",
-            "abl.sg.fem",
-            "nom.sg.fem",
-            "voc.sg.fem"
+            "superl.nom.sg.fem",
+            "superl.voc.sg.fem",
+            "superl.abl.sg.fem",
+            "superl.nom.pl.neut",
+            "superl.voc.pl.neut",
+            "superl.acc.pl.neut"
           ],
           "stanza": "similis_adj",
           "pos_hint": "adj"
@@ -46801,12 +46816,12 @@
           "surface": "plurima",
           "lemma_id": "multus_pron",
           "parses": [
-            "nom.pl.neut",
-            "voc.pl.neut",
-            "acc.pl.neut",
-            "abl.sg.fem",
-            "nom.sg.fem",
-            "voc.sg.fem"
+            "superl.nom.sg.fem",
+            "superl.voc.sg.fem",
+            "superl.abl.sg.fem",
+            "superl.nom.pl.neut",
+            "superl.voc.pl.neut",
+            "superl.acc.pl.neut"
           ],
           "stanza": "multus_pron",
           "pos_hint": "pron"
@@ -48396,15 +48411,10 @@
           "surface": "maxime",
           "lemma_id": "magnus_adj",
           "parses": [
-            "voc.sg.neut",
-            "voc.sg.neut",
-            "voc.sg.masc"
+            "superl.voc.sg.masc"
           ],
           "stanza": "magne",
-          "pos_hint": "adj",
-          "__data_matches": "magnus_adj:voc.sg.neut;multus_pron:voc.sg.neut,voc.sg.masc",
-          "selected_lemma_id": "magnus_adj",
-          "selected_by": "parser"
+          "pos_hint": "adj"
         },
         {
           "kind": "ws",
@@ -51085,7 +51095,10 @@
             "voc.sg.masc"
           ],
           "stanza": "phoebio",
-          "pos_hint": "noun"
+          "pos_hint": "noun",
+          "__data_matches": "Phoebus_n:voc.sg.masc;Phoebe_n:abl.sg.fem,nom.sg.fem,voc.sg.fem",
+          "selected_lemma_id": "Phoebus_n",
+          "selected_by": "editor"
         },
         {
           "kind": "punct",
@@ -51284,15 +51297,18 @@
         {
           "kind": "word",
           "surface": "minor",
-          "lemma_id": "mino_v",
+          "lemma_id": "parvus_adj",
           "parses": [
-            "1sg.pres.ind.pass"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "paruus",
-          "pos_hint": "verb",
-          "__data_matches": "mino_v:1sg.pres.ind.pass;minor_v:1sg.pres.ind.pass;parvus_adj:alt",
-          "selected_lemma_id": "mino_v",
-          "selected_by": "parser"
+          "pos_hint": "adj",
+          "__data_matches": "parvus_adj:comp.nom.sg.masc,comp.nom.sg.fem,comp.voc.sg.masc,comp.voc.sg.fem;mino_v:1sg.pres.ind.pass;minor_v:1sg.pres.ind.pass",
+          "selected_lemma_id": "parvus_adj",
+          "selected_by": "editor"
         },
         {
           "kind": "ws",
@@ -52363,7 +52379,10 @@
             "pap.gen.sg.neut"
           ],
           "stanza": "amo_v",
-          "pos_hint": "verb"
+          "pos_hint": "verb",
+          "__data_matches": "amo_v:pap.gen.sg.masc,pap.gen.sg.fem,pap.gen.sg.neut;amans_adj:gen.sg.fem,gen.sg.masc,gen.sg.neut",
+          "selected_lemma_id": "amo_v",
+          "selected_by": "parser"
         }
       ]
     },
@@ -52526,9 +52545,9 @@
         {
           "kind": "word",
           "surface": "Phoebes",
-          "lemma_id": "Phoebus_n",
+          "lemma_id": "Phoebe_n",
           "parses": [
-            "gen.sg.masc"
+            "gen.sg"
           ],
           "stanza": "Phoebus_n",
           "pos_hint": "noun"
@@ -55350,8 +55369,8 @@
           "surface": "plus",
           "lemma_id": "multus_pron",
           "parses": [
-            "nom.sg",
-            "acc.sg"
+            "comp.nom.sg.neut",
+            "comp.acc.sg.neut"
           ],
           "stanza": "multus_pron",
           "pos_hint": "pron"
@@ -56467,9 +56486,9 @@
           "surface": "Moderatius",
           "lemma_id": "moderatus_adj",
           "parses": [
-            "nom.sg.neut",
-            "voc.sg.neut",
-            "acc.sg.neut"
+            "comp.nom.sg.neut",
+            "comp.voc.sg.neut",
+            "comp.acc.sg.neut"
           ],
           "stanza": "moderate",
           "pos_hint": "adj"
@@ -56553,9 +56572,9 @@
           "surface": "moderatius",
           "lemma_id": "moderatus_adj",
           "parses": [
-            "nom.sg.neut",
-            "voc.sg.neut",
-            "acc.sg.neut"
+            "comp.nom.sg.neut",
+            "comp.voc.sg.neut",
+            "comp.acc.sg.neut"
           ],
           "stanza": "modero",
           "pos_hint": "adj"
@@ -57579,9 +57598,10 @@
           "surface": "certior",
           "lemma_id": "certus_adj",
           "parses": [
-            "nom.sg.masc",
-            "nom.sg.fem",
-            "voc.sg.fem"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "certus_adj",
           "pos_hint": "adj"
@@ -58188,8 +58208,9 @@
           "surface": "Plura",
           "lemma_id": "multus_pron",
           "parses": [
-            "nom.pl.neut",
-            "acc.pl.neut"
+            "comp.nom.pl.neut",
+            "comp.voc.pl.neut",
+            "comp.acc.pl.neut"
           ],
           "stanza": "multus_pron",
           "pos_hint": "pron"
@@ -60748,7 +60769,10 @@
             "gen.sg.masc"
           ],
           "stanza": "artus_n",
-          "pos_hint": "noun"
+          "pos_hint": "noun",
+          "__data_matches": "artus_n:nom.sg.masc,acc.pl.masc,nom.pl.masc,gen.sg.masc;artus_adj:nom.sg.masc",
+          "selected_lemma_id": "artus_n",
+          "selected_by": "parser"
         },
         {
           "kind": "punct",
@@ -62379,12 +62403,12 @@
           "surface": "fidissima",
           "lemma_id": "fidus_adj",
           "parses": [
-            "nom.pl.neut",
-            "voc.pl.neut",
-            "acc.pl.neut",
-            "abl.sg.fem",
-            "nom.sg.fem",
-            "voc.sg.fem"
+            "superl.nom.sg.fem",
+            "superl.voc.sg.fem",
+            "superl.abl.sg.fem",
+            "superl.nom.pl.neut",
+            "superl.voc.pl.neut",
+            "superl.acc.pl.neut"
           ],
           "stanza": "fides_n",
           "pos_hint": "adj"
@@ -63540,8 +63564,8 @@
           "surface": "plus",
           "lemma_id": "multus_pron",
           "parses": [
-            "nom.sg",
-            "acc.sg"
+            "comp.nom.sg.neut",
+            "comp.acc.sg.neut"
           ],
           "stanza": "plus",
           "pos_hint": "pron"
@@ -65678,13 +65702,12 @@
         {
           "kind": "word",
           "surface": "altissimus",
-          "lemma_id": "alo_v",
+          "lemma_id": "altus_adj",
           "parses": [
-            "nom.sg.masc",
-            "voc.sg.masc"
+            "superl.nom.sg.masc"
           ],
           "stanza": "altus",
-          "pos_hint": "verb"
+          "pos_hint": "adj"
         },
         {
           "kind": "ws",
@@ -69077,7 +69100,10 @@
             "2sg.pres.imp.act"
           ],
           "stanza": "anxius",
-          "pos_hint": "verb"
+          "pos_hint": "verb",
+          "__data_matches": "anxio_v:2sg.pres.imp.act;anxius_adj:abl.sg.fem,acc.pl.neut,nom.pl.neut,nom.sg.fem,voc.pl.neut,voc.sg.fem",
+          "selected_lemma_id": "anxio_v",
+          "selected_by": "parser"
         },
         {
           "kind": "ws",
@@ -71382,8 +71408,10 @@
           "surface": "senior",
           "lemma_id": "senex_n",
           "parses": [
-            "nom.sg.masc",
-            "voc.sg.masc"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "senex_n",
           "pos_hint": "noun"
@@ -72567,10 +72595,10 @@
           "surface": "levior",
           "lemma_id": "levis_adj",
           "parses": [
-            "nom.sg.masc",
-            "nom.sg.fem",
-            "voc.sg.masc",
-            "voc.sg.fem"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "levis_adj",
           "pos_hint": "adj"
@@ -75493,9 +75521,10 @@
           "surface": "fecundior",
           "lemma_id": "fecundus_adj",
           "parses": [
-            "nom.sg.masc",
-            "nom.sg.fem",
-            "voc.sg.fem"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "fecundus_adj",
           "pos_hint": "adj"
@@ -76536,13 +76565,12 @@
           "surface": "celeberrima",
           "lemma_id": "celeber_adj",
           "parses": [
-            "nom.sg.masc",
-            "voc.sg.masc",
-            "abl.sg.masc",
-            "voc.sg.fem",
-            "nom.sg.neut",
-            "voc.sg.neut",
-            "abl.sg.neut"
+            "superl.nom.sg.fem",
+            "superl.voc.sg.fem",
+            "superl.abl.sg.fem",
+            "superl.nom.pl.neut",
+            "superl.voc.pl.neut",
+            "superl.acc.pl.neut"
           ],
           "stanza": "celeber_adj",
           "pos_hint": "adj"
@@ -78464,7 +78492,10 @@
             "abl.sg.fem"
           ],
           "stanza": "ars_n",
-          "pos_hint": "noun"
+          "pos_hint": "noun",
+          "__data_matches": "ars_n:abl.sg.fem;artus_adj:voc.sg.masc",
+          "selected_lemma_id": "ars_n",
+          "selected_by": "parser"
         },
         {
           "kind": "ws",
@@ -81871,12 +81902,18 @@
         {
           "kind": "word",
           "surface": "artior",
-          "lemma_id": "artio_v",
+          "lemma_id": "artus_adj",
           "parses": [
-            "1sg.pres.ind.pass"
+            "comp.nom.sg.masc",
+            "comp.nom.sg.fem",
+            "comp.voc.sg.masc",
+            "comp.voc.sg.fem"
           ],
           "stanza": "ars_n",
-          "pos_hint": "verb"
+          "pos_hint": "adj",
+          "__data_matches": "artus_adj:comp.nom.sg.masc,comp.nom.sg.fem,comp.voc.sg.masc,comp.voc.sg.fem;artio_v:1sg.pres.ind.pass",
+          "selected_lemma_id": "artus_adj",
+          "selected_by": "editor"
         },
         {
           "kind": "ws",
@@ -82631,13 +82668,12 @@
           "surface": "celeberrima",
           "lemma_id": "celeber_adj",
           "parses": [
-            "nom.sg.masc",
-            "voc.sg.masc",
-            "abl.sg.masc",
-            "voc.sg.fem",
-            "nom.sg.neut",
-            "voc.sg.neut",
-            "abl.sg.neut"
+            "superl.nom.sg.fem",
+            "superl.voc.sg.fem",
+            "superl.abl.sg.fem",
+            "superl.nom.pl.neut",
+            "superl.voc.pl.neut",
+            "superl.acc.pl.neut"
           ],
           "stanza": "celeber_adj",
           "pos_hint": "adj"
@@ -85629,12 +85665,12 @@
           "surface": "novissima",
           "lemma_id": "novus_adj",
           "parses": [
-            "nom.pl.neut",
-            "voc.pl.neut",
-            "acc.pl.neut",
-            "nom.sg.fem",
-            "voc.sg.fem",
-            "abl.sg.fem"
+            "superl.nom.sg.fem",
+            "superl.voc.sg.fem",
+            "superl.abl.sg.fem",
+            "superl.nom.pl.neut",
+            "superl.voc.pl.neut",
+            "superl.acc.pl.neut"
           ],
           "stanza": "novus_adj",
           "pos_hint": "adj"
