@@ -1,5 +1,6 @@
 ---
 title: "Milton: The History of Britain"
+short_title: History of Britain
 author: John Milton
 date: 2026-11-19
 tags: [milton, history, prose, early-modern, britain]

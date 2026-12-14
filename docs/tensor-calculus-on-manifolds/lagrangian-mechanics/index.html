@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="../../assets/highlight.css">
 <link rel="stylesheet" href="../../assets/reader.css">
 <script src="../../assets/latin-pron.js" defer></script>
+<script src="../../assets/latin-token.js" defer></script>
 <script src="../../assets/cards.js" defer></script>
 <script src="../../assets/secondary.js" defer></script>
 <script src="../../assets/reading.js" defer></script>
@@ -19,9 +20,215 @@
 <header class="site">
   <a href="../../index.html" class="home">Reading Room</a>
 </header>
-
+<nav class="reading-bar" aria-label="Reading">
+  <a class="bar-where" href="../index.html" data-navigator aria-label="Tensor Calculus, Lagrangian mechanics — contents"><span class="bar-work">Tensor Calculus</span><span class="bar-lines bar-place-title">Lagrangian mechanics</span><span class="bar-caret" aria-hidden="true">▾</span></a>
+  <span class="bar-spacer"></span>
+  <a class="bar-btn bar-prev" href="../de-rham/poincare-lemma.html" aria-label="Previous: The Poincaré lemma"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="bar-btn bar-next" href="newtonian-mechanics.html" aria-label="Next: Newtonian mechanics"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="bar-hub study-button" href="../../index.html" popovertarget="note-hub" aria-label="About"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 5.5c2.5-1 5-1 7 .5v10c-2-1.5-4.5-1.5-7-.5zM17 5.5c-2.5-1-5-1-7 .5v10c2-1.5 4.5-1.5 7-.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="bar-hub-label">About</span></a>
+</nav>
+<dialog class="navigator" aria-label="Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity: contents" tabindex="-1" autofocus>
+  <div class="nav-head">
+    <p class="nav-title">Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity</p>
+    <button class="bar-btn nav-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <ol class="nav-list">
+<li><a href="../index.html">
+      <span class="nav-item-title">Contents</span>
+    </a></li>
+<li><a href="../notation.html">
+      <span class="nav-item-title">Notation and conventions</span>
+    </a></li>
+<li class="nav-branch"><details><summary><a href="../manifolds/index.html">
+      <span class="nav-item-title">Manifolds</span>
+    </a></summary><ol class="nav-list"><li><a href="../manifolds/charts-and-smooth-maps.html">
+      <span class="nav-item-title">Manifolds, charts, smooth maps</span>
+    </a></li>
+<li><a href="../manifolds/tangent-space.html">
+      <span class="nav-item-title">Tangent space</span>
+    </a></li>
+<li><a href="../manifolds/cotangent-space.html">
+      <span class="nav-item-title">Cotangent space and 1-forms</span>
+    </a></li></ol></details></li>
+<li class="nav-branch"><details><summary><a href="../tensors/index.html">
+      <span class="nav-item-title">Tensors</span>
+    </a></summary><ol class="nav-list"><li><a href="../tensors/multilinear-and-rank.html">
+      <span class="nav-item-title">Multilinear maps and rank</span>
+    </a></li>
+<li><a href="../tensors/coordinate-components.html">
+      <span class="nav-item-title">Coordinate components and the transformation rule</span>
+    </a></li>
+<li><a href="../tensors/co-contra-vs-k-forms.html">
+      <span class="nav-item-title">Two languages, side by side</span>
+    </a></li></ol></details></li>
+<li class="nav-branch"><details><summary><a href="../metric/index.html">
+      <span class="nav-item-title">The metric</span>
+    </a></summary><ol class="nav-list"><li><a href="../metric/the-metric-tensor.html">
+      <span class="nav-item-title">The metric tensor</span>
+    </a></li>
+<li><a href="../metric/raising-and-lowering.html">
+      <span class="nav-item-title">Raising and lowering</span>
+    </a></li></ol></details></li>
+<li class="nav-branch"><details><summary><a href="../coordinate-systems/index.html">
+      <span class="nav-item-title">Coordinate systems on the sphere</span>
+    </a></summary><ol class="nav-list"><li><a href="../coordinate-systems/the-sphere-and-two-charts.html">
+      <span class="nav-item-title">The sphere and two charts</span>
+    </a></li>
+<li><a href="../coordinate-systems/standard-coordinates.html">
+      <span class="nav-item-title">Standard coordinates</span>
+    </a></li>
+<li><a href="../coordinate-systems/skew-coordinates.html">
+      <span class="nav-item-title">Skew coordinates</span>
+    </a></li>
+<li><a href="../coordinate-systems/changing-charts.html">
+      <span class="nav-item-title">Changing charts</span>
+    </a></li>
+<li><a href="../coordinate-systems/the-stereographic-chart.html">
+      <span class="nav-item-title">The stereographic chart</span>
+    </a></li>
+<li><a href="../coordinate-systems/the-round-metric.html">
+      <span class="nav-item-title">The round metric</span>
+    </a></li>
+<li><a href="../coordinate-systems/a-tensor-on-the-sphere.html">
+      <span class="nav-item-title">A (1, 1)-tensor on the sphere</span>
+    </a></li></ol></details></li>
+<li class="nav-branch"><details><summary><a href="../vector-fields-and-flows/index.html">
+      <span class="nav-item-title">Vector fields and flows</span>
+    </a></summary><ol class="nav-list"><li><a href="../vector-fields-and-flows/vector-fields.html">
+      <span class="nav-item-title">Vector fields</span>
+    </a></li>
+<li><a href="../vector-fields-and-flows/flows-and-lie-bracket.html">
+      <span class="nav-item-title">Flows and the Lie bracket</span>
+    </a></li>
+<li><a href="../vector-fields-and-flows/lie-derivative.html">
+      <span class="nav-item-title">Lie derivative</span>
+    </a></li></ol></details></li>
+<li class="nav-branch"><details><summary><a href="../differential-forms/index.html">
+      <span class="nav-item-title">Differential forms</span>
+    </a></summary><ol class="nav-list"><li><a href="../differential-forms/k-forms-and-wedge.html">
+      <span class="nav-item-title">k-forms and the wedge product</span>
+    </a></li>
+<li><a href="../differential-forms/exterior-derivative-and-pullback.html">
+      <span class="nav-item-title">Exterior derivative and pullback</span>
+    </a></li>
+<li><a href="../differential-forms/closed-and-exact.html">
+      <span class="nav-item-title">Closed and exact forms</span>
+    </a></li></ol></details></li>
+<li class="nav-branch"><details><summary><a href="../integration/index.html">
+      <span class="nav-item-title">Integration</span>
+    </a></summary><ol class="nav-list"><li><a href="../integration/orientation-and-integration.html">
+      <span class="nav-item-title">Orientation and integration</span>
+    </a></li>
+<li><a href="../integration/volume-form-and-hodge-star.html">
+      <span class="nav-item-title">Volume form and Hodge star</span>
+    </a></li>
+<li><a href="../integration/stokes-theorem.html">
+      <span class="nav-item-title">Stokes&#39;s theorem</span>
+    </a></li></ol></details></li>
+<li class="nav-branch"><details><summary><a href="../connection-and-curvature/index.html">
+      <span class="nav-item-title">Connection and curvature</span>
+    </a></summary><ol class="nav-list"><li><a href="../connection-and-curvature/the-connection.html">
+      <span class="nav-item-title">The connection</span>
+    </a></li>
+<li><a href="../connection-and-curvature/covariant-derivative.html">
+      <span class="nav-item-title">Covariant derivative, transport, geodesics</span>
+    </a></li>
+<li><a href="../connection-and-curvature/killing-vectors.html">
+      <span class="nav-item-title">Killing vectors</span>
+    </a></li>
+<li><a href="../connection-and-curvature/torsion-and-curvature.html">
+      <span class="nav-item-title">Torsion and curvature</span>
+    </a></li>
+<li><a href="../connection-and-curvature/geodesic-deviation.html">
+      <span class="nav-item-title">Geodesic deviation</span>
+    </a></li>
+<li><a href="../connection-and-curvature/on-the-sphere.html">
+      <span class="nav-item-title">On the sphere</span>
+    </a></li></ol></details></li>
+<li class="nav-branch"><details><summary><a href="../de-rham/index.html">
+      <span class="nav-item-title">De Rham cohomology</span>
+    </a></summary><ol class="nav-list"><li><a href="../de-rham/cohomology.html">
+      <span class="nav-item-title">De Rham cohomology</span>
+    </a></li>
+<li><a href="../de-rham/poincare-lemma.html">
+      <span class="nav-item-title">The Poincaré lemma</span>
+    </a></li></ol></details></li>
+<li class="nav-branch"><details open><summary><a href="index.html" aria-current="page">
+      <span class="nav-item-title">Lagrangian mechanics</span>
+    </a></summary><ol class="nav-list"><li><a href="newtonian-mechanics.html">
+      <span class="nav-item-title">Newtonian mechanics</span>
+    </a></li>
+<li><a href="kinetic-metric.html">
+      <span class="nav-item-title">The kinetic metric</span>
+    </a></li>
+<li><a href="action-and-euler-lagrange.html">
+      <span class="nav-item-title">Action and the Euler–Lagrange equations</span>
+    </a></li>
+<li><a href="covariant-newton.html">
+      <span class="nav-item-title">Covariant Newton</span>
+    </a></li>
+<li><a href="constraints-and-examples.html">
+      <span class="nav-item-title">Constraints and examples</span>
+    </a></li></ol></details></li>
+<li class="nav-branch"><details><summary><a href="../hamiltonian-mechanics/index.html">
+      <span class="nav-item-title">Hamiltonian mechanics</span>
+    </a></summary><ol class="nav-list"><li><a href="../hamiltonian-mechanics/legendre-and-hamiltons-equations.html">
+      <span class="nav-item-title">Legendre transform and Hamilton&#39;s equations</span>
+    </a></li>
+<li><a href="../hamiltonian-mechanics/phase-space-and-symplectic-form.html">
+      <span class="nav-item-title">Phase space and the symplectic form</span>
+    </a></li></ol></details></li>
+<li class="nav-branch"><details><summary><a href="../symmetry-and-noether/index.html">
+      <span class="nav-item-title">Symmetry and Noether&#39;s theorem</span>
+    </a></summary><ol class="nav-list"><li><a href="../symmetry-and-noether/noethers-theorem.html">
+      <span class="nav-item-title">The theorem</span>
+    </a></li>
+<li><a href="../symmetry-and-noether/symmetry-and-the-sphere.html">
+      <span class="nav-item-title">Killing symmetries and the sphere</span>
+    </a></li>
+<li><a href="../symmetry-and-noether/examples.html">
+      <span class="nav-item-title">Examples</span>
+    </a></li>
+<li><a href="../symmetry-and-noether/rigid-body.html">
+      <span class="nav-item-title">The rigid body</span>
+    </a></li></ol></details></li>
+<li class="nav-branch"><details><summary><a href="../special-relativity/index.html">
+      <span class="nav-item-title">Special relativity</span>
+    </a></summary><ol class="nav-list"><li><a href="../special-relativity/minkowski-spacetime.html">
+      <span class="nav-item-title">Minkowski spacetime</span>
+    </a></li>
+<li><a href="../special-relativity/relativistic-particle.html">
+      <span class="nav-item-title">The relativistic particle</span>
+    </a></li></ol></details></li>
+<li class="nav-branch"><details><summary><a href="../fields-and-stress-energy/index.html">
+      <span class="nav-item-title">Fields and stress–energy</span>
+    </a></summary><ol class="nav-list"><li><a href="../fields-and-stress-energy/lagrangian-field-theory.html">
+      <span class="nav-item-title">Lagrangian field theory</span>
+    </a></li>
+<li><a href="../fields-and-stress-energy/stress-energy-tensor.html">
+      <span class="nav-item-title">The stress–energy tensor</span>
+    </a></li></ol></details></li>
+<li class="nav-branch"><details><summary><a href="../general-relativity/index.html">
+      <span class="nav-item-title">General relativity</span>
+    </a></summary><ol class="nav-list"><li><a href="../general-relativity/einstein-equations.html">
+      <span class="nav-item-title">The Einstein equations</span>
+    </a></li>
+<li><a href="../general-relativity/schwarzschild.html">
+      <span class="nav-item-title">Schwarzschild — the torsion-free worked example</span>
+    </a></li>
+<li><a href="../general-relativity/einstein-cartan.html">
+      <span class="nav-item-title">Einstein–Cartan — gravity with torsion</span>
+    </a></li>
+<li><a href="../general-relativity/newtonian-limit.html">
+      <span class="nav-item-title">The Newtonian limit</span>
+    </a></li>
+<li><a href="../general-relativity/newton-cartan.html">
+      <span class="nav-item-title">Newton–Cartan gravity</span>
+    </a></li></ol></details></li>
+  </ol>
+</dialog>
 <article>
-<nav class="breadcrumb"><a href="../../index.html">Library</a><span class="sep">›</span><a href="../index.html">Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity</a><span class="sep">›</span><span class="here">Lagrangian mechanics</span></nav>
+
   <header class="piece">
     <h1>Lagrangian mechanics</h1>
     <div class="meta">
@@ -314,6 +521,13 @@ c-10,0,-16.667,5,-20,15z M188 15 H145 v585 v1200 v585 h43z"/></svg></span></span
     <button class="popover-btn popover-close" type="button" popovertarget="popover-host" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <div class="popover-body"></div>
+</aside>
+<aside hidden id="note-hub" class="note-popover-source" data-label="About">
+  <h3 class="note-title">About</h3>
+<h4 class="hub-section">This text</h4>
+<ul class="study-list hub-list"><li><a class="hub-go" href="../notes.html">Notes</a></li></ul>
+<hr class="hub-rule">
+<ul class="study-list hub-list"><li><a class="hub-go" href="../../index.html">Library</a></li></ul>
 </aside>
   </div>
 <nav class="page-nav"><a class="prev" href="../de-rham/poincare-lemma.html"><span class="dir">←</span> <span class="title">The Poincaré lemma</span></a><a class="next" href="newtonian-mechanics.html"><span class="title">Newtonian mechanics</span> <span class="dir">→</span></a></nav>

@@ -22,12 +22,13 @@ struct FirstLaunchSyncView: View {
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 32)
             } else if siteSync.isSyncing {
-                ProgressView(value: siteSync.progress)
-                    .progressViewStyle(.linear)
-                    .frame(maxWidth: 240)
-                Text("\(Int(siteSync.progress * 100))%")
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                SyncRings(bytes: siteSync.progress, files: siteSync.filesProgress, lineWidth: 8)
+                    .frame(width: 120, height: 120)
+                    .overlay {
+                        Text("\(Int(siteSync.progress * 100))%")
+                            .font(.title3.monospacedDigit().weight(.semibold))
+                    }
+                if siteSync.filesTotal > 0 { SyncProgressText() }
             }
             Spacer()
             HStack(spacing: 16) {

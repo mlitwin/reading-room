@@ -1,5 +1,6 @@
 ---
 title: Notes on Sorting
+short_title: Sorting
 author: Matthew Litwin
 date: 2026-05-17
 tags: [sorting, algorithms]

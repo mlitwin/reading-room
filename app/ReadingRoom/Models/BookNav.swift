@@ -5,16 +5,21 @@ struct BookNav: Codable {
     // True when the book has Latin passages — gates the 5 MB lexicon injection
     // so non-Latin books never pay the parse cost. Absent/old nav.json → false.
     let usesLatin: Bool
+    /// The hub button's name ("Latin", "About") where the book's hub holds
+    /// more than Library; nil hides the button.
+    let hubLabel: String?
 
     enum CodingKeys: String, CodingKey {
         case pages
         case usesLatin = "uses_latin"
+        case hubLabel = "hub_label"
     }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         pages = try c.decode([NavEntry].self, forKey: .pages)
         usesLatin = (try? c.decodeIfPresent(Bool.self, forKey: .usesLatin) ?? false) ?? false
+        hubLabel = try? c.decodeIfPresent(String.self, forKey: .hubLabel)
     }
 }
 

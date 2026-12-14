@@ -37,7 +37,8 @@ struct LibraryView: View {
                             Task { await hardRefresh() }
                         } label: {
                             if siteSync.isSyncing {
-                                ProgressView()
+                                SyncRings(bytes: siteSync.progress, files: siteSync.filesProgress, lineWidth: 2.5)
+                                    .frame(width: 22, height: 22)
                             } else {
                                 Image(systemName: "arrow.clockwise")
                             }
@@ -143,6 +144,20 @@ struct LibraryView: View {
             }
         } else {
             List {
+                // A sync in progress, in full: the rings and what's left.
+                if siteSync.isSyncing && siteSync.filesTotal > 0 {
+                    Section {
+                        HStack(spacing: 14) {
+                            SyncRings(bytes: siteSync.progress, files: siteSync.filesProgress, lineWidth: 4)
+                                .frame(width: 40, height: 40)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Updating the library").font(.subheadline.weight(.semibold))
+                                SyncProgressText()
+                            }
+                        }
+                        .padding(.vertical, 2)
+                    }
+                }
                 if !isSearching {
                     ForEach(library.collections) { collection in
                         NavigationLink(value: collection) {

@@ -20,6 +20,9 @@ final class BookViewState {
     /// Last reported page scroll offset (page coords, from the JS scroll
     /// bridge). Persisted for silent resume. Reset to 0 on each navigation.
     var scrollY: Double = 0
+    /// Bumped after each sync that lands: the pager drops the pages it had
+    /// loaded before it (their files may have changed or moved).
+    var syncGeneration: Int = 0
     /// Gate: true once the initial resume load has applied its saved position.
     /// Suppresses saving before then so the resume load can't overwrite the
     /// stored scroll with 0.
@@ -227,16 +230,17 @@ struct PieceDetailView: View {
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {
-                // The hub (Latin books), in the page's popover — the native twin
-                // of the web reading bar's collection button, which the app
-                // hides: this text's notes, the collection's language help and
-                // its other texts (which is how the reader switches works), and
-                // Library. Named for the collection ("Latin"), else "Study".
-                if state.nav?.usesLatin == true && !state.isPopoverOpen && !isOnReferenceExcursion {
+                // The hub, in the page's popover — the native twin of the web
+                // reading bar's hub button, which the app hides: this text's
+                // notes, its collection's language help and other texts (which
+                // is how the reader switches works), and Library. Named by
+                // nav.json ("Latin", "About"); absent when the hub would hold
+                // only Library.
+                if let hubLabel = state.nav?.hubLabel, !state.isPopoverOpen && !isOnReferenceExcursion {
                     Button {
                         state.webView?.evaluateJavaScript("window.readingRoom && window.readingRoom.openStudy()")
                     } label: {
-                        Label(collection?.title ?? "Study", systemImage: "books.vertical")
+                        Label(hubLabel, systemImage: "books.vertical")
                             .labelStyle(.titleAndIcon)
                     }
                 }
@@ -345,6 +349,7 @@ struct PieceDetailView: View {
     // still exists in the mirror, do nothing. Otherwise, fall back: book
     // root if it survived; otherwise dismiss to the library.
     private func handleSyncCompleted() {
+        state.syncGeneration += 1
         if piece.isBook {
             state.nav = loadNavFromMirror(slug: piece.slug)
             navMissing = state.nav == nil

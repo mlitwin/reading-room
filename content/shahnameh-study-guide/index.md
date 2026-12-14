@@ -1,5 +1,6 @@
 ---
 title: A Study Guide to the Shahnameh
+short_title: Shahnameh
 author: Matthew Litwin
 date: 2026-05-17
 tags: [shahnameh, ferdowsi, iran, epic]

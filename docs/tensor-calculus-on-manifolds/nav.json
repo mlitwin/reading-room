@@ -1791,6 +1791,7 @@
     {
       "slug": "notes",
       "title": "Notes",
+      "notes": true,
       "html_path": "tensor-calculus-on-manifolds/notes.html",
       "breadcrumbs": [
         {
@@ -1809,5 +1810,6 @@
       "next": null
     }
   ],
-  "uses_latin": false
+  "uses_latin": false,
+  "hub_label": "About"
 }

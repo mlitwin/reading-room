@@ -691,6 +691,7 @@
     {
       "slug": "notes",
       "title": "Notes on the text",
+      "notes": true,
       "html_path": "ovid-metamorphoses/notes.html",
       "breadcrumbs": [
         {
@@ -710,6 +711,7 @@
     }
   ],
   "uses_latin": true,
+  "hub_label": "Latin",
   "collection": {
     "id": "latin",
     "html_path": "latin/index.html",
