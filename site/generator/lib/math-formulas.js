@@ -59,6 +59,7 @@ export async function collectMathFormulas(contentDir) {
   for (const file of await walk(shared)) await collectFile(file, '_language/math', contentDir, out);
   await collectFormulaCards(path.join(shared, 'formulas.json'), contentDir, out);
   await collectBridges(path.join(shared, 'correspondences.json'), contentDir, out);
+  await collectSymbols(path.join(shared, 'symbols.json'), contentDir, out);
   return collectBooks(contentDir, out);
 }
 
@@ -119,6 +120,18 @@ async function collectBridges(file, contentDir, out) {
     if (!c.bridge) continue;
     const line = 1 + lines.findIndex((l) => l.includes(`"id": "${c.id}"`));
     out.push({ book: '_language/math', file: `${path.relative(path.dirname(contentDir), file)} (${c.id})`, line, tex: c.bridge, display: true, text: '' });
+  }
+}
+
+// Each symbol meaning's formula (symbols.json).
+async function collectSymbols(file, contentDir, out) {
+  let raw;
+  try { raw = await fs.readFile(file, 'utf8'); } catch { return; }
+  for (const [set, sym] of Object.entries(JSON.parse(raw))) {
+    if (set.startsWith('_')) continue;
+    for (const m of sym.meanings ?? []) {
+      out.push({ book: '_language/math', file: `${path.relative(path.dirname(contentDir), file)} (${set}, ${m.id})`, line: 1, tex: m.tex, display: true, text: '' });
+    }
   }
 }
 

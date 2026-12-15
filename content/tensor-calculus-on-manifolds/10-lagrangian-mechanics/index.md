@@ -6,7 +6,7 @@ A mechanical system is a [configuration space](note:configuration-space) $Q$, an
 
 | Mechanics | Geometry |
 |---|---|
-| kinetic energy $T$ | metric $\tens{g}$ on $Q$ |
+| kinetic energy $\sym{T:kinetic-energy}{T}$ | metric $\tens{g}$ on $Q$ |
 | Euler–Lagrange equations | $\nabla_{\dot q} \dot q = -\operatorname{grad} V$ |
 | free motion | [geodesics](note:geodesic) |
 | fictitious forces in curvilinear coordinates | [Christoffel symbols](note:affine-connection) |

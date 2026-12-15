@@ -78,3 +78,8 @@ test('a formula with an alternative notation carries both forms, the alternative
   assert.match(html, /<span class="fml-form" data-notation="wave-function" hidden><span class="katex">ALT<\/span><\/span>/);
   assert.deepEqual([...env.notationsUsed].sort(), ['dirac', 'wave-function']);
 });
+
+test('\\sym tags a symbol written on its own with its meaning', () => {
+  assert.deepEqual(taggedFormula('\\sym{T:kinetic-energy}{T}'), { id: 'sym-T', body: 'T', meaning: 'kinetic-energy' });
+  assert.throws(() => taggedFormula('x + \\sym{T:kinetic-energy}{T}'), /on its own/);
+});

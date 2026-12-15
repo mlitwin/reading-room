@@ -120,6 +120,16 @@ statement may name what it states, as in `E_i := …`). Each page emits the
 cards it uses as note sources (`note-fml-<id>`), and cards.js opens them on
 the matching tab. The renderings are index-linted with the texts.
 
+**Symbols.** `content/_language/math/symbols.json` lists letters with several
+meanings (L, T, H), each meaning with a label, a formula, a sentence and a
+Formulary entry. `$\sym{T:kinetic-energy}{T}$` tags a symbol written on its own
+(the whole inline formula), and the build makes it a button like a tagged
+formula. It opens the set's card (`sym-T`, built by `loadSymbols` in the
+formula cards' shape), one tab per meaning, on the tagged one. A symbol
+inside a larger formula isn't tagged: KaTeX's visible output is hidden from
+assistive technology, so a target there couldn't be reached by keyboard or
+screen reader.
+
 **Other conventions.** A card rendering may carry a `convention`
 (`signature: mostly-minus`, `symplectic: abraham-marsden`): the house form in
 another textbook's convention. Its panel opens with a line naming the

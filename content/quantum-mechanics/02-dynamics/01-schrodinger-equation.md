@@ -6,7 +6,7 @@ title: The Schrödinger equation
 
 A state evolves by
 $$\fml{schrodinger-equation}{i\hbar\, \frac{d}{dt} \lvert\psi(t)\rangle = H\, \lvert\psi(t)\rangle,}$$
-where the Hamiltonian $H$ is self-adjoint. For a time-independent $H$ the solution is
+where the Hamiltonian $\sym{H:hamiltonian}{H}$ is self-adjoint. For a time-independent $H$ the solution is
 $$\lvert\psi(t)\rangle = U(t)\, \lvert\psi(0)\rangle,$$
 $$U(t) = e^{-iHt/\hbar}.$$
 $U(t)$ is unitary because $H$ is self-adjoint, so the norm, and every probability, is conserved; and $U(s)\, U(t) = U(s + t)$.

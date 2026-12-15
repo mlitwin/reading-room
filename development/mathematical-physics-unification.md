@@ -96,8 +96,10 @@
 >   indices.
 >
 > **Still open, in the work order's "rest of B, C and H":**
-> - B4: symbol tabs (`\sym`), which needs an accessible design inside KaTeX's
->   aria-hidden tree.
+> - ~~B4~~ done, scoped for accessibility: `\sym` tags a symbol written on its
+>   own (a real button). Its card has one tab per meaning, from
+>   `symbols.json` (L, T, H for now). Symbols inside larger formulas stay
+>   untagged, since KaTeX's visible tree is hidden from assistive technology.
 > - C3, partly done: `site/math/agree.py` checks that a card's scalar
 >   renderings agree. Schwarzschild, Einstein and Poisson convert out of
 >   geometrized units by substitution (G = c = 1 would hide every power of c;

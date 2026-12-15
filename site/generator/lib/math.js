@@ -58,6 +58,11 @@ export function failOnMathErrors(md) {
 // whole formula (a tap target is the formula, not a piece of it).
 export function taggedFormula(tex) {
   const s = tex.trim();
+  // \sym{set:meaning}{glyph}: a symbol written on its own, opening the card
+  // of its symbol set (id sym-<set>) on that meaning.
+  const sym = /^\\sym\{([A-Za-z]+):([a-z0-9-]+)\}\{([\s\S]*)\}$/.exec(s);
+  if (sym) return { id: `sym-${sym[1]}`, body: sym[3], meaning: sym[2] };
+  if (s.includes('\\sym')) throw new Error(`\\sym must enclose the whole formula, a symbol written on its own: $${s}$`);
   const at = s.indexOf('\\fml');
   if (at < 0) return null;
   const m = /^\\fml\{([a-z0-9-]+)\}\{/.exec(s);
@@ -89,7 +94,7 @@ export function tapTaggedFormulas(md) {
       if (!tag) return html;
       if (env) (env.referencedFormulas ||= new Set()).add(tag.id);
       // The rendering this formula shows: its card opens on that tab.
-      const tab = env?.formulaTab ? env.formulaTab(tag.id, tag.body) : 0;
+      const tab = env?.formulaTab ? env.formulaTab(tag.id, tag.body, tag.meaning) : 0;
       const block = /^<p class="katex-block">([\s\S]*)<\/p>\s*$/.exec(html);
       let inner = block ? block[1] : html;
       // In a book that offers a choice of notation (Dirac | wave function), a

@@ -21,7 +21,7 @@ A free particle of mass $m$ on the sphere of radius $R$ has kinetic metric $mR^2
 
 The round sphere has three Killing fields, one per rotation axis ([chapter 8](../08-connection-and-curvature/03-killing-vectors.md)):
 $$\tens{\xi}_Z = \partial_\varphi, \quad \tens{\xi}_X = -\sin\varphi\, \partial_\theta - \cot\theta\cos\varphi\, \partial_\varphi, \quad \tens{\xi}_Y = \cos\varphi\, \partial_\theta - \cot\theta\sin\varphi\, \partial_\varphi.$$
-Their charges $\tens{g}(\tens{\xi}_X, \dot q)$, $\tens{g}(\tens{\xi}_Y, \dot q)$, $\tens{g}(\tens{\xi}_Z, \dot q)$ are the three components of the angular momentum $\tens{L}$ about the center. All three are conserved, so $\tens{L}$ is a fixed vector. Each orbit lies in the plane through the center perpendicular to $\tens{L}$, which is another way to see that it is a great circle. Only $\tens{\xi}_Z$ shows up as a cyclic coordinate in the $(\theta, \varphi)$ chart; the other two are symmetries the chart does not display.
+Their charges $\tens{g}(\tens{\xi}_X, \dot q)$, $\tens{g}(\tens{\xi}_Y, \dot q)$, $\tens{g}(\tens{\xi}_Z, \dot q)$ are the three components of the angular momentum $\sym{L:angular-momentum}{\tens{L}}$ about the center. All three are conserved, so $\tens{L}$ is a fixed vector. Each orbit lies in the plane through the center perpendicular to $\tens{L}$, which is another way to see that it is a great circle. Only $\tens{\xi}_Z$ shows up as a cyclic coordinate in the $(\theta, \varphi)$ chart; the other two are symmetries the chart does not display.
 
 ## The spherical pendulum
 

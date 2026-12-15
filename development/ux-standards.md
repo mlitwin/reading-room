@@ -64,7 +64,7 @@ dense it is.
 | **Dotted underline**, accent | opens something here (a popover step) | note links, `ag:`/`ref:` links, "guide", panel titles |
 | **Quiet dotted underline**, own colour | opens something here, in a dense place | paradigm column heads and row labels, section values (VOICE: *active*), the part-of-speech chip, principal parts, inline glosses |
 | none | Latin words in a passage | the whole passage is tappable; see the principle above |
-| **Quiet dotted rule**, muted, drawn as a background | opens a formula card | a tagged formula (`\fml`): only some formulas are tappable, so it needs a mark; a background, not a border, so the line doesn't grow; hover tints it |
+| **Quiet dotted rule**, muted, drawn as a background | opens a formula card | a tagged formula (`\fml`), or a symbol written on its own (`\sym`, its meanings as tabs): only some are tappable, so they need a mark; a background, not a border, so the line doesn't grow; hover tints it |
 | **Chevron row** | opens something below, in place (no popover step) | secondary-matter disclosures (see below) |
 
 Dotted marks are `text-decoration` underlines, never a `border-bottom`: a

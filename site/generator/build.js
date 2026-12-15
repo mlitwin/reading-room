@@ -629,6 +629,37 @@ async function loadFormulas() {
   return out;
 }
 
+// Symbols with several meanings: content/_language/math/symbols.json, each
+// set a card (id sym-<set>) shaped like a formula card, one tab per meaning.
+const SYMBOLS_JSON = path.join(CONTENT_DIR, '_language', 'math', 'symbols.json');
+async function loadSymbols() {
+  if (!(await fileExists(SYMBOLS_JSON))) return {};
+  const raw = JSON.parse(await fs.readFile(SYMBOLS_JSON, 'utf8'));
+  const out = {};
+  for (const [set, s] of Object.entries(raw)) {
+    if (set.startsWith('_')) continue;
+    const where = `${SYMBOLS_JSON}: symbol "${set}"`;
+    if (!s.glyph || !Array.isArray(s.meanings) || !s.meanings.length) throw new Error(`${where}: needs a glyph and meanings.`);
+    out[`sym-${set}`] = {
+      id: `sym-${set}`,
+      glyph: s.glyph,
+      title: `The symbol ${s.glyph}`,
+      symbol: true,
+      renderings: s.meanings.map((m) => {
+        if (!m.id || !m.label || !m.tex || !m.text) throw new Error(`${where}: each meaning needs id, label, tex and text.`);
+        let html;
+        try {
+          html = katexLib.renderToString(m.tex, { ...katexOptions(), displayMode: true });
+        } catch (e) {
+          throw new Error(`${where}: meaning ${m.id} does not parse: ${e.message}`);
+        }
+        return { label: m.label, meaning: m.id, entry: m.entry, tex: m.tex, html: `${html}<p class="sym-meaning">${md.renderInline(m.text, { filePath: SYMBOLS_JSON })}</p>` };
+      }),
+    };
+  }
+  return out;
+}
+
 // Set once by build(); renderPage reads it.
 let FORMULAS = {};
 // formula id → [grid]: the regime grids a formula's card shows.
@@ -800,11 +831,12 @@ function conventionLine(r) {
 // A formula's card, as a note source the popover opens (cards.js).
 function formulaCardHtml(f, here, notesDict) {
   const tabs = f.renderings.length > 1
-    ? `<div class="fml-tabs" role="tablist" aria-label="Ways to write it">${f.renderings.map((r, i) =>
+    ? `<div class="fml-tabs" role="tablist" aria-label="${f.symbol ? 'Meanings' : 'Ways to write it'}">${f.renderings.map((r, i) =>
       `<button class="fml-tab${i ? '' : ' active'}" type="button" role="tab" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-fml-tab="${i}">${escapeHtml(r.label)}</button>`).join('')}</div>`
     : '';
   const panels = f.renderings.map((r, i) =>
     `<div class="fml-panel" role="tabpanel" aria-label="${escapeAttr(r.label)}" data-fml-panel="${i}"${i ? ' hidden' : ''}>${conventionLine(r)}${r.html}${
+      f.symbol && r.entry && notesDict?.[r.entry] ? `<p class="fml-see">See <button class="note-link" type="button" popovertarget="note-${escapeAttr(r.entry)}">${escapeHtml(notesDict[r.entry].title)}</button>.</p>` : ''}${
       r.say ? `<p class="fml-say"><span class="fml-say-label">Read as</span> “${escapeHtml(r.say)}”</p>` : ''}</div>`).join('\n');
   const entry = f.entry && notesDict?.[f.entry]
     ? `See <button class="note-link" type="button" popovertarget="note-${escapeAttr(f.entry)}">${escapeHtml(notesDict[f.entry].title)}</button>.`
@@ -1600,9 +1632,14 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
     isNotesPage: !!isNotesPage,
     referencedNotes: new Set(),
     // A tagged formula (\fml): which of its entry's renderings it shows.
-    formulaTab(id, body) {
+    formulaTab(id, body, meaning) {
       const f = FORMULAS[id];
-      if (!f) throw new Error(`${node.absPath}: undefined formula "${id}". Add it to content/_language/math/formulas.json.`);
+      if (!f) throw new Error(`${node.absPath}: undefined ${meaning ? 'symbol set' : 'formula'} "${id.replace(/^sym-/, '')}". Add it to content/_language/math/${meaning ? 'symbols' : 'formulas'}.json.`);
+      if (meaning) {
+        const i = f.renderings.findIndex((r) => r.meaning === meaning);
+        if (i < 0) throw new Error(`${node.absPath}: symbol ${f.glyph} has no meaning "${meaning}" in symbols.json.`);
+        return i;
+      }
       const i = renderingIndex(f, body);
       if (i < 0) throw new Error(`${node.absPath}: formula "${id}" shows none of its renderings in formulas.json: $${body}$`);
       return i;
@@ -1628,6 +1665,7 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   for (const id of formulaIds) {
     const entry = FORMULAS[id].entry;
     if (entry && notesDict?.[entry]) env.referencedNotes.add(entry);
+    for (const r of FORMULAS[id].renderings) if (r.entry && notesDict?.[r.entry]) env.referencedNotes.add(r.entry);
     for (const r of FORMULAS[id].renderings) {
       for (const key of conventionKeys(r)) {
         if (!notesDict?.[key]) throw new Error(`${node.absPath}: formula "${id}" names a convention whose entry ${key} isn't on this page's notes.`);
@@ -2147,7 +2185,7 @@ export async function build() {
   const grammarDict = grammar ? grammarNotesDict(grammar) : {};
   const indexEntries = [];
   const mathShared = await loadSharedMathNotes();
-  FORMULAS = await loadFormulas();
+  FORMULAS = { ...(await loadFormulas()), ...(await loadSymbols()) };
   REGIMES = await loadRegimes(FORMULAS);
   CORRESPONDENCES = await loadCorrespondences();
 

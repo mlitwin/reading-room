@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T03:43:06.739Z",
+  "generated_at": "2026-12-15T03:45:12.021Z",
   "files": [
     {
       "path": "_language/latin/grammar/index.html",
@@ -298,7 +298,7 @@
     },
     {
       "path": "assets/concordance/marvell-hortus.json",
-      "sha256": "655cec1f35b615aad26adc4b8c23447f1af40727c1983399252cdd80ae8233d2",
+      "sha256": "85bac5c5f2623bdfe3a40f1efb6154aa32a85da082e112c97165cb605a48a8f2",
       "size": 62996
     },
     {
@@ -308,7 +308,7 @@
     },
     {
       "path": "assets/concordance/ovid-metamorphoses.json",
-      "sha256": "4b79b49f0ff4fd46af96cb361d0ed75e61ceb894bcf4781ebc790e60afa65b6e",
+      "sha256": "2360e467c3c0320d220abb30a80eeee208168d1f66a51d45aec20d704d33743e",
       "size": 1070609
     },
     {
@@ -653,7 +653,7 @@
     },
     {
       "path": "assets/latin-glossary.json",
-      "sha256": "c11a7b1fb982fe6008c6eabf11f248eb0d59db4ab88a97e2222dd41002d31653",
+      "sha256": "a0ad42cd1db5a0d55e171e93c6dbb7732e7e4c2b7818c4cc6867488cd0e7f7a4",
       "size": 10846070
     },
     {
@@ -673,7 +673,7 @@
     },
     {
       "path": "assets/latin-reference-notes.json",
-      "sha256": "b6dae3b5a641a2450d21b1b2071b96f60872df91751f5e9d1cdd14ada3d9d845",
+      "sha256": "d51d17ffc1239789c9cd9f9652aa6ded39261d907ac159cf607a4ff69d115bf3",
       "size": 2404816
     },
     {
@@ -703,17 +703,17 @@
     },
     {
       "path": "assets/reader.css",
-      "sha256": "a64f89f55c0a896771f7d79b3bafe87cfc66060448e0c95ebda8e8cf9954bc9e",
-      "size": 74800
+      "sha256": "7baab69e2c7c23d0272d2231a563aa70f8d03f116af0c4549392022c10f0b446",
+      "size": 74837
     },
     {
       "path": "assets/reading-room-data.js",
-      "sha256": "8bda9ee2ee675f2d59fd5f93267ae59e743972594efd9902be1af607fd037b3a",
+      "sha256": "8ddd287e4be8a2b2eecdd61aec76516ac1768c9fe214e3a8dc2d4def15caa5a2",
       "size": 12005332
     },
     {
       "path": "assets/reading-room-data.json",
-      "sha256": "d9aa681e9fecc9b6a927f36fd4301051cab841ff3eb0d5d3e87d1f525b34853e",
+      "sha256": "8311000151399b1db511d333c5c8533ef599c8e791bb273f98da96890b82568f",
       "size": 12005306
     },
     {
@@ -733,7 +733,7 @@
     },
     {
       "path": "index.json",
-      "sha256": "a6a22abde017291305fb4a9cd9f460b0b1ece79933cd8090e0a2bb7d70e5874a",
+      "sha256": "f13cc15fb09dab20dec1fb159949ce013dd94aed7d59d8ef3f0054a5344e4744",
       "size": 52210
     },
     {
@@ -1218,8 +1218,8 @@
     },
     {
       "path": "quantum-mechanics/dynamics/schrodinger-equation.html",
-      "sha256": "ebf6b9fdfbc3613185c01a8acc19fc7b5b49a983daf3847ec601a589799bc413",
-      "size": 137202
+      "sha256": "374c575dcbae87fb8ba102d39e65db1e5901f5cbcf7a3403d1d2bd5074f5e8de",
+      "size": 357960
     },
     {
       "path": "quantum-mechanics/harmonic-oscillator/coherent-states.html",
@@ -1658,8 +1658,8 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/lagrangian-mechanics/index.html",
-      "sha256": "6be2817f057a016c924c8bc4094e7604368821aa21f1447fe0f282b8b3d9a5e7",
-      "size": 374582
+      "sha256": "aa48ad92c699654fc973f1b78d109d65195ae4854566b8d506006557c22858e8",
+      "size": 561600
     },
     {
       "path": "tensor-calculus-on-manifolds/lagrangian-mechanics/kinetic-metric.html",
@@ -1758,8 +1758,8 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/symmetry-and-noether/symmetry-and-the-sphere.html",
-      "sha256": "8f2db914bc22c414a0725c2d321ede26dc0ed31e2de4b58223e4c375ca4efeee",
-      "size": 302823
+      "sha256": "0817138b724e9d4b5239a1a7b8674a71d148b63ee6427ec454952569bc7ab969",
+      "size": 338613
     },
     {
       "path": "tensor-calculus-on-manifolds/tensors/co-contra-vs-k-forms.html",
