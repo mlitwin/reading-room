@@ -758,6 +758,83 @@
         "title": "Propagator and paths",
         "html_path": "quantum-mechanics/path-integral/propagator.html"
       },
+      "next": {
+        "title": "Relativistic wave equations",
+        "html_path": "quantum-mechanics/relativistic/index.html"
+      }
+    },
+    {
+      "slug": "relativistic",
+      "title": "Relativistic wave equations",
+      "html_path": "quantum-mechanics/relativistic/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Stationary phase",
+        "html_path": "quantum-mechanics/path-integral/stationary-phase.html"
+      },
+      "next": {
+        "title": "Klein–Gordon",
+        "html_path": "quantum-mechanics/relativistic/klein-gordon.html"
+      }
+    },
+    {
+      "slug": "klein-gordon",
+      "title": "Klein–Gordon",
+      "html_path": "quantum-mechanics/relativistic/klein-gordon.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "Relativistic wave equations",
+          "html_path": "quantum-mechanics/relativistic/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Relativistic wave equations",
+        "html_path": "quantum-mechanics/relativistic/index.html"
+      },
+      "next": {
+        "title": "Dirac",
+        "html_path": "quantum-mechanics/relativistic/dirac.html"
+      }
+    },
+    {
+      "slug": "dirac",
+      "title": "Dirac",
+      "html_path": "quantum-mechanics/relativistic/dirac.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "Relativistic wave equations",
+          "html_path": "quantum-mechanics/relativistic/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Klein–Gordon",
+        "html_path": "quantum-mechanics/relativistic/klein-gordon.html"
+      },
       "next": null
     }
   ],

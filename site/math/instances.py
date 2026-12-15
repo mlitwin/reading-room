@@ -104,6 +104,8 @@ QM_WIGNER = f"{QM}/07-classical-limit/01-wigner-and-moyal.md"
 QM_BOOST = f"{QM}/08-symmetry/02-galilei-and-bargmann.md"
 QM_PROP = f"{QM}/09-path-integral/01-propagator.md"
 QM_SPA = f"{QM}/09-path-integral/02-stationary-phase.md"
+QM_KG = f"{QM}/10-relativistic/01-klein-gordon.md"
+QM_DIRAC = f"{QM}/10-relativistic/02-dirac.md"
 
 CHECKS = [
     # ── the round sphere, standard chart (ch. 8)
@@ -272,6 +274,14 @@ CHECKS = [
           lambda: propagator_residual(1), note="the Schroedinger residual in (x_2, T) of the oscillator propagator, over K"),
     Check("qm-van-vleck-free", QM_SPA, "For the free particle, $-\\partial^2 S_{\\mathrm{cl}}/\\partial x_1\\partial x_2 = ", None,
           lambda: -sp.diff(oscillator_action(0), sp.Symbol("x_1", positive=True), sp.Symbol("x_2", positive=True))),
+    Check("qm-dirac-anticommutators", QM_DIRAC, "$$\\{\\gamma^\\mu, \\gamma^\\nu\\} = -2\\eta^{\\mu\\nu}.$$", "0",
+          lambda: dirac_clifford_residual(), note="every anticommutator of the page's gamma matrices plus 2 eta^{mu nu}, mostly-plus"),
+    Check("qm-dirac-squares-to-kg", QM_DIRAC, "gives $(\\hbar^2\\Box - m^2)\\psi = 0$", "0", lambda: dirac_square_residual(),
+          note="(i hbar gamma d - m)(i hbar gamma d + m) minus (hbar^2 Box - m^2) times 1, on plane waves"),
+    Check("qm-kg-slow-limit", QM_KG, "\\phi = e^{-imt/\\hbar}\\, \\psi", "0", lambda: kg_slow_limit_residual(),
+          note="KG on e^{-imt/hbar} psi, divided by the phase, minus 2 m (i hbar psi_t + hbar^2/2m psi_xx) + hbar^2 psi_tt"),
+    Check("qm-kg-dispersion", QM_KG, "solve it when $E^2 = \\lvert\\tens{p}\\rvert^2 + m^2$", "p^2 + m^2",
+          lambda: kg_dispersion(), note="in one dimension, with |p|^2 as p^2"),
 
     # ── the Eisenhart lift (ch. 15)
     Check("eisenhart-null-is-action", CARTAN, "that is\n$$\\dot s = ", None, lambda: eisenhart_sdot(),
@@ -636,3 +646,54 @@ def propagator_residual(oscillator):
         V = 0
     res = sp.I * hbar * sp.diff(K, T) + hbar ** 2 / (2 * m) * sp.diff(K, x2, 2) - V * K
     return sp.simplify(sp.expand(res / K))
+
+
+# ── relativistic wave equations, mostly-plus signature, c = 1
+
+ETA = sp.diag(-1, 1, 1, 1)
+
+
+def dirac_gammas():
+    Z2, I2 = sp.zeros(2), sp.eye(2)
+    block = lambda a, b, c, d: sp.Matrix(sp.BlockMatrix([[a, b], [c, d]]))
+    g0 = block(I2, Z2, Z2, -I2)
+    return [g0] + [block(Z2, PAULI[k], -PAULI[k], Z2) for k in "XYZ"]
+
+
+def dirac_clifford_residual():
+    G_ = dirac_gammas()
+    total = 0
+    for mu in range(4):
+        for nu in range(4):
+            total += sum(abs(e) for e in (G_[mu] * G_[nu] + G_[nu] * G_[mu] + 2 * ETA[mu, nu] * sp.eye(4)))
+    return sp.simplify(total)
+
+
+def dirac_square_residual():
+    """On a plane wave e^{i k.x}, d_mu -> i k_mu: the product of the two first-order operators equals
+    hbar^2 Box - m^2 = -hbar^2 eta^{mu nu} k_mu k_nu - m^2, times the identity."""
+    k = sp.symbols("k0:4")
+    G_ = dirac_gammas()
+    slash = sum((G_[mu] * sp.I * k[mu] for mu in range(4)), sp.zeros(4))     # gamma^mu d_mu
+    A = sp.I * hbar * slash
+    lhs = (A - m * sp.eye(4)) * (A + m * sp.eye(4))
+    box = -sum(ETA[mu, mu] * k[mu] ** 2 for mu in range(4))                    # eta^{mu nu} (i k)(i k)
+    return sp.simplify(sum(abs(e) for e in (lhs - (hbar ** 2 * box - m ** 2) * sp.eye(4))))
+
+
+def kg_slow_limit_residual():
+    tt = sp.Symbol("t")
+    psi = sp.Function("psi")(x, tt)
+    phi = sp.exp(-sp.I * m * tt / hbar) * psi
+    kg = hbar ** 2 * (-sp.diff(phi, tt, 2) + sp.diff(phi, x, 2)) - m ** 2 * phi
+    reduced = sp.simplify(kg * sp.exp(sp.I * m * tt / hbar))
+    expected = 2 * m * (sp.I * hbar * sp.diff(psi, tt) + hbar ** 2 / (2 * m) * sp.diff(psi, x, 2)) - hbar ** 2 * sp.diff(psi, tt, 2)
+    return sp.simplify(reduced - expected)
+
+
+def kg_dispersion():
+    """E^2 for which e^{i(p x - E t)/hbar} solves hbar^2 Box phi = m^2 phi, in one dimension."""
+    E, p_, tt = sp.Symbol("E"), sp.Symbol("p"), sp.Symbol("t")
+    phi = sp.exp(sp.I * (p_ * x - E * tt) / hbar)
+    eq = sp.simplify((hbar ** 2 * (-sp.diff(phi, tt, 2) + sp.diff(phi, x, 2)) - m ** 2 * phi) / phi)
+    return sp.solve(eq, E ** 2)[0] if sp.solve(eq, E ** 2) else sp.solve(eq, E)[0] ** 2

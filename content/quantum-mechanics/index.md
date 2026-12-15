@@ -35,5 +35,4 @@ This is a reference, not a textbook. It develops the basics of quantum mechanics
 7. [Phase space and the classical limit](07-classical-limit/index.md): the Wigner function, the Moyal bracket, WKB.
 8. [Symmetry](08-symmetry/index.md): Wigner's theorem, projective representations, the Galilei boost and the mass as a central charge.
 9. [The path integral](09-path-integral/index.md): the propagator as a sum over paths, stationary phase and the Van Vleck formula.
-
-Further chapters (relativistic wave equations) follow the plan in the repository's development notes.
+10. [Relativistic wave equations](10-relativistic/index.md): Klein–Gordon as the quantized mass shell, Dirac and spinors, and where single-particle quantum mechanics ends.

@@ -239,6 +239,36 @@
       "quantum": "quantum-mechanics/09-path-integral/02-stationary-phase.md",
       "bridge": "\\omega T = \\pi",
       "text": "Where the oscillator's action function is singular (a conjugate point) the semiclassical propagator's prefactor diverges, and continuing past it costs the phase $-\\pi/2$, the Maslov index behind the $\\tfrac12$ of Bohr–Sommerfeld."
+    },
+    {
+      "id": "mass-shell-klein-gordon",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/13-special-relativity/02-relativistic-particle.md",
+      "quantum": "quantum-mechanics/10-relativistic/01-klein-gordon.md",
+      "bridge": "g^{\\mu\\nu} p_\\mu p_\\nu + m^2 = 0 \\;\\longmapsto\\; \\hbar^2\\, \\Box\\phi = m^2\\, \\phi",
+      "text": "The relativistic particle's Hamiltonian constraint, imposed on states with $p_\\mu \\to -i\\hbar\\, \\partial_\\mu$, is the Klein–Gordon equation; its slow limit is Schrödinger's, as the particle's is Newton's."
+    },
+    {
+      "id": "spinors-tetrads",
+      "kind": "analogue",
+      "classical": "tensor-calculus-on-manifolds/15-general-relativity/03-einstein-cartan.md",
+      "quantum": "quantum-mechanics/10-relativistic/02-dirac.md",
+      "bridge": "\\omega^a{}_b \\quad\\longleftrightarrow\\quad \\bigl(i\\hbar\\, \\gamma^\\mu\\, \\nabla_\\mu + m\\bigr)\\psi = 0",
+      "text": "A spinor field in curved spacetime needs an orthonormal frame and the spin connection of the Cartan formalism, which is why Einstein–Cartan theory works with tetrads."
+    },
+    {
+      "id": "negative-energy",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/10-relativistic/01-klein-gordon.md",
+      "bridge": "E = -\\sqrt{\\lvert\\tens{p}\\rvert^2 + m^2}",
+      "text": "Classically the future-pointing root is simply chosen. Quantum mechanically the negative-energy solutions can't be discarded, and no single-particle probability interpretation survives: antiparticles, and quantum field theory."
+    },
+    {
+      "id": "dirac-spin",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/10-relativistic/02-dirac.md",
+      "bridge": "g = 2",
+      "text": "The Dirac equation describes spin $\\tfrac12$ without adding it, and predicts the electron's magnetic moment; the classical relativistic particle has no spin."
     }
   ]
 }

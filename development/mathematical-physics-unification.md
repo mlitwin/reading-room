@@ -83,7 +83,27 @@
 > closed secondary row, "In quantum mechanics" or "The classical side", with
 > the bridge formula set vertically, and the build validates every entry.
 >
-> Next: chapters 5–10, each with its correspondences.
+> **F done (chapters 1–10):** the chapters after the first four are angular
+> momentum and spin (the sphere's Killing fields as operators), hydrogen
+> (Runge–Lenz and SO(4)), phase space and the classical limit (Wigner,
+> Moyal, WKB), symmetry (Wigner's theorem; Galilei and Bargmann, tied to the
+> Eisenhart lift), the path integral (Van Vleck), and the relativistic wave
+> equations (Klein–Gordon, Dirac). In all:
+> - 21 formula cards;
+> - 38 correspondences;
+> - site/math at 74 checks;
+> - a `labels` convention, for letters that are labels rather than tensor
+>   indices.
+>
+> **Still open, in the work order's "rest of B, C and H":**
+> - B4: symbol tabs (`\sym`), which needs an accessible design inside KaTeX's
+>   aria-hidden tree.
+> - C3: the LaTeX round trip for every formula-card rendering against a spec.
+> - F3: a Dirac | wave-function page choice.
+> - H2: regime grids on law cards. H3: "Other conventions" tabs. H4: classical
+>   and quantum side by side at ≥ 900 px.
+> - The Noether study note (§6.1 item 4).
+> - D (Lean) stays deferred.
 >
 > **Original status: proposal.** It extends the
 > Unified Latin Reading Plan (`Plans/unified-latin-reading-plan.md`, local) to the math and

@@ -529,5 +529,43 @@
         "say": "K is about one over root two pi i h-bar, times the root of minus the mixed second derivative of S, times e to the i S over h-bar"
       }
     ]
+  },
+  "klein-gordon": {
+    "title": "Klein–Gordon equation",
+    "defined": "quantum-mechanics/10-relativistic/01-klein-gordon.md",
+    "renderings": [
+      {
+        "label": "Wave operator",
+        "tex": "\\hbar^2\\, \\Box\\phi = m^2\\, \\phi",
+        "say": "h-bar squared box phi equals m squared phi"
+      },
+      {
+        "label": "Components",
+        "tex": "\\hbar^2\\, \\bigl(-\\partial_t^2 + \\nabla^2\\bigr)\\phi = m^2\\, \\phi",
+        "say": "h-bar squared, minus the second time derivative plus the Laplacian, of phi, equals m squared phi"
+      },
+      {
+        "label": "Mass shell",
+        "tex": "\\eta^{\\mu\\nu} p_\\mu p_\\nu + m^2 = 0",
+        "say": "eta mu nu p mu p nu plus m squared equals zero"
+      }
+    ]
+  },
+  "dirac-equation": {
+    "title": "Dirac equation",
+    "entry": "spinor",
+    "defined": "quantum-mechanics/10-relativistic/02-dirac.md",
+    "renderings": [
+      {
+        "label": "Equation",
+        "tex": "\\bigl(i\\hbar\\, \\gamma^\\mu\\, \\partial_\\mu + m\\bigr)\\, \\psi = 0",
+        "say": "i h-bar gamma mu d mu, plus m, on psi, equals zero"
+      },
+      {
+        "label": "Gamma matrices",
+        "tex": "\\{\\gamma^\\mu, \\gamma^\\nu\\} = -2\\eta^{\\mu\\nu}",
+        "say": "the anticommutator of gamma mu and gamma nu is minus two eta mu nu"
+      }
+    ]
   }
 }

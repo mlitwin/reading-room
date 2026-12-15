@@ -15,7 +15,8 @@ and then $G$ is conserved by the [Heisenberg equation](../02-dynamics/02-picture
 ## Projective representations
 
 Since $U(g)$ is fixed only up to a phase, the operators of a symmetry group need only compose up to phases:
-$$U(g)\, U(h) = \omega(g, h)\, U(gh), \qquad \lvert\omega\rvert = 1.$$
+$$U(g)\, U(h) = \omega(g, h)\, U(gh),$$
+with $\lvert\omega\rvert = 1$.
 Such a **projective representation** is not always equivalent to an ordinary one. Two cases matter. For rotations the phases are signs, and they give the half-integer spins of [chapter 5](../05-angular-momentum/02-spin.md): representations of $SU(2)$ that are only projective representations of $SO(3)$. For the Galilei group of non-relativistic mechanics, the phases cannot be removed for a particle of non-zero mass, and the mass appears as an extra term in the commutators ([next page](02-galilei-and-bargmann.md)). At the level of the Lie algebra, a projective representation is an ordinary representation of a **central extension**: the generators close up to multiples of the identity.
 
 **Classically.** The Noether charges of a symmetry group close under the Poisson bracket up to constants, the classical form of a central extension, and a symmetry that is not reached from the identity, such as time reversal $t \to -t$, $p \to -p$, is anti-canonical. Phases and antilinearity are quantum; the constants in the brackets are already classical.
