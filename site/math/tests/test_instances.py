@@ -13,6 +13,7 @@ class InstanceTests(unittest.TestCase):
         self.assertEqual(check.read_value(page, "$R = "), "2")
         self.assertEqual(check.read_value(r"$$g = a, \qquad h = b$$", "g = "), "a")
         self.assertEqual(check.read_value("&= x \\\\\n&= y", "&= "), "x")
+        self.assertEqual(check.read_value(r"$\fml{a}{b = 2c}$", "b = "), "2c")
 
     def test_every_check_passes(self):
         self.assertEqual(check.run(), 0)

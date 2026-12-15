@@ -373,6 +373,83 @@
         "title": "Ladder operators and the spectrum",
         "html_path": "quantum-mechanics/harmonic-oscillator/ladder-operators.html"
       },
+      "next": {
+        "title": "Angular momentum and spin",
+        "html_path": "quantum-mechanics/angular-momentum/index.html"
+      }
+    },
+    {
+      "slug": "angular-momentum",
+      "title": "Angular momentum and spin",
+      "html_path": "quantum-mechanics/angular-momentum/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Coherent states",
+        "html_path": "quantum-mechanics/harmonic-oscillator/coherent-states.html"
+      },
+      "next": {
+        "title": "Orbital angular momentum",
+        "html_path": "quantum-mechanics/angular-momentum/orbital-angular-momentum.html"
+      }
+    },
+    {
+      "slug": "orbital-angular-momentum",
+      "title": "Orbital angular momentum",
+      "html_path": "quantum-mechanics/angular-momentum/orbital-angular-momentum.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "Angular momentum and spin",
+          "html_path": "quantum-mechanics/angular-momentum/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Angular momentum and spin",
+        "html_path": "quantum-mechanics/angular-momentum/index.html"
+      },
+      "next": {
+        "title": "Spin",
+        "html_path": "quantum-mechanics/angular-momentum/spin.html"
+      }
+    },
+    {
+      "slug": "spin",
+      "title": "Spin",
+      "html_path": "quantum-mechanics/angular-momentum/spin.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "Angular momentum and spin",
+          "html_path": "quantum-mechanics/angular-momentum/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Orbital angular momentum",
+        "html_path": "quantum-mechanics/angular-momentum/orbital-angular-momentum.html"
+      },
       "next": null
     }
   ],

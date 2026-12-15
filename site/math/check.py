@@ -37,6 +37,8 @@ def read_value(page, anchor):
         if c == "\\":
             j += 2
             continue
+        if c == "}" and depth == 0:
+            break  # the end of an enclosing group, such as \fml{…}{…}
         depth += {"{": 1, "}": -1}.get(c, 0)
         j += 1
     return page[i:j].strip().rstrip(".").strip()
@@ -59,6 +61,7 @@ def run(only=None):
                     raise AssertionError(f"expect is not in the anchor and has no note: {c.expect!r}")
                 value = c.expect
             want = tex.parse(value, c.symbols() if callable(c.symbols) else c.symbols)
+
             got = c.compute()
             if not G.same(got, want):
                 raise AssertionError(f"page says {value!r} = {want}, recomputed {got}")

@@ -329,8 +329,10 @@ export function lintFormula(tex) {
     const out = factor(b, summed);
     const baseName = b.k === 'tok' ? b.v : b.k === 'cmd' ? b.v : null;
     if (LIMIT_BASES.has(baseName)) return out;
-    // i_1, μ_k: an index letter as a base is a label; its script too.
-    if (b.k === 'tok' && INDEX_LETTERS.has(b.v)) return out;
+    // i_1 < ⋯ < i_k: a Latin index letter as a base is a label, and so is its
+    // script. (Greek bases are symbols in their own right: the Pauli matrix
+    // σ_a, a density ρ.)
+    if (b.k === 'tok' && /^(?:[ijkl]|\\ell)$/.test(b.v)) return out;
     if (b.k === 'group' && b.open === '(' && isNumeric(b.items)) return out;
     const degree = DEGREE_BASES.has(baseName) && !(baseName === '\\mathbb' && texOf(b.args[0]) === 'I');
     const indices = [];

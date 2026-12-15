@@ -28,5 +28,6 @@ This is a reference, not a textbook. It develops the basics of quantum mechanics
 2. [Dynamics](02-dynamics/index.md): the Schrödinger equation, the Heisenberg and interaction pictures, the free particle.
 3. [Canonical quantization](03-canonical-quantization/index.md): Poisson brackets to commutators, and what quantization cannot do.
 4. [The harmonic oscillator](04-harmonic-oscillator/index.md): ladder operators, the spectrum, coherent states.
+5. [Angular momentum and spin](05-angular-momentum/index.md): the sphere's Killing fields as operators, spherical harmonics, spin and the double cover.
 
-Further chapters (angular momentum and spin, hydrogen, phase space and the classical limit, symmetry, the path integral, relativistic wave equations) follow the plan in the repository's development notes.
+Further chapters (hydrogen, phase space and the classical limit, symmetry, the path integral, relativistic wave equations) follow the plan in the repository's development notes.

@@ -96,6 +96,8 @@ QM_UNCERT = f"{QM}/01-states-and-observables/03-uncertainty.md"
 QM_FREE = f"{QM}/02-dynamics/03-free-particle.md"
 QM_CCR = f"{QM}/03-canonical-quantization/01-brackets-to-commutators.md"
 QM_LADDER = f"{QM}/04-harmonic-oscillator/01-ladder-operators.md"
+QM_ORBITAL = f"{QM}/05-angular-momentum/01-orbital-angular-momentum.md"
+QM_SPIN = f"{QM}/05-angular-momentum/02-spin.md"
 
 CHECKS = [
     # ── the round sphere, standard chart (ch. 8)
@@ -228,6 +230,20 @@ CHECKS = [
     Check("qm-ground-sigma-q", QM_LADDER, "with $\\sigma_q = ", None, lambda: ground_widths()[0]),
     Check("qm-ground-sigma-p", QM_LADDER, "and $\\sigma_p = ", None, lambda: ground_widths()[1]),
     Check("qm-bohr-sommerfeld", QM_LADDER, "$\\oint p\\, dq = ", None, lambda: oscillator_orbit_area()),
+    Check("qm-angular-momentum-commutator", QM_ORBITAL, "$$\\fml{angular-momentum-algebra}{[L_X, L_Y] = ", None,
+          lambda: sphere_L("commutator"), symbols=lambda: {"i": sp.I, "L_Z": sphere_L("Z")}),
+    Check("qm-L-squared-is-laplacian", QM_ORBITAL, "L^2 = L_X^2 + L_Y^2 + L_Z^2 = ", None,
+          lambda: sphere_L("squared"), symbols=lambda: {"Delta_S^2": sphere_laplacian(_F)}),
+    Check("qm-Y10-eigenfunction", QM_ORBITAL, "for instance $Y_1^0 \\propto \\cos\\theta$", "-2",
+          lambda: sp.simplify(sphere_laplacian(sp.cos(th)) / sp.cos(th)),
+          note="Delta Y_1^0 / Y_1^0 = -l(l+1) at l = 1"),
+    Check("qm-Y11-eigenfunction", QM_ORBITAL, "$Y_1^{\\pm 1} \\propto \\sin\\theta\\, e^{\\pm i\\varphi}$", "-2",
+          lambda: sp.simplify(sphere_laplacian(sp.sin(th) * sp.exp(sp.I * ph)) / (sp.sin(th) * sp.exp(sp.I * ph))),
+          note="Delta Y_1^1 / Y_1^1 = -l(l+1) at l = 1"),
+    Check("qm-pauli-commutator", QM_SPIN, "\\fml{angular-momentum-algebra}{[\\sigma_X, \\sigma_Y] = ", None,
+          lambda: PAULI["X"] * PAULI["Y"] - PAULI["Y"] * PAULI["X"], symbols=lambda: {"i": sp.I, "sigma_Z": PAULI["Z"]}),
+    Check("qm-spin-2pi", QM_SPIN, "At $\\alpha = 2\\pi$ this is $", None,
+          lambda: sp.simplify((-sp.I * 2 * sp.pi * PAULI["Z"] / 2).exp()[0, 0])),
 
     # ── the Eisenhart lift (ch. 15)
     Check("eisenhart-null-is-action", CARTAN, "that is\n$$\\dot s = ", None, lambda: eisenhart_sdot(),
@@ -470,3 +486,31 @@ def oscillator_orbit_area():
     """The area of the orbit p^2/2m + m w^2 q^2/2 = E, an ellipse with semi-axes sqrt(2mE) and sqrt(2E/m w^2)."""
     w, E = sp.Symbol("omega", positive=True), sp.Symbol("E", positive=True)
     return sp.simplify(sp.pi * sp.sqrt(2 * m * E) * sp.sqrt(2 * E / (m * w ** 2)))
+
+
+# ── angular momentum on the sphere, acting on a test function F(theta, phi)
+
+_F = sp.Function("F")(th, ph)
+PAULI = {"X": sp.Matrix([[0, 1], [1, 0]]), "Y": sp.Matrix([[0, -sp.I], [sp.I, 0]]), "Z": sp.Matrix([[1, 0], [0, -1]])}
+
+
+def _xi(a, f):
+    """The round sphere's Killing fields (tensor book, ch. 12) applied to f."""
+    if a == "Z":
+        return sp.diff(f, ph)
+    if a == "X":
+        return -sp.sin(ph) * sp.diff(f, th) - sp.cot(th) * sp.cos(ph) * sp.diff(f, ph)
+    return sp.cos(ph) * sp.diff(f, th) - sp.cot(th) * sp.sin(ph) * sp.diff(f, ph)
+
+
+def sphere_laplacian(f):
+    return sp.diff(sp.sin(th) * sp.diff(f, th), th) / sp.sin(th) + sp.diff(f, ph, 2) / sp.sin(th) ** 2
+
+
+def sphere_L(which):
+    L = lambda a, f: -sp.I * hbar * _xi(a, f)
+    if which == "commutator":
+        return sp.simplify(L("X", L("Y", _F)) - L("Y", L("X", _F)))
+    if which == "squared":
+        return sp.simplify(sum(L(a, L(a, _F)) for a in "XYZ"))
+    return L(which, _F)

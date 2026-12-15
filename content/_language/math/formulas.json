@@ -376,5 +376,43 @@
         "say": "H equals h-bar omega times a-dagger a plus a half"
       }
     ]
+  },
+  "angular-momentum-algebra": {
+    "title": "Angular momentum algebra",
+    "entry": "commutator",
+    "defined": "quantum-mechanics/05-angular-momentum/01-orbital-angular-momentum.md",
+    "renderings": [
+      {
+        "label": "Operators",
+        "tex": "[L_X, L_Y] = i\\hbar\\, L_Z",
+        "say": "the commutator of L X and L Y is i h-bar L Z"
+      },
+      {
+        "label": "Pauli",
+        "tex": "[\\sigma_X, \\sigma_Y] = 2i\\, \\sigma_Z",
+        "say": "the commutator of sigma X and sigma Y is two i sigma Z"
+      },
+      {
+        "label": "Killing fields",
+        "tex": "L_a = -i\\hbar\\, \\tens{\\xi}_a",
+        "say": "L a is minus i h-bar times the Killing field xi a"
+      }
+    ]
+  },
+  "angular-momentum-spectrum": {
+    "title": "Angular momentum spectrum",
+    "defined": "quantum-mechanics/05-angular-momentum/01-orbital-angular-momentum.md",
+    "renderings": [
+      {
+        "label": "Eigenvalues",
+        "tex": "L^2 = \\hbar^2\\, \\ell(\\ell + 1), \\qquad L_Z = \\hbar m",
+        "say": "L squared is h-bar squared ell times ell plus one; L Z is h-bar m"
+      },
+      {
+        "label": "Sphere",
+        "tex": "\\Delta_{S^2} Y_\\ell^m = -\\ell(\\ell + 1)\\, Y_\\ell^m",
+        "say": "the Laplacian of Y ell m is minus ell times ell plus one, Y ell m"
+      }
+    ]
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T03:09:27.834Z",
+  "generated_at": "2026-12-15T03:12:46.112Z",
   "pieces": [
     {
       "slug": "quantum-mechanics",
@@ -97,6 +97,23 @@
                 "slug": "coherent-states",
                 "title": "Coherent states",
                 "html_path": "quantum-mechanics/harmonic-oscillator/coherent-states.html"
+              }
+            ]
+          },
+          {
+            "slug": "angular-momentum",
+            "title": "Angular momentum and spin",
+            "html_path": "quantum-mechanics/angular-momentum/index.html",
+            "items": [
+              {
+                "slug": "orbital-angular-momentum",
+                "title": "Orbital angular momentum",
+                "html_path": "quantum-mechanics/angular-momentum/orbital-angular-momentum.html"
+              },
+              {
+                "slug": "spin",
+                "title": "Spin",
+                "html_path": "quantum-mechanics/angular-momentum/spin.html"
               }
             ]
           }

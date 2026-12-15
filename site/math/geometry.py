@@ -87,6 +87,9 @@ def _plain(exprs):
 def same(a, b, symbols=None, trials=12, seed=20261214):
     """True when a == b: symbolically, or failing that at seeded random
     rational points (reproducible, never a proof)."""
+    if isinstance(a, sp.MatrixBase) or isinstance(b, sp.MatrixBase):
+        diff = sp.Matrix(a) - sp.Matrix(b)
+        return all(same(e, 0, symbols, trials, seed) for e in diff)
     a, b = _plain([a, b])
     d = sp.simplify(sp.expand(a - b))
     if d == 0:

@@ -108,6 +108,29 @@
       "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md",
       "bridge": "\\sigma_q = \\sigma_p = 0",
       "text": "A point of phase space has sharp position and momentum together. No quantum state does: $\\sigma_q \\sigma_p \\ge \\hbar/2$."
+    },
+    {
+      "id": "rotation-algebra",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/12-symmetry-and-noether/02-symmetry-and-the-sphere.md",
+      "quantum": "quantum-mechanics/05-angular-momentum/01-orbital-angular-momentum.md",
+      "bridge": "\\{L_X, L_Y\\} = L_Z \\;\\longmapsto\\; [L_X, L_Y] = i\\hbar\\, L_Z",
+      "text": "The sphere's Killing fields become the operators $L_a = -i\\hbar\\, \\tens{\\xi}_a$, and their charges' brackets become commutators exactly. The sum of the Killing fields' squares is the Laplacian."
+    },
+    {
+      "id": "sphere-spectrum",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/12-symmetry-and-noether/02-symmetry-and-the-sphere.md",
+      "quantum": "quantum-mechanics/05-angular-momentum/01-orbital-angular-momentum.md",
+      "bridge": "\\frac{\\lvert\\tens{L}\\rvert^2}{2MR^2} \\;\\longmapsto\\; E_\\ell = \\frac{\\hbar^2\\, \\ell(\\ell + 1)}{2MR^2}",
+      "text": "The free particle on the sphere: a continuous energy becomes levels $(2\\ell + 1)$-fold degenerate, the degeneracy being the rotation symmetry."
+    },
+    {
+      "id": "half-integer-spin",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/05-angular-momentum/02-spin.md",
+      "bridge": "e^{-2\\pi i S_Z/\\hbar} = -1",
+      "text": "Half-integer spin, and a state that changes sign under a rotation by $2\\pi$, have no classical counterpart: they are representations of $SU(2)$ that are not representations of the rotation group."
     }
   ]
 }
