@@ -604,6 +604,83 @@
         "title": "The Wigner function and the Moyal bracket",
         "html_path": "quantum-mechanics/classical-limit/wigner-and-moyal.html"
       },
+      "next": {
+        "title": "Symmetry",
+        "html_path": "quantum-mechanics/symmetry/index.html"
+      }
+    },
+    {
+      "slug": "symmetry",
+      "title": "Symmetry",
+      "html_path": "quantum-mechanics/symmetry/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "WKB",
+        "html_path": "quantum-mechanics/classical-limit/wkb.html"
+      },
+      "next": {
+        "title": "Wigner's theorem",
+        "html_path": "quantum-mechanics/symmetry/wigner-theorem.html"
+      }
+    },
+    {
+      "slug": "wigner-theorem",
+      "title": "Wigner's theorem",
+      "html_path": "quantum-mechanics/symmetry/wigner-theorem.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "Symmetry",
+          "html_path": "quantum-mechanics/symmetry/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Symmetry",
+        "html_path": "quantum-mechanics/symmetry/index.html"
+      },
+      "next": {
+        "title": "Galilei and Bargmann",
+        "html_path": "quantum-mechanics/symmetry/galilei-and-bargmann.html"
+      }
+    },
+    {
+      "slug": "galilei-and-bargmann",
+      "title": "Galilei and Bargmann",
+      "html_path": "quantum-mechanics/symmetry/galilei-and-bargmann.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "Symmetry",
+          "html_path": "quantum-mechanics/symmetry/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Wigner's theorem",
+        "html_path": "quantum-mechanics/symmetry/wigner-theorem.html"
+      },
       "next": null
     }
   ],

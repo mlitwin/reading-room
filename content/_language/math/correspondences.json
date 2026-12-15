@@ -184,6 +184,37 @@
       "quantum": "quantum-mechanics/07-classical-limit/02-wkb.md",
       "bridge": "\\lvert\\psi\\rvert^2 \\sim \\exp\\Bigl(-\\frac{2}{\\hbar}\\int \\lvert p\\rvert\\, dx\\Bigr)",
       "text": "A classical particle can't enter a region where $V > E$. A quantum one decays into it and can cross a barrier: tunnelling, with no classical counterpart."
+    },
+    {
+      "id": "noether-stone",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/12-symmetry-and-noether/01-noethers-theorem.md",
+      "quantum": "quantum-mechanics/08-symmetry/01-wigner-theorem.md",
+      "bridge": "\\{J_\\xi, H\\} = 0 \\;\\longmapsto\\; [G, H] = 0",
+      "text": "Noether's charge generates its symmetry through the Poisson bracket; quantum mechanically the self-adjoint generator of a unitary symmetry group (Stone) is conserved exactly when it commutes with $H$."
+    },
+    {
+      "id": "bargmann",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/15-general-relativity/05-newton-cartan.md",
+      "quantum": "quantum-mechanics/08-symmetry/02-galilei-and-bargmann.md",
+      "bridge": "s \\to s - m\\, \\tens{v}\\cdot\\tens{q} - \\tfrac12\\, m\\lvert\\tens{v}\\rvert^2 t \\;\\longmapsto\\; e^{i\\Theta/\\hbar}",
+      "text": "The shift of the Eisenhart coordinate that makes a boost an isometry becomes, over $-\\hbar$, the phase a boost gives a wave function: the mass as a central charge, the Bargmann group."
+    },
+    {
+      "id": "quasi-symmetry-central",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/12-symmetry-and-noether/01-noethers-theorem.md",
+      "quantum": "quantum-mechanics/08-symmetry/02-galilei-and-bargmann.md",
+      "bridge": "\\{K_X, P_X\\} = m \\;\\longmapsto\\; [K_X, P_X] = i\\hbar\\, m",
+      "text": "A boost is a quasi-symmetry, and its charge's bracket with the momentum is the constant $m$. Quantum mechanically the constant becomes a phase, and states of different mass can't be superposed."
+    },
+    {
+      "id": "half-integer-projective",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/08-symmetry/01-wigner-theorem.md",
+      "bridge": "U(g)\\, U(h) = \\omega(g, h)\\, U(gh)",
+      "text": "Symmetries that compose only up to phases, and antilinear ones, have no counterpart among canonical maps of phase space: they exist because a state is a vector only up to phase."
     }
   ]
 }

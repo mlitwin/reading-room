@@ -479,5 +479,26 @@
         "say": "the loop integral of p d x is two pi h-bar times n plus a half"
       }
     ]
+  },
+  "galilean-boost": {
+    "title": "Galilean boost",
+    "defined": "quantum-mechanics/08-symmetry/02-galilei-and-bargmann.md",
+    "renderings": [
+      {
+        "label": "Wave function",
+        "tex": "\\psi'(\\tens{x}, t) = e^{i\\Theta/\\hbar}\\, \\psi(\\tens{x} - \\tens{v}t, t)",
+        "say": "psi prime at x and t is e to the i Theta over h-bar, times psi at x minus v t"
+      },
+      {
+        "label": "Phase",
+        "tex": "\\Theta = m\\, \\tens{v}\\cdot\\tens{x} - \\tfrac12\\, m\\lvert\\tens{v}\\rvert^2 t",
+        "say": "Theta equals m v dot x minus a half m v squared t"
+      },
+      {
+        "label": "Central charge",
+        "tex": "[K_X, P_X] = i\\hbar\\, m",
+        "say": "the commutator of the boost and the momentum is i h-bar m"
+      }
+    ]
   }
 }

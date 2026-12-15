@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T03:17:32.873Z",
+  "generated_at": "2026-12-15T03:19:12.355Z",
   "pieces": [
     {
       "slug": "quantum-mechanics",
@@ -148,6 +148,23 @@
                 "slug": "wkb",
                 "title": "WKB",
                 "html_path": "quantum-mechanics/classical-limit/wkb.html"
+              }
+            ]
+          },
+          {
+            "slug": "symmetry",
+            "title": "Symmetry",
+            "html_path": "quantum-mechanics/symmetry/index.html",
+            "items": [
+              {
+                "slug": "wigner-theorem",
+                "title": "Wigner's theorem",
+                "html_path": "quantum-mechanics/symmetry/wigner-theorem.html"
+              },
+              {
+                "slug": "galilei-and-bargmann",
+                "title": "Galilei and Bargmann",
+                "html_path": "quantum-mechanics/symmetry/galilei-and-bargmann.html"
               }
             ]
           }

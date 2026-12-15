@@ -101,6 +101,7 @@ QM_SPIN = f"{QM}/05-angular-momentum/02-spin.md"
 QM_H = f"{QM}/06-hydrogen/01-the-spectrum.md"
 QM_H2 = f"{QM}/06-hydrogen/02-hidden-symmetry.md"
 QM_WIGNER = f"{QM}/07-classical-limit/01-wigner-and-moyal.md"
+QM_BOOST = f"{QM}/08-symmetry/02-galilei-and-bargmann.md"
 
 CHECKS = [
     # ── the round sphere, standard chart (ch. 8)
@@ -257,6 +258,12 @@ CHECKS = [
     Check("qm-wigner-ground", QM_WIGNER, "$$W_0(q, p) = ", None, lambda: wigner(0)),
     Check("qm-wigner-first-excited-origin", QM_WIGNER, "the first excited state, $W_1(0, 0) = ", None,
           lambda: sp.simplify(wigner(1).subs({sp.Symbol("q", real=True): 0, sp.Symbol("p", real=True): 0}))),
+    Check("qm-boost-solves", QM_BOOST, "\\psi'(\\tens{x}, t) = e^{i\\Theta/\\hbar}", "0", lambda: boost_residual(),
+          note="Schroedinger residual of the boosted psi minus the phase times psi's residual, in one dimension"),
+    Check("qm-boost-central-charge", QM_BOOST, "{[K_X, P_X] = ", None, lambda: boost_commutator(),
+          symbols={"i": sp.I}),
+    Check("qm-boost-is-eisenhart-shift", QM_BOOST, "\\tfrac12 m\\lvert\\tens{v}\\rvert^2 t\\bigr) = -\\Theta$", "0",
+          lambda: eisenhart_shift_vs_phase(), note="the s-shift in the coordinates x = q + v t, plus Theta"),
 
     # ── the Eisenhart lift (ch. 15)
     Check("eisenhart-null-is-action", CARTAN, "that is\n$$\\dot s = ", None, lambda: eisenhart_sdot(),
@@ -575,3 +582,32 @@ def wigner(n):
     psi = psi0 if n == 0 else (lambda u: sp.sqrt(2) * u / l0 * psi0(u))
     integrand = psi(q + y / 2) * psi(q - y / 2) * sp.exp(sp.I * p_ * y / hbar)
     return sp.simplify(sp.integrate(integrand, (y, -sp.oo, sp.oo)) / (2 * sp.pi * hbar))
+
+
+# ── Galilean boosts in one dimension
+
+def boost_residual():
+    """The identity holds for any psi; test it on psi = exp(a general quadratic in x and t)."""
+    v, tt, u = sp.Symbol("v"), sp.Symbol("t"), sp.Symbol("u")
+    c = sp.symbols("c0:5")
+    psi = lambda X, T: sp.exp(c[0] * X ** 2 + c[1] * X * T + c[2] * T ** 2 + c[3] * X + c[4] * T)
+    theta = m * v * x - m * v ** 2 * tt / 2
+    boosted = sp.exp(sp.I * theta / hbar) * psi(x - v * tt, tt)
+    res = lambda f, X: sp.I * hbar * sp.diff(f, tt) + hbar ** 2 / (2 * m) * sp.diff(f, X, 2)
+    original = res(psi(u, tt), u).subs(u, x - v * tt)
+    return sp.simplify((res(boosted, x) - sp.exp(sp.I * theta / hbar) * original) / boosted)
+
+
+def boost_commutator():
+    tt = sp.Symbol("t")
+    P = lambda g: -sp.I * hbar * sp.diff(g, x)
+    K = lambda g: m * x * g - P(g) * tt
+    return sp.simplify((K(P(_f)) - P(K(_f))) / _f)
+
+
+def eisenhart_shift_vs_phase():
+    v, tt, X = sp.symbols("v t x")
+    q = X - v * tt
+    shift = -m * v * q - m * v ** 2 * tt / 2
+    theta = m * v * X - m * v ** 2 * tt / 2
+    return sp.simplify(shift + theta)
