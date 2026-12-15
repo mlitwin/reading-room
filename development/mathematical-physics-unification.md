@@ -102,7 +102,9 @@
 > - F3: a Dirac | wave-function page choice.
 > - H2: regime grids on law cards. H3: "Other conventions" tabs. H4: classical
 >   and quantum side by side at ≥ 900 px.
-> - The Noether study note (§6.1 item 4).
+> - ~~The Noether study note~~: done; "What a symmetry acts on" in ch. 12
+>   p. 1 (histories, characteristics, the Runge–Lenz generalized symmetry,
+>   checked).
 > - D (Lean) stays deferred.
 >
 > **Original status: proposal.** It extends the

@@ -91,6 +91,7 @@ RIGID = f"{BOOK}/12-symmetry-and-noether/04-rigid-body.md"
 HJ = f"{BOOK}/11-hamiltonian-mechanics/03-hamilton-jacobi.md"
 GAUGE = f"{BOOK}/14-fields-and-stress-energy/03-gauge-connection.md"
 MINK = f"{BOOK}/13-special-relativity/01-minkowski-spacetime.md"
+NOETHER = f"{BOOK}/12-symmetry-and-noether/01-noethers-theorem.md"
 QM = "quantum-mechanics"
 QM_UNCERT = f"{QM}/01-states-and-observables/03-uncertainty.md"
 QM_FREE = f"{QM}/02-dynamics/03-free-particle.md"
@@ -282,6 +283,8 @@ CHECKS = [
           note="KG on e^{-imt/hbar} psi, divided by the phase, minus 2 m (i hbar psi_t + hbar^2/2m psi_xx) + hbar^2 psi_tt"),
     Check("qm-kg-dispersion", QM_KG, "solve it when $E^2 = \\lvert\\tens{p}\\rvert^2 + m^2$", "p^2 + m^2",
           lambda: kg_dispersion(), note="in one dimension, with |p|^2 as p^2"),
+    Check("noether-runge-lenz-characteristic", NOETHER, "| $A_X / m$ |", "0", lambda: runge_lenz_characteristic(),
+          note="dL along the characteristic minus d/dt(p.Q - A_X/m), off shell, for L = m|rdot|^2/2 + k/r"),
 
     # ── the Eisenhart lift (ch. 15)
     Check("eisenhart-null-is-action", CARTAN, "that is\n$$\\dot s = ", None, lambda: eisenhart_sdot(),
@@ -697,3 +700,19 @@ def kg_dispersion():
     phi = sp.exp(sp.I * (p_ * x - E * tt) / hbar)
     eq = sp.simplify((hbar ** 2 * (-sp.diff(phi, tt, 2) + sp.diff(phi, x, 2)) - m ** 2 * phi) / phi)
     return sp.solve(eq, E ** 2)[0] if sp.solve(eq, E ** 2) else sp.solve(eq, E)[0] ** 2
+
+
+def runge_lenz_characteristic():
+    """The generalized symmetry Q = 2X rdot - Xdot r - (r.rdot) e_X of the Kepler Lagrangian: off shell,
+    dL = d/dt(p.Q - A_X/m), so its Noether charge is A_X/m."""
+    tt, k = sp.Symbol("t"), sp.Symbol("k", positive=True)
+    X = [sp.Function(n)(tt) for n in "xyz"]
+    rv = sp.Matrix(X)
+    v = rv.diff(tt)
+    rr = sp.sqrt(sum(c ** 2 for c in X))
+    L = m * (v.T * v)[0] / 2 + k / rr
+    Q = 2 * X[0] * v - v[0] * rv - (rv.T * v)[0] * sp.Matrix([1, 0, 0])
+    dL = sum(sp.diff(L, X[i]) * Q[i] + sp.diff(L, v[i]) * sp.diff(Q[i], tt) for i in range(3))
+    p = m * v
+    A = p.cross(rv.cross(p)) - m * k * rv / rr
+    return sp.simplify(dL - sp.diff((p.T * Q)[0] - A[0] / m, tt))
