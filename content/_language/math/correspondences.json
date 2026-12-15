@@ -215,6 +215,30 @@
       "quantum": "quantum-mechanics/08-symmetry/01-wigner-theorem.md",
       "bridge": "U(g)\\, U(h) = \\omega(g, h)\\, U(gh)",
       "text": "Symmetries that compose only up to phases, and antilinear ones, have no counterpart among canonical maps of phase space: they exist because a state is a vector only up to phase."
+    },
+    {
+      "id": "stationary-action",
+      "kind": "limit",
+      "classical": "tensor-calculus-on-manifolds/10-lagrangian-mechanics/03-action-and-euler-lagrange.md",
+      "quantum": "quantum-mechanics/09-path-integral/02-stationary-phase.md",
+      "bridge": "\\delta S = 0 \\;\\longmapsto\\; \\int \\mathcal{D}q\\; e^{iS[q]/\\hbar}",
+      "text": "Hamilton's principle is the stationary-phase condition of the path integral: as $\\hbar \\to 0$ the phases of all paths but those near the classical one cancel."
+    },
+    {
+      "id": "gluing-composition",
+      "kind": "analogue",
+      "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md",
+      "quantum": "quantum-mechanics/09-path-integral/01-propagator.md",
+      "bridge": "\\operatorname{stat}_q\\bigl[S_1 + S_2\\bigr] \\quad\\longleftrightarrow\\quad \\int K_2\\, K_1\\, dq",
+      "text": "The action function glues by taking the stationary value over the intermediate point; the propagator composes by integrating over it. The first is the stationary-phase limit of the second."
+    },
+    {
+      "id": "conjugate-caustic",
+      "kind": "limit",
+      "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md",
+      "quantum": "quantum-mechanics/09-path-integral/02-stationary-phase.md",
+      "bridge": "\\omega T = \\pi",
+      "text": "Where the oscillator's action function is singular (a conjugate point) the semiclassical propagator's prefactor diverges, and continuing past it costs the phase $-\\pi/2$, the Maslov index behind the $\\tfrac12$ of Bohr–Sommerfeld."
     }
   ]
 }

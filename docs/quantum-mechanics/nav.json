@@ -681,6 +681,83 @@
         "title": "Wigner's theorem",
         "html_path": "quantum-mechanics/symmetry/wigner-theorem.html"
       },
+      "next": {
+        "title": "The path integral",
+        "html_path": "quantum-mechanics/path-integral/index.html"
+      }
+    },
+    {
+      "slug": "path-integral",
+      "title": "The path integral",
+      "html_path": "quantum-mechanics/path-integral/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Galilei and Bargmann",
+        "html_path": "quantum-mechanics/symmetry/galilei-and-bargmann.html"
+      },
+      "next": {
+        "title": "Propagator and paths",
+        "html_path": "quantum-mechanics/path-integral/propagator.html"
+      }
+    },
+    {
+      "slug": "propagator",
+      "title": "Propagator and paths",
+      "html_path": "quantum-mechanics/path-integral/propagator.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "The path integral",
+          "html_path": "quantum-mechanics/path-integral/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The path integral",
+        "html_path": "quantum-mechanics/path-integral/index.html"
+      },
+      "next": {
+        "title": "Stationary phase",
+        "html_path": "quantum-mechanics/path-integral/stationary-phase.html"
+      }
+    },
+    {
+      "slug": "stationary-phase",
+      "title": "Stationary phase",
+      "html_path": "quantum-mechanics/path-integral/stationary-phase.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "The path integral",
+          "html_path": "quantum-mechanics/path-integral/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Propagator and paths",
+        "html_path": "quantum-mechanics/path-integral/propagator.html"
+      },
       "next": null
     }
   ],

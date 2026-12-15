@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T03:19:12.355Z",
+  "generated_at": "2026-12-15T03:21:37.406Z",
   "pieces": [
     {
       "slug": "quantum-mechanics",
@@ -165,6 +165,23 @@
                 "slug": "galilei-and-bargmann",
                 "title": "Galilei and Bargmann",
                 "html_path": "quantum-mechanics/symmetry/galilei-and-bargmann.html"
+              }
+            ]
+          },
+          {
+            "slug": "path-integral",
+            "title": "The path integral",
+            "html_path": "quantum-mechanics/path-integral/index.html",
+            "items": [
+              {
+                "slug": "propagator",
+                "title": "Propagator and paths",
+                "html_path": "quantum-mechanics/path-integral/propagator.html"
+              },
+              {
+                "slug": "stationary-phase",
+                "title": "Stationary phase",
+                "html_path": "quantum-mechanics/path-integral/stationary-phase.html"
               }
             ]
           }

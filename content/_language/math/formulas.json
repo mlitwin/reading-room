@@ -500,5 +500,34 @@
         "say": "the commutator of the boost and the momentum is i h-bar m"
       }
     ]
+  },
+  "path-integral": {
+    "title": "Path integral",
+    "entry": "hamilton-jacobi-equation",
+    "defined": "quantum-mechanics/09-path-integral/01-propagator.md",
+    "renderings": [
+      {
+        "label": "Paths",
+        "tex": "K(x_2, t_2; x_1, t_1) = \\int \\mathcal{D}q\\; e^{iS[q]/\\hbar}",
+        "say": "K is the integral over paths of e to the i S over h-bar"
+      },
+      {
+        "label": "Free particle",
+        "tex": "K = \\sqrt{\\frac{m}{2\\pi i\\hbar T}}\\; e^{iS_{\\mathrm{cl}}/\\hbar}",
+        "say": "K is the square root of m over two pi i h-bar T, times e to the i S classical over h-bar"
+      }
+    ]
+  },
+  "van-vleck": {
+    "title": "Van Vleck formula",
+    "entry": "hamilton-jacobi-equation",
+    "defined": "quantum-mechanics/09-path-integral/02-stationary-phase.md",
+    "renderings": [
+      {
+        "label": "Semiclassical",
+        "tex": "K \\approx \\frac{1}{\\sqrt{2\\pi i\\hbar}}\\, \\sqrt{-\\frac{\\partial^2 S_{\\mathrm{cl}}}{\\partial x_1\\, \\partial x_2}}\\; e^{iS_{\\mathrm{cl}}/\\hbar}",
+        "say": "K is about one over root two pi i h-bar, times the root of minus the mixed second derivative of S, times e to the i S over h-bar"
+      }
+    ]
   }
 }

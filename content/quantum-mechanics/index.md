@@ -14,8 +14,8 @@ conventions:
   sign_class: "+++"
   symplectic: arnold
   units: { c: 1, hbar: explicit }
-  # Quantum numbers are labels, not tensor indices.
-  labels: ["\\ell"]
+  # Quantum numbers and time-slice counters are labels, not tensor indices.
+  labels: ["\\ell", "k"]
 ---
 
 This is a reference, not a textbook. It develops the basics of quantum mechanics in one formulation and writes the classical counterpart beside each structure, taken from the Hamiltonian mechanics of [Tensor Calculus on Manifolds](../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/index.md). A reader who knows phase space, Poisson brackets and Hamilton's equations can use it to see what changes, what survives as $\hbar \to 0$, and what has no classical counterpart at all.
@@ -34,5 +34,6 @@ This is a reference, not a textbook. It develops the basics of quantum mechanics
 6. [Hydrogen](06-hydrogen/index.md): the Coulomb spectrum, and the Runge–Lenz vector as the symmetry behind its degeneracy.
 7. [Phase space and the classical limit](07-classical-limit/index.md): the Wigner function, the Moyal bracket, WKB.
 8. [Symmetry](08-symmetry/index.md): Wigner's theorem, projective representations, the Galilei boost and the mass as a central charge.
+9. [The path integral](09-path-integral/index.md): the propagator as a sum over paths, stationary phase and the Van Vleck formula.
 
-Further chapters (the path integral, relativistic wave equations) follow the plan in the repository's development notes.
+Further chapters (relativistic wave equations) follow the plan in the repository's development notes.

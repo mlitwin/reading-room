@@ -102,6 +102,8 @@ QM_H = f"{QM}/06-hydrogen/01-the-spectrum.md"
 QM_H2 = f"{QM}/06-hydrogen/02-hidden-symmetry.md"
 QM_WIGNER = f"{QM}/07-classical-limit/01-wigner-and-moyal.md"
 QM_BOOST = f"{QM}/08-symmetry/02-galilei-and-bargmann.md"
+QM_PROP = f"{QM}/09-path-integral/01-propagator.md"
+QM_SPA = f"{QM}/09-path-integral/02-stationary-phase.md"
 
 CHECKS = [
     # ── the round sphere, standard chart (ch. 8)
@@ -264,6 +266,12 @@ CHECKS = [
           symbols={"i": sp.I}),
     Check("qm-boost-is-eisenhart-shift", QM_BOOST, "\\tfrac12 m\\lvert\\tens{v}\\rvert^2 t\\bigr) = -\\Theta$", "0",
           lambda: eisenhart_shift_vs_phase(), note="the s-shift in the coordinates x = q + v t, plus Theta"),
+    Check("qm-free-propagator-solves", QM_PROP, "K = \\sqrt{\\frac{m}{2\\pi i\\hbar T}}", "0", lambda: propagator_residual(0),
+          note="the Schroedinger residual in (x_2, T) of the free propagator, over K"),
+    Check("qm-oscillator-propagator-solves", QM_SPA, "$$K = \\sqrt{\\frac{m\\omega}{2\\pi i\\hbar \\sin(\\omega T)}}", "0",
+          lambda: propagator_residual(1), note="the Schroedinger residual in (x_2, T) of the oscillator propagator, over K"),
+    Check("qm-van-vleck-free", QM_SPA, "For the free particle, $-\\partial^2 S_{\\mathrm{cl}}/\\partial x_1\\partial x_2 = ", None,
+          lambda: -sp.diff(oscillator_action(0), sp.Symbol("x_1", positive=True), sp.Symbol("x_2", positive=True))),
 
     # ── the Eisenhart lift (ch. 15)
     Check("eisenhart-null-is-action", CARTAN, "that is\n$$\\dot s = ", None, lambda: eisenhart_sdot(),
@@ -611,3 +619,20 @@ def eisenhart_shift_vs_phase():
     shift = -m * v * q - m * v ** 2 * tt / 2
     theta = m * v * X - m * v ** 2 * tt / 2
     return sp.simplify(shift + theta)
+
+
+def propagator_residual(oscillator):
+    """i hbar dK/dT - H K in (x_2, T), divided by K, for the free (0) or oscillator (1) propagator
+    built from the action functions computed by integration above."""
+    x2, T = sp.Symbol("x_2", positive=True), sp.Symbol("T", positive=True)
+    w = sp.Symbol("omega", positive=True)
+    if oscillator:
+        S = oscillator_action(w)
+        K = sp.sqrt(m * w / (2 * sp.pi * sp.I * hbar * sp.sin(w * T))) * sp.exp(sp.I * S / hbar)
+        V = m * w ** 2 * x2 ** 2 / 2
+    else:
+        S = oscillator_action(0)
+        K = sp.sqrt(m / (2 * sp.pi * sp.I * hbar * T)) * sp.exp(sp.I * S / hbar)
+        V = 0
+    res = sp.I * hbar * sp.diff(K, T) + hbar ** 2 / (2 * m) * sp.diff(K, x2, 2) - V * K
+    return sp.simplify(sp.expand(res / K))
