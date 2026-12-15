@@ -1,4 +1,4 @@
-.PHONY: install build serve clean test validate node-test manuscript-md reference-check \
+.PHONY: install build serve clean test math-check math-test validate node-test manuscript-md reference-check \
         latin-apparatus latin-spans latin-vocab latin-promote latin-clean-staging latin-seed latin-audit \
         latin-translate-ingest latin-scribe-book1 latin-stanza-editorial \
         latin-stanza-annotate latin-stanza-annotate-all latin-normalize-surface \
@@ -40,6 +40,15 @@ node-test:
 
 test:
 	python3 -m unittest discover -s site/latin/tests
+
+# Mechanical checks of the mathematical texts (site/math): results the texts
+# compute by hand, recomputed with SymPy. uv supplies a pinned SymPy.
+MATH_PY = uv run --no-project --with 'sympy==1.14.0' python
+math-check:
+	$(MATH_PY) site/math/check.py $(if $(ONLY),--only $(ONLY))
+
+math-test:
+	$(MATH_PY) -m unittest discover -s site/math/tests
 
 clean:
 	rm -rf docs

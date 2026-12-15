@@ -58,6 +58,7 @@ make serve       # watch + rebuild + serve http://localhost:5173 (CORS open for 
 make validate    # Latin language-model invariants + math index lint (errors block; warnings = backlog)
 make node-test   # Node schema + runner tests
 make test        # Python tests for the Latin pipeline (site/latin/tests)
+make math-check  # recompute the math texts' hand-computed results (site/math, SymPy via uv)
 make reference-check  # built Reference Grammar: links, anchors, nav, popover asset
 ```
 

@@ -29,7 +29,22 @@
 > KaTeX's output (MathML as its name), and the card opens on the rendering
 > the page shows. The build checks that each tagged formula contains one of
 > its renderings (M7 as a string match; the symbolic check comes in Phase C).
-> Next: B4 (symbol tabs), then C1–C2.
+> B4 (symbol tabs) waits for the rest of B, per the work order.
+>
+> **C1, C2, C4 done:** `site/math` (see its README).
+> - `tex.py` reads the house LaTeX into SymPy, and `geometry.py` computes in
+>   the book's conventions.
+> - 32 instance checks recompute the hand-computed results: the sphere in its
+>   standard and skew charts, the stereographic chart, polar Christoffels,
+>   Schwarzschild (Ricci-flat in both card renderings, and V_eff), the
+>   Newtonian limit, Newton–Cartan R₀₀, and Euler's rigid-body equations.
+> - Values are read off the pages and compared. Mutating a page value makes
+>   its check fail.
+> - CI runs them.
+>
+> **None of the published values was wrong.** The index lint (A4) found the
+> only errors so far. Next: C3 (LaTeX round trip for the formula cards'
+> renderings), then E.
 >
 > **Original status: proposal.** It extends the
 > Unified Latin Reading Plan (`Plans/unified-latin-reading-plan.md`, local) to the math and
