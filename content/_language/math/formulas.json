@@ -269,12 +269,14 @@
       {
         "label": "Dirac",
         "tex": "i\\hbar\\, \\frac{d}{dt} \\lvert\\psi(t)\\rangle = H\\, \\lvert\\psi(t)\\rangle",
-        "say": "i h-bar d by d t of ket psi equals H ket psi"
+        "say": "i h-bar d by d t of ket psi equals H ket psi",
+        "notation": "dirac"
       },
       {
         "label": "Wave function",
         "tex": "i\\hbar\\, \\frac{\\partial \\psi}{\\partial t} = -\\frac{\\hbar^2}{2m}\\, \\frac{\\partial^2 \\psi}{\\partial x^2} + V(x)\\, \\psi",
-        "say": "i h-bar partial psi by partial t equals minus h-bar squared over two m, second derivative of psi, plus V psi"
+        "say": "i h-bar partial psi by partial t equals minus h-bar squared over two m, second derivative of psi, plus V psi",
+        "notation": "wave-function"
       },
       {
         "label": "Unitary",
@@ -565,6 +567,42 @@
         "label": "Gamma matrices",
         "tex": "\\{\\gamma^\\mu, \\gamma^\\nu\\} = -2\\eta^{\\mu\\nu}",
         "say": "the anticommutator of gamma mu and gamma nu is minus two eta mu nu"
+      }
+    ]
+  },
+  "stationary-expansion": {
+    "title": "Expansion in stationary states",
+    "defined": "quantum-mechanics/02-dynamics/01-schrodinger-equation.md",
+    "renderings": [
+      {
+        "label": "Dirac",
+        "notation": "dirac",
+        "tex": "\\lvert\\psi(t)\\rangle = \\sum_n c_n\\, e^{-iE_n t/\\hbar}\\, \\lvert n\\rangle",
+        "say": "ket psi at t is the sum over n of c n, e to the minus i E n t over h-bar, ket n"
+      },
+      {
+        "label": "Wave function",
+        "notation": "wave-function",
+        "tex": "\\psi(x, t) = \\sum_n c_n\\, e^{-iE_n t/\\hbar}\\, \\psi_n(x)",
+        "say": "psi of x and t is the sum over n of c n, e to the minus i E n t over h-bar, psi n of x"
+      }
+    ]
+  },
+  "expansion-coefficients": {
+    "title": "Expansion coefficients",
+    "defined": "quantum-mechanics/02-dynamics/01-schrodinger-equation.md",
+    "renderings": [
+      {
+        "label": "Coefficients",
+        "notation": "dirac",
+        "tex": "c_n = \\langle n\\vert\\psi(0)\\rangle",
+        "say": "c n is n bracket psi at zero"
+      },
+      {
+        "label": "Overlaps",
+        "notation": "wave-function",
+        "tex": "c_n = \\int \\bar\\psi_n(x)\\, \\psi(x, 0)\\, dx",
+        "say": "c n is the integral of psi-n-bar times psi at time zero"
       }
     ]
   }

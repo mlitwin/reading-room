@@ -15,7 +15,8 @@ import { buildMathPages } from './build-math-pages.js';
 import { buildReferenceGrammar } from './build-reference-grammar.js';
 import { indexReferenceGrammar } from './lib/reference-grammar.js';
 import { guideSections } from './lib/grammar-guide.js';
-import { katexOptions, failOnMathErrors, tapTaggedFormulas, renderingIndex } from './lib/math.js';
+import { katexOptions, failOnMathErrors, tapTaggedFormulas, renderingIndex, taggedFormula } from './lib/math.js';
+import { extractFormulas } from './lib/math-formulas.js';
 import katexLib from 'katex';
 import { emitReferenceNotes } from './build-reference-notes.js';
 import { renderPronunciationSection } from './build-pronunciation-section.js';
@@ -608,7 +609,11 @@ async function loadFormulas() {
     }
     const renderings = f.renderings.map((r) => {
       try {
-        return { ...r, html: katexLib.renderToString(r.tex, { ...katexOptions(), displayMode: true }) };
+        return {
+          ...r,
+          html: katexLib.renderToString(r.tex, { ...katexOptions(), displayMode: true }),
+          inlineHtml: katexLib.renderToString(r.tex, { ...katexOptions(), displayMode: false }),
+        };
       } catch (e) {
         throw new Error(`${where}: rendering "${r.label}" does not parse: ${e.message}`);
       }
@@ -709,6 +714,14 @@ ${items}
 </details>`);
   }
   return rows.join('\n');
+}
+
+// The page's notation switch (Dirac | wave function): two buttons, the
+// book's first notation pressed until the reader's stored choice applies.
+const NOTATION_LABEL = { dirac: 'Dirac', 'wave-function': 'Wave function' };
+function notationSwitchHtml(notations) {
+  const buttons = notations.map((n, i) => `<button type="button" class="notation-choice" data-notation="${n}" aria-pressed="${i === 0}">${NOTATION_LABEL[n]}</button>`).join('');
+  return `<div class="notation-switch" role="group" aria-label="Notation" data-default="${notations[0]}">${buttons}</div>\n`;
 }
 
 // A formula's card, as a note source the popover opens (cards.js).
@@ -1491,6 +1504,22 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   // The render env lets the link-rewriter rule check note keys against the
   // book's dictionary, reject `note:` references on the notes page itself,
   // and accumulate referenced keys for popover emission below.
+  // Which notations each tagged formula on this page is shown in.
+  let notationsOnPage = null;
+  const pageNotations = () => {
+    if (notationsOnPage) return notationsOnPage;
+    notationsOnPage = new Map();
+    for (const f of extractFormulas(node.content)) {
+      const tag = taggedFormula(f.tex);
+      const card = tag && FORMULAS[tag.id];
+      if (!card) continue;
+      const n = card.renderings[renderingIndex(card, tag.body)]?.notation;
+      if (!n) continue;
+      if (!notationsOnPage.has(tag.id)) notationsOnPage.set(tag.id, new Set());
+      notationsOnPage.get(tag.id).add(n);
+    }
+    return notationsOnPage;
+  };
   const env = {
     filePath: node.absPath,
     notesDict: notesDict || {},
@@ -1504,8 +1533,22 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
       if (i < 0) throw new Error(`${node.absPath}: formula "${id}" shows none of its renderings in formulas.json: $${body}$`);
       return i;
     },
+    // The same formula in the book's other notation, when it offers a choice
+    // and the page doesn't already show that notation itself.
+    formulaAlternative(id, tab, display) {
+      const offered = inheritedField(node, 'conventions')?.notations;
+      const f = FORMULAS[id];
+      const shown = f.renderings[tab].notation;
+      if (!offered || !shown || !offered.includes(shown)) return null;
+      if ((pageNotations().get(id)?.size ?? 0) > 1) return null;
+      const j = f.renderings.findIndex((r) => r.notation && r.notation !== shown && offered.includes(r.notation));
+      if (j < 0) return null;
+      const r = f.renderings[j];
+      return { shown, notation: r.notation, tab: j, html: display ? r.html : r.inlineHtml };
+    },
   };
   let body = md.render(node.content, env);
+  if (env.notationsUsed?.size > 1) body = notationSwitchHtml(inheritedField(node, 'conventions').notations) + body;
   // Each tagged formula's card, and the Formulary entry it links.
   const formulaIds = [...(env.referencedFormulas ?? [])];
   for (const id of formulaIds) {

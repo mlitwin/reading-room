@@ -35,6 +35,9 @@ const mathConventions = z.object({
   // Letters this text uses as labels, not tensor indices (quantum numbers:
   // the ℓ of Y_ℓ^m), as TeX ("\\ell"). The index lint treats them as values.
   labels: z.array(z.string().min(1)).optional(),
+  // Notations a reader may switch between on this text's tagged formulas
+  // (the first is the default): Dirac's bras and kets, or wave functions.
+  notations: z.array(z.enum(['dirac', 'wave-function'])).min(2).optional(),
 }).strict().refine(
   (c) => !(c.signature && c.sign_class) || (c.signature === 'mostly-plus') === (c.sign_class[0] === '+'),
   'signature and the first sign of sign_class disagree',
@@ -175,6 +178,8 @@ export const FormulaSchema = z.object({
     tex: z.string().min(1),
     // How to read this rendering aloud (the card's "Read as" line).
     say: z.string().min(1).optional(),
+    // Which notation it is written in, for a text's notation switch.
+    notation: z.enum(['dirac', 'wave-function']).optional(),
   }).strict()).min(1),
 }).strict();
 

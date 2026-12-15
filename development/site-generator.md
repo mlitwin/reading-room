@@ -120,6 +120,15 @@ statement may name what it states, as in `E_i := …`). Each page emits the
 cards it uses as note sources (`note-fml-<id>`), and cards.js opens them on
 the matching tab. The renderings are index-linted with the texts.
 
+**Notation switch.** A text may offer `conventions.notations: [dirac,
+wave-function]` (the first is the default), and a card's renderings may name
+a `notation`. A tagged formula whose shown rendering has a notation, on a page
+that doesn't also show the formula in the other one, carries both forms
+(`.fml-form[data-notation]`, the alternative hidden) and the card tab for
+each. The page then gets a switch (`notationSwitchHtml`), and `secondary.js`
+swaps the forms and remembers the choice (`rr.notation`). An inline script in
+`page.html` applies it before first paint.
+
 **Correspondences.** `content/_language/math/correspondences.json` pairs a
 page of the tensor book (`classical`) with one of the quantum book
 (`quantum`). Each entry has a `kind`: quantizes, limit or analogue name both

@@ -62,3 +62,19 @@ test('correspondences: two sides, or one for a break', () => {
   assert.equal(ok({ kind: 'similar', classical: 'a.md', quantum: 'b.md' }), false);
 });
 
+
+test('a formula with an alternative notation carries both forms, the alternative hidden', () => {
+  const md = new MarkdownIt();
+  md.use(mdKatex.default ?? mdKatex, katexOptions());
+  failOnMathErrors(md);
+  tapTaggedFormulas(md);
+  const env = {
+    formulaTab: () => 0,
+    formulaAlternative: () => ({ shown: 'dirac', notation: 'wave-function', tab: 1, html: '<span class="katex">ALT</span>' }),
+  };
+  const html = md.render('$$\n\\fml{x}{a = b}\n$$\n', env);
+  assert.match(html, /data-fml-tab-wave-function="1" data-fml-tab-dirac="0"/);
+  assert.match(html, /<span class="fml-form" data-notation="dirac">/);
+  assert.match(html, /<span class="fml-form" data-notation="wave-function" hidden><span class="katex">ALT<\/span><\/span>/);
+  assert.deepEqual([...env.notationsUsed].sort(), ['dirac', 'wave-function']);
+});

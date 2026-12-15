@@ -16,6 +16,8 @@ conventions:
   units: { c: 1, hbar: explicit }
   # Quantum numbers and time-slice counters are labels, not tensor indices.
   labels: ["\\ell", "k"]
+  # Tagged formulas can be read in either notation; Dirac first.
+  notations: [dirac, wave-function]
 ---
 
 This is a reference, not a textbook. It develops the basics of quantum mechanics in one formulation and writes the classical counterpart beside each structure, taken from the Hamiltonian mechanics of [Tensor Calculus on Manifolds](../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/index.md). A reader who knows phase space, Poisson brackets and Hamilton's equations can use it to see what changes, what survives as $\hbar \to 0$, and what has no classical counterpart at all.

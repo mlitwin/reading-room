@@ -19,8 +19,8 @@ $$\fml{schrodinger-equation}{i\hbar\, \frac{\partial \psi}{\partial t} = -\frac{
 ## Stationary states
 
 If $H\lvert n\rangle = E_n\lvert n\rangle$, then $\lvert n\rangle$ evolves by a phase, $U(t)\lvert n\rangle = e^{-iE_n t/\hbar}\lvert n\rangle$, which changes no probability: an energy eigenstate is **stationary**. Expanding any state in them,
-$$\lvert\psi(t)\rangle = \sum_n c_n\, e^{-iE_n t/\hbar}\, \lvert n\rangle,$$
-$$c_n = \langle n\vert\psi(0)\rangle.$$
+$$\fml{stationary-expansion}{\lvert\psi(t)\rangle = \sum_n c_n\, e^{-iE_n t/\hbar}\, \lvert n\rangle,}$$
+$$\fml{expansion-coefficients}{c_n = \langle n\vert\psi(0)\rangle.}$$
 The **time-independent Schrödinger equation** $H\lvert n\rangle = E_n\lvert n\rangle$ is therefore the main computation in quantum mechanics: find the spectrum of $H$. The probabilities $\lvert c_n\rvert^2$ of the energies are constant, and only the relative phases move; observables oscillate at the frequencies $(E_m - E_n)/\hbar$, the Bohr frequencies, which is what spectroscopy measures.
 
 **Classically.** The flow of $\tens{X}_H$ moves every point of phase space ([chapter 11 of the tensor book](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md)), and only the equilibria stay put. A stationary quantum state is not at rest: its probability distributions are, while its phase turns at the rate $E_n/\hbar$. The Hamilton–Jacobi equation $\partial_t S + H = 0$ is the classical shadow of that phase: for $\psi \approx a\, e^{iS/\hbar}$, $S = W - Et$ turns at the rate $E$ ([Hamilton–Jacobi](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md)).

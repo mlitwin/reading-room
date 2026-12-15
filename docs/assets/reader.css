@@ -2255,3 +2255,28 @@ ul.echoes li { padding: 0.3rem 0; }
 }
 .correspondence .katex-display { margin: 0.5rem 0; }
 .correspondence-link { white-space: nowrap; }
+
+/* The notation switch (Dirac | wave function), at the top of a quantum page
+   whose tagged formulas can be read either way: a segmented pair, the
+   pressed one filled. Its choice is remembered site-wide (secondary.js). */
+.notation-switch {
+  display: inline-flex;
+  margin: 0 0 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+}
+.notation-choice {
+  background: none;
+  border: 0;
+  padding: 0.35rem 0.8rem;
+  min-height: 2rem;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.notation-choice + .notation-choice { border-left: 1px solid var(--rule); }
+.notation-choice[aria-pressed="true"] { background: var(--tap-tint); color: var(--fg); font-weight: 600; }
+.notation-choice:focus-visible { outline-offset: -2px; }

@@ -129,6 +129,14 @@ Motion is brief and decorative only; `prefers-reduced-motion` turns it off.
   card opens on the tab the tapped formula shows; each tab carries its own
   "Read as" line. Same look as the form tabs.
 - Tabs fit one row at 360 px; they wrap, never scroll sideways.
+- **The notation switch** (Dirac | Wave function) sits at the top of a page
+  whose text offers a choice (`conventions.notations`). It appears only when
+  the page has a switchable formula. It is a segmented pair, the pressed one
+  tinted, and the choice is remembered site-wide (`rr.notation`). It changes
+  self-contained displayed formulas only: prose, and inline formulas within
+  it, stay in the text's primary notation, so tag a formula for switching
+  only where it reads on its own. A page that shows a formula in both
+  notations on purpose keeps both fixed.
 - Keyboard: roving tabindex; arrows, Home, End move between tabs.
 
 ## Sizing and layout

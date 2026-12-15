@@ -99,7 +99,10 @@
 > - B4: symbol tabs (`\sym`), which needs an accessible design inside KaTeX's
 >   aria-hidden tree.
 > - C3: the LaTeX round trip for every formula-card rendering against a spec.
-> - F3: a Dirac | wave-function page choice.
+> - ~~F3~~: done, scoped. The Dirac | wave-function switch changes
+>   self-contained displayed formulas (on the Schrödinger page today); prose
+>   stays in Dirac notation. A switch that also changes prose would need
+>   passages authored twice.
 > - H2: regime grids on law cards. H3: "Other conventions" tabs. H4: classical
 >   and quantum side by side at ≥ 900 px.
 > - ~~The Noether study note~~: done; "What a symmetry acts on" in ch. 12

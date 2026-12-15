@@ -90,11 +90,22 @@ export function tapTaggedFormulas(md) {
       if (env) (env.referencedFormulas ||= new Set()).add(tag.id);
       // The rendering this formula shows: its card opens on that tab.
       const tab = env?.formulaTab ? env.formulaTab(tag.id, tag.body) : 0;
-      const open = `<button class="fml-link" type="button" data-fml="${tag.id}" data-fml-tab="${tab}" aria-haspopup="dialog">`;
       const block = /^<p class="katex-block">([\s\S]*)<\/p>\s*$/.exec(html);
+      let inner = block ? block[1] : html;
+      // In a book that offers a choice of notation (Dirac | wave function), a
+      // formula whose card has the other notation carries both forms; the
+      // page's switch shows one (secondary.js).
+      const alt = env?.formulaAlternative ? env.formulaAlternative(tag.id, tab, Boolean(block)) : null;
+      if (alt) {
+        inner = `<span class="fml-form" data-notation="${alt.shown}">${inner}</span>`
+          + `<span class="fml-form" data-notation="${alt.notation}" hidden>${alt.html}</span>`;
+        (env.notationsUsed ||= new Set()).add(alt.shown).add(alt.notation);
+      }
+      const altTab = alt ? ` data-fml-tab-${alt.notation}="${alt.tab}" data-fml-tab-${alt.shown}="${tab}"` : '';
+      const open = `<button class="fml-link${block ? ' fml-block' : ''}" type="button" data-fml="${tag.id}" data-fml-tab="${tab}"${altTab} aria-haspopup="dialog">`;
       return block
-        ? `<p class="katex-block">${open.replace('fml-link', 'fml-link fml-block')}${block[1]}</button></p>\n`
-        : `${open}${html}</button>`;
+        ? `<p class="katex-block">${open}${inner}</button></p>\n`
+        : `${open}${inner}</button>`;
     };
   }
   return md;
