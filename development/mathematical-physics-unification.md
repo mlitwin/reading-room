@@ -110,7 +110,9 @@
 > - ~~H2~~ done: grids for free motion (Newton, Schrödinger, geodesic,
 >   Klein–Gordon) and gravity (Poisson, Einstein; quantum cells not in these
 >   texts), on those formulas' cards.
-> - H4: classical
+> - ~~H4~~ done: at ≥ 1100 px the open correspondence row is a sticky
+>   facing column.
+> - (was H4:) classical
 >   and quantum side by side at ≥ 900 px.
 > - ~~The Noether study note~~: done; "What a symmetry acts on" in ch. 12
 >   p. 1 (histories, characteristics, the Runge–Lenz generalized symmetry,

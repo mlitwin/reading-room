@@ -169,3 +169,31 @@
 .regime-grid .regime-here { background: var(--form-highlight-bg); color: var(--bg); }
 .regime-grid .regime-here .katex { color: var(--bg); }
 .regime-grid .regime-empty { font-family: var(--font-ui); font-size: 0.7rem; color: var(--muted); }
+
+/* Wide (≥ 1100 px): an open "In quantum mechanics" or "The classical side"
+   row sits beside the page as a facing column, sticky under the reading bar,
+   as an open translation sits beside the Latin (11-secondary.css). */
+@media (min-width: 1100px) {
+  article:has(> .body > details.secondary:is([data-kind="quantum"], [data-kind="classical"])[open]) {
+    max-width: 68rem;
+  }
+  .body:has(> details.secondary:is([data-kind="quantum"], [data-kind="classical"])[open]) {
+    display: grid;
+    grid-template-columns: minmax(0, 38rem) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+  .body:has(> details.secondary:is([data-kind="quantum"], [data-kind="classical"])[open]) > * {
+    grid-column: 1;
+  }
+  .body > details.secondary:is([data-kind="quantum"], [data-kind="classical"])[open] {
+    grid-column: 2;
+    grid-row: 1 / span 400;
+    align-self: start;
+    position: sticky;
+    top: 3.75rem;
+    max-height: calc(100vh - 4.5rem);
+    overflow-y: auto;
+    border-top: 0;
+  }
+}

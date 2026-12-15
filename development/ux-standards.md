@@ -234,7 +234,10 @@ matter**, and it all uses one pattern: a disclosure row under the Latin.
   muted label, at least 44 px tall, hairlines between rows, no underline.
   Press tint on `:active`; hover brings it to `--fg`.
 - **Wide (≥ 900 px):** an open translation or parallel poem moves beside the
-  Latin; notes and the rest stay below at reading width.
+  Latin; notes and the rest stay below at reading width. At ≥ 1100 px an
+  open `quantum` or `classical` row moves beside a mathematical page's prose
+  as a facing column, sticky under the reading bar, and the prose keeps its
+  reading width.
 - **Not navigation:** opening a row is no popover step and writes no `#g=`
   state.
 - A page with no Latin has no secondary matter: its English *is* the text.
