@@ -127,7 +127,10 @@ Motion is brief and decorative only; `prefers-reduced-motion` turns it off.
 - **Formula tabs** (a formula card) are the ways to write the formula
   (Index-free, Components, G = c = 1, …), in the order of `formulas.json`. The
   card opens on the tab the tapped formula shows; each tab carries its own
-  "Read as" line. Same look as the form tabs.
+  "Read as" line. Same look as the form tabs. A tab in another textbook's
+  convention (`+−−−`, `dq ∧ dp`) opens with a muted line naming it, with
+  "Compare". Keep labels short: every card's tabs fit one row at 360 px
+  (checked for all 32 when this was written).
 - Tabs fit one row at 360 px; they wrap, never scroll sideways.
 - **The notation switch** (Dirac | Wave function) sits at the top of a page
   whose text offers a choice (`conventions.notations`). It appears only when

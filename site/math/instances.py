@@ -182,7 +182,7 @@ CHECKS = [
     Check("schwarzschild-ricci-flat", SCHW, r"\left(1 - \frac{2M}{r}\right)^{-1} dr^2", "0",
           lambda: schwarzschild(lambda rr: 1 - 2 * M / rr),
           note="the sum of the Ricci components' absolute values"),
-    Check("schwarzschild-si-ricci-flat", "_language/math/formulas.json", r'"tex": "\\tens{g} = -\\left(1 - \\frac{2GM}', "0",
+    Check("schwarzschild-si-ricci-flat", "_language/math/formulas.json", r"\tens{g} = -\left(1 - \frac{2GM}{c^2 r}\right) c^2\, dt^2", "0",
           lambda: schwarzschild(lambda rr: 1 - 2 * sp.Symbol("G") * M / (sp.Symbol("c") ** 2 * rr), sp.Symbol("c") ** 2),
           note="the formula card's With G, c rendering"),
     # From -A tdot^2 + rdot^2/A + r^2 phidot^2 = -1, E = A tdot, L = r^2 phidot:
@@ -285,6 +285,16 @@ CHECKS = [
           lambda: kg_dispersion(), note="in one dimension, with |p|^2 as p^2"),
     Check("noether-runge-lenz-characteristic", NOETHER, "| $A_X / m$ |", "0", lambda: runge_lenz_characteristic(),
           note="dL along the characteristic minus d/dt(p.Q - A_X/m), off shell, for L = m|rdot|^2/2 + k/r"),
+    # ── formula cards' renderings in other conventions, against the house form
+    Check("conv-kg-mostly-minus", "_language/math/formulas.json", "\\bigl(\\hbar^2\\, (\\partial_t^2 - \\nabla^2) + m^2\\bigr)\\phi = 0",
+          "p^2 + m^2", lambda: kg_dispersion(mostly_minus=True), note="E^2 for a plane wave, one dimension: the same as in mostly-plus"),
+    Check("conv-dirac-mostly-minus", "_language/math/formulas.json", "\\{\\gamma^\\mu, \\gamma^\\nu\\} = 2\\eta^{\\mu\\nu}", "0",
+          lambda: dirac_mostly_minus_residual(), note="the anticommutators with eta = diag(1,-1,-1,-1), and the square of the operator against hbar^2 Box + m^2"),
+    Check("conv-schwarzschild-mostly-minus", "_language/math/formulas.json",
+          "\\tens{g} = \\left(1 - \\frac{2M}{r}\\right) dt^2 - \\left(1 - \\frac{2M}{r}\\right)^{-1} dr^2", "0",
+          lambda: schwarzschild_mostly_minus(), note="Ricci of the sign-reversed metric, all components"),
+    Check("conv-hamilton-abraham-marsden", "_language/math/formulas.json", "\\iota_{\\tens{X}_H}\\, (dq^i \\wedge dp_i) = dH", "0",
+          lambda: abraham_marsden_residual(), note="X_H from iota_X (dq ^ dp) = dH, against Arnold's X_H"),
 
     # ── the Eisenhart lift (ch. 15)
     Check("eisenhart-null-is-action", CARTAN, "that is\n$$\\dot s = ", None, lambda: eisenhart_sdot(),
@@ -694,11 +704,15 @@ def kg_slow_limit_residual():
     return sp.simplify(reduced - expected)
 
 
-def kg_dispersion():
-    """E^2 for which e^{i(p x - E t)/hbar} solves hbar^2 Box phi = m^2 phi, in one dimension."""
+def kg_dispersion(mostly_minus=False):
+    """E^2 for which e^{i(p x - E t)/hbar} solves Klein-Gordon in one dimension: hbar^2 Box phi = m^2 phi
+    (mostly-plus), or (hbar^2 Box + m^2) phi = 0 with Box = d_t^2 - d_x^2 (mostly-minus)."""
     E, p_, tt = sp.Symbol("E"), sp.Symbol("p"), sp.Symbol("t")
     phi = sp.exp(sp.I * (p_ * x - E * tt) / hbar)
-    eq = sp.simplify((hbar ** 2 * (-sp.diff(phi, tt, 2) + sp.diff(phi, x, 2)) - m ** 2 * phi) / phi)
+    if mostly_minus:
+        eq = sp.simplify((hbar ** 2 * (sp.diff(phi, tt, 2) - sp.diff(phi, x, 2)) + m ** 2 * phi) / phi)
+    else:
+        eq = sp.simplify((hbar ** 2 * (-sp.diff(phi, tt, 2) + sp.diff(phi, x, 2)) - m ** 2 * phi) / phi)
     return sp.solve(eq, E ** 2)[0] if sp.solve(eq, E ** 2) else sp.solve(eq, E)[0] ** 2
 
 
@@ -716,3 +730,34 @@ def runge_lenz_characteristic():
     p = m * v
     A = p.cross(rv.cross(p)) - m * k * rv / rr
     return sp.simplify(dL - sp.diff((p.T * Q)[0] - A[0] / m, tt))
+
+
+def dirac_mostly_minus_residual():
+    eta = -ETA
+    G_ = dirac_gammas()
+    total = sum(sum(abs(e) for e in (G_[a] * G_[b] + G_[b] * G_[a] - 2 * eta[a, b] * sp.eye(4))) for a in range(4) for b in range(4))
+    k = sp.symbols("k0:4")
+    A = sp.I * hbar * sum((G_[mu] * sp.I * k[mu] for mu in range(4)), sp.zeros(4))
+    lhs = (A + m * sp.eye(4)) * (A - m * sp.eye(4))
+    box = -sum(eta[mu, mu] * k[mu] ** 2 for mu in range(4))             # eta^{mu nu} (i k)(i k)
+    total += sum(abs(e) for e in (lhs + (hbar ** 2 * box + m ** 2) * sp.eye(4)))
+    return sp.simplify(total)
+
+
+def schwarzschild_mostly_minus():
+    tt, rr, T, P = sp.symbols("t r theta varphi")
+    A = 1 - 2 * M / rr
+    g = sp.diag(A, -1 / A, -rr ** 2, -rr ** 2 * sp.sin(T) ** 2)
+    coords = [tt, rr, T, P]
+    ric = G.ricci(G.riemann(G.christoffel(g, coords), coords), 4)
+    return sp.simplify(sum(abs(e) for e in ric))
+
+
+def abraham_marsden_residual():
+    """One degree of freedom. A vector field X = a d_q + b d_p into dq ^ dp gives a dp - b dq; setting it equal
+    to dH = H_q dq + H_p dp gives a = H_p, b = -H_q: Arnold's X_H."""
+    q, p_ = sp.symbols("q p")
+    H = sp.Function("H")(q, p_)
+    a, b = sp.symbols("a b")
+    sol = sp.solve([sp.Eq(a, sp.diff(H, p_)), sp.Eq(-b, sp.diff(H, q))], [a, b])
+    return sp.simplify(abs(sol[a] - sp.diff(H, p_)) + abs(sol[b] + sp.diff(H, q)))

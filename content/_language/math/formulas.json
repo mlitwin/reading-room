@@ -23,7 +23,7 @@
     "defined": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/01-legendre-and-hamiltons-equations.md",
     "renderings": [
       {
-        "label": "Coordinates",
+        "label": "q, p",
         "tex": "\\dot q^i = \\frac{\\partial H}{\\partial p_i}, \\qquad \\dot p_i = -\\frac{\\partial H}{\\partial q^i}",
         "say": "q-dot i equals partial H by partial p i; p-dot i equals minus partial H by partial q i"
       },
@@ -36,6 +36,14 @@
         "label": "Poisson",
         "tex": "\\dot f = \\{f, H\\}",
         "say": "f-dot equals the Poisson bracket of f and H"
+      },
+      {
+        "label": "dq ∧ dp",
+        "convention": {
+          "symplectic": "abraham-marsden"
+        },
+        "tex": "\\iota_{\\tens{X}_H}\\, (dq^i \\wedge dp_i) = dH",
+        "say": "X H into d q wedge d p equals d H"
       }
     ]
   },
@@ -177,6 +185,14 @@
         "label": "With G, c",
         "tex": "\\tens{g} = -\\left(1 - \\frac{2GM}{c^2 r}\\right) c^2\\, dt^2 + \\left(1 - \\frac{2GM}{c^2 r}\\right)^{-1} dr^2 + r^2\\, (d\\theta^2 + \\sin^2\\theta\\, d\\varphi^2)",
         "say": "the same, with two M replaced by two G M over c squared, and d t by c d t"
+      },
+      {
+        "label": "+−−−",
+        "convention": {
+          "signature": "mostly-minus"
+        },
+        "tex": "\\tens{g} = \\left(1 - \\frac{2M}{r}\\right) dt^2 - \\left(1 - \\frac{2M}{r}\\right)^{-1} dr^2 - r^2\\, (d\\theta^2 + \\sin^2\\theta\\, d\\varphi^2)",
+        "say": "the same metric with every sign reversed"
       }
     ]
   },
@@ -223,7 +239,7 @@
     "defined": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md",
     "renderings": [
       {
-        "label": "Time-dependent",
+        "label": "S(q, t)",
         "tex": "\\frac{\\partial S}{\\partial t} + H\\Bigl(q, \\frac{\\partial S}{\\partial q}, t\\Bigr) = 0",
         "say": "partial S by partial t, plus H of q, partial S by partial q, and t, equals zero"
       },
@@ -238,7 +254,7 @@
         "say": "g i j, partial i W, partial j W, equals two times E minus V"
       },
       {
-        "label": "Jacobi metric",
+        "label": "Jacobi",
         "tex": "\\lvert dW \\rvert_{\\tens{g}_J} = 1",
         "say": "the length of d W in the Jacobi metric is one"
       }
@@ -537,7 +553,7 @@
     "defined": "quantum-mechanics/10-relativistic/01-klein-gordon.md",
     "renderings": [
       {
-        "label": "Wave operator",
+        "label": "Box",
         "tex": "\\hbar^2\\, \\Box\\phi = m^2\\, \\phi",
         "say": "h-bar squared box phi equals m squared phi"
       },
@@ -547,9 +563,17 @@
         "say": "h-bar squared, minus the second time derivative plus the Laplacian, of phi, equals m squared phi"
       },
       {
-        "label": "Mass shell",
+        "label": "Shell",
         "tex": "\\eta^{\\mu\\nu} p_\\mu p_\\nu + m^2 = 0",
         "say": "eta mu nu p mu p nu plus m squared equals zero"
+      },
+      {
+        "label": "+−−−",
+        "convention": {
+          "signature": "mostly-minus"
+        },
+        "tex": "\\bigl(\\hbar^2\\, (\\partial_t^2 - \\nabla^2) + m^2\\bigr)\\phi = 0",
+        "say": "h-bar squared times the time derivative squared minus the Laplacian, plus m squared, on phi, equals zero"
       }
     ]
   },
@@ -559,14 +583,30 @@
     "defined": "quantum-mechanics/10-relativistic/02-dirac.md",
     "renderings": [
       {
-        "label": "Equation",
+        "label": "Dirac",
         "tex": "\\bigl(i\\hbar\\, \\gamma^\\mu\\, \\partial_\\mu + m\\bigr)\\, \\psi = 0",
         "say": "i h-bar gamma mu d mu, plus m, on psi, equals zero"
       },
       {
-        "label": "Gamma matrices",
+        "label": "γ",
         "tex": "\\{\\gamma^\\mu, \\gamma^\\nu\\} = -2\\eta^{\\mu\\nu}",
         "say": "the anticommutator of gamma mu and gamma nu is minus two eta mu nu"
+      },
+      {
+        "label": "+−−−",
+        "convention": {
+          "signature": "mostly-minus"
+        },
+        "tex": "\\bigl(i\\hbar\\, \\gamma^\\mu\\, \\partial_\\mu - m\\bigr)\\, \\psi = 0",
+        "say": "i h-bar gamma mu d mu, minus m, on psi, equals zero"
+      },
+      {
+        "label": "γ +−−−",
+        "convention": {
+          "signature": "mostly-minus"
+        },
+        "tex": "\\{\\gamma^\\mu, \\gamma^\\nu\\} = 2\\eta^{\\mu\\nu}",
+        "say": "the gammas anticommute to two eta mu nu"
       }
     ]
   },

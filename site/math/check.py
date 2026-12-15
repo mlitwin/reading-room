@@ -9,6 +9,7 @@ LaTeX doesn't parse, or the recomputed value differs.
 """
 
 import argparse
+import json
 import os
 import sys
 
@@ -51,7 +52,9 @@ def run(only=None):
         try:
             with open(os.path.join(CONTENT, c.page), encoding="utf-8") as f:
                 page = f.read()
-            n = page.count(c.snippet)
+            # In a JSON page TeX is stored escaped; anchors are written as plain TeX.
+            anchor = json.dumps(c.snippet)[1:-1] if c.page.endswith(".json") else c.snippet
+            n = page.count(anchor)
             if n != 1:
                 raise AssertionError(f"anchor found {n} times on the page (it must be once; edited?): {c.snippet!r}")
             if c.expect is None:

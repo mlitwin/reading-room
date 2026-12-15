@@ -2280,3 +2280,9 @@ ul.echoes li { padding: 0.3rem 0; }
 .notation-choice + .notation-choice { border-left: 1px solid var(--rule); }
 .notation-choice[aria-pressed="true"] { background: var(--tap-tint); color: var(--fg); font-weight: 600; }
 .notation-choice:focus-visible { outline-offset: -2px; }
+.fml-convention {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0.6rem 0 0;
+}

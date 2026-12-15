@@ -180,6 +180,12 @@ export const FormulaSchema = z.object({
     say: z.string().min(1).optional(),
     // Which notation it is written in, for a text's notation switch.
     notation: z.enum(['dirac', 'wave-function']).optional(),
+    // A rendering in a convention other than the house one (conventions.md):
+    // the card says which, and site/math checks it against the house form.
+    convention: z.object({
+      signature: z.enum(['mostly-minus']).optional(),
+      symplectic: z.enum(['abraham-marsden']).optional(),
+    }).strict().optional(),
   }).strict()).min(1),
 }).strict();
 

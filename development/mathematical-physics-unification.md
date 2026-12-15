@@ -103,7 +103,11 @@
 >   self-contained displayed formulas (on the Schrödinger page today); prose
 >   stays in Dirac notation. A switch that also changes prose would need
 >   passages authored twice.
-> - H2: regime grids on law cards. H3: "Other conventions" tabs. H4: classical
+> - ~~H3~~ done: convention tabs on the Klein–Gordon, Dirac, Schwarzschild
+>   and Hamilton cards ((+,−,−,−) and Abraham–Marsden), each checked against
+>   the house form in site/math (79 checks). The Einstein equations' Λ sign
+>   across sign classes is left out until sourced.
+> - H2: regime grids on law cards. H4: classical
 >   and quantum side by side at ≥ 900 px.
 > - ~~The Noether study note~~: done; "What a symmetry acts on" in ch. 12
 >   p. 1 (histories, characteristics, the Runge–Lenz generalized symmetry,

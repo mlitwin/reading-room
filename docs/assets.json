@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T03:34:55.767Z",
+  "generated_at": "2026-12-15T03:37:49.660Z",
   "files": [
     {
       "path": "_language/latin/grammar/index.html",
@@ -298,7 +298,7 @@
     },
     {
       "path": "assets/concordance/marvell-hortus.json",
-      "sha256": "d5e6631529e38a7acd569e48ff7a5073110eb3a04b3c28bc288febaa60f5fd76",
+      "sha256": "21a797593d5296247034e6a864b50ac30cae7941f5ea5cb1503902cf5785ccc5",
       "size": 62996
     },
     {
@@ -308,7 +308,7 @@
     },
     {
       "path": "assets/concordance/ovid-metamorphoses.json",
-      "sha256": "2d457bf1f26494af54ab802cd38e9b17dae3f7acf418c3d6fa28f1ac16af4a69",
+      "sha256": "379ea9161f499455cce5f9584bd0b1a78e068c9a25029ee04e519920a34d229c",
       "size": 1070609
     },
     {
@@ -653,7 +653,7 @@
     },
     {
       "path": "assets/latin-glossary.json",
-      "sha256": "efd8d626cc8a8dbdd0f8008d806f5fe5eff82ebfcb0d13c64a08ce30e2d3425a",
+      "sha256": "6ff0a36ea36dc8aa12a80190071c8ecbb1ab777d593eca1cb6e3104e548a2d77",
       "size": 10846070
     },
     {
@@ -673,7 +673,7 @@
     },
     {
       "path": "assets/latin-reference-notes.json",
-      "sha256": "d690d85f5dc132771e58687a6a8b3a4ae7ddafe35217b88d3126fb807acfe321",
+      "sha256": "c682cc80552cefceeaf59f49549b89040f75190ff78156d0eb75a1e6110f6b53",
       "size": 2404816
     },
     {
@@ -703,17 +703,17 @@
     },
     {
       "path": "assets/reader.css",
-      "sha256": "1163a501808690300513d01fb0c9b24997a39ab20fa6b25f983b4c847b3ca024",
-      "size": 72444
+      "sha256": "868d75c9a5f3b8f164c4f74541526ad5270587342719f15227ce7912a998346d",
+      "size": 72561
     },
     {
       "path": "assets/reading-room-data.js",
-      "sha256": "226c20b8c4a68a2968da1b4cf7f3fe1fac8bfd5b325f4f14bc1889b3bcfd1ea9",
+      "sha256": "5b9de70709b4591397d1e2a3f7dd727af319aaa73866d3df3e8a5dbe00638999",
       "size": 12005332
     },
     {
       "path": "assets/reading-room-data.json",
-      "sha256": "8160da046fb66a609730bf4ab69121ccef4364133bbce4c162b67ba3e411124e",
+      "sha256": "9d5a5ec2059ffb62393828481a135579ef195e988eae0bf2a2d9bc4eff6b1eb5",
       "size": 12005306
     },
     {
@@ -733,7 +733,7 @@
     },
     {
       "path": "index.json",
-      "sha256": "119f1f9ec55f69dce6bf1df563b2963717fdeb2c4426e076a26a07cabc26fd6d",
+      "sha256": "5082f525451bd215008dbfd5e06066d358ea4116c855c2228129443a85bd9dac",
       "size": 52210
     },
     {
@@ -1278,8 +1278,8 @@
     },
     {
       "path": "quantum-mechanics/relativistic/dirac.html",
-      "sha256": "b4abb5808a71bab1d8984ec56a89ef75dd83804c0fab508926c4e3db68e0acec",
-      "size": 97274
+      "sha256": "9add250333e12d0be13339fb389412639749bae897c9b72b60947f8e0c6a92f2",
+      "size": 131586
     },
     {
       "path": "quantum-mechanics/relativistic/index.html",
@@ -1288,8 +1288,8 @@
     },
     {
       "path": "quantum-mechanics/relativistic/klein-gordon.html",
-      "sha256": "0b7d76bdeaac9ca8da383fa8ed82cdb2508e3689c509bebcb2f71f8395e2b358",
-      "size": 94933
+      "sha256": "c3a63dd3bdd7b89e116bcd360d43344041a023469710cab3eb98996ee504f80e",
+      "size": 127321
     },
     {
       "path": "quantum-mechanics/states-and-observables/hilbert-space.html",
@@ -1593,13 +1593,13 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/general-relativity/schwarzschild.html",
-      "sha256": "9a0b524a4b85cf4c54347db1f072e52b4d135fa713952f5a38fe88dce753d2fe",
-      "size": 442137
+      "sha256": "a7cec9241155b458ea243e873a9f884e2e8b677219d533681a5f9e3b7dc828b6",
+      "size": 479053
     },
     {
       "path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/hamilton-jacobi.html",
-      "sha256": "10fe905d3c0d2809e1f0a981e1c877d9ccc99ea9d2c8cb7bfba2cb25bae44b9f",
-      "size": 303942
+      "sha256": "6d978aff6be4564be4a49fb2217f8d81f352934b1682d9914cb4955d145801c3",
+      "size": 303914
     },
     {
       "path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/index.html",
@@ -1608,8 +1608,8 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/legendre-and-hamiltons-equations.html",
-      "sha256": "6ecf0ba8dd45c6434f6d97bac7c4635a940c089cce3d56d88a1038d90e07a288",
-      "size": 321290
+      "sha256": "cf6c54129455f7dc3861699049951bf7e94415513cb94b1a9ad7db9a55ba4355",
+      "size": 371970
     },
     {
       "path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/phase-space-and-symplectic-form.html",

@@ -724,6 +724,20 @@ function notationSwitchHtml(notations) {
   return `<div class="notation-switch" role="group" aria-label="Notation" data-default="${notations[0]}">${buttons}</div>\n`;
 }
 
+// A rendering in another convention says so above the formula, linking the
+// Conventions Reference section that compares them.
+const CONVENTION_LINE = {
+  signature: { 'mostly-minus': ['In the signature (+, −, −, −), as in Landau–Lifshitz and particle physics.', 'conv-signature'] },
+  symplectic: { 'abraham-marsden': ["With Abraham–Marsden's sign, ω = dq ∧ dp.", 'conv-symplectic-form'] },
+};
+const conventionKeys = (r) => Object.entries(r.convention ?? {}).map(([k, v]) => CONVENTION_LINE[k][v][1]);
+function conventionLine(r) {
+  return Object.entries(r.convention ?? {}).map(([k, v]) => {
+    const [text, key] = CONVENTION_LINE[k][v];
+    return `<p class="fml-convention">${escapeHtml(text)} <button class="note-link" type="button" popovertarget="note-${key}">Compare</button></p>`;
+  }).join('');
+}
+
 // A formula's card, as a note source the popover opens (cards.js).
 function formulaCardHtml(f, here, notesDict) {
   const tabs = f.renderings.length > 1
@@ -731,7 +745,7 @@ function formulaCardHtml(f, here, notesDict) {
       `<button class="fml-tab${i ? '' : ' active'}" type="button" role="tab" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-fml-tab="${i}">${escapeHtml(r.label)}</button>`).join('')}</div>`
     : '';
   const panels = f.renderings.map((r, i) =>
-    `<div class="fml-panel" role="tabpanel" aria-label="${escapeAttr(r.label)}" data-fml-panel="${i}"${i ? ' hidden' : ''}>${r.html}${
+    `<div class="fml-panel" role="tabpanel" aria-label="${escapeAttr(r.label)}" data-fml-panel="${i}"${i ? ' hidden' : ''}>${conventionLine(r)}${r.html}${
       r.say ? `<p class="fml-say"><span class="fml-say-label">Read as</span> “${escapeHtml(r.say)}”</p>` : ''}</div>`).join('\n');
   const entry = f.entry && notesDict?.[f.entry]
     ? `See <button class="note-link" type="button" popovertarget="note-${escapeAttr(f.entry)}">${escapeHtml(notesDict[f.entry].title)}</button>.`
@@ -1554,6 +1568,12 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   for (const id of formulaIds) {
     const entry = FORMULAS[id].entry;
     if (entry && notesDict?.[entry]) env.referencedNotes.add(entry);
+    for (const r of FORMULAS[id].renderings) {
+      for (const key of conventionKeys(r)) {
+        if (!notesDict?.[key]) throw new Error(`${node.absPath}: formula "${id}" names a convention whose entry ${key} isn't on this page's notes.`);
+        env.referencedNotes.add(key);
+      }
+    }
   }
 
   // Latin-passage cards: rewrite `<span data-lemma=...>` to popover buttons,

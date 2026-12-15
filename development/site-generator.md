@@ -120,6 +120,13 @@ statement may name what it states, as in `E_i := …`). Each page emits the
 cards it uses as note sources (`note-fml-<id>`), and cards.js opens them on
 the matching tab. The renderings are index-linted with the texts.
 
+**Other conventions.** A card rendering may carry a `convention`
+(`signature: mostly-minus`, `symplectic: abraham-marsden`): the house form in
+another textbook's convention. Its panel opens with a line naming the
+convention and a "Compare" link to that Conventions section, which the page
+then carries as a note. Each such rendering has a site/math check against the
+house form.
+
 **Notation switch.** A text may offer `conventions.notations: [dirac,
 wave-function]` (the first is the default), and a card's renderings may name
 a `notation`. A tagged formula whose shown rendering has a notation, on a page
