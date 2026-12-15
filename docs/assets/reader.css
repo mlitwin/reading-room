@@ -2230,3 +2230,28 @@ ul.echoes li { padding: 0.3rem 0; }
   text-transform: uppercase;
   margin-right: 0.35rem;
 }
+
+/* Classical and quantum side by side: the entries in a page's "In quantum
+   mechanics" or "The classical side" row (a details.secondary, as in
+   11-secondary.css): a muted lead naming the relation, the bridge formula,
+   one or two sentences and the page on the other side. */
+.correspondences {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0.8rem;
+}
+.correspondence + .correspondence {
+  border-top: 1px solid var(--rule);
+  margin-top: 0.8rem;
+  padding-top: 0.6rem;
+}
+.correspondence-lead {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+.correspondence .katex-display { margin: 0.5rem 0; }
+.correspondence-link { white-space: nowrap; }

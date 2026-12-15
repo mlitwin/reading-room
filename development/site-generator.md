@@ -120,6 +120,15 @@ statement may name what it states, as in `E_i := …`). Each page emits the
 cards it uses as note sources (`note-fml-<id>`), and cards.js opens them on
 the matching tab. The renderings are index-linted with the texts.
 
+**Correspondences.** `content/_language/math/correspondences.json` pairs a
+page of the tensor book (`classical`) with one of the quantum book
+(`quantum`). Each entry has a `kind`: quantizes, limit or analogue name both
+pages, while breaks names one side only. It also has a `bridge` formula and
+a `text`. Both pages show the entry in a closed secondary row, "In quantum
+mechanics" or "The classical side" (`correspondencesHtml`). The build fails
+on a missing page, an unknown kind, a breaks entry with two sides or another
+kind with one, or a bridge that doesn't parse (M12 of the plan).
+
 Chapter pages of the manuscript books also carry `lines: [start, end]` and a
 `locator` ("Met. 1.450–477", "Hortus 7–19 · The Garden II"), written by the
 manuscript-md generator, not authored by hand. The locator comes from each

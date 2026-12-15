@@ -58,6 +58,7 @@ export async function collectMathFormulas(contentDir) {
   try { await fs.access(shared); } catch { return collectBooks(contentDir, out); }
   for (const file of await walk(shared)) await collectFile(file, '_language/math', contentDir, out);
   await collectFormulaCards(path.join(shared, 'formulas.json'), contentDir, out);
+  await collectBridges(path.join(shared, 'correspondences.json'), contentDir, out);
   return collectBooks(contentDir, out);
 }
 
@@ -106,3 +107,16 @@ async function walk(dir) {
   }
   return out;
 }
+
+// Each correspondence's bridge formula (correspondences.json).
+async function collectBridges(file, contentDir, out) {
+  let raw;
+  try { raw = await fs.readFile(file, 'utf8'); } catch { return; }
+  const lines = raw.split('\n');
+  for (const c of JSON.parse(raw).correspondences ?? []) {
+    if (!c.bridge) continue;
+    const line = 1 + lines.findIndex((l) => l.includes(`"id": "${c.id}"`));
+    out.push({ book: '_language/math', file: `${path.relative(path.dirname(contentDir), file)} (${c.id})`, line, tex: c.bridge, display: true, text: '' });
+  }
+}
+

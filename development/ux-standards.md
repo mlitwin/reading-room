@@ -207,6 +207,8 @@ matter**, and it all uses one pattern: a disclosure row under the Latin.
 | `notes` | Notes on the passage | the page's commentary |
 | `echoes` | Echoed in | the passages elsewhere that cite this page (`text:` links) |
 | `continuation` | The Garden V–VIII … | the facing text's lines with no Latin counterpart |
+| `quantum` | In quantum mechanics | on a classical page: its quantum counterparts, each a lead (Quantized, Analogue, …), a bridge formula and the page on the other side |
+| `classical` | The classical side | the same, from a quantum page |
 
 - **Closed by default, every kind.** The reader opens what they want to see.
   The generator declares the kind (`build-manuscript-md.js`); the reader
@@ -225,6 +227,10 @@ matter**, and it all uses one pattern: a disclosure row under the Latin.
 - **Not navigation:** opening a row is no popover step and writes no `#g=`
   state.
 - A page with no Latin has no secondary matter: its English *is* the text.
+  The mathematical texts are the exception: their prose is the text, and the
+  classical/quantum correspondences (`correspondences.json`) are their
+  secondary matter. A two-sided bridge is set vertically (classical above,
+  ↓ or ↕, quantum below) so it fits a phone.
 
 ## Accessibility
 

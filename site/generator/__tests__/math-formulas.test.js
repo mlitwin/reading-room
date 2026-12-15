@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import MarkdownIt from 'markdown-it';
 import mdKatex from '@vscode/markdown-it-katex';
 import { katexOptions, failOnMathErrors, taggedFormula, tapTaggedFormulas, formulaStatements, renderingIndex } from '../lib/math.js';
-import { FormulaSchema } from '../schema.js';
+import { FormulaSchema, CorrespondenceSchema } from '../schema.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FORMULAS = JSON.parse(fs.readFileSync(path.join(here, '../../../content/_language/math/formulas.json'), 'utf8'));
@@ -52,3 +52,13 @@ test('formulas.json: every card validates', () => {
     assert.ok(r.success, `${id}: ${JSON.stringify(r.error?.issues)}`);
   }
 });
+
+test('correspondences: two sides, or one for a break', () => {
+  const ok = (c) => CorrespondenceSchema.safeParse({ id: 'x', text: 't', ...c }).success;
+  assert.equal(ok({ kind: 'quantizes', classical: 'a.md', quantum: 'b.md' }), true);
+  assert.equal(ok({ kind: 'quantizes', classical: 'a.md' }), false);
+  assert.equal(ok({ kind: 'breaks', quantum: 'b.md' }), true);
+  assert.equal(ok({ kind: 'breaks', classical: 'a.md', quantum: 'b.md' }), false);
+  assert.equal(ok({ kind: 'similar', classical: 'a.md', quantum: 'b.md' }), false);
+});
+

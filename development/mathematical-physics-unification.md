@@ -78,8 +78,12 @@
 > - site/math has 9 QM checks (52 in all). One rule changed: a/bc reads as
 >   a/(bc).
 >
-> Next: H1 (correspondences as data, with disclosures on both books' pages),
-> then chapters 5–10.
+> **H1 done:** `correspondences.json`, 14 entries across the
+> two books (quantizes, limit, analogue, breaks). Each endpoint page has a
+> closed secondary row, "In quantum mechanics" or "The classical side", with
+> the bridge formula set vertically, and the build validates every entry.
+>
+> Next: chapters 5–10, each with its correspondences.
 >
 > **Original status: proposal.** It extends the
 > Unified Latin Reading Plan (`Plans/unified-latin-reading-plan.md`, local) to the math and

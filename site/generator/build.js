@@ -7,7 +7,7 @@ import matter from 'gray-matter';
 import MarkdownIt from 'markdown-it';
 import hljs from 'highlight.js';
 import katex from '@vscode/markdown-it-katex';
-import { validatePiece, validateNode, validateNotesJson, validateCollection, validateFormula } from './schema.js';
+import { validatePiece, validateNode, validateNotesJson, validateCollection, validateFormula, validateCorrespondence } from './schema.js';
 import { buildGlossary } from './build-glossary.js';
 import { buildConcordance } from './build-concordance.js';
 import { buildGrammarPage } from './build-grammar-page.js';
@@ -620,6 +620,96 @@ async function loadFormulas() {
 
 // Set once by build(); renderPage reads it.
 let FORMULAS = {};
+// htmlPath → [{ side, entry }]: the correspondences each page shows.
+let CORRESPONDENCES = new Map();
+
+// Classical and quantum, side by side: content/_language/math/
+// correspondences.json (§5 of the plan). Each entry names a page of the
+// tensor book (`classical`) and of the quantum book (`quantum`), or one of
+// them for a `breaks` entry. Both pages show it as a closed disclosure row.
+const CORRESPONDENCES_JSON = path.join(CONTENT_DIR, '_language', 'math', 'correspondences.json');
+async function loadCorrespondences() {
+  const out = new Map();
+  if (!(await fileExists(CORRESPONDENCES_JSON))) return out;
+  const doc = JSON.parse(await fs.readFile(CORRESPONDENCES_JSON, 'utf8'));
+  const seen = new Set();
+  for (const raw of doc.correspondences ?? []) {
+    const where = `${CORRESPONDENCES_JSON}: correspondence "${raw.id}"`;
+    const c = validateCorrespondence(where, raw);
+    if (seen.has(c.id)) throw new Error(`${where}: duplicate id.`);
+    seen.add(c.id);
+    const ends = {};
+    for (const side of ['classical', 'quantum']) {
+      if (!c[side]) continue;
+      const abs = path.join(CONTENT_DIR, c[side]);
+      if (!(await fileExists(abs))) throw new Error(`${where}: ${side} page ${c[side]} does not exist.`);
+      ends[side] = {
+        htmlPath: c[side].replace(/\.md$/, '.html').replace(/(^|\/)\d+-/g, '$1'),
+        title: (await readMarkdownFile(abs)).data.title ?? c[side],
+      };
+    }
+    let bridgeHtml = '';
+    if (c.bridge) {
+      // A two-sided bridge (classical ⟼ quantum, or ⟷ for an analogue) is
+      // set vertically, classical on top, so it fits a phone.
+      const parts = c.bridge.split(/\\;?\\longmapsto\\;?|\\quad\\longleftrightarrow\\quad/);
+      const arrow = /longleftrightarrow/.test(c.bridge) ? '\\Big\\updownarrow' : '\\Big\\downarrow';
+      const tex = parts.length === 2
+        ? `\\begin{gathered} ${parts[0].trim()} \\\\ ${arrow} \\\\ ${parts[1].trim()} \\end{gathered}`
+        : c.bridge;
+      try {
+        bridgeHtml = katexLib.renderToString(tex, { ...katexOptions(), displayMode: true });
+      } catch (e) {
+        throw new Error(`${where}: bridge does not parse: ${e.message}`);
+      }
+    }
+    const entry = { ...c, ends, bridgeHtml, textHtml: md.renderInline(c.text, { filePath: CORRESPONDENCES_JSON }) };
+    for (const side of Object.keys(ends)) {
+      const list = out.get(ends[side].htmlPath) ?? [];
+      list.push({ side, entry });
+      out.set(ends[side].htmlPath, list);
+    }
+  }
+  return out;
+}
+
+// What each kind is called from each side.
+const CORRESPONDENCE_LEAD = {
+  classical: { quantizes: 'Quantized', limit: 'The quantum statement', analogue: 'Analogue', breaks: 'No quantum counterpart' },
+  quantum: { quantizes: 'Quantizes', limit: 'Classical limit', analogue: 'Analogue', breaks: 'No classical counterpart' },
+};
+
+// A page's correspondence row: "In quantum mechanics" on the classical side,
+// "The classical side" on the quantum side.
+function correspondencesHtml(here) {
+  const mine = CORRESPONDENCES.get(here);
+  if (!mine?.length) return '';
+  const bySide = { classical: [], quantum: [] };
+  for (const m of mine) bySide[m.side].push(m.entry);
+  const rows = [];
+  for (const side of ['classical', 'quantum']) {
+    const entries = bySide[side];
+    if (!entries.length) continue;
+    const other = side === 'classical' ? 'quantum' : 'classical';
+    const items = entries.map((e) => {
+      const there = e.ends[other];
+      const link = there ? ` <a class="correspondence-link" href="${escapeAttr(relativeFrom(here, there.htmlPath))}">${escapeHtml(there.title)} →</a>` : '';
+      return `<li class="correspondence" data-kind="${e.kind}">
+<p class="correspondence-lead">${CORRESPONDENCE_LEAD[side][e.kind]}</p>
+${e.bridgeHtml}
+<p>${e.textHtml}${link}</p>
+</li>`;
+    }).join('\n');
+    const label = side === 'classical' ? 'In quantum mechanics' : 'The classical side';
+    rows.push(`<details class="secondary" data-kind="${other}">
+<summary>${label}</summary>
+<ul class="correspondences">
+${items}
+</ul>
+</details>`);
+  }
+  return rows.join('\n');
+}
 
 // A formula's card, as a note source the popover opens (cards.js).
 function formulaCardHtml(f, here, notesDict) {
@@ -1432,6 +1522,7 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   // sources every text: link on this page opens.
   const pagePath = htmlPathFor(node);
   body += echoesHtml(pagePath, env);
+  body += correspondencesHtml(pagePath);
   if (env.referencedPassages?.size) {
     body += '\n<div class="note-popovers passage-sources">\n' + [...env.referencedPassages.values()]
       .map((p) => passageSourceHtml(p, pagePath, vocabDict, referencedLemmas)).join('\n') + '\n</div>';
@@ -1934,6 +2025,7 @@ export async function build() {
   const indexEntries = [];
   const mathShared = await loadSharedMathNotes();
   FORMULAS = await loadFormulas();
+  CORRESPONDENCES = await loadCorrespondences();
 
   const pageTpl = await fs.readFile(path.join(TEMPLATES_DIR, 'page.html'), 'utf8');
   const indexTpl = await fs.readFile(path.join(TEMPLATES_DIR, 'index.html'), 'utf8');

@@ -179,3 +179,25 @@ export function validateFormula(where, data) {
   if (!result.success) throw new Error(`${where}: validation failed:\n${formatIssues(result.error.issues)}`);
   return result.data;
 }
+
+// Classical and quantum correspondences (content/_language/math/
+// correspondences.json): each pairs a page of each side, except a `breaks`
+// entry, which names one side only (the fact with no counterpart).
+export const CorrespondenceSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  kind: z.enum(['quantizes', 'limit', 'analogue', 'breaks']),
+  classical: z.string().regex(/\.md$/).optional(),
+  quantum: z.string().regex(/\.md$/).optional(),
+  bridge: z.string().min(1).optional(),
+  text: z.string().min(1),
+}).strict().refine(
+  (c) => (c.kind === 'breaks' ? Boolean(c.classical) !== Boolean(c.quantum) : Boolean(c.classical && c.quantum)),
+  'a breaks entry names one side; every other kind names both',
+);
+
+export function validateCorrespondence(where, data) {
+  const result = CorrespondenceSchema.safeParse(data ?? {});
+  if (!result.success) throw new Error(`${where}: validation failed:\n${formatIssues(result.error.issues)}`);
+  return result.data;
+}
+
