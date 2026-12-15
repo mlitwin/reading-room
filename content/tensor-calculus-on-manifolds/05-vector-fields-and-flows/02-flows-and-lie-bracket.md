@@ -4,7 +4,7 @@ title: Flows and the Lie bracket
 
 An **integral curve** of $\tens{X}$ through $p$ is a smooth curve $\gamma: I \to M$ on an open interval $I \ni 0$ with
 $$\gamma(0) = p, \qquad \dot\gamma(t) = \tens{X}_{\gamma(t)} \text{ for all } t \in I.$$
-Local existence and uniqueness follow from the standard ODE theorems applied in a chart.
+Local existence and uniqueness follow from the standard ODE theorems applied in a [chart](note:chart).
 
 The **flow** of $\tens{X}$ is the map $\theta$ defined on the maximal open set $\mathcal{D} \subseteq \mathbb{R} \times M$ for which the integral curves exist; we write $\theta_t(p) := \theta(t, p)$. The flow satisfies the **flow group laws**:
 $$\theta_0 = \mathrm{id}_M, \qquad \theta_t \circ \theta_s = \theta_{t+s} \quad \text{where defined.}$$

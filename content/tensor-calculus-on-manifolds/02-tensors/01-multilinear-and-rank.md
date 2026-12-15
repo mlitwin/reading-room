@@ -31,7 +31,7 @@ $$\tens{T} = T^{\mu\nu}\, \partial_\mu \otimes \partial_\nu.$$
 
 ## Coordinate basis
 
-The basis of $T^r_s(T_p M)$ induced by a chart $x^\mu$ is the set of all tensor-product combinations
+The basis of $T^r_s(T_p M)$ induced by a [chart](note:chart) $x^\mu$ is the set of all tensor-product combinations
 $$\partial_{\mu_1} \otimes \cdots \otimes \partial_{\mu_r} \otimes dx^{\nu_1} \otimes \cdots \otimes dx^{\nu_s},$$
 indexed by $(\mu_1, \ldots, \mu_r, \nu_1, \ldots, \nu_s) \in \{1, \ldots, n\}^{r+s}$. An arbitrary $(r, s)$-tensor at $p$ is
 $$\tens{T} = T^{\mu_1 \cdots \mu_r}{}_{\nu_1 \cdots \nu_s}\; \partial_{\mu_1} \otimes \cdots \otimes \partial_{\mu_r} \otimes dx^{\nu_1} \otimes \cdots \otimes dx^{\nu_s}.$$
@@ -39,7 +39,7 @@ The component array $T^{\mu_1 \cdots}{}_{\nu_1 \cdots}$ has $n^{r+s}$ entries.
 
 ## Contraction
 
-For $r, s \geq 1$, **contraction** of an upper index with a lower index turns an $(r, s)$-tensor into an $(r-1, s-1)$-tensor. In components, give the two slots the same label and sum (the summation convention does this automatically). For example,
+For $r, s \geq 1$, **contraction** of an upper index with a lower index turns an $(r, s)$-tensor into an $(r-1, s-1)$-tensor. In components, give the two slots the same label and sum (the [summation convention](note:einstein-summation) does this automatically). For example,
 $$T^\mu{}_{\nu\rho} \;\longmapsto\; T^\lambda{}_{\lambda\rho} = \sum_{\lambda=1}^n T^\lambda{}_{\lambda\rho}.$$
 The pairing $\omega_\mu v^\mu$ is the contraction of $\tens{\omega} \otimes \tens{v}$.
 

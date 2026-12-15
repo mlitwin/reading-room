@@ -2,7 +2,7 @@
 title: Newton–Cartan gravity
 ---
 
-The [Newtonian limit](04-newtonian-limit.md) recovers Newton's gravity from general relativity approximately. Cartan (1923) showed that Newton's theory can be stated *exactly* in the same geometric language. Gravity becomes the curvature of a spacetime connection, free fall becomes geodesic motion, and Poisson's equation becomes a curvature equation. What Newtonian spacetime lacks is a spacetime metric, so this is the book's worked case of a connection [without a metric](../08-connection-and-curvature/01-the-connection.md): there is no Levi-Civita connection to fall back on. Units are $G = 1$.
+The [Newtonian limit](04-newtonian-limit.md) recovers Newton's gravity from general relativity approximately. Cartan (1923) showed that Newton's theory can be stated *exactly* in the same geometric language. Gravity becomes the curvature of a spacetime connection, free fall becomes geodesic motion, and Poisson's equation becomes a curvature equation. What Newtonian spacetime lacks is a spacetime [metric](note:metric), so this is the book's worked case of a connection [without a metric](../08-connection-and-curvature/01-the-connection.md): there is no [Levi-Civita connection](note:levi-civita) to fall back on. Units are $G = 1$.
 
 ## Galilean structure
 
@@ -11,13 +11,13 @@ Newtonian spacetime $M \cong \mathbb{R}^4$ carries two degenerate structures in 
 - an **absolute time** 1-form $\tens{\tau} = dt$, closed, whose level sets are the instants of simultaneity;
 - a **spatial metric** $h^{\mu\nu}$, a symmetric $(2, 0)$-tensor of rank 3 that measures lengths within each instant, with $h^{\mu\nu}\tau_\nu = 0$.
 
-In Galilean coordinates $(t, x^i)$, $\tau_\mu = (1, 0, 0, 0)$ and $h^{\mu\nu} = \mathrm{diag}(0, 1, 1, 1)$. Neither tensor is invertible. There are no musical isomorphisms here, and there is no Levi-Civita theorem: compatibility with $\tens{\tau}$ and $h$ does not determine a connection.
+In Galilean coordinates $(t, x^i)$, $\tau_\mu = (1, 0, 0, 0)$ and $h^{\mu\nu} = \mathrm{diag}(0, 1, 1, 1)$. Neither tensor is invertible. There are no [musical isomorphisms](note:musical-isomorphism) here, and there is no Levi-Civita theorem: compatibility with $\tens{\tau}$ and $h$ does not determine a connection.
 
 ## The gravitational connection
 
 Choose the [connection](note:affine-connection) whose only non-zero coefficients in Galilean coordinates are
 $$\Gamma^i{}_{00} = h^{ij}\, \partial_j \Phi,$$
-with $\Phi$ the Newtonian potential. It is torsion-free, and it is compatible with both structures, $\nabla\tens{\tau} = 0$ and $\nabla h = 0$, since every $\Gamma$ with an upper $0$ or a lower spatial index vanishes. Its geodesics, $\ddot x^\mu + \Gamma^\mu{}_{\nu\lambda}\dot x^\nu \dot x^\lambda = 0$, have $\ddot t = 0$, so $t$ is an affine parameter, and
+with $\Phi$ the Newtonian potential. It is torsion-free, and it is compatible with both structures, $\nabla\tens{\tau} = 0$ and $\nabla h = 0$, since every $\Gamma$ with an upper $0$ or a lower spatial index vanishes. Its [geodesics](note:geodesic), $\ddot x^\mu + \Gamma^\mu{}_{\nu\lambda}\dot x^\nu \dot x^\lambda = 0$, have $\ddot t = 0$, so $t$ is an affine parameter, and
 $$\frac{d^2 x^i}{dt^2} = -h^{ij}\, \partial_j \Phi.$$
 Free fall is geodesic motion, and all bodies fall alike because no mass appears (the equivalence principle). Gravity is no longer a force: it is the inhomogeneous, coordinate-dependent part of the connection. A freely falling frame, where $\partial_i\Phi = 0$ at a point, makes it vanish there.
 
@@ -43,8 +43,8 @@ So $s$ decreases by the [action](../11-hamiltonian-mechanics/03-hamilton-jacobi.
 - **Galilean boosts are isometries.** For a free particle ($A = V = 0$) the map
 $$\tens{q} \to \tens{q} + \tens{v}\, t,$$
 $$s \to s - m\, \tens{v} \cdot \tens{q} - \tfrac12\, m\, \lvert\tens{v}\rvert^2\, t$$
-preserves $\tens{g}_E$. In the Lagrangian picture a boost is a symmetry only up to a total derivative, a [quasi-symmetry](../12-symmetry-and-noether/01-noethers-theorem.md); here the total derivative is the shift of $s$, and the boost is an honest isometry. The symmetry group that results, Galilei extended by the mass, is the Bargmann group (Duval, Burdet, Künzle and Perrin, 1985). Quantum mechanics meets the same extension as the phase a wave function acquires under a boost.
-- **Curvature is the field equation.** With $A = 0$ the only non-zero component of the Ricci tensor is
+preserves $\tens{g}_E$. In the Lagrangian picture a boost is a symmetry only up to a total derivative, a [quasi-symmetry](../12-symmetry-and-noether/01-noethers-theorem.md); here the total derivative is the shift of $s$, and the boost is an honest [isometry](note:isometry). The symmetry group that results, Galilei extended by the mass, is the Bargmann group (Duval, Burdet, Künzle and Perrin, 1985). Quantum mechanics meets the same extension as the phase a wave function acquires under a boost.
+- **Curvature is the field equation.** With $A = 0$ the only non-zero component of the [Ricci tensor](note:ricci-and-einstein-tensors) is
 $$R_{tt} = \frac{1}{m}\, \nabla^2 V.$$
 For $V = m\Phi$ this is $\nabla^2\Phi = 4\pi\rho$ once more, and in vacuum the lifted metric is Ricci-flat exactly where $\Phi$ is harmonic.
 

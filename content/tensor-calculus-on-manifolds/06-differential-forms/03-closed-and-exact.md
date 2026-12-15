@@ -15,7 +15,7 @@ Every exact form is closed. The converse fails in general, and the obstruction i
 
 **Standard counterexample.** On $\mathbb{R}^2 \setminus \{0\}$, the 1-form
 $$\tens{\omega} = \frac{-y\, dx + x\, dy}{x^2 + y^2}$$
-is closed, as a direct computation shows. It is not exact: its integral counterclockwise around the unit circle is $2\pi$, while the integral of an exact form around a closed loop vanishes, $\oint df = 0$. Were $\tens{\omega}$ defined on all of $\mathbb{R}^2$, Stokes's theorem on the unit disk would give $\oint \tens{\omega} = \int_D d\tens{\omega} = 0$; the puncture removes that disk.
+is closed, as a direct computation shows. It is not exact: its integral counterclockwise around the unit circle is $2\pi$, while the integral of an exact form around a closed loop vanishes, $\oint df = 0$. Were $\tens{\omega}$ defined on all of $\mathbb{R}^2$, [Stokes's theorem](note:stokess-theorem) on the unit disk would give $\oint \tens{\omega} = \int_D d\tens{\omega} = 0$; the puncture removes that disk.
 
 In polar coordinates $\tens{\omega} = d\theta$, but the angle $\theta$ is not a single-valued function on $\mathbb{R}^2 \setminus \{0\}$.
 

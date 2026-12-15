@@ -2,7 +2,7 @@
 title: Integration
 ---
 
-Integration on manifolds acts on top-degree forms over oriented manifolds. A metric adds a canonical top form, the volume form, so functions can be integrated too. The capstone is [Stokes's theorem](note:stokess-theorem), $\int_M d\tens{\omega} = \int_{\partial M} \tens{\omega}$, which contains the fundamental theorem of calculus, Green's, Gauss's and the classical Stokes theorems.
+Integration on manifolds acts on top-degree forms over oriented manifolds. A [metric](note:metric) adds a canonical top form, the volume form, so functions can be integrated too. The capstone is [Stokes's theorem](note:stokess-theorem), $\int_M d\tens{\omega} = \int_{\partial M} \tens{\omega}$, which contains the fundamental theorem of calculus, Green's, Gauss's and the classical Stokes theorems.
 
 Three pages:
 
@@ -20,7 +20,7 @@ Three pages:
 |---|---|
 | $\tens{\Omega}$ (Omega) | [orientation](note:orientation) $n$-form |
 | $\partial M$; $\tens{\nu}$ (nu) | boundary; outward-pointing vector field |
-| $\rho_\alpha$ (rho, alpha) | partition of unity |
+| $\rho_\alpha$ (rho, alpha) | [partition of unity](note:partition-of-unity) |
 | $\mathrm{vol}_g$ | [metric volume form](note:volume-form) |
 | $\star$ | Hodge star |
 | $\varepsilon_{\mu_1 \cdots \mu_n}$, $\epsilon_{\mu_1 \cdots \mu_n}$ (epsilon) | Levi-Civita symbol (a density) and tensor ([note](note:levi-civita)) |

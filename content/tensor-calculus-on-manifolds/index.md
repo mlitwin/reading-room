@@ -16,21 +16,21 @@ summary: A reference that develops the calculus of smooth manifolds from scratch
 
 This is a reference, not a textbook. It develops the calculus of smooth manifolds and carries a single tensor formulation from classical mechanics to general relativity. A reader heading into [Misner–Thorne–Wheeler](https://en.wikipedia.org/wiki/Gravitation_(book)), [Wald](https://en.wikipedia.org/wiki/General_Relativity_(book)) or [Arnold](https://en.wikipedia.org/wiki/Mathematical_Methods_of_Classical_Mechanics) can use it to recover any definition, formula or transformation rule without paging through a thicker book.
 
-**The thread.** Mechanics and gravity use the same geometry: a manifold with a metric. Kinetic energy *is* a metric on configuration space. Newton's law becomes $\nabla_{\dot q}\dot q = -\operatorname{grad} V$, free motion becomes geodesic motion, and symmetries become Killing fields. General relativity takes the last step: spacetime is the configuration space, $V = 0$, and gravity is the curvature of the metric. Flat space, Cartesian coordinates and slow motion are special cases the general machinery reduces to, and each reduction is noted where it occurs.
+**The thread.** Mechanics and gravity use the same geometry: a manifold with a [metric](note:metric). Kinetic energy *is* a metric on [configuration space](note:configuration-space). Newton's law becomes $\nabla_{\dot q}\dot q = -\operatorname{grad} V$, free motion becomes geodesic motion, and symmetries become [Killing fields](note:killing-vector). General relativity takes the last step: spacetime is the configuration space, $V = 0$, and gravity is the curvature of the metric. Flat space, Cartesian coordinates and slow motion are special cases the general machinery reduces to, and each reduction is noted where it occurs.
 
 **The metric is standing structure.** It arrives in chapter 3 and is assumed from then on. Much of the theory needs less, and a paragraph headed **Without a metric** says so wherever that matters; each chapter index lists its metric-free results.
 
 | Needs only the manifold | Needs the metric $\tens{g}$ |
 |---|---|
-| vectors, covectors, tensors | lengths, angles, causal type |
-| flows, Lie bracket, Lie derivative | $\flat$, $\sharp$, gradient, divergence |
-| forms, $d$, integration, Stokes, de Rham | volume form, Hodge star |
-| affine connections, geodesics, torsion, Riemann | Levi-Civita, Killing fields, sectional curvature |
-| Euler–Lagrange, Hamilton's equations, symplectic form, Noether | kinetic metric, covariant Newton, Einstein equations |
+| vectors, [covectors](note:cotangent-space), tensors | lengths, angles, causal type |
+| flows, [Lie bracket](note:lie-bracket), [Lie derivative](note:lie-derivative) | $\flat$, $\sharp$, gradient, divergence |
+| forms, $d$, integration, Stokes, de Rham | [volume form](note:volume-form), Hodge star |
+| [affine connections](note:affine-connection), [geodesics](note:geodesic), [torsion](note:torsion), Riemann | Levi-Civita, Killing fields, [sectional curvature](note:sectional-curvature) |
+| Euler–Lagrange, [Hamilton's equations](note:hamiltons-equations), [symplectic form](note:symplectic-form), Noether | kinetic metric, covariant Newton, [Einstein equations](note:einstein-equations) |
 
 [Newton–Cartan gravity](15-general-relativity/05-newton-cartan.md) is the worked case of the left column: gravity as the curvature of a connection, with no spacetime metric.
 
-**Two languages, two viewpoints.** Tensor calculus has two notations in serious use: the physicist's index notation and the mathematician's coordinate-free notation. It also has two viewpoints: the [embedded picture](note:embedded-manifold), where $M$ sits inside $\mathbb{R}^N$, and the [abstract picture](note:abstract-manifold), where it doesn't. Both run in parallel throughout. A [running example](note:running-example) on the sphere $S^2$ anchors the abstract material: its charts, metric, curvature, geodesics and Killing fields, and a particle and a pendulum moving on it.
+**Two languages, two viewpoints.** Tensor calculus has two notations in serious use: the physicist's index notation and the mathematician's coordinate-free notation. It also has two viewpoints: the [embedded picture](note:embedded-manifold), where $M$ sits inside $\mathbb{R}^N$, and the [abstract picture](note:abstract-manifold), where it doesn't. Both run in parallel throughout. A [running example](note:running-example) on the sphere $S^2$ anchors the abstract material: its [charts](note:chart), metric, curvature, geodesics and Killing fields, and a particle and a pendulum moving on it.
 
 **Notation.** The [notation page](00-notation.md) lists the conventions every chapter uses (index families, summation, signature, typefaces, curvature and symplectic signs, units), which the Mathematical Physics texts share and state once, with how other books write them. Each chapter index ends with a table of that chapter's symbols. Underlined terms open a short definition in place, with a link back to the full treatment.
 

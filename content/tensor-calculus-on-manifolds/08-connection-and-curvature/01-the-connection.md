@@ -25,7 +25,7 @@ The first axiom makes $\nabla_{\tens{X}} \tens{Y}$ at $p$ depend only on $\tens{
 
 ## Christoffel symbols
 
-A choice of chart gives a coordinate basis $\partial_\mu$ for $\mathfrak{X}(M)$ locally. Define the **connection coefficients** by
+A choice of [chart](note:chart) gives a coordinate basis $\partial_\mu$ for $\mathfrak{X}(M)$ locally. Define the **connection coefficients** by
 $$\nabla_{\partial_\mu} \partial_\nu =: \Gamma^\rho{}_{\mu\nu}\, \partial_\rho.$$
 The $n^3$ smooth functions $\Gamma^\rho{}_{\mu\nu}$ are the **Christoffel symbols** of $\nabla$ in this chart. They tell you, for each pair of basis directions, how the second basis vector "changes" as you move in the first direction.
 
@@ -45,7 +45,7 @@ On $(M, \tens{g})$ two natural conditions single out one connection.
 
 **Metric compatibility.** The metric obeys a Leibniz rule:
 $$\tens{X}\bigl(\tens{g}(\tens{Y}, \tens{Z})\bigr) = \tens{g}(\nabla_{\tens{X}} \tens{Y}, \tens{Z}) + \tens{g}(\tens{Y}, \nabla_{\tens{X}} \tens{Z}).$$
-On basis fields this reads $\partial_\rho g_{\mu\nu} = \Gamma^\lambda{}_{\rho\mu}\, g_{\lambda\nu} + \Gamma^\lambda{}_{\rho\nu}\, g_{\mu\lambda}$. Once $\nabla$ is extended to tensors ([next page](02-covariant-derivative.md)) it is the statement $\nabla \tens{g} = 0$, and it makes parallel transport preserve inner products.
+On basis fields this reads $\partial_\rho g_{\mu\nu} = \Gamma^\lambda{}_{\rho\mu}\, g_{\lambda\nu} + \Gamma^\lambda{}_{\rho\nu}\, g_{\mu\lambda}$. Once $\nabla$ is extended to tensors ([next page](02-covariant-derivative.md)) it is the statement $\nabla \tens{g} = 0$, and it makes [parallel transport](note:parallel-transport) preserve inner products.
 
 **Torsion-free.** A connection is torsion-free (symmetric) if its Christoffel symbols are symmetric in their lower indices:
 $$\Gamma^\rho{}_{\mu\nu} = \Gamma^\rho{}_{\nu\mu}.$$
@@ -55,7 +55,7 @@ Equivalently, $\nabla_{\tens{X}} \tens{Y} - \nabla_{\tens{Y}} \tens{X} = [\tens{
 $$\Gamma^\rho{}_{\mu\nu} = \tfrac{1}{2} g^{\rho\sigma} \left( \partial_\mu g_{\nu\sigma} + \partial_\nu g_{\sigma\mu} - \partial_\sigma g_{\mu\nu} \right).$$
 This is the **[Levi-Civita connection](note:levi-civita)**, the connection of standard GR and of every page of this book that does not say otherwise. The derivation is direct: write the compatibility condition for the three cyclic permutations of $(\rho, \mu, \nu)$, add two and subtract the third, and use $\Gamma^\rho{}_{\mu\nu} = \Gamma^\rho{}_{\nu\mu}$ to solve for $\Gamma$.
 
-Its contraction is $\Gamma^\mu{}_{\mu\nu} = \partial_\nu \ln \sqrt{|\det g|}$, which gives the covariant divergence its simple form ([next page](02-covariant-derivative.md)).
+Its [contraction](note:contraction) is $\Gamma^\mu{}_{\mu\nu} = \partial_\nu \ln \sqrt{|\det g|}$, which gives the covariant divergence its simple form ([next page](02-covariant-derivative.md)).
 
 ## Without a metric: affine connections
 
@@ -63,4 +63,4 @@ The axioms of a connection do not mention a metric. A manifold carries many conn
 
 **Differences are tensors.** For two connections, $(\nabla - \tilde\nabla)_{\tens{X}} \tens{Y}$ is $C^\infty(M)$-linear in both $\tens{X}$ and $\tens{Y}$, because the second-derivative pieces of the transformation rule cancel. So $\Gamma^\rho{}_{\mu\nu} - \tilde\Gamma^\rho{}_{\mu\nu}$ is a $(1, 2)$-tensor, and every connection is the Levi-Civita connection plus a tensor.
 
-**Where this matters.** In [Einstein–Cartan gravity](../15-general-relativity/03-einstein-cartan.md) the connection is metric-compatible but has torsion, so it is the Levi-Civita connection plus a tensor built from the torsion. In [Newton–Cartan gravity](../15-general-relativity/05-newton-cartan.md) there is no spacetime metric at all, and gravity is the curvature of a connection. The covariant derivative, parallel transport, geodesics, torsion and the Riemann tensor are defined for any connection; the pages that follow say where a result needs Levi-Civita.
+**Where this matters.** In [Einstein–Cartan gravity](../15-general-relativity/03-einstein-cartan.md) the connection is metric-compatible but has torsion, so it is the Levi-Civita connection plus a tensor built from the torsion. In [Newton–Cartan gravity](../15-general-relativity/05-newton-cartan.md) there is no spacetime metric at all, and gravity is the curvature of a connection. The [covariant derivative](note:covariant-derivative), parallel transport, [geodesics](note:geodesic), torsion and the [Riemann tensor](note:riemann-tensor) are defined for any connection; the pages that follow say where a result needs Levi-Civita.

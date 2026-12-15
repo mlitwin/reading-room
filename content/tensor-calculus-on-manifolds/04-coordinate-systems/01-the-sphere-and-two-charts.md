@@ -8,7 +8,7 @@ The two-sphere of radius $R$ is the subset
 $$S^2_R = \{(X, Y, Z) \in \mathbb{R}^3 : X^2 + Y^2 + Z^2 = R^2\}.$$
 Throughout this book we take $R = 1$ unless stated otherwise. It is a smooth two-dimensional submanifold of $\mathbb{R}^3$, small enough to compute on by hand and rich enough that most phenomena of tensor calculus appear on it.
 
-In the embedded picture, $T_p S^2$ is the plane in $\mathbb{R}^3$ tangent to the sphere at $p$. The sphere carries the **round metric**, the metric [induced](../03-metric/01-the-metric-tensor.md) from the Euclidean inner product: lengths and angles of tangent vectors are those of $\mathbb{R}^3$, written $\tens{g}(\tens{v}, \tens{w}) = \tens{v} \cdot \tens{w}$ in the embedded picture. Its components in each chart are on [page 6](06-the-round-metric.md). Intrinsically, $S^2$ is a closed orientable surface of constant curvature. The constructions of this book work intrinsically and reduce to the embedded picture wherever both apply.
+In the embedded picture, $T_p S^2$ is the plane in $\mathbb{R}^3$ tangent to the sphere at $p$. The sphere carries the **round metric**, the [metric](note:metric) [induced](../03-metric/01-the-metric-tensor.md) from the Euclidean inner product: lengths and angles of tangent vectors are those of $\mathbb{R}^3$, written $\tens{g}(\tens{v}, \tens{w}) = \tens{v} \cdot \tens{w}$ in the embedded picture. Its components in each chart are on [page 6](06-the-round-metric.md). Intrinsically, $S^2$ is a closed orientable surface of constant curvature. The constructions of this book work intrinsically and reduce to the embedded picture wherever both apply.
 
 ## Charts as parametrizations
 
@@ -48,8 +48,8 @@ The yellow arc points along the chart's longitude (increasing $\theta$) and the 
 
 Three things become visible by comparing the charts:
 
-1. **A choice of chart picks a basis at every point.** Each chart has its own coordinate basis $\partial_\theta, \partial_\varphi$ in the tangent space at $p$. The basis is part of the chart, not part of the manifold.
+1. **A choice of chart picks a basis at every point.** Each chart has its own coordinate basis $\partial_\theta, \partial_\varphi$ in the [tangent space](note:tangent-space) at $p$. The basis is part of the chart, not part of the manifold.
 2. **The angle between basis vectors is not invariant.** It depends on the chart. Where the basis is non-orthogonal, the metric components $g_{\mu\nu}$ pick up off-diagonal entries; the [dual basis](note:cotangent-space) is no longer parallel to the coordinate basis; and more [Christoffel symbols](note:affine-connection) are non-zero.
-3. **The geometry doesn't care.** Geodesics, curvature and the area form are the same intrinsic objects in both charts; only their *components* differ. The tensor transformation law enforces exactly this.
+3. **The geometry doesn't care.** [Geodesics](note:geodesic), curvature and the area form are the same intrinsic objects in both charts; only their *components* differ. The tensor [transformation law](note:tensor-transformation-law) enforces exactly this.
 
 The next pages develop these three observations concretely.

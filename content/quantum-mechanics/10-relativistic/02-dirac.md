@@ -15,7 +15,7 @@ $$\gamma^i = \begin{pmatrix} 0 & \sigma^i \\ -\sigma^i & 0 \end{pmatrix}$$
 
 ## Spin and antiparticles
 
-Under a Lorentz transformation the spinor transforms by a matrix of $SL(2, \mathbb{C})$, the double cover of the Lorentz group, as a spin-$\tfrac12$ state transforms under $SU(2)$. Spin is therefore not added by hand: the equation describes a particle of spin $\tfrac12$, and in a magnetic field it predicts the electron's magnetic moment with $g = 2$. Its solutions also include negative energies. Dirac's reinterpretation of them as **antiparticles**, positrons, discovered in 1932, was the first prediction of antimatter; consistently, as for Klein–Gordon, the Dirac field is a field operator of quantum field theory.
+Under a Lorentz transformation the [spinor](note:spinor) transforms by a matrix of $SL(2, \mathbb{C})$, the double cover of the Lorentz group, as a spin-$\tfrac12$ state transforms under $SU(2)$. Spin is therefore not added by hand: the equation describes a particle of spin $\tfrac12$, and in a magnetic field it predicts the electron's magnetic moment with $g = 2$. Its solutions also include negative energies. Dirac's reinterpretation of them as **antiparticles**, positrons, discovered in 1932, was the first prediction of antimatter; consistently, as for Klein–Gordon, the Dirac field is a field operator of quantum field theory.
 
 In a curved spacetime, a spinor can't be differentiated with the Christoffel symbols, which act on tensors. It needs an orthonormal frame and the spin connection of the [Cartan formalism](note:cartan-formalism), the reason [Einstein–Cartan theory](../../tensor-calculus-on-manifolds/15-general-relativity/03-einstein-cartan.md) works with tetrads.
 

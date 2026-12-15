@@ -6,7 +6,7 @@ A **$k$-form at $p$** is an alternating $(0, k)$-tensor ([chapter 2](../02-tenso
 $$\tens{\omega}_p: \underbrace{T_p M \times \cdots \times T_p M}_{k \text{ copies}} \to \mathbb{R}$$
 that changes sign under any swap of two arguments, so that its components are totally antisymmetric.
 
-The space of $k$-forms at $p$ is $\Lambda^k T^*_p M$, of dimension $\binom{n}{k}$. By convention $\Lambda^0 = \mathbb{R}$ (numbers), $\Lambda^1 = T^*_p M$ (covectors). $\Lambda^k = 0$ for $k > n$.
+The space of $k$-forms at $p$ is $\Lambda^k T^*_p M$, of dimension $\binom{n}{k}$. By convention $\Lambda^0 = \mathbb{R}$ (numbers), $\Lambda^1 = T^*_p M$ ([covectors](note:cotangent-space)). $\Lambda^k = 0$ for $k > n$.
 
 A **differential $k$-form** on $M$ is a smooth section of the bundle $\Lambda^k T^* M$ whose fiber at $p$ is $\Lambda^k T^*_p M$. The space of them is $\Omega^k(M)$; in particular $\Omega^0(M) = C^\infty(M)$ and $\Omega^1(M)$ is the space of 1-forms.
 

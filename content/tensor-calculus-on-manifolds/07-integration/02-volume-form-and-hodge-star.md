@@ -2,13 +2,13 @@
 title: Volume form and Hodge star
 ---
 
-A metric and an [orientation](note:orientation) single out one $n$-form, so functions as well as forms can be integrated. They also identify $k$-forms with $(n-k)$-forms, which is how vector calculus turns forms back into vectors.
+A [metric](note:metric) and an [orientation](note:orientation) single out one $n$-form, so functions as well as forms can be integrated. They also identify $k$-forms with $(n-k)$-forms, which is how vector calculus turns forms back into vectors.
 
 ## The volume form
 
 On an oriented $(M, \tens{g})$ the **[volume form](note:volume-form)** is the $n$-form
 $$\mathrm{vol}_g = \sqrt{|\det g|}\; dx^1 \wedge \cdots \wedge dx^n$$
-in any positively oriented chart. The absolute value handles signature: $\det g > 0$ for a Riemannian metric, $\det g < 0$ for a Lorentzian one.
+in any positively oriented [chart](note:chart). The absolute value handles signature: $\det g > 0$ for a Riemannian metric, $\det g < 0$ for a Lorentzian one.
 
 The definition does not depend on the chart. Under $x \mapsto x'$ with Jacobian determinant $J = \det(\partial x'/\partial x) > 0$, the metric components transform as a $(0, 2)$-tensor,
 $$g'_{\mu'\nu'} = \frac{\partial x^\rho}{\partial x'^{\mu'}} \frac{\partial x^\sigma}{\partial x'^{\nu'}}\, g_{\rho\sigma}, \qquad \text{so } \det g' = J^{-2} \det g,$$
@@ -20,7 +20,7 @@ The factor $\sqrt{|\det g|}$ is the difference between coordinate integration an
 
 **Divergence.** The divergence of a vector field is defined by
 $$d(\iota_{\tens{X}} \mathrm{vol}_g) = (\operatorname{div} \tens{X})\, \mathrm{vol}_g, \qquad \operatorname{div} \tens{X} = \frac{1}{\sqrt{|\det g|}}\, \partial_\mu\bigl(\sqrt{|\det g|}\, X^\mu\bigr).$$
-By Cartan's formula ([chapter 6](../06-differential-forms/02-exterior-derivative-and-pullback.md)), the left side is also $\Lie_{\tens{X}} \mathrm{vol}_g$: the divergence is the rate at which the flow of $\tens{X}$ changes volume. It equals the covariant divergence $\nabla_\mu X^\mu$ of the Levi-Civita connection ([chapter 8](../08-connection-and-curvature/02-covariant-derivative.md)).
+By Cartan's formula ([chapter 6](../06-differential-forms/02-exterior-derivative-and-pullback.md)), the left side is also $\Lie_{\tens{X}} \mathrm{vol}_g$: the divergence is the rate at which the [flow](note:flow) of $\tens{X}$ changes volume. It equals the covariant divergence $\nabla_\mu X^\mu$ of the Levi-Civita connection ([chapter 8](../08-connection-and-curvature/02-covariant-derivative.md)).
 
 ## On the sphere
 

@@ -36,6 +36,8 @@ import { vocabularyInvariants } from './validate/vocabulary.invariants.js';
 import { mathInvariants } from './validate/math.invariants.js';
 import { collectMathFormulas } from './lib/math-formulas.js';
 import { sharedMathAnchors } from './lib/math-anchors.js';
+import { allUnlinkedFirstUses } from './lib/math-terms.js';
+import matter from 'gray-matter';
 import { buildGlossary } from './build-glossary.js';
 import { buildConcordance } from './build-concordance.js';
 
@@ -272,6 +274,7 @@ async function runOne(suiteName, values, sharedCtx) {
 
   if (suiteName === 'math' && !values.data) {
     ctx.mathAnchors = await sharedMathAnchors(CONTENT_DIR);
+    ctx.unlinkedTerms = allUnlinkedFirstUses(CONTENT_DIR, matter);
     try {
       ctx.anchorBaseline = await loadJson(MATH_ANCHOR_BASELINE);
     } catch (err) {

@@ -9,7 +9,7 @@ $$a = \sqrt{\frac{m\omega}{2\hbar}}\, \Bigl(\hat q + \frac{i\hat p}{m\omega}\Big
 $$a^\dagger = \sqrt{\frac{m\omega}{2\hbar}}\, \Bigl(\hat q - \frac{i\hat p}{m\omega}\Bigr).$$
 From $[\hat q, \hat p] = i\hbar$ ([chapter 3](../03-canonical-quantization/01-brackets-to-commutators.md)),
 $$[a, a^\dagger] = 1, \qquad H = \hbar\omega\bigl(a^\dagger a + \tfrac12\bigr).$$
-With $N = a^\dagger a$, the commutators $[N, a] = -a$ and $[N, a^\dagger] = a^\dagger$ say that $a$ lowers the eigenvalue of $N$ by $1$ and $a^\dagger$ raises it by $1$.
+With $N = a^\dagger a$, the [commutators](note:commutator) $[N, a] = -a$ and $[N, a^\dagger] = a^\dagger$ say that $a$ lowers the eigenvalue of $N$ by $1$ and $a^\dagger$ raises it by $1$.
 
 ## The spectrum
 

@@ -2,17 +2,17 @@
 title: Geodesic deviation
 ---
 
-The [previous page](04-torsion-and-curvature.md) defined the [Riemann tensor](note:riemann-tensor) by parallel transport around a loop. Its physical meaning in GR looks different but is equivalent: **curvature is the relative acceleration of nearby free-falling particles** — tidal force. This page derives that statement, which links the definition of Riemann to chapter 15's reading of the Einstein equations.
+The [previous page](04-torsion-and-curvature.md) defined the [Riemann tensor](note:riemann-tensor) by [parallel transport](note:parallel-transport) around a loop. Its physical meaning in GR looks different but is equivalent: **curvature is the relative acceleration of nearby free-falling particles** — tidal force. This page derives that statement, which links the definition of Riemann to chapter 15's reading of the [Einstein equations](note:einstein-equations).
 
 ## Setup
 
-Take a one-parameter family of geodesics $\gamma_s(t)$ — for each fixed $s$, the curve $t \mapsto \gamma_s(t)$ is a geodesic. Two vector fields live along the family: the velocity $\tens{u} := \partial/\partial t$, and the **deviation vector** (or **Jacobi field**) $\tens{S} := \partial/\partial s$, pointing from each geodesic toward its neighbor. As coordinate vector fields of the map $(s, t) \mapsto \gamma_s(t)$ they commute, $[\tens{u}, \tens{S}] = 0$, so for a [torsion-free](note:torsion) connection $\nabla_{\tens{u}} \tens{S} = \nabla_{\tens{S}} \tens{u}$.
+Take a one-parameter family of [geodesics](note:geodesic) $\gamma_s(t)$ — for each fixed $s$, the curve $t \mapsto \gamma_s(t)$ is a geodesic. Two vector fields live along the family: the velocity $\tens{u} := \partial/\partial t$, and the **deviation vector** (or **Jacobi field**) $\tens{S} := \partial/\partial s$, pointing from each geodesic toward its neighbor. As coordinate vector fields of the map $(s, t) \mapsto \gamma_s(t)$ they commute, $[\tens{u}, \tens{S}] = 0$, so for a [torsion-free](note:torsion) connection $\nabla_{\tens{u}} \tens{S} = \nabla_{\tens{S}} \tens{u}$.
 
 ## The Jacobi equation
 
 Use $\nabla_{\tens{u}} \tens{S} = \nabla_{\tens{S}} \tens{u}$, then the definition of curvature (with $[\tens{u}, \tens{S}] = 0$), then the geodesic equation $\nabla_{\tens{u}} \tens{u} = 0$:
 $$\nabla_{\tens{u}} \nabla_{\tens{u}} \tens{S} = \nabla_{\tens{u}} \nabla_{\tens{S}} \tens{u} = \nabla_{\tens{S}} \nabla_{\tens{u}} \tens{u} + \tens{R}(\tens{u}, \tens{S})\, \tens{u}, \qquad \text{so} \qquad \boxed{\quad \nabla_{\tens{u}} \nabla_{\tens{u}} \tens{S} = \tens{R}(\tens{u}, \tens{S})\, \tens{u}. \quad}$$
-This is the **Jacobi equation** (or **geodesic deviation equation**). In components, writing $D/dt := \nabla_{\tens{u}}$ for the covariant derivative along the geodesic and using the [index convention](conv:curvature) of this book,
+This is the **Jacobi equation** (or **geodesic deviation equation**). In components, writing $D/dt := \nabla_{\tens{u}}$ for the [covariant derivative](note:covariant-derivative) along the geodesic and using the [index convention](conv:curvature) of this book,
 $$\frac{D^2 S^\rho}{dt^2} = R^\rho{}_{\sigma\mu\nu}\, u^\sigma u^\mu S^\nu = -R^\rho{}_{\sigma\mu\nu}\, u^\sigma S^\mu u^\nu.$$
 Flat space: $\tens{R} = 0$, so $\tens{S}$ grows at most linearly — initially parallel geodesics stay parallel. Any deviation from that is curvature, measured directly.
 

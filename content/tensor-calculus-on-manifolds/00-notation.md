@@ -4,7 +4,7 @@ title: Notation and conventions
 
 The conventions this book uses are shared by the Mathematical Physics texts. Each is stated once, with how other standard texts write the same thing, in the [Notation](../_language/math/notation/index.html) reference. Underlined convention names open the statement in place:
 
-- [indices](conv:indices): Latin $i, j, k$ on a configuration space, Greek $\mu, \nu$ on spacetime, $A, B$ for particles; the [summation convention](note:einstein-summation);
+- [indices](conv:indices): Latin $i, j, k$ on a [configuration space](note:configuration-space), Greek $\mu, \nu$ on spacetime, $A, B$ for particles; the [summation convention](note:einstein-summation);
 - [signature](conv:signature): $(-, +, +, +)$, as in Misner–Thorne–Wheeler, Wald and Carroll;
 - [typefaces](conv:typefaces): bold italic for index-free tensors, $\tens{g}$, and italic for their components, $g_{\mu\nu}$;
 - [connection coefficients](conv:connection-coefficients) and [curvature](conv:curvature): MTW's sign class $(+, +, +)$;

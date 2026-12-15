@@ -120,6 +120,15 @@ statement may name what it states, as in `E_i := …`). Each page emits the
 cards it uses as note sources (`note-fml-<id>`), and cards.js opens them on
 the matching tab. The renderings are index-linted with the texts.
 
+**Defined terms.** `content/_language/math/terms.json` lists the phrases that
+name each Formulary entry. On every page of a mathematical text, the first use
+of each phrase is a `note:` link, so a reader can check a definition in place.
+`npm run math:link-terms` adds the missing links (`-- --dry` lists them), and
+validate M11 warns about any left unlinked. It skips math, code, headings,
+existing links, bold (a term being defined), contents lists, and the entry's
+own defining page. Review its diff: a phrase used in its ordinary sense
+should be reworded or left out of `terms.json`.
+
 **Symbols.** `content/_language/math/symbols.json` lists letters with several
 meanings (L, T, H), each meaning with a label, a formula, a sentence and a
 Formulary entry. `$\sym{T:kinetic-energy}{T}$` tags a symbol written on its own

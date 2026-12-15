@@ -2,7 +2,7 @@
 title: On the sphere
 ---
 
-The Levi-Civita connection of the round metric, the [Riemann tensor](note:riemann-tensor), and Gaussian curvature on $S^2$ — all worked out from $\tens{g} = d\theta^2 + \sin^2\theta\, d\varphi^2$.
+The Levi-Civita connection of the round [metric](note:metric), the [Riemann tensor](note:riemann-tensor), and Gaussian curvature on $S^2$ — all worked out from $\tens{g} = d\theta^2 + \sin^2\theta\, d\varphi^2$.
 
 ## Christoffel symbols
 
@@ -17,13 +17,13 @@ Running through the formula:
 
 Summary: only the three Christoffels
 $$\Gamma^\theta{}_{\varphi\varphi} = -\sin\theta\cos\theta, \qquad \Gamma^\varphi{}_{\theta\varphi} = \Gamma^\varphi{}_{\varphi\theta} = \cot\theta$$
-are non-zero (in the spherical chart). Symmetry in the lower pair holds automatically — Levi-Civita is torsion-free.
+are non-zero (in the spherical [chart](note:chart)). Symmetry in the lower pair holds automatically — Levi-Civita is torsion-free.
 
 ## Geodesic equation
 
 The geodesic equation $\ddot\gamma^\rho + \Gamma^\rho{}_{\mu\nu} \dot\gamma^\mu \dot\gamma^\nu = 0$ becomes
 $$\ddot\theta - \sin\theta\cos\theta\, \dot\varphi^2 = 0, \qquad \ddot\varphi + 2 \cot\theta\, \dot\theta \dot\varphi = 0.$$
-Solutions: great circles. The meridians $\varphi = \mathrm{const}$ have $\dot\varphi = 0$, so both equations reduce to $\ddot\theta = 0$ — uniform-speed traversal of $\theta$. The equator $\theta = \pi/2$ has $\dot\theta = 0$ and $\sin\theta\cos\theta = 0$, so $\ddot\varphi = 0$ — uniform-speed traversal of $\varphi$. Rotations are isometries and carry geodesics to geodesics, so every great circle is a geodesic.
+Solutions: great circles. The meridians $\varphi = \mathrm{const}$ have $\dot\varphi = 0$, so both equations reduce to $\ddot\theta = 0$ — uniform-speed traversal of $\theta$. The equator $\theta = \pi/2$ has $\dot\theta = 0$ and $\sin\theta\cos\theta = 0$, so $\ddot\varphi = 0$ — uniform-speed traversal of $\varphi$. Rotations are [isometries](note:isometry) and carry [geodesics](note:geodesic) to geodesics, so every great circle is a geodesic.
 
 ## Riemann tensor
 
@@ -52,7 +52,7 @@ in dimension $2$, so $R_{\mu\nu} = g_{\mu\nu}$ on the unit sphere. The Ricci ten
 
 Scalar curvature: $R = g^{\mu\nu} R_{\mu\nu} = g^{\mu\nu} g_{\mu\nu} = 2$.
 
-Note the [Einstein tensor](note:ricci-and-einstein-tensors) $G_{\mu\nu} = R_{\mu\nu} - \tfrac{1}{2} R\, g_{\mu\nu} = g_{\mu\nu} - g_{\mu\nu} = 0$ vanishes identically. This is not a vacuum solution in any interesting sense: in dimension $2$ the Einstein tensor vanishes identically for every metric. The Einstein equations first constrain the geometry in dimension $3$, and first admit gravitational waves in dimension $4$.
+Note the [Einstein tensor](note:ricci-and-einstein-tensors) $G_{\mu\nu} = R_{\mu\nu} - \tfrac{1}{2} R\, g_{\mu\nu} = g_{\mu\nu} - g_{\mu\nu} = 0$ vanishes identically. This is not a vacuum solution in any interesting sense: in dimension $2$ the Einstein tensor vanishes identically for every metric. The [Einstein equations](note:einstein-equations) first constrain the geometry in dimension $3$, and first admit gravitational waves in dimension $4$.
 
 ## In the skew chart
 

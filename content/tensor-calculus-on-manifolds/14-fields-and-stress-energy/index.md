@@ -2,7 +2,7 @@
 title: Fields and stress–energy
 ---
 
-Matter in general relativity is described by fields on spacetime, not by finitely many particles. This chapter carries the Lagrangian machinery of Part III over to fields. The configuration "space" becomes a space of functions on $M$, the action becomes an integral over spacetime, and Noether charges become conserved currents. Its endpoint is the [stress–energy tensor](note:stress-energy-tensor), the source on the right of the Einstein equations. The material is kept to what [chapter 15](../15-general-relativity/01-einstein-equations.md) needs.
+Matter in general relativity is described by fields on spacetime, not by finitely many particles. This chapter carries the Lagrangian machinery of Part III over to fields. The configuration "space" becomes a space of functions on $M$, the action becomes an integral over spacetime, and Noether charges become conserved currents. Its endpoint is the [stress–energy tensor](note:stress-energy-tensor), the source on the right of the [Einstein equations](note:einstein-equations). The material is kept to what [chapter 15](../15-general-relativity/01-einstein-equations.md) needs.
 
 Three pages:
 
@@ -23,5 +23,5 @@ Three pages:
 | $J^\mu$ | conserved (Noether) current; electric current in Maxwell's equations |
 | $\mathcal{L}$ | Lagrangian density; action $\int \mathcal{L}\, \mathrm{vol}_g$ |
 | $\chi$ (chi) | gauge function, $\tens{A} \to \tens{A} + d\chi$ |
-| $D_\mu$ | gauge-covariant derivative $\nabla_\mu - \tfrac{iq}{\hbar} A_\mu$ on a charged field |
+| $D_\mu$ | [gauge-covariant derivative](note:gauge-connection) $\nabla_\mu - \tfrac{iq}{\hbar} A_\mu$ on a charged field |
 | $q$, $\hbar$ | charge; Planck's constant, kept explicit ([units](conv:units)) |

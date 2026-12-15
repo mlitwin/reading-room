@@ -79,4 +79,15 @@ export const mathInvariants = [
       }));
     },
   },
+  {
+    id: 'M11',
+    description: 'Defined terms are linked at first use: each page links the first use of every Formulary term (terms.json) it uses',
+    severity: 'warning',
+    check(_formulas, ctx) {
+      return (ctx?.unlinkedTerms ?? []).map((u) => ({
+        path: `${u.file}:${u.line}`,
+        message: `"${u.phrase}" is not linked to note:${u.key} (npm run math:link-terms)`,
+      }));
+    },
+  },
 ];

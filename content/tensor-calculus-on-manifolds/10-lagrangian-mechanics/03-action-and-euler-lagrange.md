@@ -2,7 +2,7 @@
 title: Action and the Euler–Lagrange equations
 ---
 
-**Without a metric.** Everything on this page holds for an arbitrary Lagrangian; the kinetic metric returns on the [next page](04-covariant-newton.md).
+**Without a metric.** Everything on this page holds for an arbitrary Lagrangian; the kinetic [metric](note:metric) returns on the [next page](04-covariant-newton.md).
 
 A mechanical system on an $n$-dimensional [configuration space](note:configuration-space) $Q$ is specified by a smooth **Lagrangian**
 $$L: TQ \times \mathbb{R} \to \mathbb{R}, \qquad (q, \dot q, t) \mapsto L(q, \dot q, t),$$
@@ -34,4 +34,4 @@ Under a change of coordinates $q \mapsto \tilde q(q)$:
 
 The integrand of $\delta S$, $-E_i\, \delta q^i$, is chart-independent. So the $E_i$ transform as **covector** components:
 $$\tilde E_i = \frac{\partial q^j}{\partial \tilde q^i}\, E_j.$$
-"$E_i = F_i$" is therefore an equation between two covectors, valid in every chart. That is the structural advantage over writing $F = ma$ component by component. Momenta $p_i := \partial L / \partial \dot q^i$ are covector components too, which is why phase space is the *cotangent* bundle ([chapter 11](../11-hamiltonian-mechanics/index.md)).
+"$E_i = F_i$" is therefore an equation between two [covectors](note:cotangent-space), valid in every [chart](note:chart). That is the structural advantage over writing $F = ma$ component by component. Momenta $p_i := \partial L / \partial \dot q^i$ are covector components too, which is why phase space is the *cotangent* bundle ([chapter 11](../11-hamiltonian-mechanics/index.md)).

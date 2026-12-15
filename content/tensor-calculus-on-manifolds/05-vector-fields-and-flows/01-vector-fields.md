@@ -18,4 +18,4 @@ Conversely, every $\mathbb{R}$-linear Leibniz [derivation](note:derivation) of $
 
 **Pushforward.** Unlike forms, vector fields can be pushed forward only by diffeomorphisms. A general smooth map $F$ may send distinct points $p, p'$ to the same point, where $dF_p \cdot \tens{X}_p$ and $dF_{p'} \cdot \tens{X}_{p'}$ need not agree, and points outside its image receive no vector at all.
 
-**$F$-related vector fields.** Even without a pushforward, one can ask whether $\tens{X} \in \mathfrak{X}(M)$ and $\tens{Y} \in \mathfrak{X}(N)$ are *$F$-related*, meaning $dF_p \cdot \tens{X}_p = \tens{Y}_{F(p)}$ for all $p$. This is the right notion for tracking vector fields through general smooth maps.
+**$F$-related vector fields.** Even without a [pushforward](note:differential-of-a-map), one can ask whether $\tens{X} \in \mathfrak{X}(M)$ and $\tens{Y} \in \mathfrak{X}(N)$ are *$F$-related*, meaning $dF_p \cdot \tens{X}_p = \tens{Y}_{F(p)}$ for all $p$. This is the right notion for tracking vector fields through general smooth maps.

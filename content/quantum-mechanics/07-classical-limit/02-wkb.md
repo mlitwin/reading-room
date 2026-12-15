@@ -25,6 +25,6 @@ the Bohr–Sommerfeld condition with its correct $\tfrac12$. It is exact for the
 
 ## The other direction
 
-WKB recovers classical mechanics from quantum mechanics at small $\hbar$. The [Koopman picture](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md) goes the other way, writing classical mechanics exactly in quantum form: a Hilbert space, a unitary evolution, but commuting observables. Between them they locate the difference precisely. It is not the Hilbert space, nor unitarity, but non-commuting observables and the phase $S/\hbar$ that interferes.
+WKB recovers classical mechanics from quantum mechanics at small $\hbar$. The [Koopman picture](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md) goes the other way, writing classical mechanics exactly in quantum form: a [Hilbert space](note:hilbert-space), a [unitary](note:unitary-operator) evolution, but commuting observables. Between them they locate the difference precisely. It is not the Hilbert space, nor unitarity, but non-commuting observables and the phase $S/\hbar$ that interferes.
 
 **Classically.** A family of trajectories with momentum $\nabla S$ and a density transported along them. Tunnelling and the $\tfrac12$ in the quantization condition have no classical counterpart.

@@ -2,7 +2,7 @@
 title: Phase space and the classical limit
 ---
 
-Quantum mechanics can be written on phase space, with a quasi-probability distribution for the state and a deformed bracket for the dynamics; as $\hbar \to 0$ both become classical. Or the wave function can be written as an amplitude times a rapidly turning phase; at leading order the phase obeys the Hamilton–Jacobi equation. These are the two precise forms of the classical limit. Two pages:
+Quantum mechanics can be written on phase space, with a quasi-probability distribution for the state and a deformed bracket for the dynamics; as $\hbar \to 0$ both become classical. Or the wave function can be written as an amplitude times a rapidly turning phase; at leading order the phase obeys the [Hamilton–Jacobi equation](note:hamilton-jacobi-equation). These are the two precise forms of the classical limit. Two pages:
 
 1. [The Wigner function and the Moyal bracket](01-wigner-and-moyal.md): quantum states on phase space, negative regions, and the bracket that becomes Poisson's.
 2. [WKB](02-wkb.md): the semiclassical wave function, Hamilton–Jacobi at leading order, Bohr–Sommerfeld quantization, and where it fails.

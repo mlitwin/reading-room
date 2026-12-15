@@ -2,7 +2,7 @@
 title: Standard coordinates
 ---
 
-The standard chart on $S^2$:
+The standard [chart](note:chart) on $S^2$:
 $$\Phi(\theta, \varphi) = (\sin\theta \cos\varphi, \; \sin\theta \sin\varphi, \; \cos\theta).$$
 
 ## Basis vectors
@@ -19,7 +19,7 @@ Two facts at a glance:
 - **Lengths.** $|\partial_\theta| = 1$ at every point; $|\partial_\varphi| = \sin\theta$, vanishing at the poles where the chart breaks down.
 - **Orthogonality.** $\tens{g}(\partial_\theta, \partial_\varphi) = \partial_\theta \cdot \partial_\varphi = 0$ everywhere.
 
-Both follow from the formulas above, with the round metric as the dot product of $\mathbb{R}^3$. Orthogonality is what makes the standard chart easy to compute with.
+Both follow from the formulas above, with the round [metric](note:metric) as the dot product of $\mathbb{R}^3$. Orthogonality is what makes the standard chart easy to compute with.
 
 ## At the sample point
 

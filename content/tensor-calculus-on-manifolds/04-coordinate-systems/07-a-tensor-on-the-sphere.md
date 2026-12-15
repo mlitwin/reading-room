@@ -6,7 +6,7 @@ A $(1, 1)$-tensor on $S^2$ worked out in components: rotation by $90^\circ$ in e
 
 ## Definition and components
 
-In the spherical chart $(\theta, \varphi)$, define $\tens{J}$ by
+In the spherical [chart](note:chart) $(\theta, \varphi)$, define $\tens{J}$ by
 $$\tens{J}(\partial_\theta) = \frac{1}{\sin\theta}\, \partial_\varphi, \qquad \tens{J}(\partial_\varphi) = -\sin\theta\, \partial_\theta.$$
 At each point $\tens{J}$ is a linear map $T_p S^2 \to T_p S^2$, so it is a $(1, 1)$-tensor field ([chapter 2](../02-tensors/01-multilinear-and-rank.md)). Its components are
 $$J^\theta{}_\varphi = -\sin\theta, \qquad J^\varphi{}_\theta = \frac{1}{\sin\theta}, \qquad J^\theta{}_\theta = J^\varphi{}_\varphi = 0.$$
@@ -15,7 +15,7 @@ $$J^\theta{}_\varphi = -\sin\theta, \qquad J^\varphi{}_\theta = \frac{1}{\sin\th
 - **Complex structure.** $\tens{J}^2 = -\mathrm{id}$, so $\tens{J}$ is an *almost complex structure*. It extends smoothly over the poles to all of $S^2$.
 - **Traceless.** $\mathrm{tr}\, \tens{J} = J^\mu{}_\mu = 0$. The trace of a $(1, 1)$-tensor is a scalar, so this holds in every chart.
 
-**Without a metric.** The definition above uses only the chart. The metric is what explains it: $\tens{J}$ is the rotation determined by the round metric and the orientation.
+**Without a metric.** The definition above uses only the chart. The [metric](note:metric) is what explains it: $\tens{J}$ is the rotation determined by the round metric and the [orientation](note:orientation).
 
 ## In the stereographic chart
 

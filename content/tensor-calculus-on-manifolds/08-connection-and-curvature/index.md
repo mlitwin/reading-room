@@ -2,7 +2,7 @@
 title: Connection and curvature
 ---
 
-The metric gives lengths and angles at a point. Differentiating a vector field, or comparing vectors at different points, needs more structure: a **connection**. A metric determines one, the **[Levi-Civita connection](note:levi-civita)**, the unique connection that is torsion-free and compatible with the metric. It is the connection of this book and of standard GR, and in GR its curvature is the tidal field of gravity.
+The [metric](note:metric) gives lengths and angles at a point. Differentiating a vector field, or comparing vectors at different points, needs more structure: a **connection**. A metric determines one, the **[Levi-Civita connection](note:levi-civita)**, the unique connection that is torsion-free and compatible with the metric. It is the connection of this book and of standard GR, and in GR its curvature is the tidal field of gravity.
 
 Six pages:
 
@@ -15,7 +15,7 @@ Six pages:
 
 Pages 1–3 are all that the mechanics chapters need.
 
-**Without a metric:** affine connections, the covariant derivative, parallel transport, geodesics, torsion and the Riemann tensor are defined for any connection. Levi-Civita is needed for the Christoffel formula, the divergence, Killing vectors, the symmetries of Riemann and sectional curvature.
+**Without a metric:** affine connections, the [covariant derivative](note:covariant-derivative), parallel transport, [geodesics](note:geodesic), torsion and the Riemann tensor are defined for any connection. Levi-Civita is needed for the Christoffel formula, the divergence, Killing vectors, the symmetries of Riemann and sectional curvature.
 
 The longest chapter of the book; most confusion in GR lives here.
 

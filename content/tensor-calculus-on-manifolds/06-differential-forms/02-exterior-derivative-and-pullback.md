@@ -35,5 +35,5 @@ The **[interior product](note:interior-product)** $\iota_{\tens{X}}: \Omega^k \t
 $$(\iota_{\tens{X}} \tens{\omega})(\tens{Y}_1, \ldots, \tens{Y}_{k-1}) := \tens{\omega}(\tens{X}, \tens{Y}_1, \ldots, \tens{Y}_{k-1}).$$
 **Cartan's formula** expresses the [Lie derivative](../05-vector-fields-and-flows/03-lie-derivative.md) of a form through $d$ and $\iota$:
 $$\Lie_{\tens{X}} \tens{\omega} = \iota_{\tens{X}} (d\tens{\omega}) + d(\iota_{\tens{X}} \tens{\omega}).$$
-It replaces differentiation along a flow by algebra and one exterior derivative. The full **Cartan calculus** is
+It replaces differentiation along a [flow](note:flow) by algebra and one exterior derivative. The full **Cartan calculus** is
 $$\Lie_{\tens{X}} = \iota_{\tens{X}} d + d\,\iota_{\tens{X}}, \quad \Lie_{[\tens{X},\tens{Y}]} = [\Lie_{\tens{X}}, \Lie_{\tens{Y}}], \quad [\Lie_{\tens{X}}, \iota_{\tens{Y}}] = \iota_{[\tens{X},\tens{Y}]}, \quad \iota_{\tens{X}}^2 = 0, \quad d^2 = 0.$$

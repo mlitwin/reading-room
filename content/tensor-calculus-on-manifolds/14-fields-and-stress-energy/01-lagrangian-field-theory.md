@@ -4,9 +4,9 @@ title: Lagrangian field theory
 
 ## Action and field equations
 
-A field is a tensor field $\phi$ on spacetime $(M, \tens{g})$. Here $\phi$ is a scalar unless stated otherwise. Its dynamics are fixed by a scalar **Lagrangian density** $\mathcal{L}(\phi, \nabla\phi; \tens{g})$ and the action
+A field is a [tensor field](note:tensor-field) $\phi$ on spacetime $(M, \tens{g})$. Here $\phi$ is a scalar unless stated otherwise. Its dynamics are fixed by a scalar **Lagrangian density** $\mathcal{L}(\phi, \nabla\phi; \tens{g})$ and the action
 $$S[\phi] = \int_M \mathcal{L}\; \mathrm{vol}_g = \int \mathcal{L}\, \sqrt{\lvert \det g \rvert}\; d^4x,$$
-where $\mathrm{vol}_g$ is the metric [volume form](note:volume-form). The mechanical dictionary:
+where $\mathrm{vol}_g$ is the [metric](note:metric) [volume form](note:volume-form). The mechanical dictionary:
 
 | Particle mechanics | Field theory |
 |---|---|
@@ -17,7 +17,7 @@ where $\mathrm{vol}_g$ is the metric [volume form](note:volume-form). The mechan
 
 Varying $\phi \mapsto \phi + \delta\phi$ with $\delta\phi$ compactly supported, and integrating by parts with the [divergence theorem](../07-integration/03-stokes-theorem.md), gives the **field Euler–Lagrange equations**
 $$\fml{field-euler-lagrange}{\boxed{\quad \nabla_\mu\, \frac{\partial \mathcal{L}}{\partial(\nabla_\mu \phi)} - \frac{\partial \mathcal{L}}{\partial \phi} = 0. \quad}}$$
-In Minkowski space with inertial coordinates, $\nabla_\mu$ is $\partial_\mu$ and $\mathrm{vol}_g$ is $d^4x$ ([flat reduction](../13-special-relativity/01-minkowski-spacetime.md)).
+In [Minkowski space](note:minkowski-space) with inertial coordinates, $\nabla_\mu$ is $\partial_\mu$ and $\mathrm{vol}_g$ is $d^4x$ ([flat reduction](../13-special-relativity/01-minkowski-spacetime.md)).
 
 ## Two examples
 
@@ -33,4 +33,4 @@ Varying $A_\mu$ gives $\nabla_\mu F^{\nu\mu} = 4\pi J^\nu$. The other half of Ma
 
 Suppose a continuous transformation $\phi \mapsto \phi + \epsilon\, \delta\phi$ changes $\mathcal{L}$ by at most a divergence, $\delta\mathcal{L} = \nabla_\mu K^\mu$. Then the current
 $$J^\mu = \frac{\partial \mathcal{L}}{\partial(\nabla_\mu \phi)}\, \delta\phi - K^\mu$$
-is conserved on solutions: $\nabla_\mu J^\mu = 0$. The proof is the field version of [chapter 12](../12-symmetry-and-noether/01-noethers-theorem.md)'s. A conserved current gives a conserved **charge**. Integrate $\nabla_\mu J^\mu = 0$ over the region between two spacelike slices $\Sigma_1$, $\Sigma_2$ and apply Stokes's theorem: the flux $\int_\Sigma J^\mu\, d\Sigma_\mu$ is the same through both slices, provided $J^\mu$ falls off at spatial infinity. Electric charge is the charge of the phase symmetry of a complex field. Energy and momentum are the charges of spacetime translations, which the [next page](02-stress-energy-tensor.md) handles through the stress–energy tensor.
+is conserved on solutions: $\nabla_\mu J^\mu = 0$. The proof is the field version of [chapter 12](../12-symmetry-and-noether/01-noethers-theorem.md)'s. A conserved current gives a conserved **charge**. Integrate $\nabla_\mu J^\mu = 0$ over the region between two spacelike slices $\Sigma_1$, $\Sigma_2$ and apply [Stokes's theorem](note:stokess-theorem): the flux $\int_\Sigma J^\mu\, d\Sigma_\mu$ is the same through both slices, provided $J^\mu$ falls off at spatial infinity. Electric charge is the charge of the phase symmetry of a complex field. Energy and momentum are the charges of spacetime translations, which the [next page](02-stress-energy-tensor.md) handles through the [stress–energy tensor](note:stress-energy-tensor).

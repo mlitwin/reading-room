@@ -2,7 +2,7 @@
 title: The stereographic chart
 ---
 
-A third chart on $S^2$, which covers the poles and seam that the spherical charts miss. It returns with the round metric, where it is conformally flat ([page 6](06-the-round-metric.md)), and with the complex structure $\tens{J}$ ([page 7](07-a-tensor-on-the-sphere.md)).
+A third chart on $S^2$, which covers the poles and seam that the spherical [charts](note:chart) miss. It returns with the round [metric](note:metric), where it is conformally flat ([page 6](06-the-round-metric.md)), and with the complex structure $\tens{J}$ ([page 7](07-a-tensor-on-the-sphere.md)).
 
 ## The chart
 
@@ -10,7 +10,7 @@ Stereographic projection from the south pole gives
 $$\psi_S(p) = (x, y) = \left( \frac{X}{1 + Z}, \; \frac{Y}{1 + Z} \right),$$
 covering everything except the south pole, including the north pole and the seam the spherical chart misses. (Projection from the north pole covers the south pole; the two form an atlas.) With the parametrization
 $$\Phi_S := \psi_S^{-1}, \qquad \Phi_S(x, y) = \frac{(2x,\; 2y,\; 1 - x^2 - y^2)}{1 + x^2 + y^2},$$
-the basis $\{\partial_x, \partial_y\}$ at $p$ is, embedded, $\partial_x = \partial \Phi_S / \partial x$ and $\partial_y = \partial \Phi_S / \partial y$. They span the same tangent space $T_p S^2$ as $\partial_\theta, \partial_\varphi$, but they are a different basis, so a vector has different components in it.
+the basis $\{\partial_x, \partial_y\}$ at $p$ is, embedded, $\partial_x = \partial \Phi_S / \partial x$ and $\partial_y = \partial \Phi_S / \partial y$. They span the same [tangent space](note:tangent-space) $T_p S^2$ as $\partial_\theta, \partial_\varphi$, but they are a different basis, so a vector has different components in it.
 
 ## Components across charts
 

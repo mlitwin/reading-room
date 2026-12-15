@@ -6,7 +6,7 @@ A vector or covector at a point is the same object in either chart; only its *co
 
 ## The Jacobian
 
-Between the two charts the transition is
+Between the two [charts](note:chart) the transition is
 $$\tilde\theta = \theta, \qquad \tilde\varphi = \varphi + \alpha \cos\theta,$$
 with inverse
 $$\theta = \tilde\theta, \qquad \varphi = \tilde\varphi - \alpha\cos\tilde\theta.$$

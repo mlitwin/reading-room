@@ -6,7 +6,7 @@ The Schwarzschild solution is the unique spherically symmetric vacuum solution o
 
 ## Setup
 
-Look for a vacuum metric ($R_{\mu\nu} = 0$, $\Lambda = 0$) that is:
+Look for a vacuum [metric](note:metric) ($R_{\mu\nu} = 0$, $\Lambda = 0$) that is:
 
 - **Static:** there is a hypersurface-orthogonal timelike [Killing vector](note:killing-vector) field; in adapted coordinates the metric has no $t$-dependence and no $dt\, dx^i$ cross terms.
 - **Spherically symmetric:** there is an $SO(3)$ acting by [isometries](note:isometry), with orbits two-dimensional spheres.
@@ -49,7 +49,7 @@ $$\tfrac{1}{2} \dot r^2 + V_{\mathrm{eff}}(r) = \tfrac{1}{2} (E^2 - 1), \qquad V
 The three terms are Newtonian gravity, the angular-momentum barrier and the GR correction. They account for the classical tests:
 
 - **Perihelion precession of Mercury** comes from the $-M L^2 / r^3$ term. Without it, $V_{\mathrm{eff}}$ is exactly the Newtonian Kepler effective potential (Newtonian $-M/r$ plus the angular-momentum barrier). There, the Runge–Lenz vector is conserved and bound orbits close ([chapter 12](../12-symmetry-and-noether/03-examples.md)). The GR term breaks that hidden symmetry, so the orbit's perihelion advances.
-- **Light deflection** comes from the same reduction for null geodesics. The normalization $\tens{g}(\dot\gamma, \dot\gamma) = 0$ replaces $-1$, which drops the $-M/r$ term and puts $\tfrac{1}{2} E^2$ on the right.
+- **Light deflection** comes from the same reduction for null [geodesics](note:geodesic). The normalization $\tens{g}(\dot\gamma, \dot\gamma) = 0$ replaces $-1$, which drops the $-M/r$ term and puts $\tfrac{1}{2} E^2$ on the right.
 - **Gravitational redshift** comes directly from the $g_{tt}$ coefficient: clocks at rest at small $r$ tick slower than clocks at large $r$ by a factor of $\sqrt{1 - 2M/r}$.
 
 These are the classical tests of GR; the Shapiro time delay of radar signals is a fourth.
@@ -61,4 +61,4 @@ Two more facts justify Schwarzschild as the worked example:
 - **Birkhoff's theorem.** Any spherically symmetric vacuum solution of the Einstein equations is locally isometric to Schwarzschild, even *without* assuming staticity. Spherical symmetry alone forces the metric to be static outside the source, so there are no spherically symmetric gravitational waves.
 - **Generalizations.** Adding charge gives Reissner–Nordström, and adding rotation gives Kerr. Kerr has only two Killing fields, but a hidden conserved quantity (Carter's constant) still makes its geodesics integrable.
 
-The next page leaves the torsion-free Levi-Civita world: Einstein–Cartan gravity, where torsion is allowed.
+The next page leaves the torsion-free Levi-Civita world: Einstein–Cartan gravity, where [torsion](note:torsion) is allowed.

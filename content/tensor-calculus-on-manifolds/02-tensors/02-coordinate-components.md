@@ -6,7 +6,7 @@ The physicist's working definition of a tensor is exactly the multilinear-map de
 
 ## The transformation rule
 
-A choice of chart $x^\mu$ around $p$ gives a coordinate basis for $T^r_s(T_p M)$ and so a component array $T^{\mu_1 \cdots \mu_r}{}_{\nu_1 \cdots \nu_s}$. Under $x^\mu \mapsto x'^{\mu'}(x)$, the components transform as
+A choice of [chart](note:chart) $x^\mu$ around $p$ gives a coordinate basis for $T^r_s(T_p M)$ and so a component array $T^{\mu_1 \cdots \mu_r}{}_{\nu_1 \cdots \nu_s}$. Under $x^\mu \mapsto x'^{\mu'}(x)$, the components transform as
 $$T'^{\mu'_1 \cdots \mu'_r}{}_{\nu'_1 \cdots \nu'_s} = \frac{\partial x'^{\mu'_1}}{\partial x^{\mu_1}} \cdots \frac{\partial x'^{\mu'_r}}{\partial x^{\mu_r}}\; \frac{\partial x^{\nu_1}}{\partial x'^{\nu'_1}} \cdots \frac{\partial x^{\nu_s}}{\partial x'^{\nu'_s}}\; T^{\mu_1 \cdots \mu_r}{}_{\nu_1 \cdots \nu_s}.$$
 Every upper index gets one factor of $\partial x'/\partial x$; every lower index gets one factor of $\partial x/\partial x'$. This is the **tensor transformation law**.
 
@@ -35,4 +35,4 @@ Not every indexed quantity is a tensor. The [Christoffel symbols](note:affine-co
 $$\Gamma'^{\rho'}{}_{\mu'\nu'} = \frac{\partial x'^{\rho'}}{\partial x^\rho} \frac{\partial x^\mu}{\partial x'^{\mu'}} \frac{\partial x^\nu}{\partial x'^{\nu'}}\, \Gamma^{\rho}{}_{\mu\nu} \;+\; \frac{\partial x'^{\rho'}}{\partial x^\rho} \frac{\partial^2 x^\rho}{\partial x'^{\mu'} \partial x'^{\nu'}}.$$
 The second-derivative term spoils tensoriality. The presence or absence of such a term, in any candidate construction, is the diagnostic: if the array transforms multiplicatively as above, it's a tensor; otherwise it isn't.
 
-The equivalent abstract diagnostic is **$C^\infty(M)$-linearity in every slot.** A multilinear map on vector fields and 1-forms that is $C^\infty(M)$-linear in each argument — not merely $\mathbb{R}$-linear — comes from a tensor field. $C^\infty(M)$-linearity is what makes the value at $p$ depend only on the arguments' values at $p$.
+The equivalent abstract diagnostic is **$C^\infty(M)$-linearity in every slot.** A multilinear map on vector fields and 1-forms that is $C^\infty(M)$-linear in each argument — not merely $\mathbb{R}$-linear — comes from a [tensor field](note:tensor-field). $C^\infty(M)$-linearity is what makes the value at $p$ depend only on the arguments' values at $p$.

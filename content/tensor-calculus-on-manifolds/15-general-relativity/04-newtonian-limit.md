@@ -2,7 +2,7 @@
 title: The Newtonian limit
 ---
 
-General relativity must reproduce Newtonian gravity for weak fields and slow matter. The limit identifies the Newtonian potential $\Phi$ inside the metric. It turns the geodesic equation into $\ddot{\tens{x}} = -\nabla\Phi$ and the Einstein equations into Poisson's equation. Units are $G = c = 1$.
+General relativity must reproduce Newtonian gravity for weak fields and slow matter. The limit identifies the Newtonian potential $\Phi$ inside the [metric](note:metric). It turns the geodesic equation into $\ddot{\tens{x}} = -\nabla\Phi$ and the Einstein equations into Poisson's equation. Units are $G = c = 1$.
 
 ## Assumptions
 
@@ -12,7 +12,7 @@ General relativity must reproduce Newtonian gravity for weak fields and slow mat
 
 ## Geodesics: $g_{00} \approx -(1 + 2\Phi)$
 
-For $v \ll 1$ the four-velocity is $u^\mu \approx (1, \tens{0})$, and proper time is coordinate time. The [geodesic equation](note:geodesic) keeps only the $u^0 u^0$ term:
+For $v \ll 1$ the four-velocity is $u^\mu \approx (1, \tens{0})$, and [proper time](note:proper-time) is coordinate time. The [geodesic equation](note:geodesic) keeps only the $u^0 u^0$ term:
 $$\frac{d^2 x^i}{dt^2} \approx -\Gamma^i{}_{00} = \tfrac12\, \delta^{ij} \partial_j h_{00},$$
 using $\Gamma^i{}_{00} = \tfrac12\, g^{ij}\,(2\partial_0 g_{0j} - \partial_j g_{00}) \approx -\tfrac12\, \delta^{ij} \partial_j h_{00}$ for a static field (the $g^{i0}$ term multiplies $\partial_0 g_{00} = 0$, and $g^{ij} \approx \delta^{ij}$ to the order kept). Comparison with $\ddot{\tens{x}} = -\nabla\Phi$ gives
 $$h_{00} = -2\Phi, \qquad g_{00} \approx -(1 + 2\Phi).$$

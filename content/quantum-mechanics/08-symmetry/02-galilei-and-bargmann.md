@@ -11,7 +11,7 @@ The phase is needed: it adds $m\tens{v}$ to every momentum, as a boost should. A
 
 The phase depends on $\tens{x}$ and $t$, so boosts and translations compose only up to phases: a projective representation of the Galilei group. Its generators are the momentum $\tens{P}$ and the boost $\tens{K} = m\tens{q} - \tens{p}\, t$, and they fail to commute by a multiple of the identity:
 $$\fml{galilean-boost}{[K_X, P_X] = i\hbar\, m,}$$
-and likewise for the $Y$ and $Z$ components, while different components commute. The mass is a **central charge**: the Lie algebra of the symmetries is the Galilei algebra extended by $m$, and the group is its central extension, the Bargmann group (Bargmann, 1954).
+and likewise for the $Y$ and $Z$ components, while different components commute. The mass is a **central charge**: the [Lie algebra](note:lie-algebra) of the symmetries is the Galilei algebra extended by $m$, and the group is its central extension, the Bargmann group (Bargmann, 1954).
 
 ## Mass superselection
 
@@ -19,6 +19,6 @@ A consequence: states of different total mass can't be superposed meaningfully. 
 
 ## The Eisenhart coordinate
 
-The boost phase has met us before. In the [Eisenhart lift](../../tensor-calculus-on-manifolds/15-general-relativity/05-newton-cartan.md) of Newtonian mechanics, a Galilean boost is an isometry only if the extra coordinate $s$ shifts too, by $s \to s - m\tens{v}\cdot\tens{q} - \tfrac12 m\lvert\tens{v}\rvert^2 t$. Written in the new coordinates $\tens{x} = \tens{q} + \tens{v}t$, the shift is $-\bigl(m\tens{v}\cdot\tens{x} - \tfrac12 m\lvert\tens{v}\rvert^2 t\bigr) = -\Theta$: the wave function's phase $\Theta/\hbar$ is $-1/\hbar$ times it. The extra dimension of the lift records the action, and the wave function's phase is the action over $\hbar$: the Bargmann group is the symmetry group of the lifted metric, and the quantum phase is the motion in its fifth coordinate.
+The boost phase has met us before. In the [Eisenhart lift](../../tensor-calculus-on-manifolds/15-general-relativity/05-newton-cartan.md) of Newtonian mechanics, a Galilean boost is an [isometry](note:isometry) only if the extra coordinate $s$ shifts too, by $s \to s - m\tens{v}\cdot\tens{q} - \tfrac12 m\lvert\tens{v}\rvert^2 t$. Written in the new coordinates $\tens{x} = \tens{q} + \tens{v}t$, the shift is $-\bigl(m\tens{v}\cdot\tens{x} - \tfrac12 m\lvert\tens{v}\rvert^2 t\bigr) = -\Theta$: the wave function's phase $\Theta/\hbar$ is $-1/\hbar$ times it. The extra dimension of the lift records the action, and the wave function's phase is the action over $\hbar$: the Bargmann group is the symmetry group of the lifted [metric](note:metric), and the quantum phase is the motion in its fifth coordinate.
 
 **Classically.** The Noether charges already show the central term: $\{K_X, P_X\} = m$, because a boost is a symmetry of the Lagrangian only up to a total derivative, a [quasi-symmetry](../../tensor-calculus-on-manifolds/12-symmetry-and-noether/01-noethers-theorem.md). Classically it is harmless. Quantum mechanically it becomes a phase that forbids superposing different masses.

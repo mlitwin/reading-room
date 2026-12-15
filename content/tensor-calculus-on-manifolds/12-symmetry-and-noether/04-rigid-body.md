@@ -2,7 +2,7 @@
 title: The rigid body
 ---
 
-A rigid body is the standard natural system whose kinetic metric is not flat. Its configuration space is a Lie group, and the motion is geodesic for a metric built from the inertia tensor. Notation on this page follows Marsden–Ratiu: $\tens{\omega}$ and $\tens{\Omega}$ are angular velocities, not forms.
+A rigid body is the standard natural system whose kinetic [metric](note:metric) is not flat. Its [configuration space](note:configuration-space) is a [Lie group](note:lie-group), and the motion is [geodesic](note:geodesic) for a metric built from the inertia tensor. Notation on this page follows Marsden–Ratiu: $\tens{\omega}$ and $\tens{\Omega}$ are angular velocities, not forms.
 
 ## Configuration space
 
@@ -28,7 +28,7 @@ Differentiating $\tens{\pi} = \text{const}$ gives $\dot R\, \tens{\Pi} + R\, \do
 $$\fml{euler-rigid-body}{\boxed{\quad \dot{\tens{\Pi}} = \tens{\Pi} \times \tens{\Omega} \quad} \qquad \text{i.e.} \quad I_1 \dot\Omega_1 = (I_2 - I_3)\, \Omega_2 \Omega_3 \text{ and cyclic.}}$$
 These are **Euler's equations**. They are first-order equations in the body frame, solved before reconstructing $R(t)$ from $\dot R = R\hat{\tens{\Omega}}$. Two quantities are conserved: the energy $T = \tfrac12\, \tens{\Pi} \cdot \tens{\Omega}$ and $\lvert \tens{\Pi} \rvert^2 = \lvert \tens{\pi} \rvert^2$. Each solution moves along an intersection of an energy ellipsoid with an angular-momentum sphere. Rotation about the largest or smallest principal axis is stable; rotation about the middle axis is unstable (the tennis-racket theorem).
 
-Euler's equations are the prototype of reduction by symmetry. Geodesic flow on a Lie group with a left-invariant metric, written in body variables, gives equations on the Lie algebra alone (the Euler–Arnold equations). The same structure describes ideal fluid flow, with $SO(3)$ replaced by the group of volume-preserving diffeomorphisms.
+Euler's equations are the prototype of reduction by symmetry. Geodesic [flow](note:flow) on a Lie group with a left-invariant metric, written in body variables, gives equations on the [Lie algebra](note:lie-algebra) alone (the Euler–Arnold equations). The same structure describes ideal fluid flow, with $SO(3)$ replaced by the group of volume-preserving diffeomorphisms.
 
 ## The heavy top
 

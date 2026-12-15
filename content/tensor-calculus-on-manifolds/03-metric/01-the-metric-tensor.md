@@ -15,7 +15,7 @@ At a single point, $\tens{g}_p$ is a non-degenerate symmetric bilinear form on o
 
 By Sylvester's law of inertia, $T_p M$ has a basis in which $[g_{\mu\nu}]$ is diagonal with entries $\pm 1$. The number of each sign, the **signature** $(n_+, n_-)$ with $n_+ + n_- = n$, does not depend on the basis. Non-degeneracy keeps eigenvalues from crossing zero, so the signature is constant on a connected manifold. Three cases come up:
 
-- **Riemannian**, signature $(n, 0)$: $\tens{g}$ is positive-definite, an ordinary inner product on each tangent space.
+- **Riemannian**, signature $(n, 0)$: $\tens{g}$ is positive-definite, an ordinary inner product on each [tangent space](note:tangent-space).
 - **Lorentzian**, one negative sign. This book uses $(-, +, +, +)$, as do MTW, Wald and Carroll; Landau–Lifshitz and particle physics use $(+, -, -, -)$.
 - **Pseudo-Riemannian**: any signature, covering both.
 
@@ -47,7 +47,7 @@ For a smooth $F: N \to M$, the [pullback](note:pullback) $F^* \tens{g}$ is a *ca
 $$(F^* \tens{g})_p(\tens{v}, \tens{w}) := \tens{g}_{F(p)}(dF_p \cdot \tens{v}, dF_p \cdot \tens{w}).$$
 It is always symmetric but need not be non-degenerate. For that, $F$ must be an [immersion](note:immersion) ($dF_p$ injective at every $p$). When $\tens{g}$ is Riemannian this condition is also sufficient. This is how a submanifold gets its **induced metric**: $S^2 \subseteq \mathbb{R}^3$ inherits one by pulling back the Euclidean inner product through the inclusion ([chapter 4](../04-coordinate-systems/06-the-round-metric.md)). In indefinite signature an immersion is not enough: a null hyperplane in [Minkowski space](note:minkowski-space) is embedded, but the pulled-back metric on it is degenerate.
 
-An **isometry** is a diffeomorphism $F: M \to M$ with $F^* \tens{g} = \tens{g}$. Its infinitesimal version, the Killing field, is defined in [chapter 8](../08-connection-and-curvature/03-killing-vectors.md).
+An **isometry** is a diffeomorphism $F: M \to M$ with $F^* \tens{g} = \tens{g}$. Its infinitesimal version, the [Killing field](note:killing-vector), is defined in [chapter 8](../08-connection-and-curvature/03-killing-vectors.md).
 
 ## Existence
 

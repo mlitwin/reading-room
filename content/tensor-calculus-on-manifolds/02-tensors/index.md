@@ -10,7 +10,7 @@ Three pages:
 2. [Coordinate components](02-coordinate-components.md): the transformation law, summation, the tensoriality test.
 3. [Two languages](03-co-contra-vs-k-forms.md): index and coordinate-free notation side by side; $k$-forms and symmetric tensors.
 
-The metric of [chapter 3](../03-metric/index.md) is the first tensor field the book adds as structure. A worked $(1, 1)$-tensor on $S^2$ is in [chapter 4](../04-coordinate-systems/07-a-tensor-on-the-sphere.md).
+The [metric](note:metric) of [chapter 3](../03-metric/index.md) is the first [tensor field](note:tensor-field) the book adds as structure. A worked $(1, 1)$-tensor on $S^2$ is in [chapter 4](../04-coordinate-systems/07-a-tensor-on-the-sphere.md).
 
 **Metric-free:** the whole chapter. Index positions cannot be changed until the metric supplies $\flat$ and $\sharp$.
 

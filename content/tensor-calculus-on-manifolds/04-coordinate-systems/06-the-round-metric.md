@@ -2,7 +2,7 @@
 title: The round metric
 ---
 
-The round metric on $S^2$, induced from $S^2 \subseteq \mathbb{R}^3$, in the three charts of this chapter.
+The round [metric](note:metric) on $S^2$, induced from $S^2 \subseteq \mathbb{R}^3$, in the three [charts](note:chart) of this chapter.
 
 ## In spherical coordinates
 
@@ -31,7 +31,7 @@ The area form $\mathrm{vol}_g = \sin\theta\, d\theta \wedge d\varphi$ and the to
 
 ## Raising and lowering
 
-The [musical isomorphisms](note:musical-isomorphism) in action: the covector dual to $\partial_\theta$ is
+The [musical isomorphisms](note:musical-isomorphism) in action: the [covector](note:cotangent-space) dual to $\partial_\theta$ is
 $$(\partial_\theta)^\flat = g_{\theta\nu}\, dx^\nu = d\theta.$$
 Similarly $(\partial_\varphi)^\flat = \sin^2\theta\, d\varphi$. Note this is *not* $d\varphi$: the metric weighting changes the magnitude.
 

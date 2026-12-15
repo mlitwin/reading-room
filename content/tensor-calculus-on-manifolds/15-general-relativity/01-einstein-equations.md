@@ -4,7 +4,7 @@ title: The Einstein equations
 
 ## Setup
 
-Spacetime is a four-dimensional smooth manifold $M$ equipped with a Lorentzian metric $\tens{g}$ of signature $(-, +, +, +)$. Test particles follow timelike (massive) or null (massless) [geodesics](note:geodesic) of the [Levi-Civita connection](note:levi-civita) of $\tens{g}$. The geometry of $\tens{g}$ is the gravitational field; the dynamical content of GR is the equation that determines $\tens{g}$ from matter content.
+Spacetime is a four-dimensional smooth manifold $M$ equipped with a Lorentzian [metric](note:metric) $\tens{g}$ of signature $(-, +, +, +)$. Test particles follow timelike (massive) or null (massless) [geodesics](note:geodesic) of the [Levi-Civita connection](note:levi-civita) of $\tens{g}$. The geometry of $\tens{g}$ is the gravitational field; the dynamical content of GR is the equation that determines $\tens{g}$ from matter content.
 
 ## The equations
 
@@ -39,7 +39,7 @@ where $\psi$ denotes the matter fields. Varying with respect to $g^{\mu\nu}$ giv
 
 **Vacuum.** With $T_{\mu\nu} = 0$ and $\Lambda = 0$:
 $$G_{\mu\nu} = 0 \quad \Longleftrightarrow \quad R_{\mu\nu} = 0.$$
-The trace of $G_{\mu\nu} = 0$ gives $-R = 0$, so $R = 0$ and the equation collapses to $R_{\mu\nu} = 0$. Vacuum solutions are **Ricci-flat** Lorentzian $4$-manifolds. The Riemann tensor need not vanish: Weyl curvature carries the gravitational degrees of freedom, and Schwarzschild and gravitational waves are non-trivial vacuum solutions.
+The trace of $G_{\mu\nu} = 0$ gives $-R = 0$, so $R = 0$ and the equation collapses to $R_{\mu\nu} = 0$. Vacuum solutions are **Ricci-flat** Lorentzian $4$-manifolds. The [Riemann tensor](note:riemann-tensor) need not vanish: Weyl curvature carries the gravitational degrees of freedom, and Schwarzschild and gravitational waves are non-trivial vacuum solutions.
 
 **With matter.** The perfect-fluid, electromagnetic and scalar-field stress–energy tensors are on the [stress–energy page](../14-fields-and-stress-energy/02-stress-energy-tensor.md). For each, $\nabla^\mu T_{\mu\nu} = 0$ follows from the matter field equations, consistent with the contracted Bianchi identity on the left.
 

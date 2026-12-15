@@ -2,9 +2,9 @@
 title: Coordinate systems on the sphere
 ---
 
-A chart parametrizes a piece of a manifold by an open set of $\mathbb{R}^n$, and calculus on $\mathbb{R}^n$ pulls back through it. Most of the technicalities of tensor calculus exist because the chart is a *choice*: different charts give different component arrays for the same object, and the transformation rules between them are what make a tensor a tensor.
+A chart parametrizes a piece of a manifold by an open set of $\mathbb{R}^n$, and calculus on $\mathbb{R}^n$ pulls back through it. Most of the technicalities of tensor calculus exist because the chart is a *choice*: different [charts](note:chart) give different component arrays for the same object, and the transformation rules between them are what make a tensor a tensor.
 
-This chapter makes that concrete on $S^2$ with the round metric. Two charts carry most of the work: standard spherical coordinates, and a *skew* variant whose longitudes are sheared by an amount that varies with latitude. Their bases differ at every point, orthogonal in one and not in the other, which makes coordinate dependence easy to see.
+This chapter makes that concrete on $S^2$ with the round [metric](note:metric). Two charts carry most of the work: standard spherical coordinates, and a *skew* variant whose longitudes are sheared by an amount that varies with latitude. Their bases differ at every point, orthogonal in one and not in the other, which makes coordinate dependence easy to see.
 
 Seven pages:
 
@@ -18,7 +18,7 @@ Seven pages:
 
 The standard chart is the working chart in the chapters that follow. The skew chart returns in the "on the sphere" pages, where the contrast with the standard calculation shows what is intrinsic.
 
-**Metric-free:** charts, bases, Jacobians and the transformation law (pages 2–5, apart from lengths and angles).
+**Metric-free:** charts, bases, Jacobians and the [transformation law](note:tensor-transformation-law) (pages 2–5, apart from lengths and angles).
 
 ## Notation
 

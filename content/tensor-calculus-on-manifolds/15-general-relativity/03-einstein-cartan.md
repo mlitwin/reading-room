@@ -9,7 +9,7 @@ The [Levi-Civita connection](note:levi-civita) is the unique [torsion](note:tors
 Two independent fields on $M$:
 
 - **Metric** $g_{\mu\nu}$, as before.
-- **Connection** $\Gamma^\rho{}_{\mu\nu}$, with $\nabla_\rho g_{\mu\nu} = 0$ (metric compatibility imposed) but $\Gamma^\rho{}_{\mu\nu} \neq \Gamma^\rho{}_{\nu\mu}$ allowed.
+- **Connection** $\Gamma^\rho{}_{\mu\nu}$, with $\nabla_\rho g_{\mu\nu} = 0$ ([metric](note:metric) compatibility imposed) but $\Gamma^\rho{}_{\mu\nu} \neq \Gamma^\rho{}_{\nu\mu}$ allowed.
 
 The torsion is
 $$T^\rho{}_{\mu\nu} = \Gamma^\rho{}_{\mu\nu} - \Gamma^\rho{}_{\nu\mu},$$
@@ -23,7 +23,7 @@ Contortion is a genuine tensor (the difference of two connections), and torsion 
 
 The **Einstein–Cartan action** is the Einstein–Hilbert action with the Levi-Civita curvature replaced by the curvature of the full (possibly torsionful) connection:
 $$S_{\mathrm{EC}}[\tens{g}, \Gamma] = \frac{c^4}{16\pi G} \int_M R[\Gamma]\, \mathrm{vol}_g + S_{\mathrm{matter}}[\tens{g}, \Gamma, \psi],$$
-where $R[\Gamma]$ is the scalar curvature constructed from $\Gamma$, not from $\mathring\Gamma$. The matter action $S_{\mathrm{matter}}$ in general depends on the connection (not just the metric) when $\psi$ contains [spinor](note:spinor) fields, since the spinor covariant derivative involves the spin connection. Once that dependence is allowed, matter couples to torsion.
+where $R[\Gamma]$ is the scalar curvature constructed from $\Gamma$, not from $\mathring\Gamma$. The matter action $S_{\mathrm{matter}}$ in general depends on the connection (not just the metric) when $\psi$ contains [spinor](note:spinor) fields, since the spinor [covariant derivative](note:covariant-derivative) involves the spin connection. Once that dependence is allowed, matter couples to torsion.
 
 ## Field equations
 
@@ -44,7 +44,7 @@ The Cartan equation is **algebraic**: it contains no derivatives of torsion, so 
 Where spin density vanishes, Einstein–Cartan reduces exactly to GR, with the same metric, the same predictions and the same Schwarzschild exterior. The differences live inside spinning matter:
 
 - **Spinning fluids and dust.** Macroscopic spin alignment is rare; in cosmological-fluid models EC is effectively GR.
-- **Dense fermionic matter.** Inside a neutron star, fermion spins give a non-zero spin density, but the effect is tiny. Because the Cartan equation is algebraic, torsion enters the effective Einstein equations as a term *quadratic* in the spin density, with each factor carrying an $\hbar$. That term rivals ordinary stress–energy only at densities far beyond nuclear.
+- **Dense fermionic matter.** Inside a neutron star, fermion spins give a non-zero spin density, but the effect is tiny. Because the Cartan equation is algebraic, torsion enters the effective [Einstein equations](note:einstein-equations) as a term *quadratic* in the spin density, with each factor carrying an $\hbar$. That term rivals ordinary stress–energy only at densities far beyond nuclear.
 - **Cosmological singularities.** Some EC models avoid the initial singularity that standard GR predicts, replacing it with a bounce: torsion contributes an effective repulsive term at extreme density.
 
 Beyond these, EC is observationally indistinguishable from GR with current data.
@@ -57,4 +57,4 @@ Einstein–Cartan is a tiny numerical correction to GR, but it earns its place f
 2. **Coupling to fermions.** In EC, Dirac fermions couple minimally to the full connection, so their spin sources torsion and they feel it; gauge bosons, whose field strength $\tens{F} = d\tens{A}$ needs no connection, neither source nor feel it.
 3. **Mathematical generality.** A metric-compatible connection with torsion is the general metric-compatible connection ([chapter 8](../08-connection-and-curvature/01-the-connection.md)). Seeing it makes clear what the torsion-free assumption of Levi-Civita adds.
 
-The further story, with tetrads, the spin connection and the action as a polynomial in differential forms, is the [**Cartan formalism**](note:cartan-formalism), a longer topic sketched on the [notes page](../16-notes.md).
+The further story, with tetrads, the spin connection and the action as a polynomial in [differential forms](note:differential-form), is the [**Cartan formalism**](note:cartan-formalism), a longer topic sketched on the [notes page](../16-notes.md).

@@ -24,7 +24,7 @@ This is more compact and more informative than the embedded formula. The skew ba
 
 ## Non-orthogonality
 
-The inner product of the two skew basis vectors, in the round metric:
+The inner product of the two skew basis vectors, in the round [metric](note:metric):
 $$\partial_{\tilde\theta} \cdot \partial_{\tilde\varphi} = (\partial_\theta + \alpha\sin\tilde\theta\, \partial_\varphi) \cdot \partial_\varphi = \partial_\theta \cdot \partial_\varphi + \alpha\sin\tilde\theta\, |\partial_\varphi|^2 = 0 + \alpha\sin\tilde\theta \cdot \sin^2\tilde\theta = \alpha \sin^3\tilde\theta.$$
 Non-zero away from the poles. This is the off-diagonal component $g_{\tilde\theta\tilde\varphi}$ of the metric in the skew chart ([page 6](06-the-round-metric.md)), and the most direct sign that the chart is non-orthogonal.
 
@@ -55,7 +55,7 @@ The **dual basis** $d\tilde\theta, d\tilde\varphi$ is defined by $d\tilde\theta(
 
 ![Skew tangent plane with coordinate basis (solid black) and dual basis (dashed grey). Each dual covector is perpendicular to the "wrong" axis.](../figures/dual-basis-skew.svg)
 
-The angle between $d\tilde\theta$ and $d\tilde\varphi$, measured the same way, is not $\pi/2$ either. It is the **supplement** of the angle between $\partial_{\tilde\theta}$ and $\partial_{\tilde\varphi}$. Angles between covectors use the *inverse* metric, and inverting a $2 \times 2$ matrix flips the sign of the off-diagonal entry ($g^{\tilde\theta\tilde\varphi} = -g_{\tilde\theta\tilde\varphi}/\det g$), so the cosine flips sign: basis vectors at $\approx 70°$ put the dual covectors at $\approx 110°$.
+The angle between $d\tilde\theta$ and $d\tilde\varphi$, measured the same way, is not $\pi/2$ either. It is the **supplement** of the angle between $\partial_{\tilde\theta}$ and $\partial_{\tilde\varphi}$. Angles between [covectors](note:cotangent-space) use the *inverse* metric, and inverting a $2 \times 2$ matrix flips the sign of the off-diagonal entry ($g^{\tilde\theta\tilde\varphi} = -g_{\tilde\theta\tilde\varphi}/\det g$), so the cosine flips sign: basis vectors at $\approx 70°$ put the dual covectors at $\approx 110°$.
 
 ## Coordinate functions
 
@@ -63,4 +63,4 @@ As functions on $S^2$, the skew coordinates are
 $$\tilde\theta(p) = \theta(p), \qquad \tilde\varphi(p) = \varphi(p) + \alpha\, \cos\theta(p),$$
 with $\theta, \varphi$ the standard coordinate functions; $d\tilde\theta$ and $d\tilde\varphi$ are their differentials.
 
-The next page works out the Jacobian between the two charts and how components transform.
+The next page works out the Jacobian between the two [charts](note:chart) and how components transform.

@@ -2,10 +2,10 @@
 title: Torsion and curvature
 ---
 
-Out of any [connection](note:affine-connection) $\nabla$ come two tensor fields: the **torsion** $\Tor$ and the **Riemann curvature** $\tens{R}$. Both are obstructions to "$\nabla$ behaves like the partial derivative":
+Out of any [connection](note:affine-connection) $\nabla$ come two [tensor fields](note:tensor-field): the **torsion** $\Tor$ and the **Riemann curvature** $\tens{R}$. Both are obstructions to "$\nabla$ behaves like the partial derivative":
 
 - $\Tor = 0$ means the antisymmetrized covariant derivative reproduces the Lie bracket, $\nabla_{\tens{X}} \tens{Y} - \nabla_{\tens{Y}} \tens{X} = [\tens{X}, \tens{Y}]$, as partial derivatives do in flat space.
-- $\tens{R} = 0$ means iterated covariant derivatives commute, $\nabla_{\tens{X}} \nabla_{\tens{Y}} - \nabla_{\tens{Y}} \nabla_{\tens{X}} - \nabla_{[\tens{X}, \tens{Y}]} = 0$.
+- $\tens{R} = 0$ means iterated [covariant derivatives](note:covariant-derivative) commute, $\nabla_{\tens{X}} \nabla_{\tens{Y}} - \nabla_{\tens{Y}} \nabla_{\tens{X}} - \nabla_{[\tens{X}, \tens{Y}]} = 0$.
 
 Both are defined for any affine connection. Both vanish exactly when, near each point, there are coordinates in which every $\Gamma^\rho{}_{\mu\nu} = 0$: then $\nabla$ is locally the ordinary derivative of $\mathbb{R}^n$.
 
@@ -48,11 +48,11 @@ In the presence of torsion, the symmetries weaken: pair symmetry can fail and th
 
 ## Ricci, scalar, Weyl
 
-Contractions of the Riemann tensor:
+[Contractions](note:contraction) of the Riemann tensor:
 
 - **Ricci tensor.** $R_{\mu\nu} := R^\lambda{}_{\mu\lambda\nu}$. Symmetric for Levi-Civita; $(0, 2)$-tensor; $n(n+1)/2$ independent components in dimension $n$.
 - **Scalar curvature.** $R := g^{\mu\nu} R_{\mu\nu}$. A scalar function.
-- **Weyl tensor.** The trace-free part of Riemann, which vanishes under every metric contraction: the conformal part of the curvature, which Ricci does not see.
+- **Weyl tensor.** The trace-free part of Riemann, which vanishes under every [metric](note:metric) contraction: the conformal part of the curvature, which Ricci does not see.
 
 In dimensions $2$ and $3$ the Weyl tensor vanishes identically, and Riemann is determined by the scalar curvature ($n = 2$) or by Ricci ($n = 3$). In dimension $4$, Weyl is independent — and in vacuum GR ($R_{\mu\nu} = 0$), all curvature is Weyl curvature.
 
@@ -68,6 +68,6 @@ The tensor $G_{\mu\nu}$ is the **Einstein tensor**, and its automatic divergence
 
 For a $2$-plane $\Pi \subseteq T_p M$ spanned by $\tens{u}, \tens{v}$, the **sectional curvature** is
 $$K(\tens{u}, \tens{v}) := \frac{\tens{g}\bigl(\tens{R}(\tens{u}, \tens{v})\, \tens{v},\; \tens{u}\bigr)}{\tens{g}(\tens{u}, \tens{u})\, \tens{g}(\tens{v}, \tens{v}) - \tens{g}(\tens{u}, \tens{v})^2},$$
-a scalar depending only on $\Pi$, not on the basis. In dimension $2$, there's only one plane in each tangent space, and $K$ is the **Gaussian curvature**. The sphere of radius $a$ has $K = 1/a^2$ everywhere.
+a scalar depending only on $\Pi$, not on the basis. In dimension $2$, there's only one plane in each [tangent space](note:tangent-space), and $K$ is the **Gaussian curvature**. The sphere of radius $a$ has $K = 1/a^2$ everywhere.
 
 In Lorentzian signature, sectional curvature has the same definition but the denominator can vanish or change sign, so it's less useful as a global classifier; the Ricci and scalar curvatures are the natural Lorentzian quantities.

@@ -12,7 +12,7 @@ The simplest example is a **qubit**, or spin $\tfrac12$: $\mathcal{H} = \mathbb{
 
 Dirac writes a vector as a **ket** $\lvert\psi\rangle$ and the inner product of two as $\langle\phi\vert\psi\rangle$. It is antilinear in the first slot and linear in the second ([convention](conv:quantum-mechanics)), with $\langle\phi\vert\psi\rangle = \overline{\langle\psi\vert\phi\rangle}$ and $\langle\psi\vert\psi\rangle > 0$ for $\psi \ne 0$.
 
-A **bra** $\langle\phi\rvert$ is the linear functional $\lvert\psi\rangle \mapsto \langle\phi\vert\psi\rangle$. By the Riesz theorem every continuous linear functional on $\mathcal{H}$ is a bra, so bras and kets correspond one to one, antilinearly. This is the Hilbert-space version of the [musical isomorphism](note:musical-isomorphism) $\flat$ of a metric, with the inner product in the metric's role and a complex conjugation added.
+A **bra** $\langle\phi\rvert$ is the linear functional $\lvert\psi\rangle \mapsto \langle\phi\vert\psi\rangle$. By the Riesz theorem every continuous linear functional on $\mathcal{H}$ is a bra, so bras and kets correspond one to one, antilinearly. This is the Hilbert-space version of the [musical isomorphism](note:musical-isomorphism) $\flat$ of a [metric](note:metric), with the inner product in the metric's role and a complex conjugation added.
 
 An **orthonormal basis** $\{\lvert n\rangle\}$ has $\langle m\vert n\rangle = \delta_{mn}$ and gives every vector its components $c_n = \langle n\vert\psi\rangle$:
 $$\lvert\psi\rangle = \sum_n \lvert n\rangle\langle n\vert\psi\rangle,$$
@@ -32,7 +32,7 @@ The momentum eigenstates have $\langle x\vert p\rangle = (2\pi\hbar)^{-1/2}\, e^
 A linear operator $A$ on $\mathcal{H}$ has an **adjoint** $A^\dagger$, defined by $\langle\phi\vert A\psi\rangle = \langle A^\dagger\phi\vert\psi\rangle$; in Dirac's notation $\langle\phi\vert A\vert\psi\rangle$ means either side. In an orthonormal basis $A$ has the matrix $A_{mn} = \langle m\vert A\vert n\rangle$, and $A^\dagger$ is its conjugate transpose.
 
 - **Self-adjoint** operators, $A^\dagger = A$, are the observables ([next page](02-observables-and-measurement.md)).
-- **Unitary** operators, $U^\dagger U = U U^\dagger = 1$, preserve every inner product. They are the quantum maps of states that preserve all probabilities, and the time evolution is one ([chapter 2](../02-dynamics/index.md)), as the classical flow is [canonical](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md).
+- **Unitary** operators, $U^\dagger U = U U^\dagger = 1$, preserve every inner product. They are the quantum maps of states that preserve all probabilities, and the time evolution is one ([chapter 2](../02-dynamics/index.md)), as the classical [flow](note:flow) is [canonical](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md).
 
 On $L^2(\mathbb{R})$ the position operator multiplies by $x$ and the momentum operator differentiates:
 $$(\hat q\psi)(x) = x\, \psi(x),$$

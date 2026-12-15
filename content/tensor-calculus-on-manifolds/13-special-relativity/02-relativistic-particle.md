@@ -4,9 +4,9 @@ title: The relativistic particle
 
 ## The proper-time action
 
-The action of a free massive particle is $-m$ times its proper time:
+The action of a free massive particle is $-m$ times its [proper time](note:proper-time):
 $$S = -m \int d\tau = -m \int \sqrt{-g_{\mu\nu}\, \dot x^\mu \dot x^\nu}\; d\lambda, \qquad \dot x^\mu = dx^\mu / d\lambda.$$
-It is written with a general metric $\tens{g}$ because nothing on this page depends on $\tens{g} = \tens{\eta}$. The configuration space is spacetime itself. Time is a coordinate $x^0$, and the path parameter $\lambda$ is arbitrary.
+It is written with a general [metric](note:metric) $\tens{g}$ because nothing on this page depends on $\tens{g} = \tens{\eta}$. The [configuration space](note:configuration-space) is spacetime itself. Time is a coordinate $x^0$, and the path parameter $\lambda$ is arbitrary.
 
 **Reparametrization invariance.** The Lagrangian is homogeneous of degree 1 in $\dot x$, so $S$ is unchanged under $\lambda \mapsto f(\lambda)$. Two consequences follow.
 
@@ -17,7 +17,7 @@ It is written with a general metric $\tens{g}$ because nothing on this page depe
 $$L = \tfrac12\, g_{\mu\nu}\, \dot x^\mu \dot x^\nu, \qquad H = \tfrac12\, g^{\mu\nu}\, p_\mu p_\nu,$$
 whose solutions automatically have $\lambda$ proportional to proper time (an *affine* parameter). With the normalization $\lambda = \tau/m$, the momenta are $p_\mu = m\, u_\mu$ and the conserved value $H = -\tfrac12 m^2$ is the mass shell.
 
-This is [chapter 10](../10-lagrangian-mechanics/04-covariant-newton.md)'s natural system with $V = 0$, so its solutions are the geodesics $\nabla_{\dot x}\dot x = 0$. In Minkowski coordinates they are straight lines, $d u^\mu / d\tau = 0$. The quadratic form also covers null geodesics (massless particles), where proper time is zero.
+This is [chapter 10](../10-lagrangian-mechanics/04-covariant-newton.md)'s natural system with $V = 0$, so its solutions are the [geodesics](note:geodesic) $\nabla_{\dot x}\dot x = 0$. In Minkowski coordinates they are straight lines, $d u^\mu / d\tau = 0$. The quadratic form also covers null geodesics (massless particles), where proper time is zero.
 
 ## Coupling to electromagnetism
 

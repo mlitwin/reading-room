@@ -2,7 +2,7 @@
 title: Examples
 ---
 
-The classical conservation laws are the Noether charges of the symmetries of space and time. Translations and rotations are Killing fields of the flat kinetic metric ([previous page](02-symmetry-and-the-sphere.md)); time translation and the Galilean boost are not flows on $Q$ and use the general theorem. Throughout, $L = \tfrac12 \sum_A m_A\, \lvert \dot{\tens{r}}_A \rvert^2 - V$ on $Q = \mathbb{R}^{3N}$.
+The classical conservation laws are the Noether charges of the symmetries of space and time. Translations and rotations are Killing fields of the flat kinetic [metric](note:metric) ([previous page](02-symmetry-and-the-sphere.md)); time translation and the Galilean boost are not flows on $Q$ and use the general theorem. Throughout, $L = \tfrac12 \sum_A m_A\, \lvert \dot{\tens{r}}_A \rvert^2 - V$ on $Q = \mathbb{R}^{3N}$.
 
 **Time translation → energy.** If $\partial L / \partial t = 0$, then $E = H = T + V$ is conserved ([page 1](01-noethers-theorem.md)).
 

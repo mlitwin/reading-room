@@ -2,7 +2,7 @@
 title: General relativity
 ---
 
-General relativity is the geometric theory of gravity. It is built on the geometry of Parts I–II, with the mechanics of Part III and the matter description of [chapter 14](../14-fields-and-stress-energy/index.md) as inputs. Spacetime is a Lorentzian $4$-manifold; matter and energy are described by a stress–energy tensor $T_{\mu\nu}$; the metric is determined by the **[Einstein equations](note:einstein-equations)**, which equate the Einstein tensor (geometry) to a constant times $T_{\mu\nu}$ (matter content).
+General relativity is the geometric theory of gravity. It is built on the geometry of Parts I–II, with the mechanics of Part III and the matter description of [chapter 14](../14-fields-and-stress-energy/index.md) as inputs. Spacetime is a Lorentzian $4$-manifold; matter and energy are described by a [stress–energy tensor](note:stress-energy-tensor) $T_{\mu\nu}$; the [metric](note:metric) is determined by the **[Einstein equations](note:einstein-equations)**, which equate the [Einstein tensor](note:ricci-and-einstein-tensors) (geometry) to a constant times $T_{\mu\nu}$ (matter content).
 
 Five pages:
 
@@ -12,7 +12,7 @@ Five pages:
 4. [The Newtonian limit](04-newtonian-limit.md): $g_{00} \approx -(1 + 2\Phi)$, Poisson's equation, and tides.
 5. [Newton–Cartan gravity](05-newton-cartan.md): Newton's theory as exact spacetime geometry, with gravity as curvature of a connection and no metric.
 
-This is tensor calculus for GR, not a survey of GR: the field equations, one worked solution, a variant with torsion, the Newtonian limit, and Newton's theory recast as geometry. Standard textbooks pick up from here.
+This is tensor calculus for GR, not a survey of GR: the field equations, one worked solution, a variant with [torsion](note:torsion), the Newtonian limit, and Newton's theory recast as geometry. Standard textbooks pick up from here.
 
 ## Notation
 

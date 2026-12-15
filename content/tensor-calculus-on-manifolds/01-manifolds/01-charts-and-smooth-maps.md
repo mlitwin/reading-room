@@ -18,4 +18,4 @@ A **smooth atlas** is a collection of pairwise smoothly compatible charts whose 
 
 **Diffeomorphism.** A smooth map with a smooth inverse. Manifolds related by one are **diffeomorphic**: the same smooth manifold, as isomorphic groups are the same group.
 
-**Partition of unity.** Every open cover of a smooth manifold has a subordinate smooth [partition of unity](note:partition-of-unity). This is what turns local constructions into global ones: integration, gluing metrics, extending sections.
+**Partition of unity.** Every open cover of a smooth manifold has a subordinate smooth [partition of unity](note:partition-of-unity). This is what turns local constructions into global ones: integration, gluing [metrics](note:metric), extending sections.

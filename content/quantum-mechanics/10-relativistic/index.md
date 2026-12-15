@@ -7,12 +7,12 @@ The relativistic particle's [mass-shell constraint](../../tensor-calculus-on-man
 1. [Klein–Gordon](01-klein-gordon.md): the quantized mass shell, negative energies, and the Schrödinger equation as its slow limit.
 2. [Dirac](02-dirac.md): a first-order equation whose square is Klein–Gordon, the gamma matrices, spinors, and antiparticles.
 
-**Classically.** A free relativistic particle moves on a timelike geodesic with $p^2 = -m^2$, and its energy $p^0 = \sqrt{\lvert\tens{p}\rvert^2 + m^2}$ is positive by choice of the future-pointing root.
+**Classically.** A free relativistic particle moves on a timelike [geodesic](note:geodesic) with $p^2 = -m^2$, and its energy $p^0 = \sqrt{\lvert\tens{p}\rvert^2 + m^2}$ is positive by choice of the future-pointing root.
 
 ## Notation
 
 | Symbol | Meaning |
 |---|---|
 | $\Box = \eta^{\mu\nu}\partial_\mu\partial_\nu$ | wave operator, $-\partial_t^2 + \nabla^2$ in the [mostly-plus signature](conv:signature) |
-| $\phi$, $\psi$ (phi, psi) | a Klein–Gordon field; a Dirac spinor (four components) |
+| $\phi$, $\psi$ (phi, psi) | a Klein–Gordon field; a Dirac [spinor](note:spinor) (four components) |
 | $\gamma^\mu$ (gamma) | Dirac matrices, $\{\gamma^\mu, \gamma^\nu\} = -2\eta^{\mu\nu}$ |

@@ -74,6 +74,22 @@ tapTaggedFormulas(md);
 // below can emit popover-button HTML instead of <a>). `note:` references
 // also accumulate into `state.env.referencedNotes` so the generator knows
 // which popover elements to emit on this page.
+// Section anchors: on a body page each ## heading gets an id from its text,
+// so a link can name a section (page.md#the-flow-as-a-unitary-operator).
+md.core.ruler.push('heading_ids', (state) => {
+  if (!state.env?.headingIds) return;
+  const seen = new Set();
+  const tokens = state.tokens;
+  for (let i = 0; i < tokens.length; i++) {
+    if (tokens[i].type !== 'heading_open' || tokens[i].tag !== 'h2' || tokens[i].attrGet('id')) continue;
+    const base = slugifyHeading(tokens[i + 1].content.replace(/\$[^$]*\$/g, '').replace(/[*_`]/g, ''));
+    let id = base;
+    for (let n = 2; seen.has(id); n++) id = `${base}-${n}`;
+    seen.add(id);
+    tokens[i].attrSet('id', id);
+  }
+});
+
 md.core.ruler.push('rewrite_md_links', state => {
   const env = state.env || {};
   for (const token of state.tokens) {
@@ -164,6 +180,22 @@ md.core.ruler.push('rewrite_md_links', state => {
         .replace(/\.md(?=$|[?#])/, '.html')
         .replace(/(^|\/)\d+-/g, '$1');
       if (rewritten !== href) child.attrs[idx][1] = rewritten;
+      // A link into another work opens a preview of the section it names, in
+      // the popover, with "Read in <work> →" to go there (crossReference).
+      if (mdTarget && env.filePath && !env.inPreview && env.crossReference) {
+        const xref = env.crossReference(path.resolve(path.dirname(env.filePath), decodeURIComponent(mdTarget[1])), href.split('#')[1]);
+        if (xref) {
+          child.meta = Object.assign({}, child.meta, { xrefKey: xref.key });
+          let depth = 1;
+          for (let j = i + 1; j < children.length; j++) {
+            if (children[j].type === 'link_open') depth++;
+            else if (children[j].type === 'link_close' && --depth === 0) {
+              children[j].meta = Object.assign({}, children[j].meta, { xrefKey: xref.key });
+              break;
+            }
+          }
+        }
+      }
     }
   }
 });
@@ -183,10 +215,13 @@ md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
   if (t.meta?.passageKey) {
     return `<button class="note-link text-link" type="button" popovertarget="${escapeAttr(t.meta.passageKey)}">`;
   }
+  if (t.meta?.xrefKey) {
+    return `<button class="note-link xref-link" type="button" popovertarget="${escapeAttr(t.meta.xrefKey)}">`;
+  }
   return defaultLinkOpen(tokens, idx, options, env, self);
 };
 md.renderer.rules.link_close = (tokens, idx, options, env, self) => {
-  if (tokens[idx].meta?.noteKey || tokens[idx].meta?.passageKey) return '</button>';
+  if (tokens[idx].meta?.noteKey || tokens[idx].meta?.passageKey || tokens[idx].meta?.xrefKey) return '</button>';
   return defaultLinkClose(tokens, idx, options, env, self);
 };
 
@@ -1529,6 +1564,56 @@ function passageSourceHtml(passage, here, vocabDict, referencedLemmas) {
 </aside>`;
 }
 
+// ── Cross references: links into another work (development/ux-standards.md)
+// A relative link from one work's page to another work's page doesn't leave
+// the text: it opens a preview of the section it names (#anchor, a ## heading
+// of the target), or the page's opening if it names none, in the popover, with
+// "Read in <work> →" to go there. NODES_BY_PATH maps each source file to its node.
+let NODES_BY_PATH = new Map();
+
+function bookOf(node) {
+  let root = node;
+  while (root.parent) root = root.parent;
+  return root;
+}
+
+// The markdown of one ## section of a page, or its opening (before the first
+// ##, else the first section), without the heading itself.
+function previewSection(content, anchor) {
+  const body = content.replace(/^---\n[\s\S]*?\n---\n/, '');
+  const parts = body.split(/^(?=## )/m);
+  if (anchor) {
+    for (const part of parts) {
+      const m = part.match(/^## (.+)\n/);
+      if (m && slugifyHeading(m[1].replace(/\$[^$]*\$/g, '').replace(/[*_`]/g, '')) === anchor) return { title: m[1].trim(), md: part.slice(m[0].length) };
+    }
+    return null;
+  }
+  const opening = parts[0].startsWith('## ') ? '' : parts[0];
+  if (opening.trim()) return { title: null, md: opening };
+  const m = parts[0].match(/^## (.+)\n/);
+  return m ? { title: m[1].trim(), md: parts[0].slice(m[0].length) } : { title: null, md: '' };
+}
+
+function xrefSourceHtml(xref, here, env) {
+  const { node, anchor, section } = xref;
+  const target = htmlPathFor(node);
+  let html = md.render(section.md, { ...env, filePath: node.absPath, inPreview: true, headingIds: false });
+  // Relative URLs were written from the target page; make them relative to this one.
+  html = html.replace(/(href|src)="(?![a-z][a-z0-9+.-]*:|#|\/)([^"]+)"/gi, (_, attr, url) =>
+    `${attr}="${relativeFrom(here, path.posix.normalize(path.posix.join(path.posix.dirname(target), url)))}"`);
+  const book = bookOf(node).front.title;
+  const where = node.parent ? node.front.title : book;
+  const heading = section.title ?? where;
+  const href = relativeFrom(here, target) + (anchor ? `#${anchor}` : '');
+  return `<aside hidden id="${escapeAttr(xref.key)}" class="note-popover-source xref-source" data-label="${escapeAttr(heading.replace(/\$[^$]*\$/g, '').trim() || where)}">
+  <p class="xref-where">${escapeHtml(book)}${section.title && node.parent ? ` · ${escapeHtml(where)}` : ''}</p>
+  <h3 class="note-title">${md.renderInline(heading, { ...env, inPreview: true })}</h3>
+  ${html}
+  <p class="passage-go"><a href="${escapeAttr(href)}">Read in ${escapeHtml(book)} →</a></p>
+</aside>`;
+}
+
 // Pre-pass: every text: link in every page, so a cited page can say where it
 // is echoed before the citing page has been rendered.
 function collectEchoes(pieces) {
@@ -1628,6 +1713,7 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   };
   const env = {
     filePath: node.absPath,
+    headingIds: !isNotesPage,
     notesDict: notesDict || {},
     isNotesPage: !!isNotesPage,
     referencedNotes: new Set(),
@@ -1644,6 +1730,17 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
       if (i < 0) throw new Error(`${node.absPath}: formula "${id}" shows none of its renderings in formulas.json: $${body}$`);
       return i;
     },
+    // A link to a page of another work: its preview (null within this work).
+    crossReference(targetAbs, anchor) {
+      const target = NODES_BY_PATH.get(targetAbs) ?? NODES_BY_PATH.get(path.join(targetAbs, 'index.md'));
+      if (!target || bookOf(target) === root) return null;
+      const section = previewSection(target.content, anchor);
+      if (!section) throw new Error(`${node.absPath}: link to ${path.relative(CONTENT_DIR, target.absPath)}#${anchor}: no ## section with that anchor.`);
+      const key = `xref-${htmlPathFor(target).replace(/\.html$/, '').replace(/[^a-z0-9]+/gi, '-')}${anchor ? `-${anchor}` : ''}`;
+      env.referencedXrefs ||= new Map();
+      env.referencedXrefs.set(key, { key, node: target, anchor, section });
+      return { key };
+    },
     // The same formula in the book's other notation, when it offers a choice
     // and the page doesn't already show that notation itself.
     formulaAlternative(id, tab, display) {
@@ -1659,6 +1756,13 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
     },
   };
   let body = md.render(node.content, env);
+  // Previews of the other works' sections this page links to. Rendered with
+  // this page's env, so their notes and formula cards come along.
+  if (env.referencedXrefs?.size) {
+    const here = htmlPathFor(node);
+    body += '\n<div class="note-popovers xref-sources">\n' + [...env.referencedXrefs.values()]
+      .map((x) => xrefSourceHtml(x, here, env)).join('\n') + '\n</div>';
+  }
   if (env.notationsUsed?.size > 1) body = notationSwitchHtml(inheritedField(node, 'conventions').notations) + body;
   // Each tagged formula's card, and the Formulary entry it links.
   const formulaIds = [...(env.referencedFormulas ?? [])];
@@ -2172,6 +2276,7 @@ export async function build() {
   const collections = await loadCollections(pieces);
   TEXT_INDEX = await loadTextIndex(pieces);
   TEXT_ECHOES = collectEchoes(pieces);
+  NODES_BY_PATH = new Map(pieces.filter((p) => p.kind === 'node').flatMap((p) => linearize(p)).map((n) => [n.absPath, n]));
   await emitTextsAsset(pieces);
 
   // Derive the language artifacts (glossary + per-text concordances) after
