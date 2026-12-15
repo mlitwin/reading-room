@@ -39,15 +39,27 @@ the move. `make reference-check` checks the built pages.
 is legacy, read only by older `site/latin` tools. Manuscript `book*.md` is
 gitignored — commit the JSON, not the markdown.
 
+`content/_language/math/` is the mathematical texts' shared layer:
+`formulary.md` (the concepts and formulas, `note:` links), `conventions.md`
+(the Conventions Reference, `conv:` links) and `guide.md` (the Notation Guide,
+`guide:` links), all opened in place in any book that declares `conventions`;
+`formulas.json` (formula cards: a formula tagged `\fml{id}{…}` opens its
+ways of writing it, as tabs); `correspondences.json` (classical ↔ quantum
+pairs, shown on both pages); and `macros.json` (the KaTeX macro table). Keep entries context-general; a
+book's own matter goes in its notes page. Entry anchors are published URLs:
+after adding or (deliberately) renaming one, run `npm run math:baseline` and
+commit the baseline with the edit.
+
 ## Build, validate, test
 
 ```
 make install     # one-time npm deps for the generator
 make build       # manuscript-md → validate → build docs/
 make serve       # watch + rebuild + serve http://localhost:5173 (CORS open for the simulator)
-make validate    # Latin language-model invariants (errors block; warnings = backlog)
+make validate    # Latin language-model invariants + math index lint (errors block; warnings = backlog)
 make node-test   # Node schema + runner tests
 make test        # Python tests for the Latin pipeline (site/latin/tests)
+make math-check  # recompute the math texts' hand-computed results (site/math, SymPy via uv)
 make reference-check  # built Reference Grammar: links, anchors, nav, popover asset
 ```
 

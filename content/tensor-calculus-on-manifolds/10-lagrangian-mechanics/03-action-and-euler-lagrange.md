@@ -19,7 +19,7 @@ a [functional](note:functional-and-variation) on paths with fixed endpoints.
 For $q \mapsto q + \delta q$,
 $$\delta S = \int_{t_1}^{t_2} \left( \frac{\partial L}{\partial q^i} - \frac{d}{dt}\frac{\partial L}{\partial \dot q^i} \right) \delta q^i\, dt + \left[ \frac{\partial L}{\partial \dot q^i}\, \delta q^i \right]_{t_1}^{t_2}.$$
 The boundary term vanishes for fixed endpoints. Requiring $\delta S = 0$ for every interior $\delta q$ gives
-$$\boxed{\quad E_i := \frac{d}{dt}\frac{\partial L}{\partial \dot q^i} - \frac{\partial L}{\partial q^i} = 0, \qquad i = 1, \ldots, n. \quad}$$
+$$\fml{euler-lagrange}{\boxed{\quad E_i := \frac{d}{dt}\frac{\partial L}{\partial \dot q^i} - \frac{\partial L}{\partial q^i} = 0, \qquad i = 1, \ldots, n. \quad}}$$
 With non-conservative generalized forces $\tens{F} = F_i\, dq^i$ ([page 1](01-newtonian-mechanics.md)), the equations become $E_i = F_i$.
 
 **Regularity.** The Euler–Lagrange equations are $n$ second-order ODEs. When the velocity Hessian $\partial^2 L / \partial \dot q^i \partial \dot q^j$ is invertible, they can be solved for $\ddot q$, and solutions are locally unique given $(q, \dot q)$ at one instant. For a natural system the Hessian is $g_{ij}$, invertible by definition.

@@ -44,9 +44,10 @@ make install    # one-time: install the generator's npm deps
 make build      # regenerate manuscript markdown, validate, then rebuild docs/
 make serve      # watch content/ + reader/, rebuild and serve at http://localhost:5173
 make clean      # remove docs/
-make validate   # run the Latin language-model validation suites
+make validate   # run the Latin language-model and math (index lint) validation suites
 make node-test  # Node framework tests (Zod schemas + invariant runner)
 make test       # Python tests for the Latin pipeline
+make math-check # recompute the math texts' hand-computed results (SymPy, via uv)
 ```
 
 `make build` runs three stages: `manuscript-md` (regenerate `book*.md` from

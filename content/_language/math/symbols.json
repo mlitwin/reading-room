@@ -1,0 +1,27 @@
+{
+  "_comment": "Symbols with several meanings in the mathematical texts (development/mathematical-physics-unification.md §2.4). A symbol written on its own in the text, tagged \\sym{set:meaning}{glyph}, opens a card with one tab per meaning, on the tagged one. Typeface often tells them apart (conventions.md, Typefaces); this card says which is which.",
+  "L": {
+    "glyph": "L",
+    "meanings": [
+      { "id": "lagrangian", "label": "Lagrangian", "tex": "L(q, \\dot q, t)", "text": "The Lagrangian, a scalar function on velocity space; the action is $S = \\int L\\, dt$.", "entry": "euler-lagrange-equations" },
+      { "id": "angular-momentum", "label": "Ang. momentum", "tex": "\\tens{L} = \\tens{r} \\times \\tens{p}", "text": "The angular-momentum vector, bold; its components $L_X$, $L_Y$, $L_Z$ are the Noether charges of rotations.", "entry": "noethers-theorem" }
+    ]
+  },
+  "T": {
+    "glyph": "T",
+    "meanings": [
+      { "id": "kinetic-energy", "label": "Kinetic", "tex": "T = \\tfrac12\\, g_{ij}\\, \\dot q^i \\dot q^j", "text": "Kinetic energy, a scalar: the kinetic metric evaluated on the velocity.", "entry": "metric" },
+      { "id": "stress-energy", "label": "Stress", "tex": "\\tens{T};\\ T_{\\mu\\nu}", "text": "The stress–energy tensor, bold when index-free: the source in the Einstein equations.", "entry": "stress-energy-tensor" },
+      { "id": "torsion", "label": "Torsion", "tex": "T^\\rho{}_{\\mu\\nu}", "text": "Torsion, by its components (three indices tell it apart); index-free it is $\\Tor(\\tens{X}, \\tens{Y})$.", "entry": "torsion" },
+      { "id": "elapsed-time", "label": "Time", "tex": "T = t_2 - t_1", "text": "An elapsed time, in action functions and propagators.", "entry": "hamilton-jacobi-equation" }
+    ]
+  },
+  "H": {
+    "glyph": "H",
+    "meanings": [
+      { "id": "hamiltonian", "label": "Hamiltonian", "tex": "H = p_i\\, \\dot q^i - L", "text": "The Hamiltonian: a function on phase space classically, a self-adjoint operator quantum mechanically.", "entry": "hamiltons-equations" },
+      { "id": "hilbert-space", "label": "Hilbert", "tex": "\\mathcal{H}", "text": "A Hilbert space of states, in calligraphic type.", "entry": "hilbert-space" },
+      { "id": "cohomology", "label": "Cohomology", "tex": "H^k_{\\mathrm{dR}}(M)", "text": "De Rham cohomology in degree $k$.", "entry": "de-rham-cohomology" }
+    ]
+  }
+}

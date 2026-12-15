@@ -33,6 +33,9 @@ import { glossaryInvariants } from './validate/glossary.invariants.js';
 import { concordanceInvariants } from './validate/concordance.invariants.js';
 import { referenceGrammarInvariants } from './validate/reference-grammar.invariants.js';
 import { vocabularyInvariants } from './validate/vocabulary.invariants.js';
+import { mathInvariants } from './validate/math.invariants.js';
+import { collectMathFormulas } from './lib/math-formulas.js';
+import { sharedMathAnchors } from './lib/math-anchors.js';
 import { buildGlossary } from './build-glossary.js';
 import { buildConcordance } from './build-concordance.js';
 
@@ -41,8 +44,9 @@ const REPO_ROOT = join(__dirname, '..', '..');
 const LANG_DIR = join(REPO_ROOT, 'content', '_language', 'latin');
 const CONTENT_DIR = join(REPO_ROOT, 'content');
 const REFERENCE_URL_BASELINE = join(__dirname, 'validate', 'reference-urls.baseline.json');
+const MATH_ANCHOR_BASELINE = join(__dirname, 'validate', 'math-anchors.baseline.json');
 
-const SUITE_ORDER = ['grammar', 'lexicon', 'glossary', 'concordance', 'reference', 'vocabulary'];
+const SUITE_ORDER = ['grammar', 'lexicon', 'glossary', 'concordance', 'reference', 'vocabulary', 'math'];
 
 const SUITES = {
   grammar: { invariants: grammarInvariants, needs: [] },
@@ -51,6 +55,7 @@ const SUITES = {
   concordance: { invariants: concordanceInvariants, needs: ['grammar', 'glossary', 'lexicon'] },
   reference: { invariants: referenceGrammarInvariants, needs: ['grammar'] },
   vocabulary: { invariants: vocabularyInvariants, needs: ['lexicon'] },
+  math: { invariants: mathInvariants, needs: [] },
 };
 
 // Collect per-book vocabulary/ overlay cards as Array<{ id, book, rel, card }>.
@@ -255,12 +260,23 @@ async function runOne(suiteName, values, sharedCtx) {
     ? await loadJson(values.data)
     : suiteName === 'vocabulary'
       ? await collectVocabularyOverlays()
+      : suiteName === 'math'
+        ? await collectMathFormulas(CONTENT_DIR)
       : suiteName === 'lexicon'
         ? sharedCtx.lexiconDocs.merged
         : await loadOrDerive(suiteName, textSlug, null, sharedCtx.lexicon);
 
   if (suiteName === 'vocabulary' && !values.data) {
     ctx.bookRefs = await collectBookLemmaRefs();
+  }
+
+  if (suiteName === 'math' && !values.data) {
+    ctx.mathAnchors = await sharedMathAnchors(CONTENT_DIR);
+    try {
+      ctx.anchorBaseline = await loadJson(MATH_ANCHOR_BASELINE);
+    } catch (err) {
+      if (err.code !== 'ENOENT') throw err;  // no baseline → M13 skipped
+    }
   }
 
   if (suiteName === 'reference' && !values.data) {

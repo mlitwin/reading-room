@@ -1,0 +1,274 @@
+{
+  "_comment": "Classical and quantum, side by side (development/mathematical-physics-unification.md §5). Each entry pairs a page of the tensor book with a page of the quantum book. kind: quantizes (a classical structure with a quantum counterpart), limit (the quantum statement reduces to the classical one as hbar -> 0), analogue (the same structure, with no limit relation), breaks (a fact on one side with no counterpart on the other; one endpoint only). Each endpoint page shows the entry in a closed disclosure row; bridge is a display formula, text one or two sentences of markdown.",
+  "correspondences": [
+    {
+      "id": "poisson-commutator",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md",
+      "quantum": "quantum-mechanics/03-canonical-quantization/01-brackets-to-commutators.md",
+      "bridge": "\\{f, g\\} \\;\\longmapsto\\; \\frac{1}{i\\hbar}\\, [\\hat f, \\hat g]",
+      "text": "Dirac's rule: the Poisson bracket of two observables becomes their commutator over $i\\hbar$, and $\\{q, p\\} = 1$ becomes $[\\hat q, \\hat p] = i\\hbar$. It holds exactly for polynomials of degree at most two, and only to leading order in $\\hbar$ beyond them."
+    },
+    {
+      "id": "hamilton-heisenberg",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/01-legendre-and-hamiltons-equations.md",
+      "quantum": "quantum-mechanics/02-dynamics/02-pictures.md",
+      "bridge": "\\dot f = \\{f, H\\} \\;\\longmapsto\\; \\frac{dA}{dt} = \\frac{1}{i\\hbar}\\, [A, H]",
+      "text": "Hamilton's equations in Poisson form become Heisenberg's equation. For $H = \\hat p^2/2m + V(\\hat q)$ they give Newton's equations between operators."
+    },
+    {
+      "id": "flow-unitary",
+      "kind": "analogue",
+      "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md",
+      "quantum": "quantum-mechanics/02-dynamics/01-schrodinger-equation.md",
+      "bridge": "K_t = e^{t\\tens{X}_H} \\quad\\longleftrightarrow\\quad U(t) = e^{-iHt/\\hbar}",
+      "text": "Both evolutions are one-parameter unitary groups on a Hilbert space, with self-adjoint generators $i\\tens{X}_H$ and $H/\\hbar$. Koopman's observables all commute; quantum ones need not, and that is the whole difference."
+    },
+    {
+      "id": "canonical-unitary",
+      "kind": "analogue",
+      "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md",
+      "quantum": "quantum-mechanics/01-states-and-observables/01-hilbert-space.md",
+      "bridge": "\\Phi^* \\tens{\\omega} = \\tens{\\omega} \\quad\\longleftrightarrow\\quad U^\\dagger U = 1",
+      "text": "Canonical transformations preserve the symplectic form, and so every Poisson bracket; unitary operators preserve the inner product, and so every probability."
+    },
+    {
+      "id": "volume-uncertainty",
+      "kind": "analogue",
+      "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md",
+      "quantum": "quantum-mechanics/01-states-and-observables/03-uncertainty.md",
+      "bridge": "\\sigma_q\\, \\sigma_p \\ge \\frac{\\hbar}{2}",
+      "text": "Liouville's theorem keeps phase-space volume constant; the uncertainty relation gives each quantum state an area of order $\\hbar$, so counting states is counting cells of area $2\\pi\\hbar$."
+    },
+    {
+      "id": "hamilton-jacobi-phase",
+      "kind": "limit",
+      "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md",
+      "quantum": "quantum-mechanics/07-classical-limit/02-wkb.md",
+      "bridge": "\\psi \\approx a\\, e^{iS/\\hbar}",
+      "text": "For $\\psi = a\\, e^{iS/\\hbar}$, the Schrödinger equation at order $\\hbar^0$ is the Hamilton–Jacobi equation for the phase, and at order $\\hbar$ the continuity equation for $a^2$ along the classical motions."
+    },
+    {
+      "id": "ehrenfest",
+      "kind": "limit",
+      "classical": "tensor-calculus-on-manifolds/10-lagrangian-mechanics/01-newtonian-mechanics.md",
+      "quantum": "quantum-mechanics/02-dynamics/02-pictures.md",
+      "bridge": "\\frac{d}{dt}\\langle\\hat p\\rangle = -\\langle V'(\\hat q)\\rangle",
+      "text": "Expectation values obey Newton's law exactly when $V$ is at most quadratic, and approximately for a packet narrow compared with the scale on which the force varies."
+    },
+    {
+      "id": "free-spreading",
+      "kind": "analogue",
+      "classical": "tensor-calculus-on-manifolds/10-lagrangian-mechanics/01-newtonian-mechanics.md",
+      "quantum": "quantum-mechanics/02-dynamics/03-free-particle.md",
+      "bridge": "\\sigma(t)^2 = \\sigma^2 + \\Bigl(\\frac{\\sigma_p\\, t}{m}\\Bigr)^2",
+      "text": "A free wave packet spreads exactly as a cloud of free particles with the same momentum spread; quantum mechanics only forces that spread to be at least $\\hbar/2\\sigma$."
+    },
+    {
+      "id": "oscillator-levels",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/01-legendre-and-hamiltons-equations.md",
+      "quantum": "quantum-mechanics/04-harmonic-oscillator/01-ladder-operators.md",
+      "bridge": "\\oint p\\, dq = \\frac{2\\pi E}{\\omega} \\;\\longmapsto\\; E_n = \\hbar\\omega\\bigl(n + \\tfrac12\\bigr)",
+      "text": "The oscillator's energies become equally spaced levels where the orbit's action is $2\\pi\\hbar(n + \\tfrac12)$, the Bohr–Sommerfeld rule, exact here."
+    },
+    {
+      "id": "coherent-orbit",
+      "kind": "limit",
+      "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/01-legendre-and-hamiltons-equations.md",
+      "quantum": "quantum-mechanics/04-harmonic-oscillator/02-coherent-states.md",
+      "bridge": "\\alpha(t) = \\alpha\\, e^{-i\\omega t}",
+      "text": "A coherent state's label turns exactly as the classical complex coordinate does, so the oscillator's coherent states follow the classical orbits, at minimal uncertainty, for ever."
+    },
+    {
+      "id": "zero-point",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/04-harmonic-oscillator/01-ladder-operators.md",
+      "bridge": "E_0 = \\tfrac12\\, \\hbar\\omega",
+      "text": "A classical oscillator can be at rest at the bottom of the well with energy $0$. No quantum state can: the uncertainty relation forces the ground state's energy up to $\\tfrac12\\hbar\\omega$."
+    },
+    {
+      "id": "measurement",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/01-states-and-observables/02-observables-and-measurement.md",
+      "bridge": "P(a) = \\langle\\psi\\vert P_a\\vert\\psi\\rangle",
+      "text": "A classical observable has a value in every state, and measuring it disturbs nothing. The distribution of outcomes, the change of state on measurement, and incompatible observables have no classical counterpart."
+    },
+    {
+      "id": "no-matrix-ccr",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/03-canonical-quantization/02-what-quantization-cannot-do.md",
+      "bridge": "[\\hat q, \\hat p] = i\\hbar \\quad (\\text{no } n \\times n \\text{ solution})",
+      "text": "The commutation relation has no solution by matrices, and no quantization satisfies Dirac's rule for every observable (Groenewold–van Hove). Neither limit has a classical counterpart."
+    },
+    {
+      "id": "simultaneous-sharpness",
+      "kind": "breaks",
+      "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md",
+      "bridge": "\\sigma_q = \\sigma_p = 0",
+      "text": "A point of phase space has sharp position and momentum together. No quantum state does: $\\sigma_q \\sigma_p \\ge \\hbar/2$."
+    },
+    {
+      "id": "rotation-algebra",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/12-symmetry-and-noether/02-symmetry-and-the-sphere.md",
+      "quantum": "quantum-mechanics/05-angular-momentum/01-orbital-angular-momentum.md",
+      "bridge": "\\{L_X, L_Y\\} = L_Z \\;\\longmapsto\\; [L_X, L_Y] = i\\hbar\\, L_Z",
+      "text": "The sphere's Killing fields become the operators $L_a = -i\\hbar\\, \\tens{\\xi}_a$, and their charges' brackets become commutators exactly. The sum of the Killing fields' squares is the Laplacian."
+    },
+    {
+      "id": "sphere-spectrum",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/12-symmetry-and-noether/02-symmetry-and-the-sphere.md",
+      "quantum": "quantum-mechanics/05-angular-momentum/01-orbital-angular-momentum.md",
+      "bridge": "\\frac{\\lvert\\tens{L}\\rvert^2}{2MR^2} \\;\\longmapsto\\; E_\\ell = \\frac{\\hbar^2\\, \\ell(\\ell + 1)}{2MR^2}",
+      "text": "The free particle on the sphere: a continuous energy becomes levels $(2\\ell + 1)$-fold degenerate, the degeneracy being the rotation symmetry."
+    },
+    {
+      "id": "half-integer-spin",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/05-angular-momentum/02-spin.md",
+      "bridge": "e^{-2\\pi i S_Z/\\hbar} = -1",
+      "text": "Half-integer spin, and a state that changes sign under a rotation by $2\\pi$, have no classical counterpart: they are representations of $SU(2)$ that are not representations of the rotation group."
+    },
+    {
+      "id": "kepler-hydrogen",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/12-symmetry-and-noether/03-examples.md",
+      "quantum": "quantum-mechanics/06-hydrogen/01-the-spectrum.md",
+      "bridge": "a = \\frac{e^2}{2\\lvert E\\rvert} \\;\\longmapsto\\; E_n = -\\frac{e^2}{2a_0\\, n^2}",
+      "text": "Kepler orbits of any negative energy become the levels $n = 1, 2, \\ldots$, whose sizes $n^2 a_0$ are Bohr's orbits; the energy depends on $n$ alone."
+    },
+    {
+      "id": "runge-lenz",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/12-symmetry-and-noether/03-examples.md",
+      "quantum": "quantum-mechanics/06-hydrogen/02-hidden-symmetry.md",
+      "bridge": "\\tens{p} \\times \\tens{L} \\;\\longmapsto\\; \\tfrac12\\bigl(\\tens{p} \\times \\tens{L} - \\tens{L} \\times \\tens{p}\\bigr)",
+      "text": "The Runge–Lenz vector, symmetrized, commutes with the hydrogen Hamiltonian; with $\\tens{L}$ it generates $SO(4)$, which explains the degeneracy in $\\ell$ as classical closure explains closed orbits."
+    },
+    {
+      "id": "precession-splitting",
+      "kind": "analogue",
+      "classical": "tensor-calculus-on-manifolds/15-general-relativity/02-schwarzschild.md",
+      "quantum": "quantum-mechanics/06-hydrogen/02-hidden-symmetry.md",
+      "bridge": "-\\frac{ML^2}{r^3} \\quad\\longleftrightarrow\\quad \\text{fine structure}",
+      "text": "A departure from $1/r$ turns the classical orbit's axis (perihelion precession) and splits the quantum levels of one $n$ (fine structure, then the Lamb shift): both measure the broken Runge–Lenz symmetry."
+    },
+    {
+      "id": "atomic-stability",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/06-hydrogen/01-the-spectrum.md",
+      "bridge": "E \\ge E_1 = -\\frac{e^2}{2a_0}",
+      "text": "A classical atom radiates and collapses: the Kepler energy has no lower bound. The quantum atom has a lowest level, kept up by the uncertainty relation."
+    },
+    {
+      "id": "wigner-liouville",
+      "kind": "limit",
+      "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md",
+      "quantum": "quantum-mechanics/07-classical-limit/01-wigner-and-moyal.md",
+      "bridge": "\\partial_t W = \\{\\!\\{H, W\\}\\!\\} \\;\\longmapsto\\; \\partial_t \\rho = \\{H, \\rho\\}",
+      "text": "The Wigner function moves by the Moyal bracket, which is the Poisson bracket plus terms of order $\\hbar^2$: the Liouville equation in the limit, and exactly when $H$ is at most quadratic."
+    },
+    {
+      "id": "negative-wigner",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/07-classical-limit/01-wigner-and-moyal.md",
+      "bridge": "W_1(0, 0) = -\\frac{1}{\\pi\\hbar}",
+      "text": "A phase-space density is never negative; a Wigner function can be, wherever states interfere. Only Gaussian pure states avoid it."
+    },
+    {
+      "id": "tunnelling",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/07-classical-limit/02-wkb.md",
+      "bridge": "\\lvert\\psi\\rvert^2 \\sim \\exp\\Bigl(-\\frac{2}{\\hbar}\\int \\lvert p\\rvert\\, dx\\Bigr)",
+      "text": "A classical particle can't enter a region where $V > E$. A quantum one decays into it and can cross a barrier: tunnelling, with no classical counterpart."
+    },
+    {
+      "id": "noether-stone",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/12-symmetry-and-noether/01-noethers-theorem.md",
+      "quantum": "quantum-mechanics/08-symmetry/01-wigner-theorem.md",
+      "bridge": "\\{J_\\xi, H\\} = 0 \\;\\longmapsto\\; [G, H] = 0",
+      "text": "Noether's charge generates its symmetry through the Poisson bracket; quantum mechanically the self-adjoint generator of a unitary symmetry group (Stone) is conserved exactly when it commutes with $H$."
+    },
+    {
+      "id": "bargmann",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/15-general-relativity/05-newton-cartan.md",
+      "quantum": "quantum-mechanics/08-symmetry/02-galilei-and-bargmann.md",
+      "bridge": "s \\to s - m\\, \\tens{v}\\cdot\\tens{q} - \\tfrac12\\, m\\lvert\\tens{v}\\rvert^2 t \\;\\longmapsto\\; e^{i\\Theta/\\hbar}",
+      "text": "The shift of the Eisenhart coordinate that makes a boost an isometry becomes, over $-\\hbar$, the phase a boost gives a wave function: the mass as a central charge, the Bargmann group."
+    },
+    {
+      "id": "quasi-symmetry-central",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/12-symmetry-and-noether/01-noethers-theorem.md",
+      "quantum": "quantum-mechanics/08-symmetry/02-galilei-and-bargmann.md",
+      "bridge": "\\{K_X, P_X\\} = m \\;\\longmapsto\\; [K_X, P_X] = i\\hbar\\, m",
+      "text": "A boost is a quasi-symmetry, and its charge's bracket with the momentum is the constant $m$. Quantum mechanically the constant becomes a phase, and states of different mass can't be superposed."
+    },
+    {
+      "id": "half-integer-projective",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/08-symmetry/01-wigner-theorem.md",
+      "bridge": "U(g)\\, U(h) = \\omega(g, h)\\, U(gh)",
+      "text": "Symmetries that compose only up to phases, and antilinear ones, have no counterpart among canonical maps of phase space: they exist because a state is a vector only up to phase."
+    },
+    {
+      "id": "stationary-action",
+      "kind": "limit",
+      "classical": "tensor-calculus-on-manifolds/10-lagrangian-mechanics/03-action-and-euler-lagrange.md",
+      "quantum": "quantum-mechanics/09-path-integral/02-stationary-phase.md",
+      "bridge": "\\delta S = 0 \\;\\longmapsto\\; \\int \\mathcal{D}q\\; e^{iS[q]/\\hbar}",
+      "text": "Hamilton's principle is the stationary-phase condition of the path integral: as $\\hbar \\to 0$ the phases of all paths but those near the classical one cancel."
+    },
+    {
+      "id": "gluing-composition",
+      "kind": "analogue",
+      "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md",
+      "quantum": "quantum-mechanics/09-path-integral/01-propagator.md",
+      "bridge": "\\operatorname{stat}_q\\bigl[S_1 + S_2\\bigr] \\quad\\longleftrightarrow\\quad \\int K_2\\, K_1\\, dq",
+      "text": "The action function glues by taking the stationary value over the intermediate point; the propagator composes by integrating over it. The first is the stationary-phase limit of the second."
+    },
+    {
+      "id": "conjugate-caustic",
+      "kind": "limit",
+      "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md",
+      "quantum": "quantum-mechanics/09-path-integral/02-stationary-phase.md",
+      "bridge": "\\omega T = \\pi",
+      "text": "Where the oscillator's action function is singular (a conjugate point) the semiclassical propagator's prefactor diverges, and continuing past it costs the phase $-\\pi/2$, the Maslov index behind the $\\tfrac12$ of Bohr–Sommerfeld."
+    },
+    {
+      "id": "mass-shell-klein-gordon",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/13-special-relativity/02-relativistic-particle.md",
+      "quantum": "quantum-mechanics/10-relativistic/01-klein-gordon.md",
+      "bridge": "g^{\\mu\\nu} p_\\mu p_\\nu + m^2 = 0 \\;\\longmapsto\\; \\hbar^2\\, \\Box\\phi = m^2\\, \\phi",
+      "text": "The relativistic particle's Hamiltonian constraint, imposed on states with $p_\\mu \\to -i\\hbar\\, \\partial_\\mu$, is the Klein–Gordon equation; its slow limit is Schrödinger's, as the particle's is Newton's."
+    },
+    {
+      "id": "spinors-tetrads",
+      "kind": "analogue",
+      "classical": "tensor-calculus-on-manifolds/15-general-relativity/03-einstein-cartan.md",
+      "quantum": "quantum-mechanics/10-relativistic/02-dirac.md",
+      "bridge": "\\omega^a{}_b \\quad\\longleftrightarrow\\quad \\bigl(i\\hbar\\, \\gamma^\\mu\\, \\nabla_\\mu + m\\bigr)\\psi = 0",
+      "text": "A spinor field in curved spacetime needs an orthonormal frame and the spin connection of the Cartan formalism, which is why Einstein–Cartan theory works with tetrads."
+    },
+    {
+      "id": "negative-energy",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/10-relativistic/01-klein-gordon.md",
+      "bridge": "E = -\\sqrt{\\lvert\\tens{p}\\rvert^2 + m^2}",
+      "text": "Classically the future-pointing root is simply chosen. Quantum mechanically the negative-energy solutions can't be discarded, and no single-particle probability interpretation survives: antiparticles, and quantum field theory."
+    },
+    {
+      "id": "dirac-spin",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/10-relativistic/02-dirac.md",
+      "bridge": "g = 2",
+      "text": "The Dirac equation describes spin $\\tfrac12$ without adding it, and predicts the electron's magnetic moment; the classical relativistic particle has no spin."
+    }
+  ]
+}

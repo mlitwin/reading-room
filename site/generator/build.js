@@ -7,13 +7,17 @@ import matter from 'gray-matter';
 import MarkdownIt from 'markdown-it';
 import hljs from 'highlight.js';
 import katex from '@vscode/markdown-it-katex';
-import { validatePiece, validateNode, validateNotesJson, validateCollection } from './schema.js';
+import { validatePiece, validateNode, validateNotesJson, validateCollection, validateFormula, validateCorrespondence } from './schema.js';
 import { buildGlossary } from './build-glossary.js';
 import { buildConcordance } from './build-concordance.js';
 import { buildGrammarPage } from './build-grammar-page.js';
+import { buildMathPages } from './build-math-pages.js';
 import { buildReferenceGrammar } from './build-reference-grammar.js';
 import { indexReferenceGrammar } from './lib/reference-grammar.js';
 import { guideSections } from './lib/grammar-guide.js';
+import { katexOptions, failOnMathErrors, tapTaggedFormulas, renderingIndex, taggedFormula } from './lib/math.js';
+import { extractFormulas } from './lib/math-formulas.js';
+import katexLib from 'katex';
 import { emitReferenceNotes } from './build-reference-notes.js';
 import { renderPronunciationSection } from './build-pronunciation-section.js';
 import { foldRedirects, renderLine, chapterFilename, citeSection } from './build-manuscript-md.js';
@@ -59,14 +63,11 @@ const md = new MarkdownIt({
     return `<pre><code class="hljs">${md.utils.escapeHtml(str)}</code></pre>`;
   },
 });
-// Semantic math macros shared by every book. Authoring through these keeps
-// typeface conventions (see the tensor book's notation page) in one place.
-const KATEX_MACROS = {
-  '\\tens': '\\boldsymbol{#1}',          // index-free vector / form / tensor
-  '\\Lie': '\\pounds',                   // Lie derivative (MTW)
-  '\\Tor': '\\operatorname{Tor}',        // index-free torsion
-};
-md.use(katex.default ?? katex, { macros: KATEX_MACROS });
+// Semantic math macros (content/_language/math/macros.json) and strict
+// parsing: see lib/math.js.
+md.use(katex.default ?? katex, katexOptions());
+failOnMathErrors(md);
+tapTaggedFormulas(md);
 
 // Inter-doc links + `note:` references. Iterates inline tokens and rewrites
 // link_open hrefs (and tags note: links via .meta so the renderer rules
@@ -88,9 +89,14 @@ md.core.ruler.push('rewrite_md_links', state => {
 
       // note: scheme → mark this link as a note reference. guide:X is the
       // same, keyed guide-X: the Reader's Guide entries (pronunciation, grammar
-      // categories) that Latin books carry as in-page notes (guideNotesDict).
+      // categories) that Latin books carry as in-page notes (guideNotesDict),
+      // and the math texts' Notation Guide. conv:X, keyed conv-X, is a section
+      // of the math texts' Conventions Reference (loadSharedMathNotes).
       const guideMatch = href.match(/^guide:(.+)$/);
-      const noteMatch = guideMatch ? [href, `guide-${guideMatch[1]}`] : href.match(/^note:(.+)$/);
+      const convMatch = href.match(/^conv:(.+)$/);
+      const noteMatch = guideMatch ? [href, `guide-${guideMatch[1]}`]
+        : convMatch ? [href, `conv-${convMatch[1]}`]
+          : href.match(/^note:(.+)$/);
       if (noteMatch) {
         const key = noteMatch[1];
         // During notes-page extraction the dictionary is still being built
@@ -100,8 +106,10 @@ md.core.ruler.push('rewrite_md_links', state => {
         if (!env.deferNoteValidation) {
           if (!env.notesDict || !env.notesDict[key]) {
             throw new Error(guideMatch
-              ? `${env.filePath ?? '<unknown>'}: undefined guide entry "${guideMatch[1]}" (guide: links work in Latin books; ids: ${GUIDE_IDS_HINT}).`
-              : `${env.filePath ?? '<unknown>'}: undefined note "${key}". Add it to the book's notes page.`);
+              ? `${env.filePath ?? '<unknown>'}: undefined guide entry "${guideMatch[1]}" (guide: links work in Latin books, ids: ${GUIDE_IDS_HINT}; and in math books, from content/_language/math/guide.md).`
+              : convMatch
+                ? `${env.filePath ?? '<unknown>'}: undefined convention "${convMatch[1]}" (conv: links name a section of content/_language/math/conventions.md).`
+                : `${env.filePath ?? '<unknown>'}: undefined note "${key}". Add it to the book's notes page.`);
           }
         }
         child.meta = Object.assign({}, child.meta, { noteKey: key });
@@ -306,7 +314,7 @@ function slugifyHeading(s) {
 // Walk the tokens of the notes page; for each H2, accumulate the tokens that
 // follow until the next H2 (or EOF), and render that slice as the note body.
 // Returns `{ key → { title, html } }`. Headings collide → build error.
-function extractNotes(markdown, absPath, extraKnownSlugs = null) {
+function extractNotes(markdown, absPath, extraKnownSlugs = null, keyPrefix = '') {
   // `deferNoteValidation` tells the link-rewriter to mark note: links but
   // skip the existence check (the dictionary is what we're building). After
   // we have all the headings, we do a single cross-reference validation pass.
@@ -332,7 +340,7 @@ function extractNotes(markdown, absPath, extraKnownSlugs = null) {
     if (t.type === 'heading_open' && t.tag === 'h2') {
       flush();
       title = tokens[i + 1].content.trim();
-      key = slugifyHeading(title);
+      key = keyPrefix + slugifyHeading(title);
       slice = [];
       sliceRefs = new Set();
       i += 2;   // skip the inline + heading_close
@@ -534,6 +542,323 @@ function guideNotesDict({ grammar, pronunciationHtml, editorialNotes }) {
 // `{ key → { title, html } }` (see NotesJsonSchema). Same notesDict shape as
 // extractNotes; `note:` links in the HTML become popover buttons, and every
 // such reference must resolve within the file or to extraKnownSlugs.
+// The mathematical texts' shared notes, in content/_language/math/
+// (development/mathematical-physics-unification.md §2):
+//   formulary.md    the concepts and formulas, opened by note:X
+//   conventions.md  the Conventions Reference, opened by conv:X (keys conv-X)
+//   guide.md        the Notation Guide, opened by guide:X (keys guide-X)
+// Each has a notes page's shape: one H2 per entry. All three are merged into
+// the notes of every book that declares `conventions`, in one namespace with
+// each book's own notes, and they may link each other. Links are authored
+// relative to the file and rebased here to the book-root convention every
+// note follows (relocateNoteLinks shifts them to each host page).
+const MATH_SHARED = [
+  { id: 'formulary', file: 'formulary.md', prefix: '' },
+  { id: 'conventions', file: 'conventions.md', prefix: 'conv-' },
+  { id: 'guide', file: 'guide.md', prefix: 'guide-' },
+];
+const MATH_DIR = path.join(CONTENT_DIR, '_language', 'math');
+async function loadSharedMathNotes() {
+  const parts = [];
+  for (const m of MATH_SHARED) {
+    const abs = path.join(MATH_DIR, m.file);
+    if (await fileExists(abs)) parts.push({ ...m, abs, ...(await readMarkdownFile(abs)) });
+  }
+  if (!parts.length) return null;
+  // Every key first, so the files can link each other.
+  const known = new Set(parts.flatMap((p) => [...p.content.matchAll(/^## (.+)$/gm)].map((h) => p.prefix + slugifyHeading(h[1].trim()))));
+  const rebase = (html) => html.replace(/href="\.\.\/\.\.\//g, 'href="../');
+  const out = { entries: {} };
+  for (const p of parts) {
+    const entries = extractNotes(p.content, p.abs, known, p.prefix);
+    for (const e of Object.values(entries)) {
+      e.html = rebase(e.html);
+      e._source = p.id;
+    }
+    Object.assign(out.entries, entries);
+    out[p.id] = {
+      title: p.data.title ?? p.id,
+      introHtml: rebase(md.render(splitIntro(p.content).intro, { filePath: p.abs, deferNoteValidation: true }).trim()),
+      keys: Object.keys(entries),
+    };
+  }
+  return out;
+}
+
+// Formula cards: content/_language/math/formulas.json (§2.3 of the plan).
+// A formula tagged \fml{id}{…} opens its card: renderings as tabs, how to
+// read it aloud, its Formulary entry and the page that develops it. Loaded
+// once, each rendering pre-rendered.
+const FORMULAS_JSON = path.join(CONTENT_DIR, '_language', 'math', 'formulas.json');
+async function loadFormulas() {
+  if (!(await fileExists(FORMULAS_JSON))) return {};
+  const raw = JSON.parse(await fs.readFile(FORMULAS_JSON, 'utf8'));
+  const out = {};
+  for (const [id, f] of Object.entries(raw)) {
+    if (id.startsWith('_')) continue;
+    const where = `${FORMULAS_JSON}: formula "${id}"`;
+    validateFormula(where, f);
+    const labels = new Set(f.renderings.map((r) => r.label));
+    for (const a of f.agree ?? []) {
+      for (const l of a.renderings ?? [a.chain]) {
+        if (!labels.has(l)) throw new Error(`${where}: agree names "${l}", which is not one of its renderings.`);
+      }
+    }
+    let defined = null;
+    if (f.defined) {
+      const abs = path.join(CONTENT_DIR, f.defined);
+      if (!(await fileExists(abs))) throw new Error(`${where}: defined page ${f.defined} does not exist.`);
+      defined = {
+        htmlPath: f.defined.replace(/\.md$/, '.html').replace(/(^|\/)\d+-/g, '$1').replace(/\/index\.html$/, '/index.html'),
+        title: (await readMarkdownFile(abs)).data.title ?? f.defined,
+      };
+    }
+    const renderings = f.renderings.map((r) => {
+      try {
+        return {
+          ...r,
+          html: katexLib.renderToString(r.tex, { ...katexOptions(), displayMode: true }),
+          inlineHtml: katexLib.renderToString(r.tex, { ...katexOptions(), displayMode: false }),
+        };
+      } catch (e) {
+        throw new Error(`${where}: rendering "${r.label}" does not parse: ${e.message}`);
+      }
+    });
+    out[id] = { ...f, id, renderings, defined };
+  }
+  return out;
+}
+
+// Symbols with several meanings: content/_language/math/symbols.json, each
+// set a card (id sym-<set>) shaped like a formula card, one tab per meaning.
+const SYMBOLS_JSON = path.join(CONTENT_DIR, '_language', 'math', 'symbols.json');
+async function loadSymbols() {
+  if (!(await fileExists(SYMBOLS_JSON))) return {};
+  const raw = JSON.parse(await fs.readFile(SYMBOLS_JSON, 'utf8'));
+  const out = {};
+  for (const [set, s] of Object.entries(raw)) {
+    if (set.startsWith('_')) continue;
+    const where = `${SYMBOLS_JSON}: symbol "${set}"`;
+    if (!s.glyph || !Array.isArray(s.meanings) || !s.meanings.length) throw new Error(`${where}: needs a glyph and meanings.`);
+    out[`sym-${set}`] = {
+      id: `sym-${set}`,
+      glyph: s.glyph,
+      title: `The symbol ${s.glyph}`,
+      symbol: true,
+      renderings: s.meanings.map((m) => {
+        if (!m.id || !m.label || !m.tex || !m.text) throw new Error(`${where}: each meaning needs id, label, tex and text.`);
+        let html;
+        try {
+          html = katexLib.renderToString(m.tex, { ...katexOptions(), displayMode: true });
+        } catch (e) {
+          throw new Error(`${where}: meaning ${m.id} does not parse: ${e.message}`);
+        }
+        return { label: m.label, meaning: m.id, entry: m.entry, tex: m.tex, html: `${html}<p class="sym-meaning">${md.renderInline(m.text, { filePath: SYMBOLS_JSON })}</p>` };
+      }),
+    };
+  }
+  return out;
+}
+
+// Set once by build(); renderPage reads it.
+let FORMULAS = {};
+// formula id → [grid]: the regime grids a formula's card shows.
+let REGIMES = new Map();
+
+// Regime grids: content/_language/math/regimes.json (§5.4 of the plan).
+const REGIMES_JSON = path.join(CONTENT_DIR, '_language', 'math', 'regimes.json');
+async function loadRegimes(formulas) {
+  const out = new Map();
+  if (!(await fileExists(REGIMES_JSON))) return out;
+  const doc = JSON.parse(await fs.readFile(REGIMES_JSON, 'utf8'));
+  for (const g of doc.grids ?? []) {
+    const where = `${REGIMES_JSON}: grid "${g.id}"`;
+    if (!Array.isArray(g.cells) || g.cells.length !== 2 || g.cells.some((row) => !Array.isArray(row) || row.length !== 2)) {
+      throw new Error(`${where}: cells must be 2 × 2 (rows c = ∞, c < ∞; columns ħ = 0, ħ ≠ 0).`);
+    }
+    const grid = { ...g, cells: g.cells.map((row) => row.map((cell) => {
+      if (!cell) return null;
+      if (!formulas[cell.formula]) throw new Error(`${where}: unknown formula "${cell.formula}".`);
+      try {
+        return { ...cell, html: katexLib.renderToString(cell.tex, { ...katexOptions(), displayMode: false }) };
+      } catch (e) {
+        throw new Error(`${where}: cell ${cell.formula} does not parse: ${e.message}`);
+      }
+    })) };
+    for (const row of grid.cells) for (const cell of row) {
+      if (!cell) continue;
+      const list = out.get(cell.formula) ?? [];
+      list.push(grid);
+      out.set(cell.formula, list);
+    }
+  }
+  return out;
+}
+
+// A card's regime grid: the law in each regime, this one highlighted, the
+// others linked to the pages that develop them.
+function regimeGridHtml(f, here) {
+  return (REGIMES.get(f.id) ?? []).map((g) => {
+    const cell = (c) => {
+      if (!c) return '<td class="regime-empty">not in these texts</td>';
+      if (c.formula === f.id) return `<td class="regime-here" aria-current="true">${c.html}</td>`;
+      const target = FORMULAS[c.formula].defined;
+      return `<td>${target ? `<a href="${escapeAttr(relativeFrom(here, target.htmlPath))}">${c.html}</a>` : c.html}</td>`;
+    };
+    return `<table class="regime-grid">
+<caption>${escapeHtml(g.title)}</caption>
+<thead><tr><th></th><th scope="col">ħ = 0</th><th scope="col">ħ ≠ 0</th></tr></thead>
+<tbody>
+<tr><th scope="row">c = ∞</th>${cell(g.cells[0][0])}${cell(g.cells[0][1])}</tr>
+<tr><th scope="row">c &lt; ∞</th>${cell(g.cells[1][0])}${cell(g.cells[1][1])}</tr>
+</tbody>
+</table>`;
+  }).join('\n');
+}
+// htmlPath → [{ side, entry }]: the correspondences each page shows.
+let CORRESPONDENCES = new Map();
+
+// Classical and quantum, side by side: content/_language/math/
+// correspondences.json (§5 of the plan). Each entry names a page of the
+// tensor book (`classical`) and of the quantum book (`quantum`), or one of
+// them for a `breaks` entry. Both pages show it as a closed disclosure row.
+const CORRESPONDENCES_JSON = path.join(CONTENT_DIR, '_language', 'math', 'correspondences.json');
+async function loadCorrespondences() {
+  const out = new Map();
+  if (!(await fileExists(CORRESPONDENCES_JSON))) return out;
+  const doc = JSON.parse(await fs.readFile(CORRESPONDENCES_JSON, 'utf8'));
+  const seen = new Set();
+  for (const raw of doc.correspondences ?? []) {
+    const where = `${CORRESPONDENCES_JSON}: correspondence "${raw.id}"`;
+    const c = validateCorrespondence(where, raw);
+    if (seen.has(c.id)) throw new Error(`${where}: duplicate id.`);
+    seen.add(c.id);
+    const ends = {};
+    for (const side of ['classical', 'quantum']) {
+      if (!c[side]) continue;
+      const abs = path.join(CONTENT_DIR, c[side]);
+      if (!(await fileExists(abs))) throw new Error(`${where}: ${side} page ${c[side]} does not exist.`);
+      ends[side] = {
+        htmlPath: c[side].replace(/\.md$/, '.html').replace(/(^|\/)\d+-/g, '$1'),
+        title: (await readMarkdownFile(abs)).data.title ?? c[side],
+      };
+    }
+    let bridgeHtml = '';
+    if (c.bridge) {
+      // A two-sided bridge (classical ⟼ quantum, or ⟷ for an analogue) is
+      // set vertically, classical on top, so it fits a phone.
+      const parts = c.bridge.split(/\\;?\\longmapsto\\;?|\\quad\\longleftrightarrow\\quad/);
+      const arrow = /longleftrightarrow/.test(c.bridge) ? '\\Big\\updownarrow' : '\\Big\\downarrow';
+      const tex = parts.length === 2
+        ? `\\begin{gathered} ${parts[0].trim()} \\\\ ${arrow} \\\\ ${parts[1].trim()} \\end{gathered}`
+        : c.bridge;
+      try {
+        bridgeHtml = katexLib.renderToString(tex, { ...katexOptions(), displayMode: true });
+      } catch (e) {
+        throw new Error(`${where}: bridge does not parse: ${e.message}`);
+      }
+    }
+    const entry = { ...c, ends, bridgeHtml, textHtml: md.renderInline(c.text, { filePath: CORRESPONDENCES_JSON }) };
+    for (const side of Object.keys(ends)) {
+      const list = out.get(ends[side].htmlPath) ?? [];
+      list.push({ side, entry });
+      out.set(ends[side].htmlPath, list);
+    }
+  }
+  return out;
+}
+
+// What each kind is called from each side.
+const CORRESPONDENCE_LEAD = {
+  classical: { quantizes: 'Quantized', limit: 'The quantum statement', analogue: 'Analogue', breaks: 'No quantum counterpart' },
+  quantum: { quantizes: 'Quantizes', limit: 'Classical limit', analogue: 'Analogue', breaks: 'No classical counterpart' },
+};
+
+// A page's correspondence row: "In quantum mechanics" on the classical side,
+// "The classical side" on the quantum side.
+function correspondencesHtml(here) {
+  const mine = CORRESPONDENCES.get(here);
+  if (!mine?.length) return '';
+  const bySide = { classical: [], quantum: [] };
+  for (const m of mine) bySide[m.side].push(m.entry);
+  const rows = [];
+  for (const side of ['classical', 'quantum']) {
+    const entries = bySide[side];
+    if (!entries.length) continue;
+    const other = side === 'classical' ? 'quantum' : 'classical';
+    const items = entries.map((e) => {
+      const there = e.ends[other];
+      const link = there ? ` <a class="correspondence-link" href="${escapeAttr(relativeFrom(here, there.htmlPath))}">${escapeHtml(there.title)} →</a>` : '';
+      return `<li class="correspondence" data-kind="${e.kind}">
+<p class="correspondence-lead">${CORRESPONDENCE_LEAD[side][e.kind]}</p>
+${e.bridgeHtml}
+<p>${e.textHtml}${link}</p>
+</li>`;
+    }).join('\n');
+    const label = side === 'classical' ? 'In quantum mechanics' : 'The classical side';
+    rows.push(`<details class="secondary" data-kind="${other}">
+<summary>${label}</summary>
+<ul class="correspondences">
+${items}
+</ul>
+</details>`);
+  }
+  return rows.join('\n');
+}
+
+// The page's notation switch (Dirac | wave function): two buttons, the
+// book's first notation pressed until the reader's stored choice applies.
+const NOTATION_LABEL = { dirac: 'Dirac', 'wave-function': 'Wave function' };
+function notationSwitchHtml(notations) {
+  const buttons = notations.map((n, i) => `<button type="button" class="notation-choice" data-notation="${n}" aria-pressed="${i === 0}">${NOTATION_LABEL[n]}</button>`).join('');
+  return `<div class="notation-switch" role="group" aria-label="Notation" data-default="${notations[0]}">${buttons}</div>\n`;
+}
+
+// A rendering in another convention says so above the formula, linking the
+// Conventions Reference section that compares them.
+const CONVENTION_LINE = {
+  signature: { 'mostly-minus': ['In the signature (+, −, −, −), as in Landau–Lifshitz and particle physics.', 'conv-signature'] },
+  symplectic: { 'abraham-marsden': ["With Abraham–Marsden's sign, ω = dq ∧ dp.", 'conv-symplectic-form'] },
+};
+const conventionKeys = (r) => Object.entries(r.convention ?? {}).map(([k, v]) => CONVENTION_LINE[k][v][1]);
+function conventionLine(r) {
+  return Object.entries(r.convention ?? {}).map(([k, v]) => {
+    const [text, key] = CONVENTION_LINE[k][v];
+    return `<p class="fml-convention">${escapeHtml(text)} <button class="note-link" type="button" popovertarget="note-${key}">Compare</button></p>`;
+  }).join('');
+}
+
+// A formula's card, as a note source the popover opens (cards.js).
+function formulaCardHtml(f, here, notesDict) {
+  const tabs = f.renderings.length > 1
+    ? `<div class="fml-tabs" role="tablist" aria-label="${f.symbol ? 'Meanings' : 'Ways to write it'}">${f.renderings.map((r, i) =>
+      `<button class="fml-tab${i ? '' : ' active'}" type="button" role="tab" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-fml-tab="${i}">${escapeHtml(r.label)}</button>`).join('')}</div>`
+    : '';
+  const panels = f.renderings.map((r, i) =>
+    `<div class="fml-panel" role="tabpanel" aria-label="${escapeAttr(r.label)}" data-fml-panel="${i}"${i ? ' hidden' : ''}>${conventionLine(r)}${r.html}${
+      f.symbol && r.entry && notesDict?.[r.entry] ? `<p class="fml-see">See <button class="note-link" type="button" popovertarget="note-${escapeAttr(r.entry)}">${escapeHtml(notesDict[r.entry].title)}</button>.</p>` : ''}${
+      r.say ? `<p class="fml-say"><span class="fml-say-label">Read as</span> “${escapeHtml(r.say)}”</p>` : ''}</div>`).join('\n');
+  const entry = f.entry && notesDict?.[f.entry]
+    ? `See <button class="note-link" type="button" popovertarget="note-${escapeAttr(f.entry)}">${escapeHtml(notesDict[f.entry].title)}</button>.`
+    : '';
+  const developed = f.defined && f.defined.htmlPath !== here
+    ? `Developed in <a href="${escapeAttr(relativeFrom(here, f.defined.htmlPath))}">${escapeHtml(f.defined.title)}</a>.`
+    : '';
+  return `<aside hidden id="note-fml-${escapeAttr(f.id)}" class="note-popover-source fml-card" data-label="${escapeAttr(f.title)}">
+  <h3 class="note-title">${escapeHtml(f.title)}</h3>
+  ${tabs}
+  ${panels}
+  ${entry || developed ? `<p class="fml-see">${[entry, developed].filter(Boolean).join(' ')}</p>` : ''}
+  ${regimeGridHtml(f, here)}
+</aside>`;
+}
+
+// The markdown before a notes page's first H2.
+function splitIntro(content) {
+  const at = content.search(/^## /m);
+  return { intro: at < 0 ? content : content.slice(0, at) };
+}
+
 async function loadJsonNotes(pieceAbsDir, extraKnownSlugs = null) {
   const file = path.join(pieceAbsDir, 'notes.json');
   if (!(await fileExists(file))) return null;
@@ -765,6 +1090,9 @@ async function loadCollections(pieces) {
         if (!piece) throw new Error(`${abs}: work "${slug}" is not a book in content/.`);
         if (piece.front.collection !== id) {
           throw new Error(`${abs}: lists "${slug}", but its index.md does not say \`collection: ${id}\`.`);
+        }
+        for (const key of front.requires ?? []) {
+          if (piece.front[key] === undefined) throw new Error(`${piece.absPath}: works in collection "${id}" must declare \`${key}\` in front matter.`);
         }
         return {
           slug,
@@ -1282,13 +1610,69 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   // The render env lets the link-rewriter rule check note keys against the
   // book's dictionary, reject `note:` references on the notes page itself,
   // and accumulate referenced keys for popover emission below.
+  // Which notations each tagged formula on this page is shown in.
+  let notationsOnPage = null;
+  const pageNotations = () => {
+    if (notationsOnPage) return notationsOnPage;
+    notationsOnPage = new Map();
+    for (const f of extractFormulas(node.content)) {
+      const tag = taggedFormula(f.tex);
+      const card = tag && FORMULAS[tag.id];
+      if (!card) continue;
+      const n = card.renderings[renderingIndex(card, tag.body)]?.notation;
+      if (!n) continue;
+      if (!notationsOnPage.has(tag.id)) notationsOnPage.set(tag.id, new Set());
+      notationsOnPage.get(tag.id).add(n);
+    }
+    return notationsOnPage;
+  };
   const env = {
     filePath: node.absPath,
     notesDict: notesDict || {},
     isNotesPage: !!isNotesPage,
     referencedNotes: new Set(),
+    // A tagged formula (\fml): which of its entry's renderings it shows.
+    formulaTab(id, body, meaning) {
+      const f = FORMULAS[id];
+      if (!f) throw new Error(`${node.absPath}: undefined ${meaning ? 'symbol set' : 'formula'} "${id.replace(/^sym-/, '')}". Add it to content/_language/math/${meaning ? 'symbols' : 'formulas'}.json.`);
+      if (meaning) {
+        const i = f.renderings.findIndex((r) => r.meaning === meaning);
+        if (i < 0) throw new Error(`${node.absPath}: symbol ${f.glyph} has no meaning "${meaning}" in symbols.json.`);
+        return i;
+      }
+      const i = renderingIndex(f, body);
+      if (i < 0) throw new Error(`${node.absPath}: formula "${id}" shows none of its renderings in formulas.json: $${body}$`);
+      return i;
+    },
+    // The same formula in the book's other notation, when it offers a choice
+    // and the page doesn't already show that notation itself.
+    formulaAlternative(id, tab, display) {
+      const offered = inheritedField(node, 'conventions')?.notations;
+      const f = FORMULAS[id];
+      const shown = f.renderings[tab].notation;
+      if (!offered || !shown || !offered.includes(shown)) return null;
+      if ((pageNotations().get(id)?.size ?? 0) > 1) return null;
+      const j = f.renderings.findIndex((r) => r.notation && r.notation !== shown && offered.includes(r.notation));
+      if (j < 0) return null;
+      const r = f.renderings[j];
+      return { shown, notation: r.notation, tab: j, html: display ? r.html : r.inlineHtml };
+    },
   };
   let body = md.render(node.content, env);
+  if (env.notationsUsed?.size > 1) body = notationSwitchHtml(inheritedField(node, 'conventions').notations) + body;
+  // Each tagged formula's card, and the Formulary entry it links.
+  const formulaIds = [...(env.referencedFormulas ?? [])];
+  for (const id of formulaIds) {
+    const entry = FORMULAS[id].entry;
+    if (entry && notesDict?.[entry]) env.referencedNotes.add(entry);
+    for (const r of FORMULAS[id].renderings) if (r.entry && notesDict?.[r.entry]) env.referencedNotes.add(r.entry);
+    for (const r of FORMULAS[id].renderings) {
+      for (const key of conventionKeys(r)) {
+        if (!notesDict?.[key]) throw new Error(`${node.absPath}: formula "${id}" names a convention whose entry ${key} isn't on this page's notes.`);
+        env.referencedNotes.add(key);
+      }
+    }
+  }
 
   // Latin-passage cards: rewrite `<span data-lemma=...>` to popover buttons,
   // accumulate referenced lemmas, emit one `<aside popover>` per lemma below.
@@ -1299,6 +1683,7 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
   // sources every text: link on this page opens.
   const pagePath = htmlPathFor(node);
   body += echoesHtml(pagePath, env);
+  body += correspondencesHtml(pagePath);
   if (env.referencedPassages?.size) {
     body += '\n<div class="note-popovers passage-sources">\n' + [...env.referencedPassages.values()]
       .map((p) => passageSourceHtml(p, pagePath, vocabDict, referencedLemmas)).join('\n') + '\n</div>';
@@ -1339,6 +1724,10 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
 </aside>`;
     }).filter(Boolean).join('\n');
     if (popovers) body += `\n<div class="note-popovers">\n${popovers}\n</div>`;
+  }
+  if (formulaIds.length) {
+    const here = htmlPathFor(node);
+    body += `\n<div class="note-popovers formula-cards">\n${formulaIds.map((id) => formulaCardHtml(FORMULAS[id], here, notesDict)).join('\n')}\n</div>`;
   }
   // The single popover host — see popoverHostHtml. Every book page has one:
   // the reading bar's hub opens in it.
@@ -1795,9 +2184,34 @@ export async function build() {
   // grammar terms; notes.md remains source of truth for editorial commentary.
   const grammarDict = grammar ? grammarNotesDict(grammar) : {};
   const indexEntries = [];
+  const mathShared = await loadSharedMathNotes();
+  FORMULAS = { ...(await loadFormulas()), ...(await loadSymbols()) };
+  REGIMES = await loadRegimes(FORMULAS);
+  CORRESPONDENCES = await loadCorrespondences();
 
   const pageTpl = await fs.readFile(path.join(TEMPLATES_DIR, 'page.html'), 'utf8');
   const indexTpl = await fs.readFile(path.join(TEMPLATES_DIR, 'index.html'), 'utf8');
+
+  // The math texts' shared reference pages (Formulary, Notation): study
+  // pages of the collection that lists them.
+  if (mathShared) {
+    const collectionFor = (htmlPath) => Object.values(collections).find((c) => c.study.some((st) => st.html_path === htmlPath));
+    for (const page of await buildMathPages({ shared: mathShared, outDir: DOCS_DIR, applyTemplate, pageTpl, relocateNoteLinks, collectionFor })) {
+      indexEntries.push({
+        slug: page.htmlPath.replace(/\/index\.html$/, ''),
+        title: page.title,
+        author: null,
+        date: null,
+        tags: ['mathematics', 'physics', 'reference'],
+        summary: page.id === 'formulary'
+          ? 'The concepts and formulas the mathematical texts share, each with its full treatment linked.'
+          : 'How to read the formulas, and the conventions the mathematical texts share, with how other books write them.',
+        html_path: page.htmlPath,
+        // One page, not a book: the app gives it the system Back, no pager.
+        single_page: true,
+      });
+    }
+  }
 
   // Parse the reference grammar first (if present) so `ag:`/`ref:` links —
   // in the guide, piece text, and notes — resolve against it.
@@ -1906,6 +2320,9 @@ export async function build() {
         ...Object.keys(grammarDict),
         ...[...GUIDE_FIXED_IDS, ...(grammar?.categories ?? []).map((c) => c.id)].map((id) => `guide-${id}`),
       ]);
+      // A mathematical text (it declares `conventions`) reads the Formulary.
+      const formularyNotes = piece.front.conventions && mathShared ? mathShared.entries : null;
+      if (formularyNotes) for (const k of Object.keys(formularyNotes)) grammarSlugs.add(k);
       const pageNotes = notesLeaf ? extractNotes(notesLeaf.content, notesLeaf.absPath, grammarSlugs) : null;
       const dataNotes = await loadJsonNotes(path.dirname(piece.absPath), grammarSlugs);
       let editorialNotes = pageNotes || dataNotes;
@@ -1915,6 +2332,13 @@ export async function build() {
           throw new Error(`${piece.slug}: note key(s) defined in both the notes page and notes.json: ${dup.slice(0, 5).join(', ')}`);
         }
         editorialNotes = { ...pageNotes, ...dataNotes };
+      }
+      if (formularyNotes) {
+        const dup = Object.keys(editorialNotes ?? {}).filter((k) => formularyNotes[k]);
+        if (dup.length) {
+          throw new Error(`${piece.slug}: note key(s) defined both in the book and in content/_language/math/ (one namespace): ${dup.slice(0, 5).join(', ')}. Rename the book's note or edit the shared entry.`);
+        }
+        editorialNotes = { ...formularyNotes, ...(editorialNotes ?? {}) };
       }
 
       // Merge grammar notes in. Grammar wins on slug collision; warn so the

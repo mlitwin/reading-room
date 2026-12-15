@@ -23,9 +23,9 @@ The longest chapter of the book; most confusion in GR lives here.
 
 | Quantity | Convention |
 |---|---|
-| Connection coefficients | $\nabla_{\partial_\mu} \partial_\nu = \Gamma^\rho{}_{\mu\nu}\, \partial_\rho$; geodesic equation $\ddot x^\rho + \Gamma^\rho{}_{\mu\nu}\, \dot x^\mu \dot x^\nu = 0$ (Einstein's 1916 $\Gamma$ had the opposite sign) |
+| [Connection coefficients](conv:connection-coefficients) | $\nabla_{\partial_\mu} \partial_\nu = \Gamma^\rho{}_{\mu\nu}\, \partial_\rho$; geodesic equation $\ddot x^\rho + \Gamma^\rho{}_{\mu\nu}\, \dot x^\mu \dot x^\nu = 0$ (Einstein's 1916 $\Gamma$ had the opposite sign) |
 | Torsion | $T^\rho{}_{\mu\nu} = \Gamma^\rho{}_{\mu\nu} - \Gamma^\rho{}_{\nu\mu}$ |
-| [Riemann tensor](note:riemann-tensor) | $\tens{R}(\tens{X}, \tens{Y}) \tens{Z} = \nabla_{\tens{X}} \nabla_{\tens{Y}} \tens{Z} - \nabla_{\tens{Y}} \nabla_{\tens{X}} \tens{Z} - \nabla_{[\tens{X}, \tens{Y}]} \tens{Z}$; [component form](note:riemann-index-convention) as in MTW and Carroll |
+| [Riemann tensor](note:riemann-tensor) | $\tens{R}(\tens{X}, \tens{Y}) \tens{Z} = \nabla_{\tens{X}} \nabla_{\tens{Y}} \tens{Z} - \nabla_{\tens{Y}} \nabla_{\tens{X}} \tens{Z} - \nabla_{[\tens{X}, \tens{Y}]} \tens{Z}$; [component form](conv:curvature) as in MTW and Carroll |
 | Ricci tensor | $R_{\mu\nu} = R^\lambda{}_{\mu\lambda\nu}$ |
 
 | Symbol | Meaning |

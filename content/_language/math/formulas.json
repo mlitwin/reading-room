@@ -1,0 +1,700 @@
+{
+  "_comment": "Formula cards (development/mathematical-physics-unification.md §2.3). A formula tagged \\fml{id}{…} in a text opens its card: the ways to write it (renderings, tabs in this order), how to read each one aloud, its Formulary entry and where it is developed. A tagged formula must contain one of its renderings as a statement (the build checks). Renderings follow the conventions in conventions.md unless their label says otherwise.",
+  "euler-lagrange": {
+    "title": "Euler–Lagrange equations",
+    "entry": "euler-lagrange-equations",
+    "defined": "tensor-calculus-on-manifolds/10-lagrangian-mechanics/03-action-and-euler-lagrange.md",
+    "renderings": [
+      {
+        "label": "Coordinates",
+        "tex": "\\frac{d}{dt}\\frac{\\partial L}{\\partial \\dot q^i} - \\frac{\\partial L}{\\partial q^i} = 0",
+        "say": "d by d t of partial L by partial q-dot i, minus partial L by partial q i, equals zero"
+      },
+      {
+        "label": "Variational",
+        "tex": "\\delta S[q] = 0",
+        "say": "delta S of q equals zero"
+      }
+    ]
+  },
+  "hamiltons-equations": {
+    "title": "Hamilton's equations",
+    "entry": "hamiltons-equations",
+    "defined": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/01-legendre-and-hamiltons-equations.md",
+    "renderings": [
+      {
+        "label": "q, p",
+        "tex": "\\dot q^i = \\frac{\\partial H}{\\partial p_i}, \\qquad \\dot p_i = -\\frac{\\partial H}{\\partial q^i}",
+        "say": "q-dot i equals partial H by partial p i; p-dot i equals minus partial H by partial q i"
+      },
+      {
+        "label": "Symplectic",
+        "tex": "\\iota_{\\tens{X}_H} \\tens{\\omega} = -dH",
+        "say": "X H into omega equals minus d H"
+      },
+      {
+        "label": "Poisson",
+        "tex": "\\dot f = \\{f, H\\}",
+        "say": "f-dot equals the Poisson bracket of f and H"
+      },
+      {
+        "label": "dq ∧ dp",
+        "convention": {
+          "symplectic": "abraham-marsden"
+        },
+        "tex": "\\iota_{\\tens{X}_H}\\, (dq^i \\wedge dp_i) = dH",
+        "say": "X H into d q wedge d p equals d H"
+      }
+    ]
+  },
+  "covariant-newton": {
+    "title": "Covariant Newton",
+    "defined": "tensor-calculus-on-manifolds/10-lagrangian-mechanics/04-covariant-newton.md",
+    "renderings": [
+      {
+        "label": "Index-free",
+        "tex": "\\nabla_{\\dot q}\\, \\dot q = -\\operatorname{grad} V",
+        "say": "nabla along q-dot of q-dot equals minus grad V"
+      },
+      {
+        "label": "Components",
+        "tex": "\\ddot q^l + \\Gamma^l{}_{jk}\\, \\dot q^j \\dot q^k = -g^{li}\\, \\partial_i V",
+        "say": "q-double-dot l plus Gamma l j k, q-dot j, q-dot k, equals minus g l i, partial i V"
+      },
+      {
+        "label": "Cartesian",
+        "tex": "m_A \\ddot{\\tens{r}}_A = -\\frac{\\partial V}{\\partial \\tens{r}_A}",
+        "say": "m A, r-double-dot A, equals minus partial V by partial r A"
+      }
+    ]
+  },
+  "noether-charge": {
+    "title": "Noether charge",
+    "entry": "noethers-theorem",
+    "defined": "tensor-calculus-on-manifolds/12-symmetry-and-noether/01-noethers-theorem.md",
+    "renderings": [
+      {
+        "label": "Coordinates",
+        "tex": "J_\\xi = p_i\\, \\xi^i - F",
+        "say": "J xi equals p i xi i, minus F"
+      },
+      {
+        "label": "Pairing",
+        "tex": "J_\\xi = \\langle p, \\tens{\\xi} \\rangle - F",
+        "say": "J xi equals p paired with xi, minus F"
+      },
+      {
+        "label": "Killing",
+        "tex": "J_\\xi = \\tens{g}(\\dot q, \\tens{\\xi})",
+        "say": "J xi equals g of q-dot and xi"
+      }
+    ]
+  },
+  "geodesic-equation": {
+    "title": "Geodesic equation",
+    "entry": "geodesic",
+    "defined": "tensor-calculus-on-manifolds/08-connection-and-curvature/02-covariant-derivative.md",
+    "renderings": [
+      {
+        "label": "Index-free",
+        "tex": "\\nabla_{\\dot\\gamma} \\dot\\gamma = 0",
+        "say": "nabla along gamma-dot of gamma-dot equals zero"
+      },
+      {
+        "label": "Components",
+        "tex": "\\ddot x^\\rho + \\Gamma^\\rho{}_{\\mu\\nu}\\, \\dot x^\\mu \\dot x^\\nu = 0",
+        "say": "x-double-dot rho plus Gamma rho mu nu, x-dot mu, x-dot nu, equals zero"
+      }
+    ]
+  },
+  "stokes": {
+    "title": "Stokes's theorem",
+    "entry": "stokess-theorem",
+    "defined": "tensor-calculus-on-manifolds/07-integration/03-stokes-theorem.md",
+    "renderings": [
+      {
+        "label": "Forms",
+        "tex": "\\int_M d\\tens{\\omega} = \\int_{\\partial M} \\tens{\\omega}",
+        "say": "the integral over M of d omega equals the integral over the boundary of M of omega"
+      },
+      {
+        "label": "Divergence",
+        "tex": "\\int_M (\\operatorname{div} \\tens{X})\\, \\mathrm{vol}_g = \\int_{\\partial M} \\iota_{\\tens{X}} \\mathrm{vol}_g",
+        "say": "the integral over M of div X, vol g, equals the integral over the boundary of X into vol g"
+      },
+      {
+        "label": "One variable",
+        "tex": "\\int_a^b f'\\, dx = f(b) - f(a)",
+        "say": "the integral from a to b of f-prime d x equals f of b minus f of a"
+      }
+    ]
+  },
+  "field-euler-lagrange": {
+    "title": "Field Euler–Lagrange equations",
+    "defined": "tensor-calculus-on-manifolds/14-fields-and-stress-energy/01-lagrangian-field-theory.md",
+    "renderings": [
+      {
+        "label": "Covariant",
+        "tex": "\\nabla_\\mu\\, \\frac{\\partial \\mathcal{L}}{\\partial(\\nabla_\\mu \\phi)} - \\frac{\\partial \\mathcal{L}}{\\partial \\phi} = 0",
+        "say": "nabla mu of partial script-L by partial nabla mu phi, minus partial script-L by partial phi, equals zero"
+      },
+      {
+        "label": "Flat",
+        "tex": "\\partial_\\mu \\frac{\\partial \\mathcal{L}}{\\partial(\\partial_\\mu \\phi)} - \\frac{\\partial \\mathcal{L}}{\\partial \\phi} = 0",
+        "say": "partial mu of partial script-L by partial partial mu phi, minus partial script-L by partial phi, equals zero"
+      }
+    ]
+  },
+  "einstein-equations": {
+    "title": "Einstein equations",
+    "entry": "einstein-equations",
+    "defined": "tensor-calculus-on-manifolds/15-general-relativity/01-einstein-equations.md",
+    "renderings": [
+      {
+        "label": "With G, c",
+        "tex": "G_{\\mu\\nu} + \\Lambda\\, g_{\\mu\\nu} = \\frac{8\\pi G}{c^4}\\, T_{\\mu\\nu}",
+        "say": "G mu nu plus Lambda g mu nu equals eight pi G over c to the fourth, T mu nu"
+      },
+      {
+        "label": "G = c = 1",
+        "tex": "G_{\\mu\\nu} + \\Lambda\\, g_{\\mu\\nu} = 8\\pi\\, T_{\\mu\\nu}",
+        "say": "G mu nu plus Lambda g mu nu equals eight pi T mu nu"
+      },
+      {
+        "label": "Index-free",
+        "tex": "\\tens{G} + \\Lambda\\, \\tens{g} = 8\\pi\\, \\tens{T}",
+        "say": "G plus Lambda g equals eight pi T"
+      },
+      {
+        "label": "Ricci",
+        "tex": "R_{\\mu\\nu} = 8\\pi\\bigl(T_{\\mu\\nu} - \\tfrac12\\, T\\, g_{\\mu\\nu}\\bigr)",
+        "say": "R mu nu equals eight pi times T mu nu minus a half T g mu nu"
+      }
+    ],
+    "agree": [
+      {
+        "renderings": [
+          "With G, c",
+          "G = c = 1"
+        ],
+        "substitute": {
+          "T_munu": "\\frac{G}{c^4} T_{\\mu\\nu}"
+        }
+      }
+    ]
+  },
+  "schwarzschild-metric": {
+    "title": "Schwarzschild metric",
+    "defined": "tensor-calculus-on-manifolds/15-general-relativity/02-schwarzschild.md",
+    "renderings": [
+      {
+        "label": "G = c = 1",
+        "tex": "\\tens{g} = -\\left(1 - \\frac{2M}{r}\\right) dt^2 + \\left(1 - \\frac{2M}{r}\\right)^{-1} dr^2 + r^2\\, (d\\theta^2 + \\sin^2\\theta\\, d\\varphi^2)",
+        "say": "g equals minus one minus two M over r, d t squared, plus d r squared over one minus two M over r, plus r squared times the round metric"
+      },
+      {
+        "label": "With G, c",
+        "tex": "\\tens{g} = -\\left(1 - \\frac{2GM}{c^2 r}\\right) c^2\\, dt^2 + \\left(1 - \\frac{2GM}{c^2 r}\\right)^{-1} dr^2 + r^2\\, (d\\theta^2 + \\sin^2\\theta\\, d\\varphi^2)",
+        "say": "the same, with two M replaced by two G M over c squared, and d t by c d t"
+      },
+      {
+        "label": "+−−−",
+        "convention": {
+          "signature": "mostly-minus"
+        },
+        "tex": "\\tens{g} = \\left(1 - \\frac{2M}{r}\\right) dt^2 - \\left(1 - \\frac{2M}{r}\\right)^{-1} dr^2 - r^2\\, (d\\theta^2 + \\sin^2\\theta\\, d\\varphi^2)",
+        "say": "the same metric with every sign reversed"
+      }
+    ],
+    "agree": [
+      {
+        "renderings": [
+          "With G, c",
+          "G = c = 1"
+        ],
+        "substitute": {
+          "M": "\\frac{GM}{c^2}",
+          "t": "c t"
+        }
+      },
+      {
+        "renderings": [
+          "G = c = 1",
+          "+−−−"
+        ],
+        "substitute": {
+          "bold_g": "-\\tens{g}"
+        }
+      }
+    ]
+  },
+  "poisson-equation": {
+    "title": "Poisson's equation (gravity)",
+    "defined": "tensor-calculus-on-manifolds/15-general-relativity/04-newtonian-limit.md",
+    "renderings": [
+      {
+        "label": "G = 1",
+        "tex": "\\nabla^2 \\Phi = 4\\pi\\rho",
+        "say": "the Laplacian of Phi equals four pi rho"
+      },
+      {
+        "label": "With G",
+        "tex": "\\nabla^2 \\Phi = 4\\pi G \\rho",
+        "say": "the Laplacian of Phi equals four pi G rho"
+      },
+      {
+        "label": "Newton–Cartan",
+        "tex": "R_{\\mu\\nu} = 4\\pi\\rho\\, \\tau_\\mu \\tau_\\nu",
+        "say": "R mu nu equals four pi rho, tau mu, tau nu"
+      }
+    ],
+    "agree": [
+      {
+        "renderings": [
+          "With G",
+          "G = 1"
+        ],
+        "substitute": {
+          "rho": "G\\rho"
+        }
+      }
+    ]
+  },
+  "euler-rigid-body": {
+    "title": "Euler's equations (rigid body)",
+    "defined": "tensor-calculus-on-manifolds/12-symmetry-and-noether/04-rigid-body.md",
+    "renderings": [
+      {
+        "label": "Body frame",
+        "tex": "\\dot{\\tens{\\Pi}} = \\tens{\\Pi} \\times \\tens{\\Omega}",
+        "say": "Pi-dot equals Pi cross Omega"
+      },
+      {
+        "label": "Principal axes",
+        "tex": "I_1 \\dot\\Omega_1 = (I_2 - I_3)\\, \\Omega_2 \\Omega_3",
+        "say": "I one, Omega-dot one, equals I two minus I three, times Omega two Omega three"
+      }
+    ]
+  },
+  "hamilton-jacobi": {
+    "title": "Hamilton–Jacobi equation",
+    "entry": "hamilton-jacobi-equation",
+    "defined": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md",
+    "renderings": [
+      {
+        "label": "S(q, t)",
+        "tex": "\\frac{\\partial S}{\\partial t} + H\\Bigl(q, \\frac{\\partial S}{\\partial q}, t\\Bigr) = 0",
+        "say": "partial S by partial t, plus H of q, partial S by partial q, and t, equals zero"
+      },
+      {
+        "label": "Stationary",
+        "tex": "H\\Bigl(q, \\frac{\\partial W}{\\partial q}\\Bigr) = E",
+        "say": "H of q and partial W by partial q equals E"
+      },
+      {
+        "label": "Natural",
+        "tex": "g^{ij}\\, \\partial_i W\\, \\partial_j W = 2(E - V)",
+        "say": "g i j, partial i W, partial j W, equals two times E minus V"
+      },
+      {
+        "label": "Jacobi",
+        "tex": "\\lvert dW \\rvert_{\\tens{g}_J} = 1",
+        "say": "the length of d W in the Jacobi metric is one"
+      }
+    ]
+  },
+  "minimal-coupling": {
+    "title": "Minimal coupling",
+    "entry": "gauge-connection",
+    "defined": "tensor-calculus-on-manifolds/14-fields-and-stress-energy/03-gauge-connection.md",
+    "renderings": [
+      {
+        "label": "Particle",
+        "tex": "H = \\tfrac12\\, g^{\\mu\\nu}\\, (p_\\mu - q A_\\mu)(p_\\nu - q A_\\nu)",
+        "say": "H equals one half g mu nu, times p mu minus q A mu, times p nu minus q A nu"
+      },
+      {
+        "label": "Field",
+        "tex": "D_\\mu \\phi = \\nabla_\\mu \\phi - \\frac{iq}{\\hbar}\\, A_\\mu\\, \\phi",
+        "say": "D mu phi equals nabla mu phi minus i q over h-bar, A mu phi"
+      }
+    ]
+  },
+  "schrodinger-equation": {
+    "title": "Schrödinger equation",
+    "entry": "unitary-operator",
+    "defined": "quantum-mechanics/02-dynamics/01-schrodinger-equation.md",
+    "renderings": [
+      {
+        "label": "Dirac",
+        "tex": "i\\hbar\\, \\frac{d}{dt} \\lvert\\psi(t)\\rangle = H\\, \\lvert\\psi(t)\\rangle",
+        "say": "i h-bar d by d t of ket psi equals H ket psi",
+        "notation": "dirac"
+      },
+      {
+        "label": "Wave function",
+        "tex": "i\\hbar\\, \\frac{\\partial \\psi}{\\partial t} = -\\frac{\\hbar^2}{2m}\\, \\frac{\\partial^2 \\psi}{\\partial x^2} + V(x)\\, \\psi",
+        "say": "i h-bar partial psi by partial t equals minus h-bar squared over two m, second derivative of psi, plus V psi",
+        "notation": "wave-function"
+      },
+      {
+        "label": "Unitary",
+        "tex": "\\lvert\\psi(t)\\rangle = e^{-iHt/\\hbar}\\, \\lvert\\psi(0)\\rangle",
+        "say": "ket psi at t equals e to the minus i H t over h-bar, ket psi at zero"
+      }
+    ]
+  },
+  "heisenberg-equation": {
+    "title": "Heisenberg equation",
+    "entry": "commutator",
+    "defined": "quantum-mechanics/02-dynamics/02-pictures.md",
+    "renderings": [
+      {
+        "label": "General",
+        "tex": "\\frac{dA_H}{dt} = \\frac{1}{i\\hbar}\\, [A_H, H] + \\Bigl(\\frac{\\partial A}{\\partial t}\\Bigr)_H",
+        "say": "d A by d t equals one over i h-bar, commutator of A and H, plus the explicit time derivative"
+      },
+      {
+        "label": "No explicit t",
+        "tex": "\\frac{dA_H}{dt} = \\frac{1}{i\\hbar}\\, [A_H, H]",
+        "say": "d A by d t equals one over i h-bar times the commutator of A and H"
+      }
+    ]
+  },
+  "born-rule": {
+    "title": "Born rule",
+    "entry": "self-adjoint-operator",
+    "defined": "quantum-mechanics/01-states-and-observables/02-observables-and-measurement.md",
+    "renderings": [
+      {
+        "label": "Projector",
+        "tex": "P(a) = \\langle\\psi\\vert P_a\\vert\\psi\\rangle = \\lVert P_a\\psi\\rVert^2",
+        "say": "the probability of a is psi P a psi, the squared norm of P a psi"
+      },
+      {
+        "label": "Eigenvector",
+        "tex": "P(a) = \\lvert\\langle a\\vert\\psi\\rangle\\rvert^2",
+        "say": "the probability of a is the squared modulus of a bracket psi"
+      },
+      {
+        "label": "Density",
+        "tex": "\\rho(x) = \\lvert\\psi(x)\\rvert^2",
+        "say": "the position density is the squared modulus of psi of x"
+      }
+    ]
+  },
+  "uncertainty": {
+    "title": "Uncertainty relation",
+    "entry": "commutator",
+    "defined": "quantum-mechanics/01-states-and-observables/03-uncertainty.md",
+    "renderings": [
+      {
+        "label": "Robertson",
+        "tex": "\\sigma_A\\, \\sigma_B \\ge \\tfrac12\\, \\bigl\\lvert \\langle [A, B] \\rangle_\\psi \\bigr\\rvert",
+        "say": "sigma A sigma B is at least half the modulus of the expected commutator"
+      },
+      {
+        "label": "Heisenberg",
+        "tex": "\\sigma_q\\, \\sigma_p \\ge \\frac{\\hbar}{2}",
+        "say": "sigma q sigma p is at least h-bar over two"
+      }
+    ]
+  },
+  "canonical-quantization": {
+    "title": "Canonical quantization",
+    "entry": "commutator",
+    "defined": "quantum-mechanics/03-canonical-quantization/01-brackets-to-commutators.md",
+    "renderings": [
+      {
+        "label": "Dirac's rule",
+        "tex": "\\{f, g\\} \\;\\longmapsto\\; \\frac{1}{i\\hbar}\\, [\\hat f, \\hat g]",
+        "say": "the Poisson bracket of f and g becomes one over i h-bar times the commutator"
+      },
+      {
+        "label": "Commutators",
+        "tex": "[\\hat q^i, \\hat p_j] = i\\hbar\\, \\delta^i_j",
+        "say": "the commutator of q i and p j is i h-bar delta i j"
+      },
+      {
+        "label": "Weyl",
+        "tex": "e^{ia\\hat p/\\hbar}\\, e^{ib\\hat q/\\hbar} = e^{iab/\\hbar}\\, e^{ib\\hat q/\\hbar}\\, e^{ia\\hat p/\\hbar}",
+        "say": "the translations commute up to the phase e to the i a b over h-bar"
+      }
+    ]
+  },
+  "oscillator-spectrum": {
+    "title": "Oscillator spectrum",
+    "defined": "quantum-mechanics/04-harmonic-oscillator/01-ladder-operators.md",
+    "renderings": [
+      {
+        "label": "Energies",
+        "tex": "E_n = \\hbar\\omega\\bigl(n + \\tfrac12\\bigr)",
+        "say": "E n equals h-bar omega times n plus a half"
+      },
+      {
+        "label": "Hamiltonian",
+        "tex": "H = \\hbar\\omega\\bigl(a^\\dagger a + \\tfrac12\\bigr)",
+        "say": "H equals h-bar omega times a-dagger a plus a half"
+      }
+    ]
+  },
+  "angular-momentum-algebra": {
+    "title": "Angular momentum algebra",
+    "entry": "commutator",
+    "defined": "quantum-mechanics/05-angular-momentum/01-orbital-angular-momentum.md",
+    "renderings": [
+      {
+        "label": "Operators",
+        "tex": "[L_X, L_Y] = i\\hbar\\, L_Z",
+        "say": "the commutator of L X and L Y is i h-bar L Z"
+      },
+      {
+        "label": "Pauli",
+        "tex": "[\\sigma_X, \\sigma_Y] = 2i\\, \\sigma_Z",
+        "say": "the commutator of sigma X and sigma Y is two i sigma Z"
+      },
+      {
+        "label": "Killing fields",
+        "tex": "L_a = -i\\hbar\\, \\tens{\\xi}_a",
+        "say": "L a is minus i h-bar times the Killing field xi a"
+      }
+    ]
+  },
+  "angular-momentum-spectrum": {
+    "title": "Angular momentum spectrum",
+    "defined": "quantum-mechanics/05-angular-momentum/01-orbital-angular-momentum.md",
+    "renderings": [
+      {
+        "label": "Eigenvalues",
+        "tex": "L^2 = \\hbar^2\\, \\ell(\\ell + 1), \\qquad L_Z = \\hbar m",
+        "say": "L squared is h-bar squared ell times ell plus one; L Z is h-bar m"
+      },
+      {
+        "label": "Sphere",
+        "tex": "\\Delta_{S^2} Y_\\ell^m = -\\ell(\\ell + 1)\\, Y_\\ell^m",
+        "say": "the Laplacian of Y ell m is minus ell times ell plus one, Y ell m"
+      }
+    ]
+  },
+  "hydrogen-energies": {
+    "title": "Hydrogen energies",
+    "defined": "quantum-mechanics/06-hydrogen/01-the-spectrum.md",
+    "renderings": [
+      {
+        "label": "Energies",
+        "tex": "E_n = -\\frac{\\mu e^4}{2\\hbar^2 n^2} = -\\frac{e^2}{2a_0\\, n^2}",
+        "say": "E n equals minus mu e to the fourth over two h-bar squared n squared"
+      }
+    ],
+    "agree": [
+      {
+        "chain": "Energies",
+        "substitute": {
+          "a_0": "\\frac{\\hbar^2}{\\mu e^2}"
+        }
+      }
+    ]
+  },
+  "runge-lenz": {
+    "title": "Runge–Lenz vector",
+    "defined": "quantum-mechanics/06-hydrogen/02-hidden-symmetry.md",
+    "renderings": [
+      {
+        "label": "Quantum",
+        "tex": "\\tens{A} = \\tfrac12\\, \\bigl(\\tens{p} \\times \\tens{L} - \\tens{L} \\times \\tens{p}\\bigr) - \\mu e^2\\, \\frac{\\tens{r}}{r}",
+        "say": "A equals half of p cross L minus L cross p, minus mu e squared r over r"
+      },
+      {
+        "label": "Classical",
+        "tex": "\\tens{A} = \\tens{p} \\times \\tens{L} - \\mu e^2\\, \\hat{\\tens{r}}",
+        "say": "A equals p cross L minus mu e squared r-hat"
+      }
+    ]
+  },
+  "wigner-function": {
+    "title": "Wigner function",
+    "defined": "quantum-mechanics/07-classical-limit/01-wigner-and-moyal.md",
+    "renderings": [
+      {
+        "label": "Compact",
+        "tex": "W(q, p) = \\frac{1}{2\\pi\\hbar} \\int \\bar\\psi_+\\, \\psi_-\\, e^{ipy/\\hbar}\\, dy",
+        "say": "W of q and p is one over two pi h-bar times the integral of psi-bar plus, psi minus, e to the i p y over h-bar, where psi plus or minus is psi at q plus or minus y over two"
+      },
+      {
+        "label": "Written out",
+        "tex": "W(q, p) = \\frac{1}{2\\pi\\hbar} \\int \\bar\\psi\\bigl(q + \\tfrac{y}{2}\\bigr)\\, \\psi\\bigl(q - \\tfrac{y}{2}\\bigr)\\, e^{ipy/\\hbar}\\, dy",
+        "say": "W of q and p is one over two pi h-bar times the integral of psi-bar at q plus y over two, psi at q minus y over two, e to the i p y over h-bar"
+      }
+    ]
+  },
+  "wkb": {
+    "title": "WKB approximation",
+    "entry": "hamilton-jacobi-equation",
+    "defined": "quantum-mechanics/07-classical-limit/02-wkb.md",
+    "renderings": [
+      {
+        "label": "One dimension",
+        "tex": "\\psi(x) \\approx \\frac{C}{\\sqrt{p(x)}}\\, \\exp\\Bigl(\\pm\\frac{i}{\\hbar}\\int^x p\\, dx'\\Bigr)",
+        "say": "psi is about C over root p, times e to the plus or minus i over h-bar, integral of p"
+      },
+      {
+        "label": "Phase",
+        "tex": "\\psi \\approx a\\, e^{iS/\\hbar}",
+        "say": "psi is about a e to the i S over h-bar"
+      },
+      {
+        "label": "Quantization",
+        "tex": "\\oint p\\, dx = 2\\pi\\hbar\\, \\bigl(n + \\tfrac12\\bigr)",
+        "say": "the loop integral of p d x is two pi h-bar times n plus a half"
+      }
+    ]
+  },
+  "galilean-boost": {
+    "title": "Galilean boost",
+    "defined": "quantum-mechanics/08-symmetry/02-galilei-and-bargmann.md",
+    "renderings": [
+      {
+        "label": "Wave function",
+        "tex": "\\psi'(\\tens{x}, t) = e^{i\\Theta/\\hbar}\\, \\psi(\\tens{x} - \\tens{v}t, t)",
+        "say": "psi prime at x and t is e to the i Theta over h-bar, times psi at x minus v t"
+      },
+      {
+        "label": "Phase",
+        "tex": "\\Theta = m\\, \\tens{v}\\cdot\\tens{x} - \\tfrac12\\, m\\lvert\\tens{v}\\rvert^2 t",
+        "say": "Theta equals m v dot x minus a half m v squared t"
+      },
+      {
+        "label": "Central charge",
+        "tex": "[K_X, P_X] = i\\hbar\\, m",
+        "say": "the commutator of the boost and the momentum is i h-bar m"
+      }
+    ]
+  },
+  "path-integral": {
+    "title": "Path integral",
+    "entry": "hamilton-jacobi-equation",
+    "defined": "quantum-mechanics/09-path-integral/01-propagator.md",
+    "renderings": [
+      {
+        "label": "Paths",
+        "tex": "K(x_2, t_2; x_1, t_1) = \\int \\mathcal{D}q\\; e^{iS[q]/\\hbar}",
+        "say": "K is the integral over paths of e to the i S over h-bar"
+      },
+      {
+        "label": "Free particle",
+        "tex": "K = \\sqrt{\\frac{m}{2\\pi i\\hbar T}}\\; e^{iS_{\\mathrm{cl}}/\\hbar}",
+        "say": "K is the square root of m over two pi i h-bar T, times e to the i S classical over h-bar"
+      }
+    ]
+  },
+  "van-vleck": {
+    "title": "Van Vleck formula",
+    "entry": "hamilton-jacobi-equation",
+    "defined": "quantum-mechanics/09-path-integral/02-stationary-phase.md",
+    "renderings": [
+      {
+        "label": "Semiclassical",
+        "tex": "K \\approx \\frac{1}{\\sqrt{2\\pi i\\hbar}}\\, \\sqrt{-\\frac{\\partial^2 S_{\\mathrm{cl}}}{\\partial x_1\\, \\partial x_2}}\\; e^{iS_{\\mathrm{cl}}/\\hbar}",
+        "say": "K is about one over root two pi i h-bar, times the root of minus the mixed second derivative of S, times e to the i S over h-bar"
+      }
+    ]
+  },
+  "klein-gordon": {
+    "title": "Klein–Gordon equation",
+    "defined": "quantum-mechanics/10-relativistic/01-klein-gordon.md",
+    "renderings": [
+      {
+        "label": "Box",
+        "tex": "\\hbar^2\\, \\Box\\phi = m^2\\, \\phi",
+        "say": "h-bar squared box phi equals m squared phi"
+      },
+      {
+        "label": "Components",
+        "tex": "\\hbar^2\\, \\bigl(-\\partial_t^2 + \\nabla^2\\bigr)\\phi = m^2\\, \\phi",
+        "say": "h-bar squared, minus the second time derivative plus the Laplacian, of phi, equals m squared phi"
+      },
+      {
+        "label": "Shell",
+        "tex": "\\eta^{\\mu\\nu} p_\\mu p_\\nu + m^2 = 0",
+        "say": "eta mu nu p mu p nu plus m squared equals zero"
+      },
+      {
+        "label": "+−−−",
+        "convention": {
+          "signature": "mostly-minus"
+        },
+        "tex": "\\bigl(\\hbar^2\\, (\\partial_t^2 - \\nabla^2) + m^2\\bigr)\\phi = 0",
+        "say": "h-bar squared times the time derivative squared minus the Laplacian, plus m squared, on phi, equals zero"
+      }
+    ]
+  },
+  "dirac-equation": {
+    "title": "Dirac equation",
+    "entry": "spinor",
+    "defined": "quantum-mechanics/10-relativistic/02-dirac.md",
+    "renderings": [
+      {
+        "label": "Dirac",
+        "tex": "\\bigl(i\\hbar\\, \\gamma^\\mu\\, \\partial_\\mu + m\\bigr)\\, \\psi = 0",
+        "say": "i h-bar gamma mu d mu, plus m, on psi, equals zero"
+      },
+      {
+        "label": "γ",
+        "tex": "\\{\\gamma^\\mu, \\gamma^\\nu\\} = -2\\eta^{\\mu\\nu}",
+        "say": "the anticommutator of gamma mu and gamma nu is minus two eta mu nu"
+      },
+      {
+        "label": "+−−−",
+        "convention": {
+          "signature": "mostly-minus"
+        },
+        "tex": "\\bigl(i\\hbar\\, \\gamma^\\mu\\, \\partial_\\mu - m\\bigr)\\, \\psi = 0",
+        "say": "i h-bar gamma mu d mu, minus m, on psi, equals zero"
+      },
+      {
+        "label": "γ +−−−",
+        "convention": {
+          "signature": "mostly-minus"
+        },
+        "tex": "\\{\\gamma^\\mu, \\gamma^\\nu\\} = 2\\eta^{\\mu\\nu}",
+        "say": "the gammas anticommute to two eta mu nu"
+      }
+    ]
+  },
+  "stationary-expansion": {
+    "title": "Expansion in stationary states",
+    "defined": "quantum-mechanics/02-dynamics/01-schrodinger-equation.md",
+    "renderings": [
+      {
+        "label": "Dirac",
+        "notation": "dirac",
+        "tex": "\\lvert\\psi(t)\\rangle = \\sum_n c_n\\, e^{-iE_n t/\\hbar}\\, \\lvert n\\rangle",
+        "say": "ket psi at t is the sum over n of c n, e to the minus i E n t over h-bar, ket n"
+      },
+      {
+        "label": "Wave function",
+        "notation": "wave-function",
+        "tex": "\\psi(x, t) = \\sum_n c_n\\, e^{-iE_n t/\\hbar}\\, \\psi_n(x)",
+        "say": "psi of x and t is the sum over n of c n, e to the minus i E n t over h-bar, psi n of x"
+      }
+    ]
+  },
+  "expansion-coefficients": {
+    "title": "Expansion coefficients",
+    "defined": "quantum-mechanics/02-dynamics/01-schrodinger-equation.md",
+    "renderings": [
+      {
+        "label": "Coefficients",
+        "notation": "dirac",
+        "tex": "c_n = \\langle n\\vert\\psi(0)\\rangle",
+        "say": "c n is n bracket psi at zero"
+      },
+      {
+        "label": "Overlaps",
+        "notation": "wave-function",
+        "tex": "c_n = \\int \\bar\\psi_n(x)\\, \\psi(x, 0)\\, dx",
+        "say": "c n is the integral of psi-n-bar times psi at time zero"
+      }
+    ]
+  }
+}

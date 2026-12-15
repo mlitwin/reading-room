@@ -10,7 +10,7 @@ The space of $k$-forms at $p$ is $\Lambda^k T^*_p M$, of dimension $\binom{n}{k}
 
 A **differential $k$-form** on $M$ is a smooth section of the bundle $\Lambda^k T^* M$ whose fiber at $p$ is $\Lambda^k T^*_p M$. The space of them is $\Omega^k(M)$; in particular $\Omega^0(M) = C^\infty(M)$ and $\Omega^1(M)$ is the space of 1-forms.
 
-**Coordinate expression.** This book uses the $\tfrac{1}{k!}$ [convention](note:wedge-convention) throughout:
+**Coordinate expression.** This book uses the $\tfrac{1}{k!}$ [convention](conv:differential-forms) throughout:
 $$\tens{\omega} = \frac{1}{k!}\, \omega_{i_1 \cdots i_k}\, dx^{i_1} \wedge \cdots \wedge dx^{i_k},$$
 with $\omega_{i_1 \cdots i_k} \in C^\infty(U)$ totally antisymmetric and the sum running over all index tuples. (Equivalently, restrict to strictly increasing tuples $i_1 < \cdots < i_k$ and drop the $\tfrac{1}{k!}$; the component array on ordered tuples is the same.)
 
@@ -26,6 +26,6 @@ Properties:
 - **Associative**: $(\tens{\omega} \wedge \tens{\eta}) \wedge \tens{\zeta} = \tens{\omega} \wedge (\tens{\eta} \wedge \tens{\zeta})$.
 - **Graded-commutative**: $\tens{\omega} \wedge \tens{\eta} = (-1)^{k\ell}\, \tens{\eta} \wedge \tens{\omega}$ for $\tens{\omega} \in \Omega^k$, $\tens{\eta} \in \Omega^\ell$.
 - **Bilinear** over $\mathbb{R}$ and $C^\infty(M)$.
-- $dx^i \wedge dx^i = 0$; any wedge with repeated factors vanishes.
+- $dx^i \wedge dx^i = 0$ (no sum); any wedge with repeated factors vanishes.
 
 The total exterior algebra is $\Omega^*(M) := \bigoplus_{k=0}^n \Omega^k(M)$, a graded-commutative $C^\infty(M)$-algebra.

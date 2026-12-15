@@ -8,6 +8,7 @@
     "serve": "node serve.js",
     "validate": "node validate.js",
     "reference:baseline": "node reference-baseline.js",
+    "math:baseline": "node math-baseline.js",
     "reference:check": "node check-reference-docs.js",
     "reference:review": "node reference-review.js",
     "test": "node --test 'schema/__tests__/*.test.js' 'validate/__tests__/*.test.js' '__tests__/*.test.js'",

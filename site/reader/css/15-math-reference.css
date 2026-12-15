@@ -1,0 +1,200 @@
+/* The math texts' reference pages (_language/math/formulary/, notation/):
+   an alphabetical index as a wrapped run of names, like the Reader's Guide
+   contents, then the entries. */
+.math-index ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  font-size: 0.9rem;
+}
+.math-entry { scroll-margin-top: 4rem; }
+.math-part + .math-part { margin-top: 3rem; }
+
+/* Tagged formulas (\fml): a button around KaTeX's output that opens the
+   formula card. A quiet dotted rule marks it at rest (only some formulas are
+   tappable); hover tints it, press tints it more, focus gets the ring. The
+   rule is a background, not a border, so nothing reflows. */
+.fml-link {
+  text-align: inherit;
+  border-radius: var(--radius-sm);
+  background-image: linear-gradient(to right, var(--muted) 40%, transparent 0);
+  background-size: 4px 1px;
+  background-position: 0 100%;
+  background-repeat: repeat-x;
+  transition: background-color 0.15s;
+}
+.fml-link.fml-block {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+.fml-link.fml-block .katex-display { margin: 0.6rem 0; }
+@media (hover: hover) {
+  .fml-link:hover { background-color: color-mix(in srgb, var(--accent) 8%, transparent); }
+}
+.fml-link:active { background-color: var(--tap-tint); }
+@media (prefers-reduced-motion: reduce) { .fml-link { transition: none; } }
+
+/* The formula card: the ways to write it as tabs (like the verb form tabs),
+   the open one shown below, then how to read it and where it lives. */
+.fml-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  margin: 0.6rem 0 0.2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.fml-tab {
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 0.3rem 0.1rem 0.35rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+@media (hover: hover) { .fml-tab:hover { color: var(--fg); } }
+.fml-tab:focus-visible { outline-offset: -2px; }
+.fml-tab:active { background: var(--tap-tint); }
+.fml-tab.active {
+  color: var(--fg);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+.fml-panel .katex-display { margin: 0.9rem 0; }
+.fml-say, .fml-see {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.fml-say-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-right: 0.35rem;
+}
+
+/* Classical and quantum side by side: the entries in a page's "In quantum
+   mechanics" or "The classical side" row (a details.secondary, as in
+   11-secondary.css): a muted lead naming the relation, the bridge formula,
+   one or two sentences and the page on the other side. */
+.correspondences {
+  list-style: none;
+  padding: 0;
+  margin: 0.4rem 0 0.8rem;
+}
+.correspondence + .correspondence {
+  border-top: 1px solid var(--rule);
+  margin-top: 0.8rem;
+  padding-top: 0.6rem;
+}
+.correspondence-lead {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+.correspondence .katex-display { margin: 0.5rem 0; }
+.correspondence-link { white-space: nowrap; }
+
+/* The notation switch (Dirac | wave function), at the top of a quantum page
+   whose tagged formulas can be read either way: a segmented pair, the
+   pressed one filled. Its choice is remembered site-wide (secondary.js). */
+.notation-switch {
+  display: inline-flex;
+  margin: 0 0 1rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+}
+.notation-choice {
+  background: none;
+  border: 0;
+  padding: 0.35rem 0.8rem;
+  min-height: 2rem;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.notation-choice + .notation-choice { border-left: 1px solid var(--rule); }
+.notation-choice[aria-pressed="true"] { background: var(--tap-tint); color: var(--fg); font-weight: 600; }
+.notation-choice:focus-visible { outline-offset: -2px; }
+.fml-convention {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0.6rem 0 0;
+}
+
+/* A law's regime grid on its card: rows c = ∞ and c < ∞, columns ħ = 0 and
+   ħ ≠ 0. The card's own cell is the solid accent fill ("this one", as the
+   tapped form in a paradigm); the others link to their pages. */
+.regime-grid {
+  width: 100%;
+  margin: 1rem 0 0.2rem;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  table-layout: fixed;
+}
+.regime-grid caption {
+  text-align: left;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 0.3rem;
+}
+.regime-grid th {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding: 0.3rem;
+}
+.regime-grid thead th:first-child, .regime-grid tbody th { width: 3.2rem; text-align: left; }
+.regime-grid td {
+  border: 1px solid var(--rule);
+  padding: 0.45rem 0.3rem;
+  text-align: center;
+  overflow-x: auto;
+}
+.regime-grid td a { text-decoration: none; color: inherit; display: block; }
+.regime-grid .regime-here { background: var(--form-highlight-bg); color: var(--bg); }
+.regime-grid .regime-here .katex { color: var(--bg); }
+.regime-grid .regime-empty { font-family: var(--font-ui); font-size: 0.7rem; color: var(--muted); }
+
+/* Wide (≥ 1100 px): an open "In quantum mechanics" or "The classical side"
+   row sits beside the page as a facing column, sticky under the reading bar,
+   as an open translation sits beside the Latin (11-secondary.css). */
+@media (min-width: 1100px) {
+  article:has(> .body > details.secondary:is([data-kind="quantum"], [data-kind="classical"])[open]) {
+    max-width: 68rem;
+  }
+  .body:has(> details.secondary:is([data-kind="quantum"], [data-kind="classical"])[open]) {
+    display: grid;
+    grid-template-columns: minmax(0, 38rem) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+  .body:has(> details.secondary:is([data-kind="quantum"], [data-kind="classical"])[open]) > * {
+    grid-column: 1;
+  }
+  .body > details.secondary:is([data-kind="quantum"], [data-kind="classical"])[open] {
+    grid-column: 2;
+    grid-row: 1 / span 400;
+    align-self: start;
+    position: sticky;
+    top: 3.75rem;
+    max-height: calc(100vh - 4.5rem);
+    overflow-y: auto;
+    border-top: 0;
+  }
+}
+.sym-meaning { margin: 0.2rem 0 0; }

@@ -1,0 +1,23 @@
+{
+  "_comment": "Regime grids (development/mathematical-physics-unification.md §5.4): one law across the classical/quantum and Newtonian/relativistic regimes. A formula card whose id fills a cell shows the grid with that cell highlighted; the other cells link to the pages that develop them. Rows: c infinite, then finite; columns: hbar zero, then non-zero. A null cell is not developed in these texts.",
+  "grids": [
+    {
+      "id": "free-motion",
+      "title": "Free motion across regimes",
+      "cells": [
+        [ { "formula": "covariant-newton", "tex": "\\ddot{\\tens{x}} = 0" },
+          { "formula": "schrodinger-equation", "tex": "i\\hbar\\, \\partial_t\\psi = \\tfrac{\\hat p^2}{2m}\\, \\psi" } ],
+        [ { "formula": "geodesic-equation", "tex": "\\nabla_{\\dot x}\\, \\dot x = 0" },
+          { "formula": "klein-gordon", "tex": "\\hbar^2\\, \\Box\\phi = m^2\\phi" } ]
+      ]
+    },
+    {
+      "id": "gravity",
+      "title": "The gravitational field across regimes",
+      "cells": [
+        [ { "formula": "poisson-equation", "tex": "\\nabla^2\\Phi = 4\\pi\\rho" }, null ],
+        [ { "formula": "einstein-equations", "tex": "\\tens{G} = 8\\pi\\, \\tens{T}" }, null ]
+      ]
+    }
+  ]
+}

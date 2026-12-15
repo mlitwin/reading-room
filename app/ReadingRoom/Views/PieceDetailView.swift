@@ -64,6 +64,9 @@ struct PieceDetailView: View {
     var collection: PieceCollection? = nil
     /// Replaces this piece with another work of the collection (LibraryView).
     var openWork: ((Piece) -> Void)? = nil
+    /// Opens a study page of the collection (the Formulary) over this book;
+    /// Back returns here.
+    var openStudyPage: ((Piece) -> Void)? = nil
     /// Leave the book for the library, or for its collection (the title menu).
     var goToLibrary: (() -> Void)? = nil
     var goToCollection: ((PieceCollection) -> Void)? = nil
@@ -362,6 +365,18 @@ struct PieceDetailView: View {
             Button(item.title ?? "Reference Grammar") {
                 openInPopover("window.readingRoom && window.readingRoom.openReference('\(ref)')")
             }
+        } else if let page = item.page {
+            Button(item.title ?? page) { openMenuPage(page) }
+        }
+    }
+
+    /// A menu page: one of this book's pages, or a page of its own (a study
+    /// page such as the Formulary).
+    private func openMenuPage(_ htmlPath: String) {
+        if htmlPath.hasPrefix(piece.slug + "/") {
+            state.navigate(toHtmlPath: htmlPath, mirrorRoot: siteSync.mirrorRoot)
+        } else if let other = library.piece(atHtmlPath: htmlPath) {
+            openStudyPage?(other)
         }
     }
 

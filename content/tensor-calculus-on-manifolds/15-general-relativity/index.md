@@ -18,8 +18,8 @@ This is tensor calculus for GR, not a survey of GR: the field equations, one wor
 
 | Quantity | Convention |
 |---|---|
-| Einstein equations | $G_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G\, T_{\mu\nu}$. With the Riemann and Ricci conventions of [chapter 8](../08-connection-and-curvature/index.md), this is MTW's sign class $(+, +, +)$ |
-| Units | $c = G = 1$ unless constants are shown |
+| [Einstein equations](conv:curvature) | $G_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G\, T_{\mu\nu}$. With the Riemann and Ricci conventions of [chapter 8](../08-connection-and-curvature/index.md), this is MTW's sign class $(+, +, +)$ |
+| [Units](conv:units) | $c = G = 1$ unless constants are shown |
 
 | Symbol | Meaning |
 |---|---|

@@ -9,6 +9,7 @@
 //   Card entry: { type:'card', lemma, label, matches, stanzaLemma,
 //                 selectedLemma, selectedBy, activeLemma, formTab }
 //   Note entry: { type:'note', sourceId, label }   (editorial, grammar, guide)
+//               a formula card is a note with fmlTab, its open rendering
 //   Ref entry:  { type:'ref', id, label }          (a Reference Grammar section)
 //   Toc entry:  { type:'toc', id, label }          (its contents: '' or a chapter id)
 //   Line entry: { type:'line', work, n, label, lemma } (a line where the card's word occurs)
@@ -1440,6 +1441,7 @@
       if (!source) { try { host.hidePopover(); } catch (_) {} return; }
       body.className = 'popover-body note-popover';
       body.innerHTML = source.innerHTML;
+      if (entry.fmlTab != null) selectFmlTab(body, entry.fmlTab);
       applyScroll(entry, body);
     }
 
@@ -1543,7 +1545,7 @@
         scrollTop: e.scrollTop || 0,
         lemma: e.lemma, matches: e.matches, stanzaLemma: e.stanzaLemma,
         selectedLemma: e.selectedLemma, selectedBy: e.selectedBy,
-        surface: e.surface, activeLemma: e.activeLemma, formTab: e.formTab,
+        surface: e.surface, activeLemma: e.activeLemma, formTab: e.formTab, fmlTab: e.fmlTab,
         id: e.id, sourceId: e.sourceId,
         work: e.work, n: e.n,
       };
@@ -1612,12 +1614,54 @@
     if (!canLoadReference()) { if (fallbackHref) window.location.href = fallbackHref; return; }
     pushEntry({ type: 'toc', id: id || '', label: tocLabel(id || '') });
   }
-  function openNoteSource(sourceId) {
+  function openNoteSource(sourceId, fmlTab) {
     var source = document.getElementById(sourceId);
     if (!source || !source.classList.contains('note-popover-source')) return false;
-    pushEntry({ type: 'note', sourceId: sourceId, label: source.dataset.label || sourceId });
+    var entry = { type: 'note', sourceId: sourceId, label: source.dataset.label || sourceId };
+    if (fmlTab != null) entry.fmlTab = fmlTab;
+    pushEntry(entry);
     return true;
   }
+
+  // ── formula cards (development/mathematical-physics-unification.md §2.3)
+  // A tagged formula (\fml, a .fml-link button) opens its card, a note
+  // source note-fml-<id>, on the rendering the page uses. The card's tabs are
+  // the ways to write the formula; the open one is kept on the entry.
+  function selectFmlTab(scope, idx, focus) {
+    var tabs = scope.querySelectorAll('.fml-tab');
+    if (!tabs.length) return;
+    idx = String(idx);
+    if (!scope.querySelector('.fml-tab[data-fml-tab="' + idx + '"]')) idx = '0';
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-fml-tab') === idx;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', String(on));
+      t.setAttribute('tabindex', on ? '0' : '-1');
+      if (on && focus) t.focus();
+    });
+    scope.querySelectorAll('[data-fml-panel]').forEach(function (p) {
+      p.hidden = p.getAttribute('data-fml-panel') !== idx;
+    });
+  }
+  function chooseFmlTab(tab, focus) {
+    var scope = tab.closest('.popover-body');
+    if (!scope) return;
+    var idx = tab.getAttribute('data-fml-tab');
+    selectFmlTab(scope, idx, focus);
+    var curEntry = stackPos >= 0 ? stack[stackPos] : null;
+    if (curEntry && curEntry.type === 'note') curEntry.fmlTab = idx;
+    persistState();
+  }
+  document.addEventListener('keydown', function (e) {
+    var tab = e.target.closest && e.target.closest('#popover-host .fml-tab');
+    if (!tab || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End')) return;
+    var tabs = Array.prototype.slice.call(tab.parentNode.querySelectorAll('.fml-tab'));
+    var i = tabs.indexOf(tab);
+    var j = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1
+      : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    e.preventDefault();
+    chooseFmlTab(tabs[j], true);
+  });
 
   window.readingRoom = window.readingRoom || {};
   // For the app's native menus (the title menu's language help, the contents
@@ -1679,6 +1723,16 @@
     if (guideEl && document.getElementById(guideEl.getAttribute('data-guide-note'))) {
       e.preventDefault();
       openNoteSource(guideEl.getAttribute('data-guide-note'));
+      return;
+    }
+
+    // A tagged formula opens its card; a card's tab switches the rendering.
+    var fmlTabBtn = e.target.closest('#popover-host .fml-tab');
+    if (fmlTabBtn) { e.preventDefault(); chooseFmlTab(fmlTabBtn, false); return; }
+    var fmlLink = e.target.closest('.fml-link[data-fml]');
+    if (fmlLink && document.getElementById('note-fml-' + fmlLink.getAttribute('data-fml'))) {
+      e.preventDefault();
+      openNoteSource('note-fml-' + fmlLink.getAttribute('data-fml'), fmlLink.getAttribute('data-fml-tab') || '0');
       return;
     }
 
@@ -1808,7 +1862,7 @@
   // place again; focus returns to it. The next tap on the page clears it —
   // except the tap that light-dismissed the popover, which lands on the page
   // just after the close.
-  var OPENER = '.latin-token, .note-link, .ag-link[data-ag], .ag-link[data-ag-toc]';
+  var OPENER = '.latin-token, .note-link, .fml-link, .ag-link[data-ag], .ag-link[data-ag-toc]';
   var opener = null;
   var bookmark = null;
   var closedAt = 0;

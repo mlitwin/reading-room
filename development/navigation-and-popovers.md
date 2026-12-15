@@ -138,8 +138,13 @@ list). (`terms` exists only for a grammar without `sections`.) The reading
 bar's title menu reaches them (the collection's Language section: Grammar,
 Pronunciation, the Reference Grammar) and the contents reaches Notes, each
 as a fresh stack. `[x](guide:pronunciation)` links to
-an entry like a `note:` link; unknown ids are build errors, and `guide:` is only
-valid in Latin books. A card's pronunciation "guide" button opens the guide entry
+an entry like a `note:` link; unknown ids are build errors. In Latin books
+`guide:` names the Reader's Guide; in the mathematical texts (books that declare
+`conventions`) it names an entry of the Notation Guide
+(`content/_language/math/guide.md`: `reading-aloud`, `two-notations`,
+`greek-alphabet`). The math texts also have `conv:` (`[signature](conv:signature)`),
+a section of the Conventions Reference (`conventions.md`), keyed `conv-<id>`,
+opened in place the same way. A card's pronunciation "guide" button opens the guide entry
 the same way. (Pronunciation lives only here — the standalone guide page no
 longer carries it.)
 

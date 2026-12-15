@@ -1,6 +1,13 @@
 ---
 title: Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity
 short_title: Tensor Calculus
+collection: mathematical-physics
+# Stated with sources on the notation page and in chapters 8, 11, 13 and 15.
+conventions:
+  signature: mostly-plus
+  sign_class: "+++"
+  symplectic: arnold
+  units: { c: 1, G: 1 }
 author: Matthew Litwin
 date: 2026-06-23
 tags: [mathematics, physics, manifolds, tensors, differential-geometry, classical-mechanics, lagrangian, hamiltonian, general-relativity]
@@ -25,7 +32,7 @@ This is a reference, not a textbook. It develops the calculus of smooth manifold
 
 **Two languages, two viewpoints.** Tensor calculus has two notations in serious use: the physicist's index notation and the mathematician's coordinate-free notation. It also has two viewpoints: the [embedded picture](note:embedded-manifold), where $M$ sits inside $\mathbb{R}^N$, and the [abstract picture](note:abstract-manifold), where it doesn't. Both run in parallel throughout. A [running example](note:running-example) on the sphere $S^2$ anchors the abstract material: its charts, metric, curvature, geodesics and Killing fields, and a particle and a pendulum moving on it.
 
-**Notation.** The [notation page](00-notation.md) collects the conventions every chapter uses: index families, summation, signature and typefaces, with the Greek alphabet spelled out. Conventions with a narrower reach (curvature signs, form components, the symplectic sign) are stated in the index of the chapter that introduces them, with a table of that chapter's symbols. Underlined terms open a short definition in place, with a link back to the full treatment.
+**Notation.** The [notation page](00-notation.md) lists the conventions every chapter uses (index families, summation, signature, typefaces, curvature and symplectic signs, units), which the Mathematical Physics texts share and state once, with how other books write them. Each chapter index ends with a table of that chapter's symbols. Underlined terms open a short definition in place, with a link back to the full treatment.
 
 ## Part I — Manifolds, tensors and the metric
 
@@ -45,13 +52,13 @@ This is a reference, not a textbook. It develops the calculus of smooth manifold
 ## Part III — Mechanics
 
 10. [Lagrangian mechanics](10-lagrangian-mechanics/index.md): Newton as the flat case, the kinetic metric, Euler–Lagrange, covariant Newton, constraints as induced metrics.
-11. [Hamiltonian mechanics](11-hamiltonian-mechanics/index.md): the Legendre transform as $\flat$, phase space, the symplectic form, Poisson brackets, Liouville.
+11. [Hamiltonian mechanics](11-hamiltonian-mechanics/index.md): the Legendre transform as $\flat$, phase space, the symplectic form, Poisson brackets, Liouville, the action as a function and the Hamilton–Jacobi equation.
 12. [Symmetry and Noether's theorem](12-symmetry-and-noether/index.md): the charge $J_\xi$, Killing symmetries, the particle and pendulum on $S^2$, the rigid body.
 
 ## Part IV — Relativity
 
 13. [Special relativity](13-special-relativity/index.md): Minkowski spacetime, four-momentum, the relativistic particle.
-14. [Fields and stress–energy](14-fields-and-stress-energy/index.md): Lagrangian field theory, Noether currents, $T_{\mu\nu}$.
+14. [Fields and stress–energy](14-fields-and-stress-energy/index.md): Lagrangian field theory, Noether currents, $T_{\mu\nu}$, the electromagnetic potential as a connection.
 15. [General relativity](15-general-relativity/index.md): the Einstein equations, Schwarzschild, Einstein–Cartan, the Newtonian limit, Newton–Cartan gravity.
 
 ## Reading paths

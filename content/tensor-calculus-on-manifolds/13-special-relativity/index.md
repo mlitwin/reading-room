@@ -15,7 +15,7 @@ Two pages:
 
 | Quantity | Convention |
 |---|---|
-| Units | $c = 1$ unless shown; with $c$ restored, $\tens{\eta} = -c^2 dt^2 + dx^2 + dy^2 + dz^2$ |
+| [Units](conv:units) | $c = 1$ unless shown; with $c$ restored, $\tens{\eta} = -c^2 dt^2 + dx^2 + dy^2 + dz^2$ |
 
 | Symbol | Meaning |
 |---|---|

@@ -6,8 +6,8 @@ on:
   workflow_dispatch:
   workflow_call:
 
-# Read-only — this workflow runs the language-model validation framework and
-# the Node-side framework tests. Editorial-backlog invariants are warnings;
+# Read-only — this workflow runs the language-model validation framework, the
+# Node-side framework tests, and the math texts' SymPy checks (site/math). Editorial-backlog invariants are warnings;
 # only structural errors fail the job. On push to main this runs as a gate
 # inside deploy.yml (workflow_call); deploys only proceed if it passes.
 
@@ -35,3 +35,9 @@ jobs:
 
       - name: Check the built Reference Grammar
         run: cd site/generator && npm run --silent reference:check
+
+      - name: Recompute the math texts' hand-computed results
+        run: |
+          python3 -m venv .venv-math
+          .venv-math/bin/pip install --quiet sympy==1.14.0
+          .venv-math/bin/python -m unittest discover -s site/math/tests

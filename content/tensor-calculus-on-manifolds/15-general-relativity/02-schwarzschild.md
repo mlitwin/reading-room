@@ -25,7 +25,7 @@ with $M$ a constant of integration. $M$ is the **mass** in geometrized units ($G
 
 ## The Schwarzschild metric
 
-$$\boxed{\; \tens{g} = -\left(1 - \frac{2M}{r}\right) dt^2 + \left(1 - \frac{2M}{r}\right)^{-1} dr^2 + r^2\, (d\theta^2 + \sin^2\theta\, d\varphi^2). \;}$$
+$$\fml{schwarzschild-metric}{\boxed{\; \tens{g} = -\left(1 - \frac{2M}{r}\right) dt^2 + \left(1 - \frac{2M}{r}\right)^{-1} dr^2 + r^2\, (d\theta^2 + \sin^2\theta\, d\varphi^2). \;}}$$
 
 Two distinguished radii:
 

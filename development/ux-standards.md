@@ -64,6 +64,7 @@ dense it is.
 | **Dotted underline**, accent | opens something here (a popover step) | note links, `ag:`/`ref:` links, "guide", panel titles |
 | **Quiet dotted underline**, own colour | opens something here, in a dense place | paradigm column heads and row labels, section values (VOICE: *active*), the part-of-speech chip, principal parts, inline glosses |
 | none | Latin words in a passage | the whole passage is tappable; see the principle above |
+| **Quiet dotted rule**, muted, drawn as a background | opens a formula card | a tagged formula (`\fml`), or a symbol written on its own (`\sym`, its meanings as tabs): only some are tappable, so they need a mark; a background, not a border, so the line doesn't grow; hover tints it |
 | **Chevron row** | opens something below, in place (no popover step) | secondary-matter disclosures (see below) |
 
 Dotted marks are `text-decoration` underlines, never a `border-bottom`: a
@@ -123,7 +124,22 @@ Motion is brief and decorative only; `prefers-reduced-motion` turns it off.
 - Labels are the grammars' abbreviations **without periods** (as table labels
   are: PRES, 2 SG). The full name is the tooltip and accessible name, and
   heads the panel, linked to its grammar note.
+- **Formula tabs** (a formula card) are the ways to write the formula
+  (Index-free, Components, G = c = 1, …), in the order of `formulas.json`. The
+  card opens on the tab the tapped formula shows; each tab carries its own
+  "Read as" line. Same look as the form tabs. A tab in another textbook's
+  convention (`+−−−`, `dq ∧ dp`) opens with a muted line naming it, with
+  "Compare". Keep labels short: every card's tabs fit one row at 360 px
+  (checked for all 32 when this was written).
 - Tabs fit one row at 360 px; they wrap, never scroll sideways.
+- **The notation switch** (Dirac | Wave function) sits at the top of a page
+  whose text offers a choice (`conventions.notations`). It appears only when
+  the page has a switchable formula. It is a segmented pair, the pressed one
+  tinted, and the choice is remembered site-wide (`rr.notation`). It changes
+  self-contained displayed formulas only: prose, and inline formulas within
+  it, stay in the text's primary notation, so tag a formula for switching
+  only where it reads on its own. A page that shows a formula in both
+  notations on purpose keeps both fixed.
 - Keyboard: roving tabindex; arrows, Home, End move between tabs.
 
 ## Sizing and layout
@@ -202,6 +218,8 @@ matter**, and it all uses one pattern: a disclosure row under the Latin.
 | `notes` | Notes on the passage | the page's commentary |
 | `echoes` | Echoed in | the passages elsewhere that cite this page (`text:` links) |
 | `continuation` | The Garden V–VIII … | the facing text's lines with no Latin counterpart |
+| `quantum` | In quantum mechanics | on a classical page: its quantum counterparts, each a lead (Quantized, Analogue, …), a bridge formula and the page on the other side |
+| `classical` | The classical side | the same, from a quantum page |
 
 - **Closed by default, every kind.** The reader opens what they want to see.
   The generator declares the kind (`build-manuscript-md.js`); the reader
@@ -216,10 +234,17 @@ matter**, and it all uses one pattern: a disclosure row under the Latin.
   muted label, at least 44 px tall, hairlines between rows, no underline.
   Press tint on `:active`; hover brings it to `--fg`.
 - **Wide (≥ 900 px):** an open translation or parallel poem moves beside the
-  Latin; notes and the rest stay below at reading width.
+  Latin; notes and the rest stay below at reading width. At ≥ 1100 px an
+  open `quantum` or `classical` row moves beside a mathematical page's prose
+  as a facing column, sticky under the reading bar, and the prose keeps its
+  reading width.
 - **Not navigation:** opening a row is no popover step and writes no `#g=`
   state.
 - A page with no Latin has no secondary matter: its English *is* the text.
+  The mathematical texts are the exception: their prose is the text, and the
+  classical/quantum correspondences (`correspondences.json`) are their
+  secondary matter. A two-sided bridge is set vertically (classical above,
+  ↓ or ↕, quantum below) so it fits a phone.
 
 ## Accessibility
 

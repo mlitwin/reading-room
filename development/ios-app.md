@@ -119,14 +119,18 @@ popover is the single popup surface — there is no separate native note sheet.
 - **Library → Collection → Work.** A collection (*Latin*) is one library row
   that pushes `CollectionView`; its works and study pages don't appear at the
   top level (search still finds them). Reopen-on-launch pushes the collection
-  under the work, so Back lands there.
+  under the work, so Back lands there. A study page with `single_page: true`
+  in `index.json` (the Formulary) is not a book (`Piece.isBook`): one web view,
+  the system Back.
 - **A book's top bar: two controls, as on the web.** The **title** (the
   book's `short_title` ⌄, an explicit `Menu` in the toolbar's principal slot
   — `.toolbarTitleMenu` didn't attach to a book switched in by replacing the
   navigation path) is a menu — the library around this text:
   Library, the collection, and the collection's `menu` sections (its works,
   the current one checked, switching in place; its language help, opened in
-  the page's popover via `readingRoom.openNote` / `openReference`). It's the
+  the page's popover via `readingRoom.openNote` / `openReference`; a `page`
+  item opens that page of this book in place, or a study page over the book,
+  such as the Formulary, whose system Back returns to it). It's the
   way out of a book: no back chevron (swipe turns pages); the leading chevron
   appears only on a link excursion, as "Reading". **Contents** shows the
   page's lines (`NavEntry.shortLocator`) and opens the contents sheet: About

@@ -31,3 +31,19 @@ is the time read by a clock carried along it. It does not depend on the parametr
 $$\eta^{\mu\nu}\, p_\mu p_\nu = -m^2, \qquad \text{i.e. } E^2 = \delta_{ij}\, p^i p^j + m^2.$$
 
 For slow particles, $E = m + \tfrac12 m v^2 + O(v^4)$: rest energy plus Newtonian kinetic energy.
+
+## The twin paradox: straight lines maximize proper time
+
+One twin stays home and moves along the straight worldline from event $0$ to event $\tens{u} + \tens{w}$; the other travels out along $\tens{u}$ and back along $\tens{w}$, both future-timelike. Who is older when they meet? In $1 + 1$ dimensions, write $\tau(\tens{a}) = \sqrt{-\tens{\eta}(\tens{a}, \tens{a})}$ for the proper time along a straight segment $\tens{a}$. Three facts settle it:
+
+1. **Positivity.** For future-timelike $\tens{u}$, $\tens{w}$, $-\tens{\eta}(\tens{u}, \tens{w}) > 0$.
+2. **Lagrange identity.** In components,
+$$\begin{aligned} &\tens{\eta}(\tens{u}, \tens{w})^2 - \tens{\eta}(\tens{u}, \tens{u})\, \tens{\eta}(\tens{w}, \tens{w}) \\ &\quad = (u^t w^x - u^x w^t)^2 \ge 0. \end{aligned}$$
+3. **Reverse Cauchy–Schwarz.** By 1 and 2, $\tau(\tens{u})\, \tau(\tens{w}) \le -\tens{\eta}(\tens{u}, \tens{w})$. The Euclidean inequality points the other way.
+
+Expanding $\tau(\tens{u} + \tens{w})^2 = \tau(\tens{u})^2 + \tau(\tens{w})^2 - 2\tens{\eta}(\tens{u}, \tens{w})$ and using 3 gives the **reverse triangle inequality**
+$$\tau(\tens{u}) + \tau(\tens{w}) \le \tau(\tens{u} + \tens{w}),$$
+with equality only when $u^t w^x = u^x w^t$, that is when $\tens{u}$ and $\tens{w}$ are parallel and there is no turnaround. The traveller is younger. For a trip out and back at speed $v = 3/5$ lasting $T = 10$ years at home, each leg has $\tau = 5\sqrt{1 - v^2}$, and the traveller ages $8$ years.
+
+In Euclidean space the straight line is the *shortest* path between two points; in Minkowski space the straight worldline is the *longest* in proper time. That is why the [geodesics](note:geodesic) of a Lorentzian metric are, among nearby timelike curves, the ones of greatest proper time, and why the proper-time action of the [relativistic particle](02-relativistic-particle.md) comes with a minus sign: $S = -m\int d\tau$ is then least on the straight worldline.
+

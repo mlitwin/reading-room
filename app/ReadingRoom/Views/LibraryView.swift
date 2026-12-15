@@ -190,6 +190,7 @@ struct LibraryView: View {
                     piece: piece,
                     collection: library.collection(of: piece),
                     openWork: openInPlace,
+                    openStudyPage: { path.append($0) },
                     goToLibrary: { path = NavigationPath() },
                     goToCollection: { collection in
                         var p = NavigationPath()
