@@ -8,7 +8,7 @@ A classical state is a point of phase space, and an observable is a function on 
 2. [Observables and measurement](02-observables-and-measurement.md): self-adjoint operators, spectra, the Born rule, expectation values, compatible observables.
 3. [The uncertainty relation](03-uncertainty.md): Robertson's inequality and Heisenberg's.
 
-**Classically.** A classical state is a point $(q, p)$; a probability density $\rho$ on phase space describes ignorance of it. Every observable $f(q, p)$ has a value at a point, and all of them are simultaneously sharp. The Hilbert-space form of classical mechanics ([Koopman](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md)) has commuting multiplication operators as observables; quantum mechanics differs exactly in allowing observables that don't commute.
+**Classically.** A classical state is a point $(q, p)$; a probability density $\rho$ on phase space describes ignorance of it. Every observable $f(q, p)$ has a value at a point, and all of them are simultaneously sharp. The Hilbert-space form of classical mechanics ([Koopman](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md#the-flow-as-a-unitary-operator)) has commuting multiplication operators as observables; quantum mechanics differs exactly in allowing observables that don't commute.
 
 ## Notation
 

@@ -10,7 +10,7 @@ with $T = t_2 - t_1$ (for a time-independent $H$; in general $K(x_2, t_2; x_1, t
 
 Since evolving to $t$ and then to $t_2$ is evolving to $t_2$, propagators compose by integrating over the intermediate point:
 $$\begin{aligned} &K(x_2, x_1; T_1 + T_2) \\ &\quad = \int K(x_2, x; T_2)\, K(x, x_1; T_1)\, dx. \end{aligned}$$
-Classically the action function glues the same way, except that it takes the stationary value over the intermediate point rather than summing over all of them ([the motion, point by point](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md)).
+Classically the action function glues the same way, except that it takes the stationary value over the intermediate point rather than summing over all of them ([the motion, point by point](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md#its-derivatives-are-the-momenta)).
 
 ## Sum over paths
 

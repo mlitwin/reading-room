@@ -120,6 +120,16 @@ statement may name what it states, as in `E_i := …`). Each page emits the
 cards it uses as note sources (`note-fml-<id>`), and cards.js opens them on
 the matching tab. The renderings are index-linted with the texts.
 
+**Links into another work.** A relative link from one work's page to another
+work's page (`../../tensor-calculus-on-manifolds/…/page.md#section`) doesn't
+navigate. It opens a preview of the section the anchor names, in the popover,
+with "Read in ⟨work⟩ →" to go there; with no anchor it previews the page's
+opening. Each `##` heading on a body page has an id from its words
+(`sectionAnchor`: "The Hamilton–Jacobi equation" → `the-hamilton-jacobi-equation`),
+and an anchor naming no section is a build error. The preview is rendered with
+the linking page's env, so its notes and formula cards work, and its relative
+links are rewritten for the linking page. Links within a work are unchanged.
+
 **Defined terms.** `content/_language/math/terms.json` lists the phrases that
 name each Formulary entry. On every page of a mathematical text, the first use
 of each phrase is a `note:` link, so a reader can check a definition in place.

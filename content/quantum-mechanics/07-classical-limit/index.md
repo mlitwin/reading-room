@@ -7,7 +7,7 @@ Quantum mechanics can be written on phase space, with a quasi-probability distri
 1. [The Wigner function and the Moyal bracket](01-wigner-and-moyal.md): quantum states on phase space, negative regions, and the bracket that becomes Poisson's.
 2. [WKB](02-wkb.md): the semiclassical wave function, Hamilton–Jacobi at leading order, Bohr–Sommerfeld quantization, and where it fails.
 
-**Classically.** A state of knowledge is a probability density $\rho(q, p) \ge 0$, evolving by the Liouville equation $\partial_t\rho = \{H, \rho\}$; a family of motions is described by a solution $S$ of the [Hamilton–Jacobi equation](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md).
+**Classically.** A state of knowledge is a probability density $\rho(q, p) \ge 0$, evolving by the Liouville equation $\partial_t\rho = \{H, \rho\}$; a family of motions is described by a solution $S$ of the [Hamilton–Jacobi equation](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md#the-hamilton-jacobi-equation).
 
 ## Notation
 

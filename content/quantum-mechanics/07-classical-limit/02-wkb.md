@@ -8,7 +8,7 @@ Write a solution of the Schrödinger equation as an amplitude and a phase, $\psi
 
 - **Order $\hbar^0$.** The phase satisfies
 $$\frac{\partial S}{\partial t} + \frac{\lvert\nabla S\rvert^2}{2m} + V = 0,$$
-the [Hamilton–Jacobi equation](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md). The surfaces of constant phase are the classical wavefronts, and $\nabla S$ is the classical momentum.
+the [Hamilton–Jacobi equation](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md#the-hamilton-jacobi-equation). The surfaces of constant phase are the classical wavefronts, and $\nabla S$ is the classical momentum.
 - **Order $\hbar^1$.** The amplitude satisfies
 $$\frac{\partial (a^2)}{\partial t} + \nabla\cdot\Bigl(a^2\, \frac{\nabla S}{m}\Bigr) = 0,$$
 the continuity equation: the probability $a^2$ flows along the classical motions, as a density of particles would.
@@ -25,6 +25,6 @@ the Bohr–Sommerfeld condition with its correct $\tfrac12$. It is exact for the
 
 ## The other direction
 
-WKB recovers classical mechanics from quantum mechanics at small $\hbar$. The [Koopman picture](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md) goes the other way, writing classical mechanics exactly in quantum form: a [Hilbert space](note:hilbert-space), a [unitary](note:unitary-operator) evolution, but commuting observables. Between them they locate the difference precisely. It is not the Hilbert space, nor unitarity, but non-commuting observables and the phase $S/\hbar$ that interferes.
+WKB recovers classical mechanics from quantum mechanics at small $\hbar$. The [Koopman picture](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md#the-flow-as-a-unitary-operator) goes the other way, writing classical mechanics exactly in quantum form: a [Hilbert space](note:hilbert-space), a [unitary](note:unitary-operator) evolution, but commuting observables. Between them they locate the difference precisely. It is not the Hilbert space, nor unitarity, but non-commuting observables and the phase $S/\hbar$ that interferes.
 
 **Classically.** A family of trajectories with momentum $\nabla S$ and a density transported along them. Tunnelling and the $\tfrac12$ in the quantization condition have no classical counterpart.

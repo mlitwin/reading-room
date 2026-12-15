@@ -74,6 +74,12 @@ tapTaggedFormulas(md);
 // below can emit popover-button HTML instead of <a>). `note:` references
 // also accumulate into `state.env.referencedNotes` so the generator knows
 // which popover elements to emit on this page.
+// A ## heading's anchor: its words, math and markup dropped, dashes as hyphens
+// ("The Hamilton–Jacobi equation" → the-hamilton-jacobi-equation).
+function sectionAnchor(heading) {
+  return slugifyHeading(heading.replace(/\$[^$]*\$/g, '').replace(/[*_`]/g, '').replace(/[–—]/g, '-'));
+}
+
 // Section anchors: on a body page each ## heading gets an id from its text,
 // so a link can name a section (page.md#the-flow-as-a-unitary-operator).
 md.core.ruler.push('heading_ids', (state) => {
@@ -82,7 +88,7 @@ md.core.ruler.push('heading_ids', (state) => {
   const tokens = state.tokens;
   for (let i = 0; i < tokens.length; i++) {
     if (tokens[i].type !== 'heading_open' || tokens[i].tag !== 'h2' || tokens[i].attrGet('id')) continue;
-    const base = slugifyHeading(tokens[i + 1].content.replace(/\$[^$]*\$/g, '').replace(/[*_`]/g, ''));
+    const base = sectionAnchor(tokens[i + 1].content);
     let id = base;
     for (let n = 2; seen.has(id); n++) id = `${base}-${n}`;
     seen.add(id);
@@ -1585,7 +1591,7 @@ function previewSection(content, anchor) {
   if (anchor) {
     for (const part of parts) {
       const m = part.match(/^## (.+)\n/);
-      if (m && slugifyHeading(m[1].replace(/\$[^$]*\$/g, '').replace(/[*_`]/g, '')) === anchor) return { title: m[1].trim(), md: part.slice(m[0].length) };
+      if (m && sectionAnchor(m[1]) === anchor) return { title: m[1].trim(), md: part.slice(m[0].length) };
     }
     return null;
   }
@@ -1602,7 +1608,8 @@ function xrefSourceHtml(xref, here, env) {
   // Relative URLs were written from the target page; make them relative to this one.
   html = html.replace(/(href|src)="(?![a-z][a-z0-9+.-]*:|#|\/)([^"]+)"/gi, (_, attr, url) =>
     `${attr}="${relativeFrom(here, path.posix.normalize(path.posix.join(path.posix.dirname(target), url)))}"`);
-  const book = bookOf(node).front.title;
+  // The work's short name: its title without the subtitle.
+  const book = bookOf(node).front.title.split(' — ')[0];
   const where = node.parent ? node.front.title : book;
   const heading = section.title ?? where;
   const href = relativeFrom(here, target) + (anchor ? `#${anchor}` : '');

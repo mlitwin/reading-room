@@ -7,7 +7,7 @@ The oscillator is solvable exactly, quantum and classical, and it is the model f
 1. [Ladder operators and the spectrum](01-ladder-operators.md): $a$ and $a^\dagger$, the spectrum $\hbar\omega(n + \tfrac12)$, the eigenfunctions.
 2. [Coherent states](02-coherent-states.md): the states that move classically, with minimal uncertainty at all times.
 
-**Classically.** $H = \tfrac{p^2}{2m} + \tfrac12 m\omega^2 q^2$ ([chapter 11 of the tensor book](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/01-legendre-and-hamiltons-equations.md)) has circular orbits in suitably scaled coordinates, every one with period $2\pi/\omega$, and its energy takes every non-negative value. The complex coordinate $\alpha = \sqrt{m\omega/2\hbar}\,(q + ip/m\omega)$ turns uniformly, $\alpha(t) = \alpha(0)\, e^{-i\omega t}$; the ladder operator is its quantum counterpart.
+**Classically.** $H = \tfrac{p^2}{2m} + \tfrac12 m\omega^2 q^2$ ([chapter 11 of the tensor book](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/01-legendre-and-hamiltons-equations.md#examples)) has circular orbits in suitably scaled coordinates, every one with period $2\pi/\omega$, and its energy takes every non-negative value. The complex coordinate $\alpha = \sqrt{m\omega/2\hbar}\,(q + ip/m\omega)$ turns uniformly, $\alpha(t) = \alpha(0)\, e^{-i\omega t}$; the ladder operator is its quantum counterpart.
 
 ## Notation
 

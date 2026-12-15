@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T04:42:50.237Z",
+  "generated_at": "2026-12-15T17:13:34.656Z",
   "files": [
     {
       "path": "_language/latin/grammar/index.html",
@@ -298,7 +298,7 @@
     },
     {
       "path": "assets/concordance/marvell-hortus.json",
-      "sha256": "270d170fbe42570f60f8e1ace31c135b2705071553695bdeada0ea4e2c57e002",
+      "sha256": "65412016c8c35954f74d2a45049cab14fc744d350f368eac24e0e3fbe0454d6b",
       "size": 62996
     },
     {
@@ -308,7 +308,7 @@
     },
     {
       "path": "assets/concordance/ovid-metamorphoses.json",
-      "sha256": "335f3c4109c0ef01ccd4ba073d08be746f63d0909b4bdc8b50e90f03d902f058",
+      "sha256": "69848af5c817108a60371ced48d0c5bd2e09a691a3a28b3e04f1ed3b925d8f59",
       "size": 1070609
     },
     {
@@ -653,7 +653,7 @@
     },
     {
       "path": "assets/latin-glossary.json",
-      "sha256": "c4c0a8bdfb664744dbdcf91117cf2d1775667bd832fb3e50990a2f33e8475ba1",
+      "sha256": "585ed6ef33e4490f52d37c075b5d2928f42a90de76a4b3f05fd87be2279ce9f4",
       "size": 10846070
     },
     {
@@ -673,7 +673,7 @@
     },
     {
       "path": "assets/latin-reference-notes.json",
-      "sha256": "eae8dc4901eb1225de21dc4e1177c22744b78e4ed373ea3ba3dbd4d7c8308d9a",
+      "sha256": "2e275e8ab7a0f8e9ff72ea76ecc6c4e9e6971fc9b69b38e2d718addbcb197d95",
       "size": 2404816
     },
     {
@@ -703,17 +703,17 @@
     },
     {
       "path": "assets/reader.css",
-      "sha256": "91553fcedc9d54cf16af86a0218b6e2f9edd769a74608f8951d4a2ecbe46a081",
-      "size": 75691
+      "sha256": "39eca9237e49f19cef7cc8f1557cd8148bdc7cf10902bc4692968e93410104e8",
+      "size": 75706
     },
     {
       "path": "assets/reading-room-data.js",
-      "sha256": "1d6ea8e7992284c73beebd06ab2d19e637ff676a9d5f68c68d2acb8c7576315f",
+      "sha256": "ae89af8d091bb38a3f5f0e8f348c18a7fc188c7df7447a1d130e851b33eccc0d",
       "size": 12005332
     },
     {
       "path": "assets/reading-room-data.json",
-      "sha256": "78c3a45383e7a53e10b27515e248ce21c17457eef379a5fa7855f6537fa08afe",
+      "sha256": "4b3193b5a635e3b51f3f6be8f76d535e184e6bfb2cbd47d9cac63f2898ae7dde",
       "size": 12005306
     },
     {
@@ -733,7 +733,7 @@
     },
     {
       "path": "index.json",
-      "sha256": "1ab4ffeaa8ceab45309d4cfa5b11bbfea3310d3e9f6f0ec20f9e4335550eea12",
+      "sha256": "82d19e67e9f03a97de2c18dd8da49baa56c66248191bcdfc64a0c665a53e70aa",
       "size": 52210
     },
     {
@@ -1158,13 +1158,13 @@
     },
     {
       "path": "quantum-mechanics/angular-momentum/index.html",
-      "sha256": "623e045d13387034ffc23da82fdd1cd2598cf6c1b3b9bc2ed4d5eded0cbc1e6f",
-      "size": 397105
+      "sha256": "c908fcb66f4d15c7521c982061546667306bf6bb27dd984d9a6d5ebcbc427417",
+      "size": 427306
     },
     {
       "path": "quantum-mechanics/angular-momentum/orbital-angular-momentum.html",
-      "sha256": "39ab7732f4fe2d21f5f665583eaa4c1436b17c535e7a0cc55ef7183a96a5f431",
-      "size": 519344
+      "sha256": "5a4f03869963815dd2d481e5fee10b0076178de83bd1ca02b94bc1023b1cf5c0",
+      "size": 605677
     },
     {
       "path": "quantum-mechanics/angular-momentum/spin.html",
@@ -1178,18 +1178,18 @@
     },
     {
       "path": "quantum-mechanics/canonical-quantization/index.html",
-      "sha256": "ad5b85dd0afc43a0fee6d12ebd317ba6bfd757a1c406423dba8ff7adcf378da6",
-      "size": 281745
+      "sha256": "730addd984ceda597941a704ba9bbac668b000f496666fd684dd341b7ce072ae",
+      "size": 343627
     },
     {
       "path": "quantum-mechanics/canonical-quantization/what-quantization-cannot-do.html",
-      "sha256": "00e5f9d8f9505fa4a278aaceb80ba8e45246e4a0cc17c4484c6bb69a60d2944e",
-      "size": 228855
+      "sha256": "a7000695f2aaba184a9a82ce8d7ec01faedeb5bb48841475ba76f851925ddb4a",
+      "size": 228857
     },
     {
       "path": "quantum-mechanics/classical-limit/index.html",
-      "sha256": "fdff77d8abd7667952ac82ee835986d44e86a5307e3357af1c79482803db3360",
-      "size": 85780
+      "sha256": "ec2d2f91e3fce4827dca5ff032981171f5ec9128cb933c6f79ec57bc90e2fe78",
+      "size": 454244
     },
     {
       "path": "quantum-mechanics/classical-limit/wigner-and-moyal.html",
@@ -1198,8 +1198,8 @@
     },
     {
       "path": "quantum-mechanics/classical-limit/wkb.html",
-      "sha256": "e17e75c53356032d7c6408c9b182c5c5ef92eb70d79af9c109063c723dedc6b5",
-      "size": 280791
+      "sha256": "f01994bb8602139718d4898158fffd8f66b2f9b28c2a791b9eecb55d3a9b6835",
+      "size": 663323
     },
     {
       "path": "quantum-mechanics/dynamics/free-particle.html",
@@ -1208,18 +1208,18 @@
     },
     {
       "path": "quantum-mechanics/dynamics/index.html",
-      "sha256": "68f58d8bb920c77ecd3bdbaa813955f77d5aa10e75992526f844d5d9dab513a5",
-      "size": 99270
+      "sha256": "be46db1a14133af41119802d8e60304617861a8e90070b97621c74a2af89339e",
+      "size": 326881
     },
     {
       "path": "quantum-mechanics/dynamics/pictures.html",
-      "sha256": "21636992c7b81d864498a3fab444582d71bea622ad0e6c727697fdaf3d87966e",
-      "size": 278507
+      "sha256": "6d48feacd94e18b597c8f14b5eb7cca7e41aabc7bc997d672e92469ae7830e98",
+      "size": 316981
     },
     {
       "path": "quantum-mechanics/dynamics/schrodinger-equation.html",
-      "sha256": "deeb6010956de8cb57d0defaddf1cec103717a01a40f578174ad346906a29aab",
-      "size": 399012
+      "sha256": "6d643d2114bbc23bd101a24cc4a3966524984d3656c6c13f572b37c9f07deb1f",
+      "size": 752572
     },
     {
       "path": "quantum-mechanics/harmonic-oscillator/coherent-states.html",
@@ -1228,8 +1228,8 @@
     },
     {
       "path": "quantum-mechanics/harmonic-oscillator/index.html",
-      "sha256": "3b4b9c76cdf44d1cd82919a079742d345dc05e458aff45730a919766f43a800f",
-      "size": 55813
+      "sha256": "051748df6ca46fdbca0adba2d63c887456cede067ee200db220cb04736333ff9",
+      "size": 77058
     },
     {
       "path": "quantum-mechanics/harmonic-oscillator/ladder-operators.html",
@@ -1238,13 +1238,13 @@
     },
     {
       "path": "quantum-mechanics/hydrogen/hidden-symmetry.html",
-      "sha256": "73844501a8332e7ef154930003272e4248f0e2af60a328cbe741685275fc49f5",
-      "size": 544272
+      "sha256": "aaaa3f4456d6bbc6724598960455a1f2269deb65fb42776f709fc6bb31b6305a",
+      "size": 492497
     },
     {
       "path": "quantum-mechanics/hydrogen/index.html",
-      "sha256": "4cca3e97706f08cec953c28f901d7dae7053e777b6735b69522e5e2c8930f9d6",
-      "size": 502090
+      "sha256": "86cb624e9b108d4e24afe4f105d9315dded4dd856e4c5232f3742a17ced966f5",
+      "size": 450314
     },
     {
       "path": "quantum-mechanics/hydrogen/the-spectrum.html",
@@ -1253,8 +1253,8 @@
     },
     {
       "path": "quantum-mechanics/index.html",
-      "sha256": "f09424b161f76e1f54c443e5be1b686062c195830b436131bda50e197744f773",
-      "size": 359665
+      "sha256": "707a977cd9433b110e2e8b5600ed6b57f0b903b88c997cf64faed5632d34455f",
+      "size": 398062
     },
     {
       "path": "quantum-mechanics/nav.json",
@@ -1263,43 +1263,43 @@
     },
     {
       "path": "quantum-mechanics/path-integral/index.html",
-      "sha256": "d2e1412d9bca1e6f8e3bf2feb4c10f2a21f28beaaf040656808ef64fcacc3e88",
-      "size": 276161
+      "sha256": "81fb029600700d53c1d3ffa92cf893facf0caa0f74f7a853db9c77728ea7326f",
+      "size": 217867
     },
     {
       "path": "quantum-mechanics/path-integral/propagator.html",
-      "sha256": "295a310029400e870b5652a736a954610469d775bfd71b46ea705017b8412955",
-      "size": 168179
+      "sha256": "9426e5d0476c807d570ce67b95acc908c4ff0d6a50f5ac287e71cdcd4c7aa613",
+      "size": 263742
     },
     {
       "path": "quantum-mechanics/path-integral/stationary-phase.html",
-      "sha256": "423bf74c13c15935a8cd0edc5132ea9e2273800d89d2a8bdaa3f690d74d02bb7",
-      "size": 360121
+      "sha256": "5fbb25ec69fbbe2187919541f7c3120a1506c3e85b74dfbb51022a73df217eca",
+      "size": 309627
     },
     {
       "path": "quantum-mechanics/relativistic/dirac.html",
-      "sha256": "186a635d65b780256cde3b9f42feab63184df8040476faeca30e1b223f907244",
-      "size": 232537
+      "sha256": "015a0fb04b55f80ae69db8187e88cce167e554d553d097668b9e2c0e78f5d694",
+      "size": 299414
     },
     {
       "path": "quantum-mechanics/relativistic/index.html",
-      "sha256": "a8df555262822c5b54187a291332971cde58dc6955f5419c04e00aed25edf28e",
-      "size": 285594
+      "sha256": "02c8ba197ba75c7fbb33a27b496757b74eb555cf906d6c3ef2f41a4197b7d882",
+      "size": 536233
     },
     {
       "path": "quantum-mechanics/relativistic/klein-gordon.html",
-      "sha256": "44705555de79a6ff9a415710ba738a1c91da43ae3388ed372774a6a4001b052a",
-      "size": 138272
+      "sha256": "fc904457c6de2643c749f987b4a62b0de576ba9dcb518629890c78aabe548013",
+      "size": 176325
     },
     {
       "path": "quantum-mechanics/states-and-observables/hilbert-space.html",
-      "sha256": "b8d296d752945f9763f85b0bfab5509b066f10064a0cf583b555e99a115c18b8",
-      "size": 359284
+      "sha256": "e1a5ae9adb13e09d3deab79bd19e667c63cd763ce20ddd19f460382487aa5bd0",
+      "size": 383046
     },
     {
       "path": "quantum-mechanics/states-and-observables/index.html",
-      "sha256": "378ae3a212a6b33d1d3b73c1b444e502a23bf789c062173c03ce9760cf46bce6",
-      "size": 205453
+      "sha256": "033e1b682ee51887d31f411a828c6ef1b9ae10b947342cdb6da8646fa66636cb",
+      "size": 238713
     },
     {
       "path": "quantum-mechanics/states-and-observables/observables-and-measurement.html",
@@ -1308,18 +1308,18 @@
     },
     {
       "path": "quantum-mechanics/states-and-observables/uncertainty.html",
-      "sha256": "9038327fbf434708d0d7028add5fae5317d6d0378ec91fdbd715d24f63a52867",
-      "size": 118661
+      "sha256": "6a6d28ba3072a58dbe55ab0da8868ad73ba412d3660582a02eab837a7c6e4401",
+      "size": 276999
     },
     {
       "path": "quantum-mechanics/symmetry/galilei-and-bargmann.html",
-      "sha256": "479e8d02d2181bbd8dff107fd0e7ddfee309a5c6e8741dd4fbb37bd594271685",
-      "size": 397386
+      "sha256": "e88e48d394f84b21de1f84c1d44b8d4a0a944e405c68d17baa885ec3344c0601",
+      "size": 595613
     },
     {
       "path": "quantum-mechanics/symmetry/index.html",
-      "sha256": "54316b42ae35debd2ed7ce60122f76c0122bce072dd4d1044c9e83ac530c5ecf",
-      "size": 265869
+      "sha256": "a205043d4e0a34e5540a40f61d074092c0065c4bb3b06aef231cf0ce6ab9a708",
+      "size": 287161
     },
     {
       "path": "quantum-mechanics/symmetry/wigner-theorem.html",
@@ -1428,8 +1428,8 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/connection-and-curvature/on-the-sphere.html",
-      "sha256": "c966ae9e7840ce6519da923a9e00de128c4f11368b362ca6be4061d19842a5fe",
-      "size": 647582
+      "sha256": "5ee0d6633f320b9de3b1ef80d4201364d2628b5cf9411ec409c97911d1ad9296",
+      "size": 647583
     },
     {
       "path": "tensor-calculus-on-manifolds/connection-and-curvature/the-connection.html",
@@ -1598,8 +1598,8 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/hamilton-jacobi.html",
-      "sha256": "46b96a5e2b833a1fa85e2805b0e18657564690a68c1d5df1cd210e1e2be6f8a8",
-      "size": 655550
+      "sha256": "3cf3ad019b74fb4259671f0bbc0a818f0ae8b9fe639cef31643c5906d0d64690",
+      "size": 655551
     },
     {
       "path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/index.html",
@@ -1618,8 +1618,8 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/index.html",
-      "sha256": "a6668d4a91a4318abf645750b8e31df7a3f478ace91bfed36970d9d0826d3401",
-      "size": 628220
+      "sha256": "94aaf2fd6c1a5e242fd5126f4bbc7097c7fd02b64c77b72eaf063c271ffe063a",
+      "size": 628228
     },
     {
       "path": "tensor-calculus-on-manifolds/integration/index.html",
@@ -1643,8 +1643,8 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/lagrangian-mechanics/action-and-euler-lagrange.html",
-      "sha256": "3adcd18112ec2127db269452086ea53eb303941b98f3a02a1c3189a85f0f3cbd",
-      "size": 349198
+      "sha256": "e2a3c41134d474561e8ca8c1bcfd7b4ad4a71deade10f6c9e3f87f6a1df23dfa",
+      "size": 349199
     },
     {
       "path": "tensor-calculus-on-manifolds/lagrangian-mechanics/constraints-and-examples.html",
@@ -1653,8 +1653,8 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/lagrangian-mechanics/covariant-newton.html",
-      "sha256": "54b426a7f8e645c0d5983e8a9a2292bebf28412d9a187c7efedb3b7798c3894f",
-      "size": 516205
+      "sha256": "f2c3fa43be92adf6dd17cf809a130dd17c22baf63d22a2f1c404628c51868be0",
+      "size": 516206
     },
     {
       "path": "tensor-calculus-on-manifolds/lagrangian-mechanics/index.html",

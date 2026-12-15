@@ -7,7 +7,7 @@ The amplitude to go from one point to another is a sum over every path between t
 1. [Propagator and paths](01-propagator.md): the propagator, its composition law, time slicing, the free particle.
 2. [Stationary phase](02-stationary-phase.md): the classical path as the dominant one, the Van Vleck formula, and the oscillator.
 
-**Classically.** The motion is the path that makes the action $S = \int L\, dt$ stationary ([chapter 10 of the tensor book](../../tensor-calculus-on-manifolds/10-lagrangian-mechanics/03-action-and-euler-lagrange.md)), and the action as a function of the endpoints is [Hamilton's principal function](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md).
+**Classically.** The motion is the path that makes the action $S = \int L\, dt$ stationary ([chapter 10 of the tensor book](../../tensor-calculus-on-manifolds/10-lagrangian-mechanics/03-action-and-euler-lagrange.md#the-euler-lagrange-equations)), and the action as a function of the endpoints is [Hamilton's principal function](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md#the-action-between-two-points).
 
 ## Notation
 

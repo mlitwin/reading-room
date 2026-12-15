@@ -7,7 +7,7 @@ Rotations are the symmetry the tensor book's running example was chosen for: the
 1. [Orbital angular momentum](01-orbital-angular-momentum.md): the Killing fields as operators, the spectrum $\hbar^2\ell(\ell + 1)$, spherical harmonics, the free particle on the sphere.
 2. [Spin](02-spin.md): spin $\tfrac12$, the Pauli matrices, the double cover $SU(2) \to SO(3)$, and why a rotation by $2\pi$ gives $-1$.
 
-**Classically.** The charges $L_X$, $L_Y$, $L_Z$ of the three rotations close under the [Poisson bracket](note:poisson-bracket), $\{L_X, L_Y\} = L_Z$ and cyclically ([symmetry on the sphere](../../tensor-calculus-on-manifolds/12-symmetry-and-noether/02-symmetry-and-the-sphere.md)), and $\lvert\tens{L}\rvert$ takes every value $\ge 0$.
+**Classically.** The charges $L_X$, $L_Y$, $L_Z$ of the three rotations close under the [Poisson bracket](note:poisson-bracket), $\{L_X, L_Y\} = L_Z$ and cyclically ([symmetry on the sphere](../../tensor-calculus-on-manifolds/12-symmetry-and-noether/02-symmetry-and-the-sphere.md#killing-fields-are-noether-symmetries)), and $\lvert\tens{L}\rvert$ takes every value $\ge 0$.
 
 ## Notation
 

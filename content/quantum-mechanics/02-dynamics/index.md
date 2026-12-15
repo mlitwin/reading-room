@@ -8,7 +8,7 @@ A closed quantum system evolves by a one-parameter group of [unitary](note:unita
 2. [Pictures](02-pictures.md): Schrödinger, Heisenberg and interaction; the Heisenberg equation; Ehrenfest's theorem.
 3. [The free particle](03-free-particle.md): plane waves, wave packets, and the spreading of a Gaussian.
 
-**Classically.** The [flow](note:flow) $\Phi_t$ of the Hamiltonian vector field moves points of phase space, and observables evolve by $\dot f = \{f, H\}$ ([Hamilton's equations](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md)). The Heisenberg picture is that statement with the [commutator](note:commutator) in place of the bracket; the Schrödinger picture is the Liouville equation for a density, with a vector in place of the density.
+**Classically.** The [flow](note:flow) $\Phi_t$ of the Hamiltonian vector field moves points of phase space, and observables evolve by $\dot f = \{f, H\}$ ([Hamilton's equations](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md#poisson-brackets)). The Heisenberg picture is that statement with the [commutator](note:commutator) in place of the bracket; the Schrödinger picture is the Liouville equation for a density, with a vector in place of the density.
 
 ## Notation
 

@@ -4,7 +4,7 @@ title: Orbital angular momentum
 
 ## Killing fields as operators
 
-A vector field acts on functions by differentiation, and $-i\hbar$ times a Killing field of the round sphere is [self-adjoint](note:self-adjoint-operator) on $L^2(S^2)$, because a Killing field preserves the area form. The three rotations of [chapter 12 of the tensor book](../../tensor-calculus-on-manifolds/12-symmetry-and-noether/02-symmetry-and-the-sphere.md) give
+A vector field acts on functions by differentiation, and $-i\hbar$ times a Killing field of the round sphere is [self-adjoint](note:self-adjoint-operator) on $L^2(S^2)$, because a Killing field preserves the area form. The three rotations of [chapter 12 of the tensor book](../../tensor-calculus-on-manifolds/12-symmetry-and-noether/02-symmetry-and-the-sphere.md#killing-fields-are-noether-symmetries) give
 $$L_Z = -i\hbar\, \partial_\varphi,$$
 $$L_X = i\hbar\, \bigl(\sin\varphi\, \partial_\theta + \cot\theta\cos\varphi\, \partial_\varphi\bigr),$$
 $$L_Y = -i\hbar\, \bigl(\cos\varphi\, \partial_\theta - \cot\theta\sin\varphi\, \partial_\varphi\bigr),$$
@@ -12,7 +12,7 @@ that is $L_a = -i\hbar\, \tens{\xi}_a$. They satisfy
 $$\fml{angular-momentum-algebra}{[L_X, L_Y] = i\hbar\, L_Z,}$$
 and cyclically, the [canonical quantization](../03-canonical-quantization/01-brackets-to-commutators.md) of $\{L_X, L_Y\} = L_Z$. Here Dirac's rule holds exactly: the components of $\tens{L}$ are quadratic in $q$ and $p$. No two components commute, so no state has two of them sharp (except $\tens{L} = 0$). Each commutes with
 $$L^2 = L_X^2 + L_Y^2 + L_Z^2 = -\hbar^2\, \Delta_{S^2},$$
-where $\Delta_{S^2} f = \frac{1}{\sin\theta}\, \partial_\theta(\sin\theta\, \partial_\theta f) + \frac{1}{\sin^2\theta}\, \partial_\varphi^2 f$ is the Laplace–Beltrami operator $\operatorname{div}\operatorname{grad}$ of the round [metric](note:metric) ([divergence](../../tensor-calculus-on-manifolds/07-integration/02-volume-form-and-hodge-star.md)). The sum of the squares of the [Killing fields](note:killing-vector) is the Laplacian.
+where $\Delta_{S^2} f = \frac{1}{\sin\theta}\, \partial_\theta(\sin\theta\, \partial_\theta f) + \frac{1}{\sin^2\theta}\, \partial_\varphi^2 f$ is the Laplace–Beltrami operator $\operatorname{div}\operatorname{grad}$ of the round [metric](note:metric) ([divergence](../../tensor-calculus-on-manifolds/07-integration/02-volume-form-and-hodge-star.md#the-volume-form)). The sum of the squares of the [Killing fields](note:killing-vector) is the Laplacian.
 
 ## The spectrum
 

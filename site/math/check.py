@@ -11,6 +11,7 @@ LaTeX doesn't parse, or the recomputed value differs.
 import argparse
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,6 +23,8 @@ import geometry as G  # noqa: E402
 import instances  # noqa: E402
 import tex  # noqa: E402
 
+
+LINK = re.compile(r"\[([^\]\n]*)\]\((?:note|conv|guide):[a-z0-9-]+\)")
 
 STOPS = ("$", ",", r"\qquad", r"\quad", r"\text", "\\\\", r"\end", "\n")
 
@@ -53,6 +56,8 @@ def run(only=None):
         try:
             with open(os.path.join(CONTENT, c.page), encoding="utf-8") as f:
                 page = f.read()
+            # Anchors are prose; a link's markup ([term](note:key)) isn't part of it.
+            page = LINK.sub(r"\1", page)
             # In a JSON page TeX is stored escaped; anchors are written as plain TeX.
             anchor = json.dumps(c.snippet)[1:-1] if c.page.endswith(".json") else c.snippet
             n = page.count(anchor)

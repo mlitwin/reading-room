@@ -14,6 +14,6 @@ which commutes with $H$. On the eigenspace of energy $E < 0$, $\tens{L}$ and $\t
 
 ## Breaking it
 
-**Classically**, any departure from $1/r$ spoils the conservation of $\tens{A}$, and the orbit's major axis turns: the [Schwarzschild](../../tensor-calculus-on-manifolds/15-general-relativity/02-schwarzschild.md) term $-ML^2/r^3$ gives the perihelion precession of Mercury. Bertrand's theorem says only the $1/r$ and harmonic potentials close all their bound orbits.
+**Classically**, any departure from $1/r$ spoils the conservation of $\tens{A}$, and the orbit's major axis turns: the [Schwarzschild](../../tensor-calculus-on-manifolds/15-general-relativity/02-schwarzschild.md#test-particle-motion) term $-ML^2/r^3$ gives the perihelion precession of Mercury. Bertrand's theorem says only the $1/r$ and harmonic potentials close all their bound orbits.
 
 **Quantum mechanically**, the same departures split the levels of one $n$. Relativistic corrections (the Dirac equation) make the energy depend on the total angular momentum $j$ as well as $n$, which splits part of the degeneracy, the fine structure. States of equal $n$ and $j$ but different $\ell$, such as $2s_{1/2}$ and $2p_{1/2}$, stay degenerate until quantum electrodynamics separates them, the Lamb shift. In both theories the size of the splitting measures how far the force is from exactly $1/r$.

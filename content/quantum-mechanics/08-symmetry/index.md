@@ -7,7 +7,7 @@ A classical symmetry is a canonical map that preserves the Hamiltonian, and its 
 1. [Wigner's theorem](01-wigner-theorem.md): unitary and antiunitary symmetries, generators as conserved quantities, projective representations.
 2. [Galilei and Bargmann](02-galilei-and-bargmann.md): boosts act on wave functions with a phase, the mass is a central term, and the phase is the Eisenhart lift's extra coordinate.
 
-**Classically.** [Noether's theorem](note:noethers-theorem) pairs each continuous symmetry with a conserved charge, and the charges' [Poisson brackets](note:poisson-bracket) reproduce the symmetry algebra up to constants ([chapter 12 of the tensor book](../../tensor-calculus-on-manifolds/12-symmetry-and-noether/01-noethers-theorem.md)). For the Galilei group the constant is the mass.
+**Classically.** [Noether's theorem](note:noethers-theorem) pairs each continuous symmetry with a conserved charge, and the charges' [Poisson brackets](note:poisson-bracket) reproduce the symmetry algebra up to constants ([chapter 12 of the tensor book](../../tensor-calculus-on-manifolds/12-symmetry-and-noether/01-noethers-theorem.md#hamiltonian-form)). For the Galilei group the constant is the mass.
 
 ## Notation
 
