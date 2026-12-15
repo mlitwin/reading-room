@@ -1,0 +1,1939 @@
+{
+  "pages": [
+    {
+      "slug": "tensor-calculus-on-manifolds",
+      "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+      "html_path": "tensor-calculus-on-manifolds/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        }
+      ],
+      "prev": null,
+      "next": {
+        "title": "Notation and conventions",
+        "html_path": "tensor-calculus-on-manifolds/notation.html"
+      }
+    },
+    {
+      "slug": "notation",
+      "title": "Notation and conventions",
+      "html_path": "tensor-calculus-on-manifolds/notation.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+        "html_path": "tensor-calculus-on-manifolds/index.html"
+      },
+      "next": {
+        "title": "Manifolds",
+        "html_path": "tensor-calculus-on-manifolds/manifolds/index.html"
+      }
+    },
+    {
+      "slug": "manifolds",
+      "title": "Manifolds",
+      "html_path": "tensor-calculus-on-manifolds/manifolds/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Notation and conventions",
+        "html_path": "tensor-calculus-on-manifolds/notation.html"
+      },
+      "next": {
+        "title": "Manifolds, charts, smooth maps",
+        "html_path": "tensor-calculus-on-manifolds/manifolds/charts-and-smooth-maps.html"
+      }
+    },
+    {
+      "slug": "charts-and-smooth-maps",
+      "title": "Manifolds, charts, smooth maps",
+      "html_path": "tensor-calculus-on-manifolds/manifolds/charts-and-smooth-maps.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Manifolds",
+          "html_path": "tensor-calculus-on-manifolds/manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Manifolds",
+        "html_path": "tensor-calculus-on-manifolds/manifolds/index.html"
+      },
+      "next": {
+        "title": "Tangent space",
+        "html_path": "tensor-calculus-on-manifolds/manifolds/tangent-space.html"
+      }
+    },
+    {
+      "slug": "tangent-space",
+      "title": "Tangent space",
+      "html_path": "tensor-calculus-on-manifolds/manifolds/tangent-space.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Manifolds",
+          "html_path": "tensor-calculus-on-manifolds/manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Manifolds, charts, smooth maps",
+        "html_path": "tensor-calculus-on-manifolds/manifolds/charts-and-smooth-maps.html"
+      },
+      "next": {
+        "title": "Cotangent space and 1-forms",
+        "html_path": "tensor-calculus-on-manifolds/manifolds/cotangent-space.html"
+      }
+    },
+    {
+      "slug": "cotangent-space",
+      "title": "Cotangent space and 1-forms",
+      "html_path": "tensor-calculus-on-manifolds/manifolds/cotangent-space.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Manifolds",
+          "html_path": "tensor-calculus-on-manifolds/manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Tangent space",
+        "html_path": "tensor-calculus-on-manifolds/manifolds/tangent-space.html"
+      },
+      "next": {
+        "title": "Tensors",
+        "html_path": "tensor-calculus-on-manifolds/tensors/index.html"
+      }
+    },
+    {
+      "slug": "tensors",
+      "title": "Tensors",
+      "html_path": "tensor-calculus-on-manifolds/tensors/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Cotangent space and 1-forms",
+        "html_path": "tensor-calculus-on-manifolds/manifolds/cotangent-space.html"
+      },
+      "next": {
+        "title": "Multilinear maps and rank",
+        "html_path": "tensor-calculus-on-manifolds/tensors/multilinear-and-rank.html"
+      }
+    },
+    {
+      "slug": "multilinear-and-rank",
+      "title": "Multilinear maps and rank",
+      "html_path": "tensor-calculus-on-manifolds/tensors/multilinear-and-rank.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Tensors",
+          "html_path": "tensor-calculus-on-manifolds/tensors/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Tensors",
+        "html_path": "tensor-calculus-on-manifolds/tensors/index.html"
+      },
+      "next": {
+        "title": "Coordinate components and the transformation rule",
+        "html_path": "tensor-calculus-on-manifolds/tensors/coordinate-components.html"
+      }
+    },
+    {
+      "slug": "coordinate-components",
+      "title": "Coordinate components and the transformation rule",
+      "html_path": "tensor-calculus-on-manifolds/tensors/coordinate-components.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Tensors",
+          "html_path": "tensor-calculus-on-manifolds/tensors/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Multilinear maps and rank",
+        "html_path": "tensor-calculus-on-manifolds/tensors/multilinear-and-rank.html"
+      },
+      "next": {
+        "title": "Two languages, side by side",
+        "html_path": "tensor-calculus-on-manifolds/tensors/co-contra-vs-k-forms.html"
+      }
+    },
+    {
+      "slug": "co-contra-vs-k-forms",
+      "title": "Two languages, side by side",
+      "html_path": "tensor-calculus-on-manifolds/tensors/co-contra-vs-k-forms.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Tensors",
+          "html_path": "tensor-calculus-on-manifolds/tensors/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Coordinate components and the transformation rule",
+        "html_path": "tensor-calculus-on-manifolds/tensors/coordinate-components.html"
+      },
+      "next": {
+        "title": "The metric",
+        "html_path": "tensor-calculus-on-manifolds/metric/index.html"
+      }
+    },
+    {
+      "slug": "metric",
+      "title": "The metric",
+      "html_path": "tensor-calculus-on-manifolds/metric/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Two languages, side by side",
+        "html_path": "tensor-calculus-on-manifolds/tensors/co-contra-vs-k-forms.html"
+      },
+      "next": {
+        "title": "The metric tensor",
+        "html_path": "tensor-calculus-on-manifolds/metric/the-metric-tensor.html"
+      }
+    },
+    {
+      "slug": "the-metric-tensor",
+      "title": "The metric tensor",
+      "html_path": "tensor-calculus-on-manifolds/metric/the-metric-tensor.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "The metric",
+          "html_path": "tensor-calculus-on-manifolds/metric/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The metric",
+        "html_path": "tensor-calculus-on-manifolds/metric/index.html"
+      },
+      "next": {
+        "title": "Raising and lowering",
+        "html_path": "tensor-calculus-on-manifolds/metric/raising-and-lowering.html"
+      }
+    },
+    {
+      "slug": "raising-and-lowering",
+      "title": "Raising and lowering",
+      "html_path": "tensor-calculus-on-manifolds/metric/raising-and-lowering.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "The metric",
+          "html_path": "tensor-calculus-on-manifolds/metric/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The metric tensor",
+        "html_path": "tensor-calculus-on-manifolds/metric/the-metric-tensor.html"
+      },
+      "next": {
+        "title": "Coordinate systems on the sphere",
+        "html_path": "tensor-calculus-on-manifolds/coordinate-systems/index.html"
+      }
+    },
+    {
+      "slug": "coordinate-systems",
+      "title": "Coordinate systems on the sphere",
+      "html_path": "tensor-calculus-on-manifolds/coordinate-systems/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Raising and lowering",
+        "html_path": "tensor-calculus-on-manifolds/metric/raising-and-lowering.html"
+      },
+      "next": {
+        "title": "The sphere and two charts",
+        "html_path": "tensor-calculus-on-manifolds/coordinate-systems/the-sphere-and-two-charts.html"
+      }
+    },
+    {
+      "slug": "the-sphere-and-two-charts",
+      "title": "The sphere and two charts",
+      "html_path": "tensor-calculus-on-manifolds/coordinate-systems/the-sphere-and-two-charts.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Coordinate systems on the sphere",
+          "html_path": "tensor-calculus-on-manifolds/coordinate-systems/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Coordinate systems on the sphere",
+        "html_path": "tensor-calculus-on-manifolds/coordinate-systems/index.html"
+      },
+      "next": {
+        "title": "Standard coordinates",
+        "html_path": "tensor-calculus-on-manifolds/coordinate-systems/standard-coordinates.html"
+      }
+    },
+    {
+      "slug": "standard-coordinates",
+      "title": "Standard coordinates",
+      "html_path": "tensor-calculus-on-manifolds/coordinate-systems/standard-coordinates.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Coordinate systems on the sphere",
+          "html_path": "tensor-calculus-on-manifolds/coordinate-systems/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The sphere and two charts",
+        "html_path": "tensor-calculus-on-manifolds/coordinate-systems/the-sphere-and-two-charts.html"
+      },
+      "next": {
+        "title": "Skew coordinates",
+        "html_path": "tensor-calculus-on-manifolds/coordinate-systems/skew-coordinates.html"
+      }
+    },
+    {
+      "slug": "skew-coordinates",
+      "title": "Skew coordinates",
+      "html_path": "tensor-calculus-on-manifolds/coordinate-systems/skew-coordinates.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Coordinate systems on the sphere",
+          "html_path": "tensor-calculus-on-manifolds/coordinate-systems/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Standard coordinates",
+        "html_path": "tensor-calculus-on-manifolds/coordinate-systems/standard-coordinates.html"
+      },
+      "next": {
+        "title": "Changing charts",
+        "html_path": "tensor-calculus-on-manifolds/coordinate-systems/changing-charts.html"
+      }
+    },
+    {
+      "slug": "changing-charts",
+      "title": "Changing charts",
+      "html_path": "tensor-calculus-on-manifolds/coordinate-systems/changing-charts.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Coordinate systems on the sphere",
+          "html_path": "tensor-calculus-on-manifolds/coordinate-systems/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Skew coordinates",
+        "html_path": "tensor-calculus-on-manifolds/coordinate-systems/skew-coordinates.html"
+      },
+      "next": {
+        "title": "The stereographic chart",
+        "html_path": "tensor-calculus-on-manifolds/coordinate-systems/the-stereographic-chart.html"
+      }
+    },
+    {
+      "slug": "the-stereographic-chart",
+      "title": "The stereographic chart",
+      "html_path": "tensor-calculus-on-manifolds/coordinate-systems/the-stereographic-chart.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Coordinate systems on the sphere",
+          "html_path": "tensor-calculus-on-manifolds/coordinate-systems/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Changing charts",
+        "html_path": "tensor-calculus-on-manifolds/coordinate-systems/changing-charts.html"
+      },
+      "next": {
+        "title": "The round metric",
+        "html_path": "tensor-calculus-on-manifolds/coordinate-systems/the-round-metric.html"
+      }
+    },
+    {
+      "slug": "the-round-metric",
+      "title": "The round metric",
+      "html_path": "tensor-calculus-on-manifolds/coordinate-systems/the-round-metric.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Coordinate systems on the sphere",
+          "html_path": "tensor-calculus-on-manifolds/coordinate-systems/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The stereographic chart",
+        "html_path": "tensor-calculus-on-manifolds/coordinate-systems/the-stereographic-chart.html"
+      },
+      "next": {
+        "title": "A (1, 1)-tensor on the sphere",
+        "html_path": "tensor-calculus-on-manifolds/coordinate-systems/a-tensor-on-the-sphere.html"
+      }
+    },
+    {
+      "slug": "a-tensor-on-the-sphere",
+      "title": "A (1, 1)-tensor on the sphere",
+      "html_path": "tensor-calculus-on-manifolds/coordinate-systems/a-tensor-on-the-sphere.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Coordinate systems on the sphere",
+          "html_path": "tensor-calculus-on-manifolds/coordinate-systems/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The round metric",
+        "html_path": "tensor-calculus-on-manifolds/coordinate-systems/the-round-metric.html"
+      },
+      "next": {
+        "title": "Vector fields and flows",
+        "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/index.html"
+      }
+    },
+    {
+      "slug": "vector-fields-and-flows",
+      "title": "Vector fields and flows",
+      "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "A (1, 1)-tensor on the sphere",
+        "html_path": "tensor-calculus-on-manifolds/coordinate-systems/a-tensor-on-the-sphere.html"
+      },
+      "next": {
+        "title": "Vector fields",
+        "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/vector-fields.html"
+      }
+    },
+    {
+      "slug": "vector-fields",
+      "title": "Vector fields",
+      "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/vector-fields.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Vector fields and flows",
+          "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Vector fields and flows",
+        "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/index.html"
+      },
+      "next": {
+        "title": "Flows and the Lie bracket",
+        "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/flows-and-lie-bracket.html"
+      }
+    },
+    {
+      "slug": "flows-and-lie-bracket",
+      "title": "Flows and the Lie bracket",
+      "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/flows-and-lie-bracket.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Vector fields and flows",
+          "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Vector fields",
+        "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/vector-fields.html"
+      },
+      "next": {
+        "title": "Lie derivative",
+        "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/lie-derivative.html"
+      }
+    },
+    {
+      "slug": "lie-derivative",
+      "title": "Lie derivative",
+      "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/lie-derivative.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Vector fields and flows",
+          "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Flows and the Lie bracket",
+        "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/flows-and-lie-bracket.html"
+      },
+      "next": {
+        "title": "Differential forms",
+        "html_path": "tensor-calculus-on-manifolds/differential-forms/index.html"
+      }
+    },
+    {
+      "slug": "differential-forms",
+      "title": "Differential forms",
+      "html_path": "tensor-calculus-on-manifolds/differential-forms/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Lie derivative",
+        "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/lie-derivative.html"
+      },
+      "next": {
+        "title": "k-forms and the wedge product",
+        "html_path": "tensor-calculus-on-manifolds/differential-forms/k-forms-and-wedge.html"
+      }
+    },
+    {
+      "slug": "k-forms-and-wedge",
+      "title": "k-forms and the wedge product",
+      "html_path": "tensor-calculus-on-manifolds/differential-forms/k-forms-and-wedge.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Differential forms",
+          "html_path": "tensor-calculus-on-manifolds/differential-forms/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Differential forms",
+        "html_path": "tensor-calculus-on-manifolds/differential-forms/index.html"
+      },
+      "next": {
+        "title": "Exterior derivative and pullback",
+        "html_path": "tensor-calculus-on-manifolds/differential-forms/exterior-derivative-and-pullback.html"
+      }
+    },
+    {
+      "slug": "exterior-derivative-and-pullback",
+      "title": "Exterior derivative and pullback",
+      "html_path": "tensor-calculus-on-manifolds/differential-forms/exterior-derivative-and-pullback.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Differential forms",
+          "html_path": "tensor-calculus-on-manifolds/differential-forms/index.html"
+        }
+      ],
+      "prev": {
+        "title": "k-forms and the wedge product",
+        "html_path": "tensor-calculus-on-manifolds/differential-forms/k-forms-and-wedge.html"
+      },
+      "next": {
+        "title": "Closed and exact forms",
+        "html_path": "tensor-calculus-on-manifolds/differential-forms/closed-and-exact.html"
+      }
+    },
+    {
+      "slug": "closed-and-exact",
+      "title": "Closed and exact forms",
+      "html_path": "tensor-calculus-on-manifolds/differential-forms/closed-and-exact.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Differential forms",
+          "html_path": "tensor-calculus-on-manifolds/differential-forms/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Exterior derivative and pullback",
+        "html_path": "tensor-calculus-on-manifolds/differential-forms/exterior-derivative-and-pullback.html"
+      },
+      "next": {
+        "title": "Integration",
+        "html_path": "tensor-calculus-on-manifolds/integration/index.html"
+      }
+    },
+    {
+      "slug": "integration",
+      "title": "Integration",
+      "html_path": "tensor-calculus-on-manifolds/integration/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Closed and exact forms",
+        "html_path": "tensor-calculus-on-manifolds/differential-forms/closed-and-exact.html"
+      },
+      "next": {
+        "title": "Orientation and integration",
+        "html_path": "tensor-calculus-on-manifolds/integration/orientation-and-integration.html"
+      }
+    },
+    {
+      "slug": "orientation-and-integration",
+      "title": "Orientation and integration",
+      "html_path": "tensor-calculus-on-manifolds/integration/orientation-and-integration.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Integration",
+          "html_path": "tensor-calculus-on-manifolds/integration/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Integration",
+        "html_path": "tensor-calculus-on-manifolds/integration/index.html"
+      },
+      "next": {
+        "title": "Volume form and Hodge star",
+        "html_path": "tensor-calculus-on-manifolds/integration/volume-form-and-hodge-star.html"
+      }
+    },
+    {
+      "slug": "volume-form-and-hodge-star",
+      "title": "Volume form and Hodge star",
+      "html_path": "tensor-calculus-on-manifolds/integration/volume-form-and-hodge-star.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Integration",
+          "html_path": "tensor-calculus-on-manifolds/integration/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Orientation and integration",
+        "html_path": "tensor-calculus-on-manifolds/integration/orientation-and-integration.html"
+      },
+      "next": {
+        "title": "Stokes's theorem",
+        "html_path": "tensor-calculus-on-manifolds/integration/stokes-theorem.html"
+      }
+    },
+    {
+      "slug": "stokes-theorem",
+      "title": "Stokes's theorem",
+      "html_path": "tensor-calculus-on-manifolds/integration/stokes-theorem.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Integration",
+          "html_path": "tensor-calculus-on-manifolds/integration/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Volume form and Hodge star",
+        "html_path": "tensor-calculus-on-manifolds/integration/volume-form-and-hodge-star.html"
+      },
+      "next": {
+        "title": "Connection and curvature",
+        "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/index.html"
+      }
+    },
+    {
+      "slug": "connection-and-curvature",
+      "title": "Connection and curvature",
+      "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Stokes's theorem",
+        "html_path": "tensor-calculus-on-manifolds/integration/stokes-theorem.html"
+      },
+      "next": {
+        "title": "The connection",
+        "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/the-connection.html"
+      }
+    },
+    {
+      "slug": "the-connection",
+      "title": "The connection",
+      "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/the-connection.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Connection and curvature",
+          "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Connection and curvature",
+        "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/index.html"
+      },
+      "next": {
+        "title": "Covariant derivative, transport, geodesics",
+        "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/covariant-derivative.html"
+      }
+    },
+    {
+      "slug": "covariant-derivative",
+      "title": "Covariant derivative, transport, geodesics",
+      "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/covariant-derivative.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Connection and curvature",
+          "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The connection",
+        "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/the-connection.html"
+      },
+      "next": {
+        "title": "Killing vectors",
+        "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/killing-vectors.html"
+      }
+    },
+    {
+      "slug": "killing-vectors",
+      "title": "Killing vectors",
+      "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/killing-vectors.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Connection and curvature",
+          "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Covariant derivative, transport, geodesics",
+        "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/covariant-derivative.html"
+      },
+      "next": {
+        "title": "Torsion and curvature",
+        "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/torsion-and-curvature.html"
+      }
+    },
+    {
+      "slug": "torsion-and-curvature",
+      "title": "Torsion and curvature",
+      "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/torsion-and-curvature.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Connection and curvature",
+          "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Killing vectors",
+        "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/killing-vectors.html"
+      },
+      "next": {
+        "title": "Geodesic deviation",
+        "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/geodesic-deviation.html"
+      }
+    },
+    {
+      "slug": "geodesic-deviation",
+      "title": "Geodesic deviation",
+      "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/geodesic-deviation.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Connection and curvature",
+          "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Torsion and curvature",
+        "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/torsion-and-curvature.html"
+      },
+      "next": {
+        "title": "On the sphere",
+        "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/on-the-sphere.html"
+      }
+    },
+    {
+      "slug": "on-the-sphere",
+      "title": "On the sphere",
+      "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/on-the-sphere.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Connection and curvature",
+          "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Geodesic deviation",
+        "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/geodesic-deviation.html"
+      },
+      "next": {
+        "title": "De Rham cohomology",
+        "html_path": "tensor-calculus-on-manifolds/de-rham/index.html"
+      }
+    },
+    {
+      "slug": "de-rham",
+      "title": "De Rham cohomology",
+      "html_path": "tensor-calculus-on-manifolds/de-rham/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "On the sphere",
+        "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/on-the-sphere.html"
+      },
+      "next": {
+        "title": "De Rham cohomology",
+        "html_path": "tensor-calculus-on-manifolds/de-rham/cohomology.html"
+      }
+    },
+    {
+      "slug": "cohomology",
+      "title": "De Rham cohomology",
+      "html_path": "tensor-calculus-on-manifolds/de-rham/cohomology.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "De Rham cohomology",
+          "html_path": "tensor-calculus-on-manifolds/de-rham/index.html"
+        }
+      ],
+      "prev": {
+        "title": "De Rham cohomology",
+        "html_path": "tensor-calculus-on-manifolds/de-rham/index.html"
+      },
+      "next": {
+        "title": "The Poincaré lemma",
+        "html_path": "tensor-calculus-on-manifolds/de-rham/poincare-lemma.html"
+      }
+    },
+    {
+      "slug": "poincare-lemma",
+      "title": "The Poincaré lemma",
+      "html_path": "tensor-calculus-on-manifolds/de-rham/poincare-lemma.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "De Rham cohomology",
+          "html_path": "tensor-calculus-on-manifolds/de-rham/index.html"
+        }
+      ],
+      "prev": {
+        "title": "De Rham cohomology",
+        "html_path": "tensor-calculus-on-manifolds/de-rham/cohomology.html"
+      },
+      "next": {
+        "title": "Lagrangian mechanics",
+        "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/index.html"
+      }
+    },
+    {
+      "slug": "lagrangian-mechanics",
+      "title": "Lagrangian mechanics",
+      "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The Poincaré lemma",
+        "html_path": "tensor-calculus-on-manifolds/de-rham/poincare-lemma.html"
+      },
+      "next": {
+        "title": "Newtonian mechanics",
+        "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/newtonian-mechanics.html"
+      }
+    },
+    {
+      "slug": "newtonian-mechanics",
+      "title": "Newtonian mechanics",
+      "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/newtonian-mechanics.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Lagrangian mechanics",
+          "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Lagrangian mechanics",
+        "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/index.html"
+      },
+      "next": {
+        "title": "The kinetic metric",
+        "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/kinetic-metric.html"
+      }
+    },
+    {
+      "slug": "kinetic-metric",
+      "title": "The kinetic metric",
+      "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/kinetic-metric.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Lagrangian mechanics",
+          "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Newtonian mechanics",
+        "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/newtonian-mechanics.html"
+      },
+      "next": {
+        "title": "Action and the Euler–Lagrange equations",
+        "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/action-and-euler-lagrange.html"
+      }
+    },
+    {
+      "slug": "action-and-euler-lagrange",
+      "title": "Action and the Euler–Lagrange equations",
+      "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/action-and-euler-lagrange.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Lagrangian mechanics",
+          "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The kinetic metric",
+        "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/kinetic-metric.html"
+      },
+      "next": {
+        "title": "Covariant Newton",
+        "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/covariant-newton.html"
+      }
+    },
+    {
+      "slug": "covariant-newton",
+      "title": "Covariant Newton",
+      "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/covariant-newton.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Lagrangian mechanics",
+          "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Action and the Euler–Lagrange equations",
+        "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/action-and-euler-lagrange.html"
+      },
+      "next": {
+        "title": "Constraints and examples",
+        "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/constraints-and-examples.html"
+      }
+    },
+    {
+      "slug": "constraints-and-examples",
+      "title": "Constraints and examples",
+      "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/constraints-and-examples.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Lagrangian mechanics",
+          "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Covariant Newton",
+        "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/covariant-newton.html"
+      },
+      "next": {
+        "title": "Hamiltonian mechanics",
+        "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/index.html"
+      }
+    },
+    {
+      "slug": "hamiltonian-mechanics",
+      "title": "Hamiltonian mechanics",
+      "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Constraints and examples",
+        "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/constraints-and-examples.html"
+      },
+      "next": {
+        "title": "Legendre transform and Hamilton's equations",
+        "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/legendre-and-hamiltons-equations.html"
+      }
+    },
+    {
+      "slug": "legendre-and-hamiltons-equations",
+      "title": "Legendre transform and Hamilton's equations",
+      "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/legendre-and-hamiltons-equations.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Hamiltonian mechanics",
+          "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Hamiltonian mechanics",
+        "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/index.html"
+      },
+      "next": {
+        "title": "Phase space and the symplectic form",
+        "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/phase-space-and-symplectic-form.html"
+      }
+    },
+    {
+      "slug": "phase-space-and-symplectic-form",
+      "title": "Phase space and the symplectic form",
+      "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/phase-space-and-symplectic-form.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Hamiltonian mechanics",
+          "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Legendre transform and Hamilton's equations",
+        "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/legendre-and-hamiltons-equations.html"
+      },
+      "next": {
+        "title": "The action as a function and Hamilton–Jacobi",
+        "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/hamilton-jacobi.html"
+      }
+    },
+    {
+      "slug": "hamilton-jacobi",
+      "title": "The action as a function and Hamilton–Jacobi",
+      "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/hamilton-jacobi.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Hamiltonian mechanics",
+          "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Phase space and the symplectic form",
+        "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/phase-space-and-symplectic-form.html"
+      },
+      "next": {
+        "title": "Symmetry and Noether's theorem",
+        "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/index.html"
+      }
+    },
+    {
+      "slug": "symmetry-and-noether",
+      "title": "Symmetry and Noether's theorem",
+      "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The action as a function and Hamilton–Jacobi",
+        "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/hamilton-jacobi.html"
+      },
+      "next": {
+        "title": "The theorem",
+        "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/noethers-theorem.html"
+      }
+    },
+    {
+      "slug": "noethers-theorem",
+      "title": "The theorem",
+      "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/noethers-theorem.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Symmetry and Noether's theorem",
+          "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Symmetry and Noether's theorem",
+        "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/index.html"
+      },
+      "next": {
+        "title": "Killing symmetries and the sphere",
+        "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/symmetry-and-the-sphere.html"
+      }
+    },
+    {
+      "slug": "symmetry-and-the-sphere",
+      "title": "Killing symmetries and the sphere",
+      "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/symmetry-and-the-sphere.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Symmetry and Noether's theorem",
+          "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The theorem",
+        "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/noethers-theorem.html"
+      },
+      "next": {
+        "title": "Examples",
+        "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/examples.html"
+      }
+    },
+    {
+      "slug": "examples",
+      "title": "Examples",
+      "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/examples.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Symmetry and Noether's theorem",
+          "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Killing symmetries and the sphere",
+        "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/symmetry-and-the-sphere.html"
+      },
+      "next": {
+        "title": "The rigid body",
+        "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/rigid-body.html"
+      }
+    },
+    {
+      "slug": "rigid-body",
+      "title": "The rigid body",
+      "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/rigid-body.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Symmetry and Noether's theorem",
+          "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Examples",
+        "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/examples.html"
+      },
+      "next": {
+        "title": "Special relativity",
+        "html_path": "tensor-calculus-on-manifolds/special-relativity/index.html"
+      }
+    },
+    {
+      "slug": "special-relativity",
+      "title": "Special relativity",
+      "html_path": "tensor-calculus-on-manifolds/special-relativity/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The rigid body",
+        "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/rigid-body.html"
+      },
+      "next": {
+        "title": "Minkowski spacetime",
+        "html_path": "tensor-calculus-on-manifolds/special-relativity/minkowski-spacetime.html"
+      }
+    },
+    {
+      "slug": "minkowski-spacetime",
+      "title": "Minkowski spacetime",
+      "html_path": "tensor-calculus-on-manifolds/special-relativity/minkowski-spacetime.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Special relativity",
+          "html_path": "tensor-calculus-on-manifolds/special-relativity/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Special relativity",
+        "html_path": "tensor-calculus-on-manifolds/special-relativity/index.html"
+      },
+      "next": {
+        "title": "The relativistic particle",
+        "html_path": "tensor-calculus-on-manifolds/special-relativity/relativistic-particle.html"
+      }
+    },
+    {
+      "slug": "relativistic-particle",
+      "title": "The relativistic particle",
+      "html_path": "tensor-calculus-on-manifolds/special-relativity/relativistic-particle.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Special relativity",
+          "html_path": "tensor-calculus-on-manifolds/special-relativity/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Minkowski spacetime",
+        "html_path": "tensor-calculus-on-manifolds/special-relativity/minkowski-spacetime.html"
+      },
+      "next": {
+        "title": "Fields and stress–energy",
+        "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/index.html"
+      }
+    },
+    {
+      "slug": "fields-and-stress-energy",
+      "title": "Fields and stress–energy",
+      "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The relativistic particle",
+        "html_path": "tensor-calculus-on-manifolds/special-relativity/relativistic-particle.html"
+      },
+      "next": {
+        "title": "Lagrangian field theory",
+        "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/lagrangian-field-theory.html"
+      }
+    },
+    {
+      "slug": "lagrangian-field-theory",
+      "title": "Lagrangian field theory",
+      "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/lagrangian-field-theory.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Fields and stress–energy",
+          "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Fields and stress–energy",
+        "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/index.html"
+      },
+      "next": {
+        "title": "The stress–energy tensor",
+        "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/stress-energy-tensor.html"
+      }
+    },
+    {
+      "slug": "stress-energy-tensor",
+      "title": "The stress–energy tensor",
+      "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/stress-energy-tensor.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Fields and stress–energy",
+          "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Lagrangian field theory",
+        "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/lagrangian-field-theory.html"
+      },
+      "next": {
+        "title": "The electromagnetic potential as a connection",
+        "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/gauge-connection.html"
+      }
+    },
+    {
+      "slug": "gauge-connection",
+      "title": "The electromagnetic potential as a connection",
+      "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/gauge-connection.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Fields and stress–energy",
+          "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The stress–energy tensor",
+        "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/stress-energy-tensor.html"
+      },
+      "next": {
+        "title": "General relativity",
+        "html_path": "tensor-calculus-on-manifolds/general-relativity/index.html"
+      }
+    },
+    {
+      "slug": "general-relativity",
+      "title": "General relativity",
+      "html_path": "tensor-calculus-on-manifolds/general-relativity/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The electromagnetic potential as a connection",
+        "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/gauge-connection.html"
+      },
+      "next": {
+        "title": "The Einstein equations",
+        "html_path": "tensor-calculus-on-manifolds/general-relativity/einstein-equations.html"
+      }
+    },
+    {
+      "slug": "einstein-equations",
+      "title": "The Einstein equations",
+      "html_path": "tensor-calculus-on-manifolds/general-relativity/einstein-equations.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "General relativity",
+          "html_path": "tensor-calculus-on-manifolds/general-relativity/index.html"
+        }
+      ],
+      "prev": {
+        "title": "General relativity",
+        "html_path": "tensor-calculus-on-manifolds/general-relativity/index.html"
+      },
+      "next": {
+        "title": "Schwarzschild — the torsion-free worked example",
+        "html_path": "tensor-calculus-on-manifolds/general-relativity/schwarzschild.html"
+      }
+    },
+    {
+      "slug": "schwarzschild",
+      "title": "Schwarzschild — the torsion-free worked example",
+      "html_path": "tensor-calculus-on-manifolds/general-relativity/schwarzschild.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "General relativity",
+          "html_path": "tensor-calculus-on-manifolds/general-relativity/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The Einstein equations",
+        "html_path": "tensor-calculus-on-manifolds/general-relativity/einstein-equations.html"
+      },
+      "next": {
+        "title": "Einstein–Cartan — gravity with torsion",
+        "html_path": "tensor-calculus-on-manifolds/general-relativity/einstein-cartan.html"
+      }
+    },
+    {
+      "slug": "einstein-cartan",
+      "title": "Einstein–Cartan — gravity with torsion",
+      "html_path": "tensor-calculus-on-manifolds/general-relativity/einstein-cartan.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "General relativity",
+          "html_path": "tensor-calculus-on-manifolds/general-relativity/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Schwarzschild — the torsion-free worked example",
+        "html_path": "tensor-calculus-on-manifolds/general-relativity/schwarzschild.html"
+      },
+      "next": {
+        "title": "The Newtonian limit",
+        "html_path": "tensor-calculus-on-manifolds/general-relativity/newtonian-limit.html"
+      }
+    },
+    {
+      "slug": "newtonian-limit",
+      "title": "The Newtonian limit",
+      "html_path": "tensor-calculus-on-manifolds/general-relativity/newtonian-limit.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "General relativity",
+          "html_path": "tensor-calculus-on-manifolds/general-relativity/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Einstein–Cartan — gravity with torsion",
+        "html_path": "tensor-calculus-on-manifolds/general-relativity/einstein-cartan.html"
+      },
+      "next": {
+        "title": "Newton–Cartan gravity",
+        "html_path": "tensor-calculus-on-manifolds/general-relativity/newton-cartan.html"
+      }
+    },
+    {
+      "slug": "newton-cartan",
+      "title": "Newton–Cartan gravity",
+      "html_path": "tensor-calculus-on-manifolds/general-relativity/newton-cartan.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "General relativity",
+          "html_path": "tensor-calculus-on-manifolds/general-relativity/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The Newtonian limit",
+        "html_path": "tensor-calculus-on-manifolds/general-relativity/newtonian-limit.html"
+      },
+      "next": {
+        "title": "Notes",
+        "html_path": "tensor-calculus-on-manifolds/notes.html"
+      }
+    },
+    {
+      "slug": "notes",
+      "title": "Notes",
+      "notes": true,
+      "html_path": "tensor-calculus-on-manifolds/notes.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Newton–Cartan gravity",
+        "html_path": "tensor-calculus-on-manifolds/general-relativity/newton-cartan.html"
+      },
+      "next": null
+    }
+  ],
+  "uses_latin": false,
+  "this_text": [
+    {
+      "label": "Notes",
+      "html_path": "tensor-calculus-on-manifolds/notes.html"
+    }
+  ],
+  "collection": {
+    "id": "mathematical-physics",
+    "html_path": "mathematical-physics/index.html",
+    "title": "Mathematical Physics",
+    "summary": "Geometry, mechanics and gravity in one tensor language, and quantum mechanics beside the classical, with one shared notation.",
+    "intro_html": "<p>Mathematics for physics, read as one body of work. The texts share one notation and one set of conventions, stated once and linked wherever a formula depends on them.</p>",
+    "works": [
+      {
+        "slug": "tensor-calculus-on-manifolds",
+        "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+        "short_title": "Tensor Calculus",
+        "author": "Matthew Litwin",
+        "summary": "A reference that develops the calculus of smooth manifolds from scratch and carries one tensor formulation from classical mechanics through to general relativity. Part I builds manifolds, tensors and the metric, with the sphere as a running example. Part II is calculus on a manifold with a metric — flows, forms, integration, the Levi-Civita connection and curvature — marking what holds without one. Part III is Lagrangian and Hamiltonian mechanics with kinetic energy as the metric, so Newton's law is covariant and symmetries are Killing fields. Part IV reaches special relativity, field theory and the stress–energy tensor, the Einstein equations, Schwarzschild, Einstein–Cartan, the Newtonian limit and Newton–Cartan gravity.",
+        "html_path": "tensor-calculus-on-manifolds/index.html"
+      },
+      {
+        "slug": "quantum-mechanics",
+        "title": "Quantum Mechanics — the Basics, beside the Classical",
+        "short_title": "Quantum Mechanics",
+        "author": "Matthew Litwin",
+        "summary": "A reference for the basics of quantum mechanics written beside its classical counterpart. States and observables, dynamics, canonical quantization, the harmonic oscillator, and onward, each structure set next to the Hamiltonian mechanics of the tensor book, with the places where the correspondence breaks.",
+        "html_path": "quantum-mechanics/index.html"
+      }
+    ],
+    "study": [
+      {
+        "title": "Formulary",
+        "html_path": "_language/math/formulary/index.html"
+      },
+      {
+        "title": "Notation",
+        "html_path": "_language/math/notation/index.html"
+      }
+    ],
+    "menu": [
+      {
+        "title": "Texts",
+        "items": [
+          {
+            "works": "all"
+          }
+        ]
+      },
+      {
+        "title": "Notation",
+        "items": [
+          {
+            "page": "_language/math/formulary/index.html",
+            "title": "Formulary",
+            "desc": "every shared concept and formula"
+          },
+          {
+            "page": "_language/math/notation/index.html",
+            "title": "Notation and conventions",
+            "desc": "reading formulas; signs and units, with other books'"
+          },
+          {
+            "guide": "greek-alphabet",
+            "title": "Greek alphabet",
+            "desc": "the letters and their names"
+          }
+        ]
+      }
+    ]
+  }
+}

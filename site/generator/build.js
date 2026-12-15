@@ -598,6 +598,12 @@ async function loadFormulas() {
     if (id.startsWith('_')) continue;
     const where = `${FORMULAS_JSON}: formula "${id}"`;
     validateFormula(where, f);
+    const labels = new Set(f.renderings.map((r) => r.label));
+    for (const a of f.agree ?? []) {
+      for (const l of a.renderings ?? [a.chain]) {
+        if (!labels.has(l)) throw new Error(`${where}: agree names "${l}", which is not one of its renderings.`);
+      }
+    }
     let defined = null;
     if (f.defined) {
       const abs = path.join(CONTENT_DIR, f.defined);

@@ -187,6 +187,12 @@ export const FormulaSchema = z.object({
       symplectic: z.enum(['abraham-marsden']).optional(),
     }).strict().optional(),
   }).strict()).min(1),
+  // Renderings that must agree, checked by site/math/agree.py: two labels and
+  // a substitution, or a chain (one label) whose sides are equal.
+  agree: z.array(z.union([
+    z.object({ renderings: z.tuple([z.string(), z.string()]), substitute: z.record(z.string()).optional() }).strict(),
+    z.object({ chain: z.string(), substitute: z.record(z.string()).optional() }).strict(),
+  ])).optional(),
 }).strict();
 
 export function validateFormula(where, data) {

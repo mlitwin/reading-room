@@ -1,0 +1,1356 @@
+{
+  "generated_at": "2026-12-15T03:43:06.662Z",
+  "pieces": [
+    {
+      "slug": "quantum-mechanics",
+      "title": "Quantum Mechanics — the Basics, beside the Classical",
+      "author": "Matthew Litwin",
+      "date": "2026-12-14",
+      "tags": [
+        "physics",
+        "quantum-mechanics",
+        "hilbert-space",
+        "hamiltonian",
+        "classical-limit"
+      ],
+      "summary": "A reference for the basics of quantum mechanics written beside its classical counterpart. States and observables, dynamics, canonical quantization, the harmonic oscillator, and onward, each structure set next to the Hamiltonian mechanics of the tensor book, with the places where the correspondence breaks.",
+      "html_path": "quantum-mechanics/index.html",
+      "short_title": "Quantum Mechanics",
+      "collection": "mathematical-physics",
+      "structure": {
+        "slug": "quantum-mechanics",
+        "title": "Quantum Mechanics — the Basics, beside the Classical",
+        "html_path": "quantum-mechanics/index.html",
+        "items": [
+          {
+            "slug": "states-and-observables",
+            "title": "States and observables",
+            "html_path": "quantum-mechanics/states-and-observables/index.html",
+            "items": [
+              {
+                "slug": "hilbert-space",
+                "title": "Hilbert space and Dirac notation",
+                "html_path": "quantum-mechanics/states-and-observables/hilbert-space.html"
+              },
+              {
+                "slug": "observables-and-measurement",
+                "title": "Observables and measurement",
+                "html_path": "quantum-mechanics/states-and-observables/observables-and-measurement.html"
+              },
+              {
+                "slug": "uncertainty",
+                "title": "The uncertainty relation",
+                "html_path": "quantum-mechanics/states-and-observables/uncertainty.html"
+              }
+            ]
+          },
+          {
+            "slug": "dynamics",
+            "title": "Dynamics",
+            "html_path": "quantum-mechanics/dynamics/index.html",
+            "items": [
+              {
+                "slug": "schrodinger-equation",
+                "title": "The Schrödinger equation",
+                "html_path": "quantum-mechanics/dynamics/schrodinger-equation.html"
+              },
+              {
+                "slug": "pictures",
+                "title": "Pictures",
+                "html_path": "quantum-mechanics/dynamics/pictures.html"
+              },
+              {
+                "slug": "free-particle",
+                "title": "The free particle",
+                "html_path": "quantum-mechanics/dynamics/free-particle.html"
+              }
+            ]
+          },
+          {
+            "slug": "canonical-quantization",
+            "title": "Canonical quantization",
+            "html_path": "quantum-mechanics/canonical-quantization/index.html",
+            "items": [
+              {
+                "slug": "brackets-to-commutators",
+                "title": "From brackets to commutators",
+                "html_path": "quantum-mechanics/canonical-quantization/brackets-to-commutators.html"
+              },
+              {
+                "slug": "what-quantization-cannot-do",
+                "title": "What quantization cannot do",
+                "html_path": "quantum-mechanics/canonical-quantization/what-quantization-cannot-do.html"
+              }
+            ]
+          },
+          {
+            "slug": "harmonic-oscillator",
+            "title": "The harmonic oscillator",
+            "html_path": "quantum-mechanics/harmonic-oscillator/index.html",
+            "items": [
+              {
+                "slug": "ladder-operators",
+                "title": "Ladder operators and the spectrum",
+                "html_path": "quantum-mechanics/harmonic-oscillator/ladder-operators.html"
+              },
+              {
+                "slug": "coherent-states",
+                "title": "Coherent states",
+                "html_path": "quantum-mechanics/harmonic-oscillator/coherent-states.html"
+              }
+            ]
+          },
+          {
+            "slug": "angular-momentum",
+            "title": "Angular momentum and spin",
+            "html_path": "quantum-mechanics/angular-momentum/index.html",
+            "items": [
+              {
+                "slug": "orbital-angular-momentum",
+                "title": "Orbital angular momentum",
+                "html_path": "quantum-mechanics/angular-momentum/orbital-angular-momentum.html"
+              },
+              {
+                "slug": "spin",
+                "title": "Spin",
+                "html_path": "quantum-mechanics/angular-momentum/spin.html"
+              }
+            ]
+          },
+          {
+            "slug": "hydrogen",
+            "title": "Hydrogen",
+            "html_path": "quantum-mechanics/hydrogen/index.html",
+            "items": [
+              {
+                "slug": "the-spectrum",
+                "title": "The spectrum",
+                "html_path": "quantum-mechanics/hydrogen/the-spectrum.html"
+              },
+              {
+                "slug": "hidden-symmetry",
+                "title": "The hidden symmetry",
+                "html_path": "quantum-mechanics/hydrogen/hidden-symmetry.html"
+              }
+            ]
+          },
+          {
+            "slug": "classical-limit",
+            "title": "Phase space and the classical limit",
+            "html_path": "quantum-mechanics/classical-limit/index.html",
+            "items": [
+              {
+                "slug": "wigner-and-moyal",
+                "title": "The Wigner function and the Moyal bracket",
+                "html_path": "quantum-mechanics/classical-limit/wigner-and-moyal.html"
+              },
+              {
+                "slug": "wkb",
+                "title": "WKB",
+                "html_path": "quantum-mechanics/classical-limit/wkb.html"
+              }
+            ]
+          },
+          {
+            "slug": "symmetry",
+            "title": "Symmetry",
+            "html_path": "quantum-mechanics/symmetry/index.html",
+            "items": [
+              {
+                "slug": "wigner-theorem",
+                "title": "Wigner's theorem",
+                "html_path": "quantum-mechanics/symmetry/wigner-theorem.html"
+              },
+              {
+                "slug": "galilei-and-bargmann",
+                "title": "Galilei and Bargmann",
+                "html_path": "quantum-mechanics/symmetry/galilei-and-bargmann.html"
+              }
+            ]
+          },
+          {
+            "slug": "path-integral",
+            "title": "The path integral",
+            "html_path": "quantum-mechanics/path-integral/index.html",
+            "items": [
+              {
+                "slug": "propagator",
+                "title": "Propagator and paths",
+                "html_path": "quantum-mechanics/path-integral/propagator.html"
+              },
+              {
+                "slug": "stationary-phase",
+                "title": "Stationary phase",
+                "html_path": "quantum-mechanics/path-integral/stationary-phase.html"
+              }
+            ]
+          },
+          {
+            "slug": "relativistic",
+            "title": "Relativistic wave equations",
+            "html_path": "quantum-mechanics/relativistic/index.html",
+            "items": [
+              {
+                "slug": "klein-gordon",
+                "title": "Klein–Gordon",
+                "html_path": "quantum-mechanics/relativistic/klein-gordon.html"
+              },
+              {
+                "slug": "dirac",
+                "title": "Dirac",
+                "html_path": "quantum-mechanics/relativistic/dirac.html"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "milton-history-of-britain",
+      "title": "Milton: The History of Britain",
+      "author": "John Milton",
+      "date": "2026-11-19",
+      "tags": [
+        "milton",
+        "history",
+        "prose",
+        "early-modern",
+        "britain"
+      ],
+      "summary": "Milton's History of Britain (1670), from the legendary Brutus to the Norman Conquest, in the 1671 printing as edited by Thomas H. Luxon for the John Milton Reading Room. The editor's annotations open as popovers, and the old spellings show their modern forms when you tap them. The suppressed \"Digression\" on the Long Parliament follows Book III in its manuscript form.",
+      "html_path": "milton-history-of-britain/index.html",
+      "short_title": "History of Britain",
+      "structure": {
+        "slug": "milton-history-of-britain",
+        "title": "Milton: The History of Britain",
+        "html_path": "milton-history-of-britain/index.html",
+        "items": [
+          {
+            "slug": "introduction",
+            "title": "Introduction",
+            "html_path": "milton-history-of-britain/introduction.html"
+          },
+          {
+            "slug": "book-1",
+            "title": "Book I",
+            "html_path": "milton-history-of-britain/book-1.html"
+          },
+          {
+            "slug": "book-2",
+            "title": "Book II",
+            "html_path": "milton-history-of-britain/book-2.html"
+          },
+          {
+            "slug": "book-3",
+            "title": "Book III",
+            "html_path": "milton-history-of-britain/book-3.html"
+          },
+          {
+            "slug": "digression-ms",
+            "title": "The Digression (Manuscript)",
+            "html_path": "milton-history-of-britain/digression-ms.html"
+          },
+          {
+            "slug": "book-4",
+            "title": "Book IV",
+            "html_path": "milton-history-of-britain/book-4.html"
+          },
+          {
+            "slug": "book-5",
+            "title": "Book V",
+            "html_path": "milton-history-of-britain/book-5/index.html",
+            "items": [
+              {
+                "slug": "ecbert",
+                "title": "Ecbert",
+                "html_path": "milton-history-of-britain/book-5/ecbert.html"
+              },
+              {
+                "slug": "ethelwolf",
+                "title": "Ethelwolf",
+                "html_path": "milton-history-of-britain/book-5/ethelwolf.html"
+              },
+              {
+                "slug": "ethelbald-and-ethelbert",
+                "title": "Ethelbald, and Ethelbert",
+                "html_path": "milton-history-of-britain/book-5/ethelbald-and-ethelbert.html"
+              },
+              {
+                "slug": "ethelbert-alone",
+                "title": "Ethelbert alone",
+                "html_path": "milton-history-of-britain/book-5/ethelbert-alone.html"
+              },
+              {
+                "slug": "ethelred",
+                "title": "Ethelred",
+                "html_path": "milton-history-of-britain/book-5/ethelred.html"
+              },
+              {
+                "slug": "alfred",
+                "title": "Alfred",
+                "html_path": "milton-history-of-britain/book-5/alfred.html"
+              },
+              {
+                "slug": "edward-the-elder",
+                "title": "Edward the Elder",
+                "html_path": "milton-history-of-britain/book-5/edward-the-elder.html"
+              },
+              {
+                "slug": "athelstan",
+                "title": "Athelstan",
+                "html_path": "milton-history-of-britain/book-5/athelstan.html"
+              },
+              {
+                "slug": "edmund",
+                "title": "Edmund",
+                "html_path": "milton-history-of-britain/book-5/edmund.html"
+              },
+              {
+                "slug": "edred",
+                "title": "Edred",
+                "html_path": "milton-history-of-britain/book-5/edred.html"
+              },
+              {
+                "slug": "edwi",
+                "title": "Edwi",
+                "html_path": "milton-history-of-britain/book-5/edwi.html"
+              },
+              {
+                "slug": "edgar",
+                "title": "Edgar",
+                "html_path": "milton-history-of-britain/book-5/edgar.html"
+              }
+            ]
+          },
+          {
+            "slug": "book-6",
+            "title": "Book VI",
+            "html_path": "milton-history-of-britain/book-6/index.html",
+            "items": [
+              {
+                "slug": "edward-the-younger",
+                "title": "Edward the Younger",
+                "html_path": "milton-history-of-britain/book-6/edward-the-younger.html"
+              },
+              {
+                "slug": "ethelred",
+                "title": "Ethelred",
+                "html_path": "milton-history-of-britain/book-6/ethelred.html"
+              },
+              {
+                "slug": "edmund-ironside",
+                "title": "Edmund Ironside",
+                "html_path": "milton-history-of-britain/book-6/edmund-ironside.html"
+              },
+              {
+                "slug": "canute-or-knute",
+                "title": "Canute, or Knute",
+                "html_path": "milton-history-of-britain/book-6/canute-or-knute.html"
+              },
+              {
+                "slug": "harold",
+                "title": "Harold",
+                "html_path": "milton-history-of-britain/book-6/harold.html"
+              },
+              {
+                "slug": "hardecnute",
+                "title": "Hardecnute",
+                "html_path": "milton-history-of-britain/book-6/hardecnute.html"
+              },
+              {
+                "slug": "edward-the-confessor",
+                "title": "Edward the Confessor",
+                "html_path": "milton-history-of-britain/book-6/edward-the-confessor.html"
+              },
+              {
+                "slug": "harold-son-of-earl-godwin",
+                "title": "Harold Son of Earl Godwin",
+                "html_path": "milton-history-of-britain/book-6/harold-son-of-earl-godwin.html"
+              }
+            ]
+          },
+          {
+            "slug": "character-1681",
+            "title": "The Character of the Long Parliament (1681)",
+            "html_path": "milton-history-of-britain/character-1681.html"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "marvell-hortus",
+      "title": "Marvell: Hortus / The Garden",
+      "author": "Andrew Marvell",
+      "date": "2026-06-30",
+      "tags": [
+        "latin",
+        "marvell",
+        "poetry",
+        "metaphysical",
+        "parallel-text"
+      ],
+      "summary": "Marvell's Latin poem \"Hortus\" with his English \"The Garden\" alongside — two poems on one theme, not a translation.",
+      "html_path": "marvell-hortus/index.html",
+      "short_title": "Hortus",
+      "collection": "latin",
+      "structure": {
+        "slug": "marvell-hortus",
+        "title": "Marvell: Hortus / The Garden",
+        "html_path": "marvell-hortus/index.html",
+        "items": [
+          {
+            "slug": "book1-01",
+            "title": "Quisnam adeo, mortale genus, praecordia versat?",
+            "html_path": "marvell-hortus/book1-01.html"
+          },
+          {
+            "slug": "book1-02",
+            "title": "Alma Quies, teneo te!",
+            "html_path": "marvell-hortus/book1-02.html"
+          },
+          {
+            "slug": "book1-03",
+            "title": "Virgineae quem non suspendit Gratia formae?",
+            "html_path": "marvell-hortus/book1-03.html"
+          },
+          {
+            "slug": "book1-04",
+            "title": "O charae Platanus, Cyparissus, Populus, Ulmus!",
+            "html_path": "marvell-hortus/book1-04.html"
+          },
+          {
+            "slug": "book1-09",
+            "title": "Nec tu, Opifex horti, grato sine carmine abibis",
+            "html_path": "marvell-hortus/book1-09.html"
+          },
+          {
+            "slug": "notes",
+            "title": "Notes on the text",
+            "html_path": "marvell-hortus/notes.html"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "tensor-calculus-on-manifolds",
+      "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+      "author": "Matthew Litwin",
+      "date": "2026-06-23",
+      "tags": [
+        "mathematics",
+        "physics",
+        "manifolds",
+        "tensors",
+        "differential-geometry",
+        "classical-mechanics",
+        "lagrangian",
+        "hamiltonian",
+        "general-relativity"
+      ],
+      "summary": "A reference that develops the calculus of smooth manifolds from scratch and carries one tensor formulation from classical mechanics through to general relativity. Part I builds manifolds, tensors and the metric, with the sphere as a running example. Part II is calculus on a manifold with a metric — flows, forms, integration, the Levi-Civita connection and curvature — marking what holds without one. Part III is Lagrangian and Hamiltonian mechanics with kinetic energy as the metric, so Newton's law is covariant and symmetries are Killing fields. Part IV reaches special relativity, field theory and the stress–energy tensor, the Einstein equations, Schwarzschild, Einstein–Cartan, the Newtonian limit and Newton–Cartan gravity.",
+      "html_path": "tensor-calculus-on-manifolds/index.html",
+      "short_title": "Tensor Calculus",
+      "collection": "mathematical-physics",
+      "structure": {
+        "slug": "tensor-calculus-on-manifolds",
+        "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+        "html_path": "tensor-calculus-on-manifolds/index.html",
+        "items": [
+          {
+            "slug": "notation",
+            "title": "Notation and conventions",
+            "html_path": "tensor-calculus-on-manifolds/notation.html"
+          },
+          {
+            "slug": "manifolds",
+            "title": "Manifolds",
+            "html_path": "tensor-calculus-on-manifolds/manifolds/index.html",
+            "items": [
+              {
+                "slug": "charts-and-smooth-maps",
+                "title": "Manifolds, charts, smooth maps",
+                "html_path": "tensor-calculus-on-manifolds/manifolds/charts-and-smooth-maps.html"
+              },
+              {
+                "slug": "tangent-space",
+                "title": "Tangent space",
+                "html_path": "tensor-calculus-on-manifolds/manifolds/tangent-space.html"
+              },
+              {
+                "slug": "cotangent-space",
+                "title": "Cotangent space and 1-forms",
+                "html_path": "tensor-calculus-on-manifolds/manifolds/cotangent-space.html"
+              }
+            ]
+          },
+          {
+            "slug": "tensors",
+            "title": "Tensors",
+            "html_path": "tensor-calculus-on-manifolds/tensors/index.html",
+            "items": [
+              {
+                "slug": "multilinear-and-rank",
+                "title": "Multilinear maps and rank",
+                "html_path": "tensor-calculus-on-manifolds/tensors/multilinear-and-rank.html"
+              },
+              {
+                "slug": "coordinate-components",
+                "title": "Coordinate components and the transformation rule",
+                "html_path": "tensor-calculus-on-manifolds/tensors/coordinate-components.html"
+              },
+              {
+                "slug": "co-contra-vs-k-forms",
+                "title": "Two languages, side by side",
+                "html_path": "tensor-calculus-on-manifolds/tensors/co-contra-vs-k-forms.html"
+              }
+            ]
+          },
+          {
+            "slug": "metric",
+            "title": "The metric",
+            "html_path": "tensor-calculus-on-manifolds/metric/index.html",
+            "items": [
+              {
+                "slug": "the-metric-tensor",
+                "title": "The metric tensor",
+                "html_path": "tensor-calculus-on-manifolds/metric/the-metric-tensor.html"
+              },
+              {
+                "slug": "raising-and-lowering",
+                "title": "Raising and lowering",
+                "html_path": "tensor-calculus-on-manifolds/metric/raising-and-lowering.html"
+              }
+            ]
+          },
+          {
+            "slug": "coordinate-systems",
+            "title": "Coordinate systems on the sphere",
+            "html_path": "tensor-calculus-on-manifolds/coordinate-systems/index.html",
+            "items": [
+              {
+                "slug": "the-sphere-and-two-charts",
+                "title": "The sphere and two charts",
+                "html_path": "tensor-calculus-on-manifolds/coordinate-systems/the-sphere-and-two-charts.html"
+              },
+              {
+                "slug": "standard-coordinates",
+                "title": "Standard coordinates",
+                "html_path": "tensor-calculus-on-manifolds/coordinate-systems/standard-coordinates.html"
+              },
+              {
+                "slug": "skew-coordinates",
+                "title": "Skew coordinates",
+                "html_path": "tensor-calculus-on-manifolds/coordinate-systems/skew-coordinates.html"
+              },
+              {
+                "slug": "changing-charts",
+                "title": "Changing charts",
+                "html_path": "tensor-calculus-on-manifolds/coordinate-systems/changing-charts.html"
+              },
+              {
+                "slug": "the-stereographic-chart",
+                "title": "The stereographic chart",
+                "html_path": "tensor-calculus-on-manifolds/coordinate-systems/the-stereographic-chart.html"
+              },
+              {
+                "slug": "the-round-metric",
+                "title": "The round metric",
+                "html_path": "tensor-calculus-on-manifolds/coordinate-systems/the-round-metric.html"
+              },
+              {
+                "slug": "a-tensor-on-the-sphere",
+                "title": "A (1, 1)-tensor on the sphere",
+                "html_path": "tensor-calculus-on-manifolds/coordinate-systems/a-tensor-on-the-sphere.html"
+              }
+            ]
+          },
+          {
+            "slug": "vector-fields-and-flows",
+            "title": "Vector fields and flows",
+            "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/index.html",
+            "items": [
+              {
+                "slug": "vector-fields",
+                "title": "Vector fields",
+                "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/vector-fields.html"
+              },
+              {
+                "slug": "flows-and-lie-bracket",
+                "title": "Flows and the Lie bracket",
+                "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/flows-and-lie-bracket.html"
+              },
+              {
+                "slug": "lie-derivative",
+                "title": "Lie derivative",
+                "html_path": "tensor-calculus-on-manifolds/vector-fields-and-flows/lie-derivative.html"
+              }
+            ]
+          },
+          {
+            "slug": "differential-forms",
+            "title": "Differential forms",
+            "html_path": "tensor-calculus-on-manifolds/differential-forms/index.html",
+            "items": [
+              {
+                "slug": "k-forms-and-wedge",
+                "title": "k-forms and the wedge product",
+                "html_path": "tensor-calculus-on-manifolds/differential-forms/k-forms-and-wedge.html"
+              },
+              {
+                "slug": "exterior-derivative-and-pullback",
+                "title": "Exterior derivative and pullback",
+                "html_path": "tensor-calculus-on-manifolds/differential-forms/exterior-derivative-and-pullback.html"
+              },
+              {
+                "slug": "closed-and-exact",
+                "title": "Closed and exact forms",
+                "html_path": "tensor-calculus-on-manifolds/differential-forms/closed-and-exact.html"
+              }
+            ]
+          },
+          {
+            "slug": "integration",
+            "title": "Integration",
+            "html_path": "tensor-calculus-on-manifolds/integration/index.html",
+            "items": [
+              {
+                "slug": "orientation-and-integration",
+                "title": "Orientation and integration",
+                "html_path": "tensor-calculus-on-manifolds/integration/orientation-and-integration.html"
+              },
+              {
+                "slug": "volume-form-and-hodge-star",
+                "title": "Volume form and Hodge star",
+                "html_path": "tensor-calculus-on-manifolds/integration/volume-form-and-hodge-star.html"
+              },
+              {
+                "slug": "stokes-theorem",
+                "title": "Stokes's theorem",
+                "html_path": "tensor-calculus-on-manifolds/integration/stokes-theorem.html"
+              }
+            ]
+          },
+          {
+            "slug": "connection-and-curvature",
+            "title": "Connection and curvature",
+            "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/index.html",
+            "items": [
+              {
+                "slug": "the-connection",
+                "title": "The connection",
+                "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/the-connection.html"
+              },
+              {
+                "slug": "covariant-derivative",
+                "title": "Covariant derivative, transport, geodesics",
+                "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/covariant-derivative.html"
+              },
+              {
+                "slug": "killing-vectors",
+                "title": "Killing vectors",
+                "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/killing-vectors.html"
+              },
+              {
+                "slug": "torsion-and-curvature",
+                "title": "Torsion and curvature",
+                "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/torsion-and-curvature.html"
+              },
+              {
+                "slug": "geodesic-deviation",
+                "title": "Geodesic deviation",
+                "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/geodesic-deviation.html"
+              },
+              {
+                "slug": "on-the-sphere",
+                "title": "On the sphere",
+                "html_path": "tensor-calculus-on-manifolds/connection-and-curvature/on-the-sphere.html"
+              }
+            ]
+          },
+          {
+            "slug": "de-rham",
+            "title": "De Rham cohomology",
+            "html_path": "tensor-calculus-on-manifolds/de-rham/index.html",
+            "items": [
+              {
+                "slug": "cohomology",
+                "title": "De Rham cohomology",
+                "html_path": "tensor-calculus-on-manifolds/de-rham/cohomology.html"
+              },
+              {
+                "slug": "poincare-lemma",
+                "title": "The Poincaré lemma",
+                "html_path": "tensor-calculus-on-manifolds/de-rham/poincare-lemma.html"
+              }
+            ]
+          },
+          {
+            "slug": "lagrangian-mechanics",
+            "title": "Lagrangian mechanics",
+            "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/index.html",
+            "items": [
+              {
+                "slug": "newtonian-mechanics",
+                "title": "Newtonian mechanics",
+                "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/newtonian-mechanics.html"
+              },
+              {
+                "slug": "kinetic-metric",
+                "title": "The kinetic metric",
+                "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/kinetic-metric.html"
+              },
+              {
+                "slug": "action-and-euler-lagrange",
+                "title": "Action and the Euler–Lagrange equations",
+                "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/action-and-euler-lagrange.html"
+              },
+              {
+                "slug": "covariant-newton",
+                "title": "Covariant Newton",
+                "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/covariant-newton.html"
+              },
+              {
+                "slug": "constraints-and-examples",
+                "title": "Constraints and examples",
+                "html_path": "tensor-calculus-on-manifolds/lagrangian-mechanics/constraints-and-examples.html"
+              }
+            ]
+          },
+          {
+            "slug": "hamiltonian-mechanics",
+            "title": "Hamiltonian mechanics",
+            "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/index.html",
+            "items": [
+              {
+                "slug": "legendre-and-hamiltons-equations",
+                "title": "Legendre transform and Hamilton's equations",
+                "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/legendre-and-hamiltons-equations.html"
+              },
+              {
+                "slug": "phase-space-and-symplectic-form",
+                "title": "Phase space and the symplectic form",
+                "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/phase-space-and-symplectic-form.html"
+              },
+              {
+                "slug": "hamilton-jacobi",
+                "title": "The action as a function and Hamilton–Jacobi",
+                "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/hamilton-jacobi.html"
+              }
+            ]
+          },
+          {
+            "slug": "symmetry-and-noether",
+            "title": "Symmetry and Noether's theorem",
+            "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/index.html",
+            "items": [
+              {
+                "slug": "noethers-theorem",
+                "title": "The theorem",
+                "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/noethers-theorem.html"
+              },
+              {
+                "slug": "symmetry-and-the-sphere",
+                "title": "Killing symmetries and the sphere",
+                "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/symmetry-and-the-sphere.html"
+              },
+              {
+                "slug": "examples",
+                "title": "Examples",
+                "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/examples.html"
+              },
+              {
+                "slug": "rigid-body",
+                "title": "The rigid body",
+                "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/rigid-body.html"
+              }
+            ]
+          },
+          {
+            "slug": "special-relativity",
+            "title": "Special relativity",
+            "html_path": "tensor-calculus-on-manifolds/special-relativity/index.html",
+            "items": [
+              {
+                "slug": "minkowski-spacetime",
+                "title": "Minkowski spacetime",
+                "html_path": "tensor-calculus-on-manifolds/special-relativity/minkowski-spacetime.html"
+              },
+              {
+                "slug": "relativistic-particle",
+                "title": "The relativistic particle",
+                "html_path": "tensor-calculus-on-manifolds/special-relativity/relativistic-particle.html"
+              }
+            ]
+          },
+          {
+            "slug": "fields-and-stress-energy",
+            "title": "Fields and stress–energy",
+            "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/index.html",
+            "items": [
+              {
+                "slug": "lagrangian-field-theory",
+                "title": "Lagrangian field theory",
+                "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/lagrangian-field-theory.html"
+              },
+              {
+                "slug": "stress-energy-tensor",
+                "title": "The stress–energy tensor",
+                "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/stress-energy-tensor.html"
+              },
+              {
+                "slug": "gauge-connection",
+                "title": "The electromagnetic potential as a connection",
+                "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/gauge-connection.html"
+              }
+            ]
+          },
+          {
+            "slug": "general-relativity",
+            "title": "General relativity",
+            "html_path": "tensor-calculus-on-manifolds/general-relativity/index.html",
+            "items": [
+              {
+                "slug": "einstein-equations",
+                "title": "The Einstein equations",
+                "html_path": "tensor-calculus-on-manifolds/general-relativity/einstein-equations.html"
+              },
+              {
+                "slug": "schwarzschild",
+                "title": "Schwarzschild — the torsion-free worked example",
+                "html_path": "tensor-calculus-on-manifolds/general-relativity/schwarzschild.html"
+              },
+              {
+                "slug": "einstein-cartan",
+                "title": "Einstein–Cartan — gravity with torsion",
+                "html_path": "tensor-calculus-on-manifolds/general-relativity/einstein-cartan.html"
+              },
+              {
+                "slug": "newtonian-limit",
+                "title": "The Newtonian limit",
+                "html_path": "tensor-calculus-on-manifolds/general-relativity/newtonian-limit.html"
+              },
+              {
+                "slug": "newton-cartan",
+                "title": "Newton–Cartan gravity",
+                "html_path": "tensor-calculus-on-manifolds/general-relativity/newton-cartan.html"
+              }
+            ]
+          },
+          {
+            "slug": "notes",
+            "title": "Notes",
+            "html_path": "tensor-calculus-on-manifolds/notes.html"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "ovid-metamorphoses",
+      "title": "Ovid's Metamorphoses",
+      "author": "Ovid",
+      "date": "2026-05-23",
+      "tags": [
+        "latin",
+        "ovid",
+        "poetry",
+        "classics"
+      ],
+      "summary": "Book 1 of Ovid's Metamorphoses, from the chaos before creation to Io, with Miller's English after each passage.",
+      "html_path": "ovid-metamorphoses/index.html",
+      "short_title": "Metamorphoses",
+      "collection": "latin",
+      "structure": {
+        "slug": "ovid-metamorphoses",
+        "title": "Ovid's Metamorphoses",
+        "html_path": "ovid-metamorphoses/index.html",
+        "items": [
+          {
+            "slug": "book1-01",
+            "title": "In nova fert",
+            "html_path": "ovid-metamorphoses/book1-01.html"
+          },
+          {
+            "slug": "book1-02",
+            "title": "In nova fert II",
+            "html_path": "ovid-metamorphoses/book1-02.html"
+          },
+          {
+            "slug": "book1-03",
+            "title": "Quarum quae media",
+            "html_path": "ovid-metamorphoses/book1-03.html"
+          },
+          {
+            "slug": "book1-04",
+            "title": "Natus homo est",
+            "html_path": "ovid-metamorphoses/book1-04.html"
+          },
+          {
+            "slug": "book1-05",
+            "title": "Natus homo est II",
+            "html_path": "ovid-metamorphoses/book1-05.html"
+          },
+          {
+            "slug": "book1-06",
+            "title": "Natus homo est III",
+            "html_path": "ovid-metamorphoses/book1-06.html"
+          },
+          {
+            "slug": "book1-07",
+            "title": "Quae pater ut",
+            "html_path": "ovid-metamorphoses/book1-07.html"
+          },
+          {
+            "slug": "book1-08",
+            "title": "Quae pater ut II",
+            "html_path": "ovid-metamorphoses/book1-08.html"
+          },
+          {
+            "slug": "book1-09",
+            "title": "Quae pater ut III",
+            "html_path": "ovid-metamorphoses/book1-09.html"
+          },
+          {
+            "slug": "book1-10",
+            "title": "Iamque erat in",
+            "html_path": "ovid-metamorphoses/book1-10.html"
+          },
+          {
+            "slug": "book1-11",
+            "title": "Iamque erat in II",
+            "html_path": "ovid-metamorphoses/book1-11.html"
+          },
+          {
+            "slug": "book1-12",
+            "title": "Iamque erat in III",
+            "html_path": "ovid-metamorphoses/book1-12.html"
+          },
+          {
+            "slug": "book1-13",
+            "title": "Iamque erat in IV",
+            "html_path": "ovid-metamorphoses/book1-13.html"
+          },
+          {
+            "slug": "book1-14",
+            "title": "O utinam possim",
+            "html_path": "ovid-metamorphoses/book1-14.html"
+          },
+          {
+            "slug": "book1-15",
+            "title": "O utinam possim II",
+            "html_path": "ovid-metamorphoses/book1-15.html"
+          },
+          {
+            "slug": "book1-16",
+            "title": "O utinam possim III",
+            "html_path": "ovid-metamorphoses/book1-16.html"
+          },
+          {
+            "slug": "book1-17",
+            "title": "nondum laurus erat",
+            "html_path": "ovid-metamorphoses/book1-17.html"
+          },
+          {
+            "slug": "book1-18",
+            "title": "Multi illam petiere",
+            "html_path": "ovid-metamorphoses/book1-18.html"
+          },
+          {
+            "slug": "book1-19",
+            "title": "Multi illam petiere II",
+            "html_path": "ovid-metamorphoses/book1-19.html"
+          },
+          {
+            "slug": "book1-20",
+            "title": "Multi illam petiere III",
+            "html_path": "ovid-metamorphoses/book1-20.html"
+          },
+          {
+            "slug": "book1-21",
+            "title": "Multi illam petiere IV",
+            "html_path": "ovid-metamorphoses/book1-21.html"
+          },
+          {
+            "slug": "book1-22",
+            "title": "Quodsi sola times",
+            "html_path": "ovid-metamorphoses/book1-22.html"
+          },
+          {
+            "slug": "book1-23",
+            "title": "Quodsi sola times II",
+            "html_path": "ovid-metamorphoses/book1-23.html"
+          },
+          {
+            "slug": "book1-24",
+            "title": "Quodsi sola times III",
+            "html_path": "ovid-metamorphoses/book1-24.html"
+          },
+          {
+            "slug": "book1-25",
+            "title": "Voce nova captus",
+            "html_path": "ovid-metamorphoses/book1-25.html"
+          },
+          {
+            "slug": "book1-26",
+            "title": "Voce nova captus II",
+            "html_path": "ovid-metamorphoses/book1-26.html"
+          },
+          {
+            "slug": "book1-27",
+            "title": "Voce nova captus III",
+            "html_path": "ovid-metamorphoses/book1-27.html"
+          },
+          {
+            "slug": "book1-28",
+            "title": "Voce nova captus IV",
+            "html_path": "ovid-metamorphoses/book1-28.html"
+          },
+          {
+            "slug": "notes",
+            "title": "Notes on the text",
+            "html_path": "ovid-metamorphoses/notes.html"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "notes-on-sorting",
+      "title": "Notes on Sorting",
+      "author": "Matthew Litwin",
+      "date": "2026-05-17",
+      "tags": [
+        "sorting",
+        "algorithms"
+      ],
+      "summary": "A short refresher on sorting — the basics, the algorithms, and what they cost you.",
+      "html_path": "notes-on-sorting/index.html",
+      "short_title": "Sorting",
+      "structure": {
+        "slug": "notes-on-sorting",
+        "title": "Notes on Sorting",
+        "html_path": "notes-on-sorting/index.html",
+        "items": [
+          {
+            "slug": "fundamentals",
+            "title": "Fundamentals",
+            "html_path": "notes-on-sorting/fundamentals/index.html",
+            "items": [
+              {
+                "slug": "complexity",
+                "title": "Complexity",
+                "html_path": "notes-on-sorting/fundamentals/complexity.html"
+              },
+              {
+                "slug": "stability",
+                "title": "Stability",
+                "html_path": "notes-on-sorting/fundamentals/stability.html"
+              }
+            ]
+          },
+          {
+            "slug": "algorithms",
+            "title": "Algorithms",
+            "html_path": "notes-on-sorting/algorithms/index.html",
+            "items": [
+              {
+                "slug": "quicksort",
+                "title": "Quicksort",
+                "html_path": "notes-on-sorting/algorithms/quicksort.html"
+              },
+              {
+                "slug": "mergesort",
+                "title": "Merge sort",
+                "html_path": "notes-on-sorting/algorithms/mergesort.html"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "shahnameh-study-guide",
+      "title": "A Study Guide to the Shahnameh",
+      "author": "Matthew Litwin",
+      "date": "2026-05-17",
+      "tags": [
+        "shahnameh",
+        "ferdowsi",
+        "iran",
+        "epic"
+      ],
+      "summary": "A reader's introduction to Ferdowsi's Book of Kings — the land it celebrates, the religion that shaped it, the world its author lived in, the cast you'll meet, and how its history looked to its contemporaries.",
+      "html_path": "shahnameh-study-guide/index.html",
+      "short_title": "Shahnameh",
+      "structure": {
+        "slug": "shahnameh-study-guide",
+        "title": "A Study Guide to the Shahnameh",
+        "html_path": "shahnameh-study-guide/index.html",
+        "items": [
+          {
+            "slug": "introduction",
+            "title": "Introduction and Overview",
+            "html_path": "shahnameh-study-guide/introduction/index.html",
+            "items": [
+              {
+                "slug": "iran",
+                "title": "Iran, the land and the idea",
+                "html_path": "shahnameh-study-guide/introduction/iran.html"
+              },
+              {
+                "slug": "zoroastrianism",
+                "title": "Zoroastrianism before Islam",
+                "html_path": "shahnameh-study-guide/introduction/zoroastrianism.html"
+              },
+              {
+                "slug": "ferdowsi-and-islam",
+                "title": "Ferdowsi and the Islam of his time",
+                "html_path": "shahnameh-study-guide/introduction/ferdowsi-and-islam.html"
+              }
+            ]
+          },
+          {
+            "slug": "characters",
+            "title": "Cast of Characters",
+            "html_path": "shahnameh-study-guide/characters/index.html",
+            "items": [
+              {
+                "slug": "primordial-kings",
+                "title": "The Pishdadi line",
+                "html_path": "shahnameh-study-guide/characters/primordial-kings.html"
+              },
+              {
+                "slug": "heroes-of-sistan",
+                "title": "The heroes of Sistan",
+                "html_path": "shahnameh-study-guide/characters/heroes-of-sistan.html"
+              },
+              {
+                "slug": "kayanian-shahs",
+                "title": "The Kayanian shahs",
+                "html_path": "shahnameh-study-guide/characters/kayanian-shahs.html"
+              },
+              {
+                "slug": "turan",
+                "title": "The Turanians",
+                "html_path": "shahnameh-study-guide/characters/turan.html"
+              }
+            ]
+          },
+          {
+            "slug": "historicised-view",
+            "title": "How history looked to contemporaries",
+            "html_path": "shahnameh-study-guide/historicised-view/index.html",
+            "items": [
+              {
+                "slug": "mythical-time",
+                "title": "Mythical time",
+                "html_path": "shahnameh-study-guide/historicised-view/mythical-time.html"
+              },
+              {
+                "slug": "eskandar-the-persian",
+                "title": "Eskandar the Persian",
+                "html_path": "shahnameh-study-guide/historicised-view/eskandar-the-persian.html"
+              },
+              {
+                "slug": "missing-achaemenids",
+                "title": "The missing Achaemenids",
+                "html_path": "shahnameh-study-guide/historicised-view/missing-achaemenids.html"
+              },
+              {
+                "slug": "parthian-gap",
+                "title": "The Parthian gap",
+                "html_path": "shahnameh-study-guide/historicised-view/parthian-gap.html"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "_language/math/formulary",
+      "title": "Formulary",
+      "author": null,
+      "date": null,
+      "tags": [
+        "mathematics",
+        "physics",
+        "reference"
+      ],
+      "summary": "The concepts and formulas the mathematical texts share, each with its full treatment linked.",
+      "html_path": "_language/math/formulary/index.html",
+      "single_page": true,
+      "collection": "mathematical-physics"
+    },
+    {
+      "slug": "_language/math/notation",
+      "title": "Notation",
+      "author": null,
+      "date": null,
+      "tags": [
+        "mathematics",
+        "physics",
+        "reference"
+      ],
+      "summary": "How to read the formulas, and the conventions the mathematical texts share, with how other books write them.",
+      "html_path": "_language/math/notation/index.html",
+      "single_page": true,
+      "collection": "mathematical-physics"
+    },
+    {
+      "slug": "_language/latin/guide",
+      "title": "Latin Reader's Guide",
+      "author": null,
+      "date": null,
+      "tags": [
+        "latin",
+        "reference"
+      ],
+      "summary": "A compact reference for the Latin texts here: the cases, tenses, moods, and other terms used by the word popovers.",
+      "html_path": "_language/latin/guide/index.html",
+      "collection": "latin"
+    },
+    {
+      "slug": "_language/latin/reference",
+      "title": "Reference Grammar",
+      "author": null,
+      "date": null,
+      "tags": [
+        "latin",
+        "reference"
+      ],
+      "summary": "The full Latin reference grammar — paradigms, syntax, and prosody — after Allen & Greenough’s New Latin Grammar (1903), deep-linkable by § section.",
+      "html_path": "_language/latin/reference/index.html",
+      "collection": "latin"
+    }
+  ],
+  "collections": [
+    {
+      "id": "latin",
+      "html_path": "latin/index.html",
+      "title": "Latin",
+      "summary": "Latin read word by word, with one dictionary and one grammar.",
+      "intro_html": "<p>Latin texts to read in the original. Tap any word for its dictionary entry, its form, and its place in the grammar; the texts share one dictionary, so a word you learn in Ovid is the same card in Marvell.</p>",
+      "works": [
+        {
+          "slug": "ovid-metamorphoses",
+          "title": "Ovid's Metamorphoses",
+          "short_title": "Metamorphoses",
+          "author": "Ovid",
+          "summary": "Book 1 of Ovid's Metamorphoses, from the chaos before creation to Io, with Miller's English after each passage.",
+          "html_path": "ovid-metamorphoses/index.html"
+        },
+        {
+          "slug": "marvell-hortus",
+          "title": "Marvell: Hortus / The Garden",
+          "short_title": "Hortus",
+          "author": "Andrew Marvell",
+          "summary": "Marvell's Latin poem \"Hortus\" with his English \"The Garden\" alongside — two poems on one theme, not a translation.",
+          "html_path": "marvell-hortus/index.html"
+        }
+      ],
+      "study": [
+        {
+          "title": "Latin Reader's Guide",
+          "html_path": "_language/latin/guide/index.html"
+        },
+        {
+          "title": "Reference Grammar",
+          "html_path": "_language/latin/reference/index.html"
+        }
+      ],
+      "menu": [
+        {
+          "title": "Texts",
+          "items": [
+            {
+              "works": "all"
+            }
+          ]
+        },
+        {
+          "title": "Language",
+          "items": [
+            {
+              "guide": "grammar",
+              "title": "Grammar",
+              "desc": "cases, tenses, moods, and other terms"
+            },
+            {
+              "guide": "pronunciation",
+              "title": "Pronunciation",
+              "desc": "Classical and Ecclesiastical"
+            },
+            {
+              "ref": "contents",
+              "title": "Reference Grammar",
+              "desc": "the full grammar, by section"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mathematical-physics",
+      "html_path": "mathematical-physics/index.html",
+      "title": "Mathematical Physics",
+      "summary": "Geometry, mechanics and gravity in one tensor language, and quantum mechanics beside the classical, with one shared notation.",
+      "intro_html": "<p>Mathematics for physics, read as one body of work. The texts share one notation and one set of conventions, stated once and linked wherever a formula depends on them.</p>",
+      "works": [
+        {
+          "slug": "tensor-calculus-on-manifolds",
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "short_title": "Tensor Calculus",
+          "author": "Matthew Litwin",
+          "summary": "A reference that develops the calculus of smooth manifolds from scratch and carries one tensor formulation from classical mechanics through to general relativity. Part I builds manifolds, tensors and the metric, with the sphere as a running example. Part II is calculus on a manifold with a metric — flows, forms, integration, the Levi-Civita connection and curvature — marking what holds without one. Part III is Lagrangian and Hamiltonian mechanics with kinetic energy as the metric, so Newton's law is covariant and symmetries are Killing fields. Part IV reaches special relativity, field theory and the stress–energy tensor, the Einstein equations, Schwarzschild, Einstein–Cartan, the Newtonian limit and Newton–Cartan gravity.",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "slug": "quantum-mechanics",
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "short_title": "Quantum Mechanics",
+          "author": "Matthew Litwin",
+          "summary": "A reference for the basics of quantum mechanics written beside its classical counterpart. States and observables, dynamics, canonical quantization, the harmonic oscillator, and onward, each structure set next to the Hamiltonian mechanics of the tensor book, with the places where the correspondence breaks.",
+          "html_path": "quantum-mechanics/index.html"
+        }
+      ],
+      "study": [
+        {
+          "title": "Formulary",
+          "html_path": "_language/math/formulary/index.html"
+        },
+        {
+          "title": "Notation",
+          "html_path": "_language/math/notation/index.html"
+        }
+      ],
+      "menu": [
+        {
+          "title": "Texts",
+          "items": [
+            {
+              "works": "all"
+            }
+          ]
+        },
+        {
+          "title": "Notation",
+          "items": [
+            {
+              "page": "_language/math/formulary/index.html",
+              "title": "Formulary",
+              "desc": "every shared concept and formula"
+            },
+            {
+              "page": "_language/math/notation/index.html",
+              "title": "Notation and conventions",
+              "desc": "reading formulas; signs and units, with other books'"
+            },
+            {
+              "guide": "greek-alphabet",
+              "title": "Greek alphabet",
+              "desc": "the letters and their names"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "pages": [
+    {
+      "slug": "marvell-hortus",
+      "title": "Marvell: Hortus / The Garden",
+      "html_path": "marvell-hortus/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        }
+      ],
+      "prev": null,
+      "next": {
+        "title": "Quisnam adeo, mortale genus, praecordia versat?",
+        "html_path": "marvell-hortus/book1-01.html"
+      }
+    },
+    {
+      "slug": "book1-01",
+      "title": "Quisnam adeo, mortale genus, praecordia versat?",
+      "locator": "Hortus 1–6 · The Garden I",
+      "lines": [
+        1,
+        6
+      ],
+      "html_path": "marvell-hortus/book1-01.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Marvell: Hortus / The Garden",
+          "html_path": "marvell-hortus/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Marvell: Hortus / The Garden",
+        "html_path": "marvell-hortus/index.html"
+      },
+      "next": {
+        "title": "Alma Quies, teneo te!",
+        "html_path": "marvell-hortus/book1-02.html"
+      }
+    },
+    {
+      "slug": "book1-02",
+      "title": "Alma Quies, teneo te!",
+      "locator": "Hortus 7–19 · The Garden II",
+      "lines": [
+        7,
+        19
+      ],
+      "html_path": "marvell-hortus/book1-02.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Marvell: Hortus / The Garden",
+          "html_path": "marvell-hortus/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Quisnam adeo, mortale genus, praecordia versat?",
+        "html_path": "marvell-hortus/book1-01.html"
+      },
+      "next": {
+        "title": "Virgineae quem non suspendit Gratia formae?",
+        "html_path": "marvell-hortus/book1-03.html"
+      }
+    },
+    {
+      "slug": "book1-03",
+      "title": "Virgineae quem non suspendit Gratia formae?",
+      "locator": "Hortus 20–30 · The Garden III",
+      "lines": [
+        20,
+        30
+      ],
+      "html_path": "marvell-hortus/book1-03.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Marvell: Hortus / The Garden",
+          "html_path": "marvell-hortus/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Alma Quies, teneo te!",
+        "html_path": "marvell-hortus/book1-02.html"
+      },
+      "next": {
+        "title": "O charae Platanus, Cyparissus, Populus, Ulmus!",
+        "html_path": "marvell-hortus/book1-04.html"
+      }
+    },
+    {
+      "slug": "book1-04",
+      "title": "O charae Platanus, Cyparissus, Populus, Ulmus!",
+      "locator": "Hortus 31–48 · The Garden IV–VIII",
+      "lines": [
+        31,
+        48
+      ],
+      "html_path": "marvell-hortus/book1-04.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Marvell: Hortus / The Garden",
+          "html_path": "marvell-hortus/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Virgineae quem non suspendit Gratia formae?",
+        "html_path": "marvell-hortus/book1-03.html"
+      },
+      "next": {
+        "title": "Nec tu, Opifex horti, grato sine carmine abibis",
+        "html_path": "marvell-hortus/book1-09.html"
+      }
+    },
+    {
+      "slug": "book1-09",
+      "title": "Nec tu, Opifex horti, grato sine carmine abibis",
+      "locator": "Hortus 49–58 · The Garden IX",
+      "lines": [
+        49,
+        58
+      ],
+      "html_path": "marvell-hortus/book1-09.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Marvell: Hortus / The Garden",
+          "html_path": "marvell-hortus/index.html"
+        }
+      ],
+      "prev": {
+        "title": "O charae Platanus, Cyparissus, Populus, Ulmus!",
+        "html_path": "marvell-hortus/book1-04.html"
+      },
+      "next": {
+        "title": "Notes on the text",
+        "html_path": "marvell-hortus/notes.html"
+      }
+    },
+    {
+      "slug": "notes",
+      "title": "Notes on the text",
+      "notes": true,
+      "html_path": "marvell-hortus/notes.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Marvell: Hortus / The Garden",
+          "html_path": "marvell-hortus/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Nec tu, Opifex horti, grato sine carmine abibis",
+        "html_path": "marvell-hortus/book1-09.html"
+      },
+      "next": null
+    }
+  ],
+  "uses_latin": true,
+  "this_text": [
+    {
+      "label": "About this text",
+      "note": "about-this-text"
+    },
+    {
+      "label": "Notes",
+      "note": "guide-notes"
+    }
+  ],
+  "collection": {
+    "id": "latin",
+    "html_path": "latin/index.html",
+    "title": "Latin",
+    "summary": "Latin read word by word, with one dictionary and one grammar.",
+    "intro_html": "<p>Latin texts to read in the original. Tap any word for its dictionary entry, its form, and its place in the grammar; the texts share one dictionary, so a word you learn in Ovid is the same card in Marvell.</p>",
+    "works": [
+      {
+        "slug": "ovid-metamorphoses",
+        "title": "Ovid's Metamorphoses",
+        "short_title": "Metamorphoses",
+        "author": "Ovid",
+        "summary": "Book 1 of Ovid's Metamorphoses, from the chaos before creation to Io, with Miller's English after each passage.",
+        "html_path": "ovid-metamorphoses/index.html"
+      },
+      {
+        "slug": "marvell-hortus",
+        "title": "Marvell: Hortus / The Garden",
+        "short_title": "Hortus",
+        "author": "Andrew Marvell",
+        "summary": "Marvell's Latin poem \"Hortus\" with his English \"The Garden\" alongside — two poems on one theme, not a translation.",
+        "html_path": "marvell-hortus/index.html"
+      }
+    ],
+    "study": [
+      {
+        "title": "Latin Reader's Guide",
+        "html_path": "_language/latin/guide/index.html"
+      },
+      {
+        "title": "Reference Grammar",
+        "html_path": "_language/latin/reference/index.html"
+      }
+    ],
+    "menu": [
+      {
+        "title": "Texts",
+        "items": [
+          {
+            "works": "all"
+          }
+        ]
+      },
+      {
+        "title": "Language",
+        "items": [
+          {
+            "guide": "grammar",
+            "title": "Grammar",
+            "desc": "cases, tenses, moods, and other terms"
+          },
+          {
+            "guide": "pronunciation",
+            "title": "Pronunciation",
+            "desc": "Classical and Ecclesiastical"
+          },
+          {
+            "ref": "contents",
+            "title": "Reference Grammar",
+            "desc": "the full grammar, by section"
+          }
+        ]
+      }
+    ]
+  }
+}

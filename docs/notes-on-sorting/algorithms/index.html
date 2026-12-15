@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Algorithms — Reading Room</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="asset-prefix" content="../../">
+<meta name="latin-pronunciation" content="classical" data-choices="classical" data-scope="notes-on-sorting">
+<link rel="stylesheet" href="../../assets/katex.min.css">
+<link rel="stylesheet" href="../../assets/highlight.css">
+<link rel="stylesheet" href="../../assets/reader.css">
+<script src="../../assets/latin-pron.js" defer></script>
+<script src="../../assets/latin-token.js" defer></script>
+<script src="../../assets/cards.js" defer></script>
+<script src="../../assets/secondary.js" defer></script>
+<script src="../../assets/reading.js" defer></script>
+</head>
+<body>
+<header class="site">
+  <a href="../../index.html" class="home">Reading Room</a>
+</header>
+<nav class="reading-bar" aria-label="Reading">
+  <a class="bar-title" href="../../index.html" data-navigator="library" aria-label="Sorting — library"><span class="bar-work">Sorting</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <span class="bar-spacer"></span>
+  <a class="bar-btn bar-prev" href="../fundamentals/stability.html" aria-label="Previous: Stability"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="bar-contents" href="../index.html" data-navigator="contents" aria-label="Algorithms — contents"><span class="bar-lines bar-place-title">Algorithms</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 6h12M4 10h12M4 14h12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="bar-btn bar-next" href="quicksort.html" aria-label="Next: Quicksort"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</nav>
+<dialog class="navigator nav-library" aria-label="Sorting: library" tabindex="-1" autofocus>
+  <div class="nav-head">
+    <p class="nav-title">Notes on Sorting</p>
+    <button class="bar-btn nav-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <ul class="nav-list">
+    <li><a href="../../index.html"><span class="nav-item-title">Library</span></a></li>
+    
+  </ul>
+  
+</dialog>
+<dialog class="navigator nav-contents" aria-label="Notes on Sorting: contents" tabindex="-1" autofocus>
+  <div class="nav-head">
+    <p class="nav-title">Notes on Sorting</p>
+    <button class="bar-btn nav-close" type="button" aria-label="Close"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  
+  <ol class="nav-list">
+<li><a href="../index.html">
+      <span class="nav-item-title">Contents</span>
+    </a></li>
+<li class="nav-branch"><details><summary><a href="../fundamentals/index.html">
+      <span class="nav-item-title">Fundamentals</span>
+    </a></summary><ol class="nav-list"><li><a href="../fundamentals/complexity.html">
+      <span class="nav-item-title">Complexity</span>
+    </a></li>
+<li><a href="../fundamentals/stability.html">
+      <span class="nav-item-title">Stability</span>
+    </a></li></ol></details></li>
+<li class="nav-branch"><details open><summary><a href="index.html" aria-current="page">
+      <span class="nav-item-title">Algorithms</span>
+    </a></summary><ol class="nav-list"><li><a href="quicksort.html">
+      <span class="nav-item-title">Quicksort</span>
+    </a></li>
+<li><a href="mergesort.html">
+      <span class="nav-item-title">Merge sort</span>
+    </a></li></ol></details></li>
+  </ol>
+</dialog>
+<article>
+
+  <header class="piece">
+    <h1>Algorithms</h1>
+    <div class="meta">
+      <span class="author">Matthew Litwin</span>
+      <time>2026-05-17</time>
+      <span class="tags"></span>
+    </div>
+  </header>
+  <div class="body">
+<p>Two classic algorithms, with the trade-offs visible side by side. Both reach the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n \log n)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.0139em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span> comparison-sort lower bound in their preferred sense, but they differ on stability, memory, and worst case.</p>
+<p>The shortest summary you can get away with: <strong>quicksort</strong> if you want speed on average and don’t need stability, <strong>merge sort</strong> if you want a guarantee or you need stability.</p>
+
+<aside id="popover-host" popover>
+  <div class="popover-chrome">
+    <button class="popover-btn popover-prev" type="button" disabled aria-label="Previous"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="popover-btn popover-next" type="button" disabled aria-label="Next"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7.5 4.5 13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <nav class="popover-crumbs" aria-label="Where you are"></nav>
+    <button class="popover-btn popover-close" type="button" popovertarget="popover-host" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="popover-body"></div>
+</aside>
+  </div>
+<nav class="page-nav"><a class="prev" href="../fundamentals/stability.html"><span class="dir">←</span> <span class="title">Stability</span></a><a class="next" href="quicksort.html"><span class="title">Quicksort</span> <span class="dir">→</span></a></nav>
+</article>
+<script>try{document.querySelectorAll('details.secondary').forEach(function(d){if(localStorage.getItem('rr.disclose.'+d.dataset.kind)==='open')d.open=true})}catch(e){}</script>
+<script>try{var n=localStorage.getItem('rr.notation');if(n&&document.querySelector('.notation-choice[data-notation="'+n+'"]')){document.querySelectorAll('.fml-form').forEach(function(f){f.hidden=f.dataset.notation!==n});document.querySelectorAll('.notation-choice').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.notation===n))})}}catch(e){}</script>
+</body>
+</html>
