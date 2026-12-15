@@ -416,3 +416,14 @@ An open set $U \subseteq \mathbb{R}^n$ is **star-shaped about $p \in U$** if for
 A **sheaf** of abelian groups on a topological space $X$ assigns to every open $U \subseteq X$ an abelian group $\mathcal{F}(U)$ ("sections over $U$") and to every inclusion $V \subseteq U$ a restriction map $\mathcal{F}(U) \to \mathcal{F}(V)$, subject to a **gluing axiom**: local sections that agree on overlaps glue uniquely to a section on the union.
 
 The **constant sheaf** $\underline{A}$ assigns $A$ (with the discrete topology) to each connected open set. The sheaf $C^\infty_M$ assigns $C^\infty(U)$ to each $U$. **Sheaf cohomology** $H^k(X; \mathcal{F})$ generalizes singular cohomology. It can be computed from any **acyclic resolution** — an exact sequence $0 \to \mathcal{F} \to \mathcal{A}^0 \to \mathcal{A}^1 \to \cdots$ of sheaves with no higher cohomology — as the cohomology of the complex of global sections. The de Rham complex is such a resolution of $\underline{\mathbb{R}}$ on $M$, which is the abstract reason de Rham cohomology computes $H^*(M; \mathbb{R})$.
+
+## Hamilton-Jacobi equation
+
+The action $S(q, t)$ along the motions from a fixed starting event satisfies
+$$\frac{\partial S}{\partial t} + H\Bigl(q, \frac{\partial S}{\partial q}, t\Bigr) = 0,$$
+a single first-order partial differential equation equivalent to [Hamilton's equations](note:hamiltons-equations). Its derivatives are the momenta, $p_i = \partial S / \partial q^i$, and a solution depending on $n$ constants yields every motion. For a time-independent $H$, $S = W(q) - Et$ with $H(q, \partial W/\partial q) = E$. It is the bridge to optics, where $W$ is a wavefront, and to quantum mechanics, where $S/\hbar$ is the phase of a wave function as $\hbar \to 0$. Defined on [the Hamilton–Jacobi page](../../tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md).
+
+## Gauge connection
+
+The electromagnetic potential $\tens{A}$, read as a rule for differentiating a charged field: $D_\mu\phi = \nabla_\mu\phi - \tfrac{iq}{\hbar} A_\mu \phi$. A gauge transformation $\tens{A} \to \tens{A} + d\chi$, $\phi \to e^{iq\chi/\hbar}\phi$ leaves the physics unchanged, and the field strength $\tens{F} = d\tens{A}$ is the connection's curvature, $[D_\mu, D_\nu]\phi = -\tfrac{iq}{\hbar} F_{\mu\nu}\phi$, as the [Riemann tensor](note:riemann-tensor) is the curvature of a [covariant derivative](note:covariant-derivative). For a particle the same coupling replaces $p_\mu$ by $p_\mu - qA_\mu$. Defined on [the gauge-connection page](../../tensor-calculus-on-manifolds/14-fields-and-stress-energy/03-gauge-connection.md).
+

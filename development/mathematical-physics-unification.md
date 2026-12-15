@@ -43,8 +43,28 @@
 > - CI runs them.
 >
 > **None of the published values was wrong.** The index lint (A4) found the
-> only errors so far. Next: C3 (LaTeX round trip for the formula cards'
-> renderings), then E.
+> only errors so far.
+>
+> **E and G done:**
+> - E1: a Hamilton–Jacobi page (ch. 11 p. 3), adapted from the
+>   action-function study note: the principal function, generating
+>   functions, the motion from three points, HJ, Kepler separation, and the
+>   Jacobi-metric eikonal, with a WKB pointer.
+> - E2: a gauge-connection page (ch. 14 p. 3): gauge freedom, minimal
+>   coupling, D_μ with F as curvature, holonomy and Aharonov–Bohm.
+> - E3: the Eisenhart lift as a section of the Newton–Cartan page.
+> - E4: the Koopman operator on the phase-space page.
+> - G1: "no local geometry" after Darboux (ch. 11), and the twin paradox
+>   (ch. 13).
+> - G2: the investigations' SymPy checks re-expressed as 11 new site/math
+>   instances (43 in all): the action by integrating L, the Eisenhart null
+>   condition, Ricci, boost and gauge, the gauge commutator, the Lagrange
+>   identity.
+> - New Formulary entries (Hamilton–Jacobi equation, gauge connection) and
+>   formula cards (hamilton-jacobi, minimal-coupling).
+>
+> Not taken from the investigations yet: the Noether study note (§6.1
+> item 4). Next: F (the quantum book), with H1 as its chapters land.
 >
 > **Original status: proposal.** It extends the
 > Unified Latin Reading Plan (`Plans/unified-latin-reading-plan.md`, local) to the math and

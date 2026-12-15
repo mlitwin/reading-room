@@ -28,7 +28,7 @@ class Check:
     snippet: str
     expect: Optional[str]
     compute: Callable[[], sp.Expr]
-    symbols: dict = field(default_factory=dict)
+    symbols: object = field(default_factory=dict)  # a dict, or a callable returning one
     note: str = ""
 
 
@@ -88,6 +88,9 @@ SCHW = f"{BOOK}/15-general-relativity/02-schwarzschild.md"
 NEWTON = f"{BOOK}/15-general-relativity/04-newtonian-limit.md"
 CARTAN = f"{BOOK}/15-general-relativity/05-newton-cartan.md"
 RIGID = f"{BOOK}/12-symmetry-and-noether/04-rigid-body.md"
+HJ = f"{BOOK}/11-hamiltonian-mechanics/03-hamilton-jacobi.md"
+GAUGE = f"{BOOK}/14-fields-and-stress-energy/03-gauge-connection.md"
+MINK = f"{BOOK}/13-special-relativity/01-minkowski-spacetime.md"
 
 CHECKS = [
     # ── the round sphere, standard chart (ch. 8)
@@ -186,6 +189,38 @@ CHECKS = [
 
     # ── the rigid body (ch. 12): Euler's equations, component 1
     Check("rigid-body-euler-1", RIGID, r"\quad I_1 \dot\Omega_1 = ", None, lambda: rigid_body_component()),
+
+    # ── Hamilton-Jacobi (ch. 11): the action functions, from integrating L along the motion
+    Check("hj-free-action", HJ, "is\n$$S = ", None, lambda: oscillator_action(0)),
+    Check("hj-oscillator-action", HJ, "\\sin(\\omega T)$,\n$$S = ", None,
+          lambda: oscillator_action(sp.Symbol("omega", positive=True)),
+          symbols={"c": sp.cos(sp.Symbol("omega") * sp.Symbol("T")), "s": sp.sin(sp.Symbol("omega") * sp.Symbol("T"))},
+          note="c and s abbreviate cos(omega T) and sin(omega T), as the page says"),
+    Check("hj-oscillator-satisfies-hj", HJ, r"\frac{\partial S}{\partial t} + H\Bigl(q, \frac{\partial S}{\partial q}, t\Bigr) = 0", "0",
+          lambda: oscillator_hj_residual(), note="the oscillator's S in the boxed equation, with t = t_2 and q = x_2"),
+
+    # ── the twin paradox (ch. 13)
+    Check("twin-lagrange-identity", MINK, r"= (u^t w^x - u^x w^t)^2 \ge 0", "0", lambda: twin_lagrange_residual(),
+          note="the identity's two sides subtracted, eta = -dt^2 + dx^2"),
+    Check("twin-traveller-ages", MINK, "and the traveller ages $", None,
+          lambda: 2 * 5 * sp.sqrt(1 - sp.Rational(3, 5) ** 2)),
+
+    # ── the gauge connection (ch. 14): [D_mu, D_nu] phi = -(iq/hbar) F_mu nu phi, for mu = t, nu = x
+    Check("gauge-commutator", GAUGE, "$$[D_\\mu, D_\\nu]\\, \\phi = ", None, lambda: gauge_commutator(),
+          symbols=lambda: gauge_symbols()),
+
+    # ── the Eisenhart lift (ch. 15)
+    Check("eisenhart-null-is-action", CARTAN, "that is\n$$\\dot s = ", None, lambda: eisenhart_sdot(),
+          symbols=lambda: {"L": eisenhart_lagrangian()}),
+    Check("eisenhart-ricci", CARTAN, "$$R_{tt} = \\frac{1}{m}\\, \\nabla^2 V.$$",
+          r"\frac{1}{m}(V_{xx} + V_{yy} + V_{zz})", lambda: eisenhart_ricci()[0],
+          note="nabla^2 V written out, with V_xx for the second derivative"),
+    Check("eisenhart-ricci-only-tt", CARTAN, "the only non-zero component of the Ricci tensor is", "0",
+          lambda: eisenhart_ricci()[1], note="every other Ricci component, summed in absolute value"),
+    Check("eisenhart-boost-isometry", CARTAN, "preserves $\\tens{g}_E$", "0", lambda: eisenhart_boost(),
+          note="the pulled-back flat metric minus the original"),
+    Check("eisenhart-gauge", CARTAN, "In the coordinate $s' = s - F(t, \\tens{q})$", "0", lambda: eisenhart_gauge(),
+          note="the metric of L in coordinates s' = s - F, minus the metric of L + dF/dt"),
 ]
 
 
@@ -229,3 +264,120 @@ def rigid_body_component():
     O1, O2, O3 = sp.symbols("Omega_1 Omega_2 Omega_3")
     Pi = sp.Matrix([I1 * O1, I2 * O2, I3 * O3])
     return sp.expand(Pi.cross(sp.Matrix([O1, O2, O3]))[0])
+
+
+def oscillator_action(w):
+    """S(x1, x2; T) = integral of L along the motion from x1 to x2 in time T
+    (w = 0: the free particle)."""
+    x1, x2, T, tt = sp.symbols("x_1 x_2 T tau", positive=True)
+    if w == 0:
+        q = x1 + (x2 - x1) * tt / T
+        L = m * sp.diff(q, tt) ** 2 / 2
+    else:
+        q = (x1 * sp.sin(w * (T - tt)) + x2 * sp.sin(w * tt)) / sp.sin(w * T)
+        L = m * sp.diff(q, tt) ** 2 / 2 - m * w ** 2 * q ** 2 / 2
+    return sp.simplify(sp.integrate(sp.expand(L), (tt, 0, T)))
+
+
+def oscillator_hj_residual():
+    """dS/dt_2 + H(x_2, dS/dx_2) for the oscillator's computed S."""
+    w = sp.Symbol("omega", positive=True)
+    S = oscillator_action(w)
+    x2, T = sp.Symbol("x_2", positive=True), sp.Symbol("T", positive=True)
+    p = sp.diff(S, x2)
+    return sp.simplify(sp.diff(S, T) + p ** 2 / (2 * m) + m * w ** 2 * x2 ** 2 / 2)
+
+
+def twin_lagrange_residual():
+    ut, ux, wt, wx = sp.symbols("u_t u_x w_t w_x")
+    eta = lambda a, b: -a[0] * b[0] + a[1] * b[1]
+    u, w_ = (ut, ux), (wt, wx)
+    return sp.expand(eta(u, w_) ** 2 - eta(u, u) * eta(w_, w_) - (ut * wx - ux * wt) ** 2)
+
+
+def _gauge_fields():
+    q, hbar = sp.symbols("q hbar")
+    At, Ax, phi = (sp.Function(n)(t, x) for n in ("A_t", "A_x", "phi"))
+    return q, hbar, At, Ax, phi
+
+
+def gauge_commutator():
+    q, hbar, At, Ax, phi = _gauge_fields()
+    D = {t: lambda f: sp.diff(f, t) - sp.I * q / hbar * At * f,
+         x: lambda f: sp.diff(f, x) - sp.I * q / hbar * Ax * f}
+    return sp.expand(D[t](D[x](phi)) - D[x](D[t](phi)))
+
+
+def gauge_symbols():
+    q, hbar, At, Ax, phi = _gauge_fields()
+    return {"i": sp.I, "F_munu": sp.diff(Ax, t) - sp.diff(At, x), "phi": phi}
+
+
+_Q = sp.symbols("q_1 q_2 q_3")
+_QD = sp.symbols("dot_q_1 dot_q_2 dot_q_3")
+
+
+def eisenhart_lagrangian():
+    A = [sp.Function(f"A_{i}")(t, *_Q) for i in (1, 2, 3)]
+    V = sp.Function("V")(t, *_Q)
+    return m * sum(v ** 2 for v in _QD) / 2 + sum(a * v for a, v in zip(A, _QD)) - V
+
+
+def eisenhart_metric(A, V, coords):
+    """g_E on (t, q1, q2, q3, s): m delta + 2 dt ds + 2 A_i dq^i dt - 2 V dt^2."""
+    g = sp.zeros(5, 5)
+    for i in range(1, 4):
+        g[i, i] = m
+        g[0, i] = g[i, 0] = A[i - 1]
+    g[0, 4] = g[4, 0] = 1
+    g[0, 0] = -2 * V
+    return g
+
+
+def eisenhart_sdot():
+    """Solve g_E(gamma', gamma') = 0 for s-dot, with t-dot = 1."""
+    sdot = sp.Symbol("dot_s")
+    A = [sp.Function(f"A_{i}")(t, *_Q) for i in (1, 2, 3)]
+    V = sp.Function("V")(t, *_Q)
+    g = eisenhart_metric(A, V, None)
+    vel = sp.Matrix([1, *_QD, sdot])
+    return sp.solve(sp.expand((vel.T * g * vel)[0]), sdot)[0]
+
+
+def eisenhart_ricci():
+    """(R_tt, sum of |other components|) for A = 0, V = V(x, y, z)."""
+    s_ = sp.Symbol("s")
+    V = sp.Function("V")(x, y, z)
+    g = eisenhart_metric([0, 0, 0], V, None)
+    coords = [t, x, y, z, s_]
+    ric = G.ricci(G.riemann(G.christoffel(g, coords), coords), 5)
+    names = {sp.diff(V, c, 2): sp.Symbol(f"V_{c.name}{c.name}") for c in (x, y, z)}
+    others = sp.simplify(sum(abs(ric[a, b]) for a in range(5) for b in range(5) if (a, b) != (0, 0)))
+    return ric[0, 0].subs(names), others
+
+
+def eisenhart_boost():
+    """Pull the flat (A = V = 0) lift back by q -> q + v t, s -> s - m v.q - m |v|^2 t / 2."""
+    s_ = sp.Symbol("s")
+    v = sp.symbols("v_1 v_2 v_3")
+    g = eisenhart_metric([0, 0, 0], 0, None)
+    coords = [t, *_Q, s_]
+    new = [t, *(qq + vv * t for qq, vv in zip(_Q, v)),
+           s_ - m * sum(vv * qq for vv, qq in zip(v, _Q)) - m * sum(vv ** 2 for vv in v) * t / 2]
+    J = sp.Matrix([[sp.diff(n, c) for c in coords] for n in new])
+    return sp.simplify(sum(abs(e) for e in (J.T * g * J - g)))
+
+
+def eisenhart_gauge():
+    """The metric of (A, V) written in s' = s - F, against the metric of (A + grad F, V - dF/dt)."""
+    s1 = sp.Symbol("s'")
+    A = [sp.Function(f"A_{i}")(t, *_Q) for i in (1, 2, 3)]
+    V = sp.Function("V")(t, *_Q)
+    F = sp.Function("F")(t, *_Q)
+    coords_new = [t, *_Q, s1]
+    old_of_new = [t, *_Q, s1 + F]
+    g_old = eisenhart_metric(A, V, None)
+    J = sp.Matrix([[sp.diff(o, c) for c in coords_new] for o in old_of_new])
+    g_in_new = J.T * g_old * J
+    g_expected = eisenhart_metric([a + sp.diff(F, qq) for a, qq in zip(A, _Q)], V - sp.diff(F, t), None)
+    return sp.simplify(sum(abs(e) for e in (g_in_new - g_expected)))

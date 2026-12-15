@@ -1341,6 +1341,33 @@
         "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/legendre-and-hamiltons-equations.html"
       },
       "next": {
+        "title": "The action as a function and Hamilton–Jacobi",
+        "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/hamilton-jacobi.html"
+      }
+    },
+    {
+      "slug": "hamilton-jacobi",
+      "title": "The action as a function and Hamilton–Jacobi",
+      "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/hamilton-jacobi.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Hamiltonian mechanics",
+          "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Phase space and the symplectic form",
+        "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/phase-space-and-symplectic-form.html"
+      },
+      "next": {
         "title": "Symmetry and Noether's theorem",
         "html_path": "tensor-calculus-on-manifolds/symmetry-and-noether/index.html"
       }
@@ -1360,8 +1387,8 @@
         }
       ],
       "prev": {
-        "title": "Phase space and the symplectic form",
-        "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/phase-space-and-symplectic-form.html"
+        "title": "The action as a function and Hamilton–Jacobi",
+        "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/hamilton-jacobi.html"
       },
       "next": {
         "title": "The theorem",
@@ -1626,6 +1653,33 @@
         "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/lagrangian-field-theory.html"
       },
       "next": {
+        "title": "The electromagnetic potential as a connection",
+        "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/gauge-connection.html"
+      }
+    },
+    {
+      "slug": "gauge-connection",
+      "title": "The electromagnetic potential as a connection",
+      "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/gauge-connection.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+          "html_path": "tensor-calculus-on-manifolds/index.html"
+        },
+        {
+          "title": "Fields and stress–energy",
+          "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The stress–energy tensor",
+        "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/stress-energy-tensor.html"
+      },
+      "next": {
         "title": "General relativity",
         "html_path": "tensor-calculus-on-manifolds/general-relativity/index.html"
       }
@@ -1645,8 +1699,8 @@
         }
       ],
       "prev": {
-        "title": "The stress–energy tensor",
-        "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/stress-energy-tensor.html"
+        "title": "The electromagnetic potential as a connection",
+        "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/gauge-connection.html"
       },
       "next": {
         "title": "The Einstein equations",

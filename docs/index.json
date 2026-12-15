@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T00:01:54.233Z",
+  "generated_at": "2026-12-15T02:58:56.211Z",
   "pieces": [
     {
       "slug": "milton-history-of-britain",
@@ -526,6 +526,11 @@
                 "slug": "phase-space-and-symplectic-form",
                 "title": "Phase space and the symplectic form",
                 "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/phase-space-and-symplectic-form.html"
+              },
+              {
+                "slug": "hamilton-jacobi",
+                "title": "The action as a function and Hamilton–Jacobi",
+                "html_path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/hamilton-jacobi.html"
               }
             ]
           },
@@ -587,6 +592,11 @@
                 "slug": "stress-energy-tensor",
                 "title": "The stress–energy tensor",
                 "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/stress-energy-tensor.html"
+              },
+              {
+                "slug": "gauge-connection",
+                "title": "The electromagnetic potential as a connection",
+                "html_path": "tensor-calculus-on-manifolds/fields-and-stress-energy/gauge-connection.html"
               }
             ]
           },

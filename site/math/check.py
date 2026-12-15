@@ -58,7 +58,7 @@ def run(only=None):
                 if c.expect not in c.snippet and not c.note:
                     raise AssertionError(f"expect is not in the anchor and has no note: {c.expect!r}")
                 value = c.expect
-            want = tex.parse(value, c.symbols)
+            want = tex.parse(value, c.symbols() if callable(c.symbols) else c.symbols)
             got = c.compute()
             if not G.same(got, want):
                 raise AssertionError(f"page says {value!r} = {want}, recomputed {got}")

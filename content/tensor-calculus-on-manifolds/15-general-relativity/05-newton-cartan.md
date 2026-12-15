@@ -29,6 +29,27 @@ the Newtonian tidal tensor, as in [geodesic deviation](../08-connection-and-curv
 $$\fml{poisson-equation}{\boxed{\quad R_{\mu\nu} = 4\pi\rho\, \tau_\mu \tau_\nu. \quad}}$$
 Compare the trace-reversed [Einstein equations](note:einstein-equations) for slow matter, where $R_{00} \approx 4\pi\rho$ is the only significant component. Newton–Cartan theory is the $c \to \infty$ limit of general relativity taken *exactly*. In that limit the Lorentzian metric degenerates: $g_{\mu\nu}/c^2 \to -\tau_\mu\tau_\nu$, and $g^{\mu\nu} \to h^{\mu\nu}$.
 
+## One dimension up: the Eisenhart lift
+
+Newton–Cartan geometry is degenerate: it has no metric. One more dimension buys a Lorentzian metric whose geodesics are the Newtonian motions, so the whole of [chapter 8](../08-connection-and-curvature/index.md) applies. For a particle of mass $m$ with Lagrangian $L = \tfrac12 m \lvert\dot{\tens{q}}\rvert^2 + A_i \dot q^i - V$, on $\mathbb{R}_t \times \mathbb{R}^3 \times \mathbb{R}_s$ take
+$$\begin{aligned} \tens{g}_E = {}& m\, \delta_{ij}\, dq^i dq^j + 2\, dt\, ds \\ &+ 2 A_i\, dq^i dt - 2V\, dt^2 \end{aligned}$$
+(Eisenhart, 1929). It has signature $(-, +, +, +, +)$, and the vector field $\partial_s$ is null and parallel: a metric of this kind is called a Brinkmann metric, or a pp-wave.
+
+- **Motions are null geodesics.** $\partial_s$ is a [Killing vector](note:killing-vector), so $\tens{g}_E(\partial_s, \dot\gamma) = \dot t$ is constant along every geodesic, and $t$ can serve as its parameter. With that choice the spatial geodesic equations are the [Euler–Lagrange equations](note:euler-lagrange-equations) of $L$, Lorentz force included, at every energy.
+- **The fifth coordinate is the action.** For a null geodesic, $\tens{g}_E(\dot\gamma, \dot\gamma) = 0$ reads $m \lvert\dot{\tens{q}}\rvert^2 + 2\dot s + 2A_i \dot q^i - 2V = 0$, that is
+$$\dot s = -L.$$
+So $s$ decreases by the [action](../11-hamiltonian-mechanics/03-hamilton-jacobi.md) of the motion: the geometry records $S$ in its extra coordinate.
+- **Gauge is a change of coordinates.** In the coordinate $s' = s - F(t, \tens{q})$ the metric takes the same form for $L + dF/dt$: the term $2\,dt\,dF$ becomes the new $\nabla F$ in $A$ and the new $-\partial_t F$ in $V$. The freedom to add a total derivative to $L$ is the freedom to choose $s$.
+- **Galilean boosts are isometries.** For a free particle ($A = V = 0$) the map
+$$\tens{q} \to \tens{q} + \tens{v}\, t,$$
+$$s \to s - m\, \tens{v} \cdot \tens{q} - \tfrac12\, m\, \lvert\tens{v}\rvert^2\, t$$
+preserves $\tens{g}_E$. In the Lagrangian picture a boost is a symmetry only up to a total derivative, a [quasi-symmetry](../12-symmetry-and-noether/01-noethers-theorem.md); here the total derivative is the shift of $s$, and the boost is an honest isometry. The symmetry group that results, Galilei extended by the mass, is the Bargmann group (Duval, Burdet, Künzle and Perrin, 1985). Quantum mechanics meets the same extension as the phase a wave function acquires under a boost.
+- **Curvature is the field equation.** With $A = 0$ the only non-zero component of the Ricci tensor is
+$$R_{tt} = \frac{1}{m}\, \nabla^2 V.$$
+For $V = m\Phi$ this is $\nabla^2\Phi = 4\pi\rho$ once more, and in vacuum the lifted metric is Ricci-flat exactly where $\Phi$ is harmonic.
+
+Collapsing the null lines of $\partial_s$ recovers Newtonian spacetime with its absolute time $dt$ and spatial metric, and the Levi-Civita connection of $\tens{g}_E$ projects to the Newton–Cartan connection above. The lift is Newton–Cartan theory in five-dimensional Lorentzian form.
+
 ## What it clarifies
 
 - **Gravity is curvature even without relativity.** The geometric picture, in which free fall is geodesic motion and tides are curvature, does not depend on the speed of light. What relativity changes is the structure the connection must respect: a Lorentzian metric instead of a Galilean pair.

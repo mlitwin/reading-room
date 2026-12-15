@@ -52,13 +52,13 @@ This is a reference, not a textbook. It develops the calculus of smooth manifold
 ## Part III — Mechanics
 
 10. [Lagrangian mechanics](10-lagrangian-mechanics/index.md): Newton as the flat case, the kinetic metric, Euler–Lagrange, covariant Newton, constraints as induced metrics.
-11. [Hamiltonian mechanics](11-hamiltonian-mechanics/index.md): the Legendre transform as $\flat$, phase space, the symplectic form, Poisson brackets, Liouville.
+11. [Hamiltonian mechanics](11-hamiltonian-mechanics/index.md): the Legendre transform as $\flat$, phase space, the symplectic form, Poisson brackets, Liouville, the action as a function and the Hamilton–Jacobi equation.
 12. [Symmetry and Noether's theorem](12-symmetry-and-noether/index.md): the charge $J_\xi$, Killing symmetries, the particle and pendulum on $S^2$, the rigid body.
 
 ## Part IV — Relativity
 
 13. [Special relativity](13-special-relativity/index.md): Minkowski spacetime, four-momentum, the relativistic particle.
-14. [Fields and stress–energy](14-fields-and-stress-energy/index.md): Lagrangian field theory, Noether currents, $T_{\mu\nu}$.
+14. [Fields and stress–energy](14-fields-and-stress-energy/index.md): Lagrangian field theory, Noether currents, $T_{\mu\nu}$, the electromagnetic potential as a connection.
 15. [General relativity](15-general-relativity/index.md): the Einstein equations, Schwarzschild, Einstein–Cartan, the Newtonian limit, Newton–Cartan gravity.
 
 ## Reading paths
