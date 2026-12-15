@@ -2286,3 +2286,41 @@ ul.echoes li { padding: 0.3rem 0; }
   color: var(--muted);
   margin: 0.6rem 0 0;
 }
+
+/* A law's regime grid on its card: rows c = ∞ and c < ∞, columns ħ = 0 and
+   ħ ≠ 0. The card's own cell is the solid accent fill ("this one", as the
+   tapped form in a paradigm); the others link to their pages. */
+.regime-grid {
+  width: 100%;
+  margin: 1rem 0 0.2rem;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  table-layout: fixed;
+}
+.regime-grid caption {
+  text-align: left;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-bottom: 0.3rem;
+}
+.regime-grid th {
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding: 0.3rem;
+}
+.regime-grid thead th:first-child, .regime-grid tbody th { width: 3.2rem; text-align: left; }
+.regime-grid td {
+  border: 1px solid var(--rule);
+  padding: 0.45rem 0.3rem;
+  text-align: center;
+  overflow-x: auto;
+}
+.regime-grid td a { text-decoration: none; color: inherit; display: block; }
+.regime-grid .regime-here { background: var(--form-highlight-bg); color: var(--bg); }
+.regime-grid .regime-here .katex { color: var(--bg); }
+.regime-grid .regime-empty { font-family: var(--font-ui); font-size: 0.7rem; color: var(--muted); }

@@ -92,6 +92,7 @@ HJ = f"{BOOK}/11-hamiltonian-mechanics/03-hamilton-jacobi.md"
 GAUGE = f"{BOOK}/14-fields-and-stress-energy/03-gauge-connection.md"
 MINK = f"{BOOK}/13-special-relativity/01-minkowski-spacetime.md"
 NOETHER = f"{BOOK}/12-symmetry-and-noether/01-noethers-theorem.md"
+RELPART = f"{BOOK}/13-special-relativity/02-relativistic-particle.md"
 QM = "quantum-mechanics"
 QM_UNCERT = f"{QM}/01-states-and-observables/03-uncertainty.md"
 QM_FREE = f"{QM}/02-dynamics/03-free-particle.md"
@@ -295,6 +296,9 @@ CHECKS = [
           lambda: schwarzschild_mostly_minus(), note="Ricci of the sign-reversed metric, all components"),
     Check("conv-hamilton-abraham-marsden", "_language/math/formulas.json", "\\iota_{\\tens{X}_H}\\, (dq^i \\wedge dp_i) = dH", "0",
           lambda: abraham_marsden_residual(), note="X_H from iota_X (dq ^ dp) = dH, against Arnold's X_H"),
+    Check("relativistic-lagrangian-slow-limit", RELPART, "$$L = -m\\sqrt{1 - v^2} = -m + \\tfrac12 m v^2 + O(v^4).$$",
+          "-m + \\tfrac12 m v^2", lambda: sp.series(-m * sp.sqrt(1 - sp.Symbol("v") ** 2), sp.Symbol("v"), 0, 4).removeO(),
+          note="the expansion to order v^2, the O(v^4) dropped"),
 
     # ── the Eisenhart lift (ch. 15)
     Check("eisenhart-null-is-action", CARTAN, "that is\n$$\\dot s = ", None, lambda: eisenhart_sdot(),

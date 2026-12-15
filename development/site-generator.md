@@ -127,6 +127,13 @@ convention and a "Compare" link to that Conventions section, which the page
 then carries as a note. Each such rendering has a site/math check against the
 house form.
 
+**Regime grids.** `content/_language/math/regimes.json` places a law in a
+2 × 2 grid: rows c = ∞ and c < ∞, columns ħ = 0 and ħ ≠ 0, with null cells
+"not in these texts". Every card whose formula fills a cell ends with the grid
+(`regimeGridHtml`): its own cell in the solid highlight, the others linking to
+their pages. The edges of the grids are backed by site/math checks (the
+Klein–Gordon slow limit, the relativistic Lagrangian's expansion).
+
 **Notation switch.** A text may offer `conventions.notations: [dirac,
 wave-function]` (the first is the default), and a card's renderings may name
 a `notation`. A tagged formula whose shown rendering has a notation, on a page

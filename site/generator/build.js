@@ -625,6 +625,59 @@ async function loadFormulas() {
 
 // Set once by build(); renderPage reads it.
 let FORMULAS = {};
+// formula id → [grid]: the regime grids a formula's card shows.
+let REGIMES = new Map();
+
+// Regime grids: content/_language/math/regimes.json (§5.4 of the plan).
+const REGIMES_JSON = path.join(CONTENT_DIR, '_language', 'math', 'regimes.json');
+async function loadRegimes(formulas) {
+  const out = new Map();
+  if (!(await fileExists(REGIMES_JSON))) return out;
+  const doc = JSON.parse(await fs.readFile(REGIMES_JSON, 'utf8'));
+  for (const g of doc.grids ?? []) {
+    const where = `${REGIMES_JSON}: grid "${g.id}"`;
+    if (!Array.isArray(g.cells) || g.cells.length !== 2 || g.cells.some((row) => !Array.isArray(row) || row.length !== 2)) {
+      throw new Error(`${where}: cells must be 2 × 2 (rows c = ∞, c < ∞; columns ħ = 0, ħ ≠ 0).`);
+    }
+    const grid = { ...g, cells: g.cells.map((row) => row.map((cell) => {
+      if (!cell) return null;
+      if (!formulas[cell.formula]) throw new Error(`${where}: unknown formula "${cell.formula}".`);
+      try {
+        return { ...cell, html: katexLib.renderToString(cell.tex, { ...katexOptions(), displayMode: false }) };
+      } catch (e) {
+        throw new Error(`${where}: cell ${cell.formula} does not parse: ${e.message}`);
+      }
+    })) };
+    for (const row of grid.cells) for (const cell of row) {
+      if (!cell) continue;
+      const list = out.get(cell.formula) ?? [];
+      list.push(grid);
+      out.set(cell.formula, list);
+    }
+  }
+  return out;
+}
+
+// A card's regime grid: the law in each regime, this one highlighted, the
+// others linked to the pages that develop them.
+function regimeGridHtml(f, here) {
+  return (REGIMES.get(f.id) ?? []).map((g) => {
+    const cell = (c) => {
+      if (!c) return '<td class="regime-empty">not in these texts</td>';
+      if (c.formula === f.id) return `<td class="regime-here" aria-current="true">${c.html}</td>`;
+      const target = FORMULAS[c.formula].defined;
+      return `<td>${target ? `<a href="${escapeAttr(relativeFrom(here, target.htmlPath))}">${c.html}</a>` : c.html}</td>`;
+    };
+    return `<table class="regime-grid">
+<caption>${escapeHtml(g.title)}</caption>
+<thead><tr><th></th><th scope="col">ħ = 0</th><th scope="col">ħ ≠ 0</th></tr></thead>
+<tbody>
+<tr><th scope="row">c = ∞</th>${cell(g.cells[0][0])}${cell(g.cells[0][1])}</tr>
+<tr><th scope="row">c &lt; ∞</th>${cell(g.cells[1][0])}${cell(g.cells[1][1])}</tr>
+</tbody>
+</table>`;
+  }).join('\n');
+}
 // htmlPath → [{ side, entry }]: the correspondences each page shows.
 let CORRESPONDENCES = new Map();
 
@@ -758,6 +811,7 @@ function formulaCardHtml(f, here, notesDict) {
   ${tabs}
   ${panels}
   ${entry || developed ? `<p class="fml-see">${[entry, developed].filter(Boolean).join(' ')}</p>` : ''}
+  ${regimeGridHtml(f, here)}
 </aside>`;
 }
 
@@ -2088,6 +2142,7 @@ export async function build() {
   const indexEntries = [];
   const mathShared = await loadSharedMathNotes();
   FORMULAS = await loadFormulas();
+  REGIMES = await loadRegimes(FORMULAS);
   CORRESPONDENCES = await loadCorrespondences();
 
   const pageTpl = await fs.readFile(path.join(TEMPLATES_DIR, 'page.html'), 'utf8');
