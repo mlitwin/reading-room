@@ -98,7 +98,12 @@
 > **Still open, in the work order's "rest of B, C and H":**
 > - B4: symbol tabs (`\sym`), which needs an accessible design inside KaTeX's
 >   aria-hidden tree.
-> - C3: the LaTeX round trip for every formula-card rendering against a spec.
+> - C3, partly done: `site/math/agree.py` checks that a card's scalar
+>   renderings agree. Schwarzschild, Einstein and Poisson convert out of
+>   geometrized units by substitution (G = c = 1 would hide every power of c;
+>   a planted c-error is caught); the signature flip uses g → −g; the
+>   hydrogen chain is checked. Renderings in index, bra–ket or integral
+>   notation remain out of the parser's reach, by design.
 > - ~~F3~~: done, scoped. The Dirac | wave-function switch changes
 >   self-contained displayed formulas (on the Schrödinger page today); prose
 >   stays in Dirac notation. A switch that also changes prose would need
@@ -112,8 +117,6 @@
 >   texts), on those formulas' cards.
 > - ~~H4~~ done: at ≥ 1100 px the open correspondence row is a sticky
 >   facing column.
-> - (was H4:) classical
->   and quantum side by side at ≥ 900 px.
 > - ~~The Noether study note~~: done; "What a symmetry acts on" in ch. 12
 >   p. 1 (histories, characteristics, the Runge–Lenz generalized symmetry,
 >   checked).

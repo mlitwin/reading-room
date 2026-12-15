@@ -26,6 +26,9 @@ GREEK = {
     "iota", "kappa", "lambda", "mu", "nu", "xi", "rho", "sigma", "tau", "upsilon", "phi", "varphi",
     "chi", "psi", "omega", "Gamma", "Delta", "Theta", "Lambda", "Xi", "Sigma", "Phi", "Psi", "Omega",
     "hbar", "ell",
+    # Operators read as opaque symbols, for algebraic agreement only:
+    # nabla^2 Phi is the symbol nabla squared times Phi.
+    "nabla",
 }
 ACCENTS = {r"\dot": "dot", r"\ddot": "ddot", r"\tilde": "tilde", r"\hat": "hat", r"\bar": "bar"}
 
@@ -215,6 +218,13 @@ class Parser:
                 arg = self.power()
             v = f(arg)
             return v ** exponent if exponent is not None else v
+        if t in (r"\tens", r"\boldsymbol"):
+            # A bold (index-free) object is its own symbol: bold_G is not Newton's G.
+            self.take()
+            self.take("{")
+            n = "bold_" + self.name()
+            self.take("}")
+            return self.symbols.get(n) or sp.Symbol(n)
         n = self.name()
         return self.symbols.get(n) or sp.Symbol(n)
 

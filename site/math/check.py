@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 CONTENT = os.path.join(HERE, "..", "..", "content")
 
+import agree  # noqa: E402
 import geometry as G  # noqa: E402
 import instances  # noqa: E402
 import tex  # noqa: E402
@@ -80,4 +81,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--only")
     args = ap.parse_args()
-    sys.exit(1 if run(args.only) else 0)
+    failed = run(args.only)
+    if not args.only:
+        failed += agree.run()
+    sys.exit(1 if failed else 0)

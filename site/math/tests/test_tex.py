@@ -38,6 +38,10 @@ class TexTests(unittest.TestCase):
         self.eq(r"h_{00}", sp.Symbol("h_00"))
         self.eq(r"\alpha\sin^3\tilde\theta", sp.Symbol("alpha") * sp.sin(sp.Symbol("tilde_theta")) ** 3)
 
+    def test_bold_is_its_own_symbol(self):
+        self.assertEqual(tex.parse(r"\tens{G}"), sp.Symbol("bold_G"))
+        self.assertNotEqual(tex.parse(r"\tens{G}"), sp.Symbol("G"))
+
     def test_unknown_is_an_error(self):
         with self.assertRaises(tex.TexError):
             tex.parse(r"\partial_\mu f")

@@ -18,6 +18,9 @@ class InstanceTests(unittest.TestCase):
     def test_every_check_passes(self):
         self.assertEqual(check.run(), 0)
 
+    def test_every_agreement_holds(self):
+        self.assertEqual(check.agree.run(), 0)
+
 
 if __name__ == "__main__":
     unittest.main()

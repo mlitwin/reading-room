@@ -170,6 +170,17 @@
         "tex": "R_{\\mu\\nu} = 8\\pi\\bigl(T_{\\mu\\nu} - \\tfrac12\\, T\\, g_{\\mu\\nu}\\bigr)",
         "say": "R mu nu equals eight pi times T mu nu minus a half T g mu nu"
       }
+    ],
+    "agree": [
+      {
+        "renderings": [
+          "With G, c",
+          "G = c = 1"
+        ],
+        "substitute": {
+          "T_munu": "\\frac{G}{c^4} T_{\\mu\\nu}"
+        }
+      }
     ]
   },
   "schwarzschild-metric": {
@@ -194,6 +205,27 @@
         "tex": "\\tens{g} = \\left(1 - \\frac{2M}{r}\\right) dt^2 - \\left(1 - \\frac{2M}{r}\\right)^{-1} dr^2 - r^2\\, (d\\theta^2 + \\sin^2\\theta\\, d\\varphi^2)",
         "say": "the same metric with every sign reversed"
       }
+    ],
+    "agree": [
+      {
+        "renderings": [
+          "With G, c",
+          "G = c = 1"
+        ],
+        "substitute": {
+          "M": "\\frac{GM}{c^2}",
+          "t": "c t"
+        }
+      },
+      {
+        "renderings": [
+          "G = c = 1",
+          "+−−−"
+        ],
+        "substitute": {
+          "bold_g": "-\\tens{g}"
+        }
+      }
     ]
   },
   "poisson-equation": {
@@ -214,6 +246,17 @@
         "label": "Newton–Cartan",
         "tex": "R_{\\mu\\nu} = 4\\pi\\rho\\, \\tau_\\mu \\tau_\\nu",
         "say": "R mu nu equals four pi rho, tau mu, tau nu"
+      }
+    ],
+    "agree": [
+      {
+        "renderings": [
+          "With G",
+          "G = 1"
+        ],
+        "substitute": {
+          "rho": "G\\rho"
+        }
       }
     ]
   },
@@ -441,6 +484,14 @@
         "label": "Energies",
         "tex": "E_n = -\\frac{\\mu e^4}{2\\hbar^2 n^2} = -\\frac{e^2}{2a_0\\, n^2}",
         "say": "E n equals minus mu e to the fourth over two h-bar squared n squared"
+      }
+    ],
+    "agree": [
+      {
+        "chain": "Energies",
+        "substitute": {
+          "a_0": "\\frac{\\hbar^2}{\\mu e^2}"
+        }
       }
     ]
   },
