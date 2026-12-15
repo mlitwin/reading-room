@@ -1,6 +1,7 @@
 {
-  "_comment": "Semantic math macros shared by every book (KaTeX `macros`). The build and the math lints both read this file, so the meaning of a macro is defined once. Typeface conventions: the tensor book's notation page.",
+  "_comment": "Semantic math macros shared by every book (KaTeX `macros`). The build and the math lints both read this file, so the meaning of a macro is defined once. Typeface conventions: conventions.md, Typefaces. \\fml{id}{formula} tags a whole formula with its entry in formulas.json; the build makes it tappable (lib/math.js).",
   "\\tens": "\\boldsymbol{#1}",
   "\\Lie": "\\pounds",
-  "\\Tor": "\\operatorname{Tor}"
+  "\\Tor": "\\operatorname{Tor}",
+  "\\fml": "\\@secondoftwo{#1}{#2}"
 }

@@ -51,3 +51,108 @@ export function failOnMathErrors(md) {
   }
   return md;
 }
+
+// \fml{id}{…} tags a whole formula with its entry in
+// content/_language/math/formulas.json. Returns { id, body } for a tagged
+// formula, null for an untagged one; throws when \fml doesn't enclose the
+// whole formula (a tap target is the formula, not a piece of it).
+export function taggedFormula(tex) {
+  const s = tex.trim();
+  const at = s.indexOf('\\fml');
+  if (at < 0) return null;
+  const m = /^\\fml\{([a-z0-9-]+)\}\{/.exec(s);
+  if (!m || at !== 0) throw new Error(`\\fml must enclose the whole formula: $${s}$`);
+  let depth = 1;
+  let i = m[0].length;
+  for (; i < s.length && depth; i++) {
+    if (s[i] === '\\') { i++; continue; }
+    if (s[i] === '{') depth++;
+    else if (s[i] === '}') depth--;
+  }
+  if (depth !== 0 || s.slice(i).trim() !== '') throw new Error(`\\fml must enclose the whole formula: $${s}$`);
+  const body = s.slice(m[0].length, i - 1);
+  if (body.includes('\\fml')) throw new Error(`\\fml can't nest: $${s}$`);
+  return { id: m[1], body };
+}
+
+// Make each tagged formula a button that opens its formula card (cards.js),
+// and record the ids on env.referencedFormulas for the page to emit the cards.
+// Wraps the math renderer rules, so the button holds KaTeX's whole output —
+// its MathML is the button's accessible name.
+export function tapTaggedFormulas(md) {
+  for (const rule of Object.keys(md.renderer.rules).filter(r => r.startsWith('math_'))) {
+    const render = md.renderer.rules[rule];
+    md.renderer.rules[rule] = (tokens, idx, options, env, self) => {
+      const html = render(tokens, idx, options, env, self);
+      let tag;
+      try { tag = taggedFormula(tokens[idx].content); } catch (e) { throw new Error(`${env?.filePath ?? '<unknown>'}: ${e.message}`); }
+      if (!tag) return html;
+      if (env) (env.referencedFormulas ||= new Set()).add(tag.id);
+      // The rendering this formula shows: its card opens on that tab.
+      const tab = env?.formulaTab ? env.formulaTab(tag.id, tag.body) : 0;
+      const open = `<button class="fml-link" type="button" data-fml="${tag.id}" data-fml-tab="${tab}" aria-haspopup="dialog">`;
+      const block = /^<p class="katex-block">([\s\S]*)<\/p>\s*$/.exec(html);
+      return block
+        ? `<p class="katex-block">${open.replace('fml-link', 'fml-link fml-block')}${block[1]}</button></p>\n`
+        : `${open}${html}</button>`;
+    };
+  }
+  return md;
+}
+
+// ── matching a tagged formula to its renderings
+// A tagged formula "is" a rendering when the rendering's statements appear,
+// in order, among the formula's: `\boxed{…}`, spacing and a trailing period
+// are ignored, statements are split at top-level commas, \quad, \qquad and
+// \text{…}, `:=` counts as `=`, and a statement may name what it states
+// (`E_i := …` matches the rendering `…`).
+function unwrapCommand(s, cmd) {
+  for (;;) {
+    const at = s.indexOf(`${cmd}{`);
+    if (at < 0) return s;
+    let depth = 1;
+    let i = at + cmd.length + 1;
+    for (; i < s.length && depth; i++) {
+      if (s[i] === '\\') { i++; continue; }
+      if (s[i] === '{') depth++;
+      else if (s[i] === '}') depth--;
+    }
+    s = `${s.slice(0, at)}${s.slice(at + cmd.length + 1, i - 1)}${s.slice(i)}`;
+  }
+}
+
+export function formulaStatements(tex) {
+  let s = unwrapCommand(tex, '\\boxed');
+  s = s.replace(/\\text\{[^}]*\}/g, '\\qquad').replace(/:=/g, '=').replace(/\\coloneqq/g, '=');
+  const parts = [''];
+  let depth = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === '\\') {
+      const m = /^\\([A-Za-z]+|.)/.exec(s.slice(i));
+      if (depth === 0 && (m[1] === 'quad' || m[1] === 'qquad')) { parts.push(''); i += m[0].length - 1; continue; }
+      parts[parts.length - 1] += m[0];
+      i += m[0].length - 1;
+      continue;
+    }
+    if (c === '{') depth++;
+    if (c === '}') depth--;
+    if (c === ',' && depth === 0) { parts.push(''); continue; }
+    parts[parts.length - 1] += c;
+  }
+  return parts
+    .map((p) => p.replace(/\\[,;:!]|\\ /g, '').replace(/\s+/g, '').replace(/\.$/, ''))
+    .filter(Boolean);
+}
+
+/** Index of the rendering a tagged formula's body shows, or -1. */
+export function renderingIndex(formula, body) {
+  const page = formulaStatements(body);
+  return formula.renderings.findIndex((r) => {
+    const want = formulaStatements(r.tex);
+    for (let start = 0; start + want.length <= page.length; start++) {
+      if (want.every((w, k) => page[start + k] === w || page[start + k].endsWith(`=${w}`))) return true;
+    }
+    return false;
+  });
+}

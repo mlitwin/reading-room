@@ -57,7 +57,23 @@ export async function collectMathFormulas(contentDir) {
   const shared = path.join(contentDir, '_language', 'math');
   try { await fs.access(shared); } catch { return collectBooks(contentDir, out); }
   for (const file of await walk(shared)) await collectFile(file, '_language/math', contentDir, out);
+  await collectFormulaCards(path.join(shared, 'formulas.json'), contentDir, out);
   return collectBooks(contentDir, out);
+}
+
+// Each formula card's renderings (formulas.json), located by formula id and
+// tab label.
+async function collectFormulaCards(file, contentDir, out) {
+  let raw;
+  try { raw = await fs.readFile(file, 'utf8'); } catch { return; }
+  const lines = raw.split('\n');
+  for (const [id, f] of Object.entries(JSON.parse(raw))) {
+    if (id.startsWith('_')) continue;
+    for (const r of f.renderings ?? []) {
+      const line = 1 + lines.findIndex((l) => l.includes(JSON.stringify(r.tex).slice(1, -1)));
+      out.push({ book: '_language/math', file: `${path.relative(path.dirname(contentDir), file)} (${id}, ${r.label})`, line, tex: r.tex, display: true, text: '' });
+    }
+  }
 }
 
 async function collectFile(file, book, contentDir, out) {

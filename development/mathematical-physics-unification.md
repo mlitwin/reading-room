@@ -21,7 +21,15 @@
 > table, plus a signature-conversion list) and the Notation Guide (`guide.md`:
 > reading aloud, two notations, Greek alphabet). Both render on one Notation
 > page. The tensor book's notation page is now a list of `conv:` links. Entry
-> anchors are held to a baseline (M13, M14). Next: B3.
+> anchors are held to a baseline (M13, M14).
+>
+> **B3 done:** formula cards. There are 11 named formulas in
+> `formulas.json` with 30 renderings, each with its own "Read as" line, and 14
+> tagged occurrences in the tensor book. A tag is a real button around
+> KaTeX's output (MathML as its name), and the card opens on the rendering
+> the page shows. The build checks that each tagged formula contains one of
+> its renderings (M7 as a string match; the symbolic check comes in Phase C).
+> Next: B4 (symbol tabs), then C1–C2.
 >
 > **Original status: proposal.** It extends the
 > Unified Latin Reading Plan (`Plans/unified-latin-reading-plan.md`, local) to the math and

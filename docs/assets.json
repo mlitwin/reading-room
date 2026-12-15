@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T23:53:26.388Z",
+  "generated_at": "2026-12-15T00:01:54.340Z",
   "files": [
     {
       "path": "_language/latin/grammar/index.html",
@@ -293,12 +293,12 @@
     },
     {
       "path": "assets/cards.js",
-      "sha256": "23496a457afb56337efe5dfa236b712e9f2decfb26c022339b3a78f0b85dd5a1",
-      "size": 87122
+      "sha256": "e0d45dccad894e80b441b55db2ff5318c44dffd02a0b127f7d22ccc7a1c8dc96",
+      "size": 89774
     },
     {
       "path": "assets/concordance/marvell-hortus.json",
-      "sha256": "a7d7bb0652af1d73f4e93392e2eb81f54faf6ecf0bf94de97aff53974575bbb0",
+      "sha256": "04a94b368756343e29ea6769ce48e9e63682aeb92b2c0981c0f42c74aaeb57a7",
       "size": 62996
     },
     {
@@ -308,7 +308,7 @@
     },
     {
       "path": "assets/concordance/ovid-metamorphoses.json",
-      "sha256": "6a163f05bd9f06c308aa92b759086e2ac959dbd8fae963c6c2d3c05785829d41",
+      "sha256": "f809df896f6ba67507dc7b89f984eef01501bafbea9e26e8b65c446bea4cd862",
       "size": 1070609
     },
     {
@@ -653,7 +653,7 @@
     },
     {
       "path": "assets/latin-glossary.json",
-      "sha256": "c988947683b41e77d9335dc84e16711346a26b37e607fa7a923a86feb06055b9",
+      "sha256": "7512e139c40d87662a9f391ea4f2fbc81227c0cd944b79a2f29078483bb01b9a",
       "size": 10846070
     },
     {
@@ -673,7 +673,7 @@
     },
     {
       "path": "assets/latin-reference-notes.json",
-      "sha256": "447e4bf1519f885f7ee645b457dfbbf0d8f18a4b4fb62c368177d560819555dc",
+      "sha256": "85042376a7ca3090d4777fae4131d0ba96fe8e6ba98420585276bcff3e7432ff",
       "size": 2404816
     },
     {
@@ -703,17 +703,17 @@
     },
     {
       "path": "assets/reader.css",
-      "sha256": "30f5d426fc9a4c3f9387f4c4c9c05e3032250973042d9e83018d8f4d09b9124f",
-      "size": 68890
+      "sha256": "d4dab18eba5ec169d71259d502c1d45a39a25628ed4d9d672411566f38c6da3c",
+      "size": 70862
     },
     {
       "path": "assets/reading-room-data.js",
-      "sha256": "8565d2ae5bc4360cbf8440be55022268b87e92e74a12d29306582f2e92751211",
+      "sha256": "6c76b151ffc890e94ea5c9b873afe456f7162033bd667d7ba382a456fe5ae667",
       "size": 12005332
     },
     {
       "path": "assets/reading-room-data.json",
-      "sha256": "79c22061348ad5a12c60b38b585861e37288ea96625978616d7426b68db171c3",
+      "sha256": "1d3720d19ea6b83a6f251d3ed9e3d592e4fe76b1f1cde6e8ac644d900357d37c",
       "size": 12005306
     },
     {
@@ -733,7 +733,7 @@
     },
     {
       "path": "index.json",
-      "sha256": "67061aea647a5eb60966430a6ae322e440c0406af73a928312e7dc301c7d12b2",
+      "sha256": "c25bd07bfbe7f45c01370632a3f1b5d21d17aacdffd48a5598f68dd8f98f4b74",
       "size": 43265
     },
     {
@@ -1238,8 +1238,8 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/connection-and-curvature/covariant-derivative.html",
-      "sha256": "d48dec0b4bb7312346cbc272cb7483b88be4fd15008b967351505b0768d70873",
-      "size": 189367
+      "sha256": "9991584ad199e1e38b126b8863cbffffbaafc78dd100cff2d7efd25c2660ca55",
+      "size": 380853
     },
     {
       "path": "tensor-calculus-on-manifolds/connection-and-curvature/geodesic-deviation.html",
@@ -1353,8 +1353,8 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/fields-and-stress-energy/lagrangian-field-theory.html",
-      "sha256": "aa0bb6fe0c42ed5cec540478521a3a33f10a40b24be99ff86ffbcebb1ba34ffb",
-      "size": 186326
+      "sha256": "793342588a64a487f5e99d15dc70b84d588c49c7c855cb0bf73ae59add924074",
+      "size": 196872
     },
     {
       "path": "tensor-calculus-on-manifolds/fields-and-stress-energy/stress-energy-tensor.html",
@@ -1398,8 +1398,8 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/general-relativity/einstein-equations.html",
-      "sha256": "5d9fa623f1772d80eb08338066170eaa649572b9869f83b48796063cb9daa56f",
-      "size": 462485
+      "sha256": "d2f2fca0ac3263b90bb13a6e5f35822fadd2a9de3d4fd63587ba010ef653caa4",
+      "size": 479078
     },
     {
       "path": "tensor-calculus-on-manifolds/general-relativity/index.html",
@@ -1408,18 +1408,18 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/general-relativity/newton-cartan.html",
-      "sha256": "e1d6cc481c58edae74dd05ebad0b24f7dbd40518e4449a171e00d8feb6ead16f",
-      "size": 208110
+      "sha256": "06305f3dc245d927909abc2a9ad6f0b4a8039ff34ce51c54973440e93b10cad8",
+      "size": 215316
     },
     {
       "path": "tensor-calculus-on-manifolds/general-relativity/newtonian-limit.html",
-      "sha256": "212d621bd1c1740fef8bee33927fc7ce3d417e1d729b0370848380b6446195ea",
-      "size": 399587
+      "sha256": "d20cdb64f2223410ab9bf438b49df80c374a98b635d4183b3fceff4bc1e460d6",
+      "size": 423311
     },
     {
       "path": "tensor-calculus-on-manifolds/general-relativity/schwarzschild.html",
-      "sha256": "c78a5e12a184738e60c2c1ce069d96eb60f65bf162b66669330f032d25bef160",
-      "size": 415414
+      "sha256": "5b642576f0ca34483386958a6dc0ff3f6a017e109f0289f2d06131f5f57839e2",
+      "size": 435262
     },
     {
       "path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/index.html",
@@ -1428,8 +1428,8 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/legendre-and-hamiltons-equations.html",
-      "sha256": "63e9c1e07acf02c1be5752880ad7140f38dc630d8cef599f6c1489a235471d0a",
-      "size": 258992
+      "sha256": "a350307b461533d9eb1994b8d3834e9565b08160a231991ee480833e7422f652",
+      "size": 299541
     },
     {
       "path": "tensor-calculus-on-manifolds/hamiltonian-mechanics/phase-space-and-symplectic-form.html",
@@ -1453,8 +1453,8 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/integration/stokes-theorem.html",
-      "sha256": "05515c575c32e21324dbc628c4a49d8e9f4151d60d6b5257185c3f4c1bcd3483",
-      "size": 317741
+      "sha256": "da888be52b34010be5764638e633bc4e40205b83aab00fca53c7b1d3eab26f69",
+      "size": 341587
     },
     {
       "path": "tensor-calculus-on-manifolds/integration/volume-form-and-hodge-star.html",
@@ -1463,8 +1463,8 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/lagrangian-mechanics/action-and-euler-lagrange.html",
-      "sha256": "04cce5ff17c04623a4d9159ad288f6b1b6c43f3384b60732903cad8c2ff5f1ab",
-      "size": 209434
+      "sha256": "cb61b087cc085c9263521fd082b70d61b994f3cb3bd8216cbbcc84012d8ff2e0",
+      "size": 217269
     },
     {
       "path": "tensor-calculus-on-manifolds/lagrangian-mechanics/constraints-and-examples.html",
@@ -1473,8 +1473,8 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/lagrangian-mechanics/covariant-newton.html",
-      "sha256": "97641ed00cc77fabd368fce105b7d7d146c076e18877579a3ec16eb657370463",
-      "size": 442027
+      "sha256": "a6b4fd825bd362db281ee86b2cf6051593e7885529cdf0f87eeaf727678c65f6",
+      "size": 457666
     },
     {
       "path": "tensor-calculus-on-manifolds/lagrangian-mechanics/index.html",
@@ -1568,13 +1568,13 @@
     },
     {
       "path": "tensor-calculus-on-manifolds/symmetry-and-noether/noethers-theorem.html",
-      "sha256": "9cc50d3328335e5ea26bebff1a0d11321edc34af718fdc84e126f7ec2463105e",
-      "size": 412440
+      "sha256": "533cb27bf768ff9eaf568d4fcd8a6bfe1ddbf6bbdfa6f19821be0edbc2e9a6e0",
+      "size": 421424
     },
     {
       "path": "tensor-calculus-on-manifolds/symmetry-and-noether/rigid-body.html",
-      "sha256": "0c43ebff95666ffd0d2f86e9dba4342ac95ec2b973b33f72e06d7f46154ab9f9",
-      "size": 114288
+      "sha256": "922b7374231f382da4a88f90944567cba6dc514b8afb154268b5cf96191ff44d",
+      "size": 122360
     },
     {
       "path": "tensor-calculus-on-manifolds/symmetry-and-noether/symmetry-and-the-sphere.html",

@@ -105,6 +105,21 @@ disappears, and M14 warns about entries missing from it (`npm run
 math:baseline`, committed with the edit). The pages' `index.json` entries say
 `single_page: true`, so the app gives them a Back button, not a pager.
 
+**Formula cards.** `content/_language/math/formulas.json` (Zod
+`FormulaSchema`) holds one card per named formula: its title, Formulary
+`entry`, the page that develops it (`defined`), and its `renderings` (tab
+`label`, `tex`, and `say`, how to read it aloud). In a text,
+`$$\fml{id}{…}$$` tags a whole formula; the macro just shows its second
+argument. `tapTaggedFormulas` (lib/math.js) wraps the rendered math in a
+`<button class="fml-link" data-fml data-fml-tab>`, so its MathML is the
+button's name. The build fails when the id is unknown, when `\fml` doesn't
+enclose the whole formula, or when the formula contains none of the card's
+renderings as a statement (`renderingIndex`: `\boxed`, spacing and a final
+period ignored; split at top-level commas and `\quad`s; `:=` is `=`; a
+statement may name what it states, as in `E_i := …`). Each page emits the
+cards it uses as note sources (`note-fml-<id>`), and cards.js opens them on
+the matching tab. The renderings are index-linted with the texts.
+
 Chapter pages of the manuscript books also carry `lines: [start, end]` and a
 `locator` ("Met. 1.450–477", "Hortus 7–19 · The Garden II"), written by the
 manuscript-md generator, not authored by hand. The locator comes from each

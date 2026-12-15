@@ -7,7 +7,7 @@ A **manifold with boundary** is defined like a smooth manifold, but with charts 
 **Boundary orientation.** If $M$ is oriented with form $\tens{\Omega}$ and $\tens{\nu}$ is an outward-pointing vector field along $\partial M$, the induced orientation on $\partial M$ is represented by the [interior product](note:interior-product) $\iota_{\tens{\nu}} \tens{\Omega}|_{\partial M}$. This is the "outward normal first" convention.
 
 **Stokes's theorem.** Let $M$ be a smooth oriented $n$-manifold with boundary, and let $\tens{\omega} \in \Omega^{n-1}(M)$ have [compact support](note:compact-support). Then
-$$\boxed{\quad \int_M d\tens{\omega} \;=\; \int_{\partial M} \tens{\omega} \quad}$$
+$$\fml{stokes}{\boxed{\quad \int_M d\tens{\omega} \;=\; \int_{\partial M} \tens{\omega} \quad}}$$
 with $\partial M$ given the induced orientation. (If $M$ has no boundary, both sides vanish when $\tens{\omega}$ has compact support.)
 
 **Specializations.**
@@ -22,7 +22,7 @@ with $\partial M$ given the induced orientation. (If $M$ has no boundary, both s
 The four differ only in the degree of the form and in how the Euclidean metric identifies forms with grad, curl and div ([previous page](02-volume-form-and-hodge-star.md)).
 
 **Divergence theorem.** On an oriented $(M, \tens{g})$, apply Stokes to $\tens{\omega} = \iota_{\tens{X}} \mathrm{vol}_g$:
-$$\int_M (\operatorname{div} \tens{X})\, \mathrm{vol}_g = \int_{\partial M} \iota_{\tens{X}} \mathrm{vol}_g.$$
+$$\fml{stokes}{\int_M (\operatorname{div} \tens{X})\, \mathrm{vol}_g = \int_{\partial M} \iota_{\tens{X}} \mathrm{vol}_g.}$$
 Where the outward unit normal $\tens{n}$ is defined (the boundary is not null), the right side is $\int_{\partial M} \tens{g}(\tens{X}, \tens{n})\, \mathrm{vol}_{\partial M}$, the flux of $\tens{X}$ through the boundary, up to a sign fixed by the boundary's causal type in Lorentzian signature. This is the form used for integration by parts in variational derivations and for conserved charges ([chapter 14](../14-fields-and-stress-energy/01-lagrangian-field-theory.md)).
 
 **Consequences.**

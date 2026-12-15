@@ -46,7 +46,7 @@ Parallel transport depends on the *path*, not just the endpoints. The path depen
 ## Geodesics
 
 A curve $\gamma$ is a **geodesic** if its velocity is parallel-transported along itself:
-$$\nabla_{\dot\gamma} \dot\gamma = 0.$$
+$$\fml{geodesic-equation}{\nabla_{\dot\gamma} \dot\gamma = 0.}$$
 In coordinates,
 $$\ddot\gamma^\rho + \Gamma^\rho{}_{\mu\nu}\, \dot\gamma^\mu \dot\gamma^\nu = 0,$$
 the **geodesic equation**. This is a system of $n$ second-order ODEs; given $\gamma(0)$ and $\dot\gamma(0)$, a unique geodesic exists on some interval around $0$.

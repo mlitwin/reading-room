@@ -42,8 +42,9 @@ gitignored — commit the JSON, not the markdown.
 `content/_language/math/` is the mathematical texts' shared layer:
 `formulary.md` (the concepts and formulas, `note:` links), `conventions.md`
 (the Conventions Reference, `conv:` links) and `guide.md` (the Notation Guide,
-`guide:` links), all opened in place in any book that declares `conventions`,
-and `macros.json` (the KaTeX macro table). Keep entries context-general; a
+`guide:` links), all opened in place in any book that declares `conventions`;
+`formulas.json` (formula cards: a formula tagged `\fml{id}{…}` opens its
+ways of writing it, as tabs); and `macros.json` (the KaTeX macro table). Keep entries context-general; a
 book's own matter goes in its notes page. Entry anchors are published URLs:
 after adding or (deliberately) renaming one, run `npm run math:baseline` and
 commit the baseline with the edit.

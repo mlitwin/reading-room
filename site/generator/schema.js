@@ -158,3 +158,24 @@ export function validateNotesJson(filePath, data) {
   }
   return result.data;
 }
+
+// A formula card (content/_language/math/formulas.json): its renderings are
+// the tabs, in order; `entry` names a Formulary entry; `defined` the content
+// page that develops it.
+export const FormulaSchema = z.object({
+  title: z.string().min(1),
+  entry: z.string().regex(/^[a-z0-9-]+$/).optional(),
+  defined: z.string().regex(/\.md$/, 'defined is a content .md path').optional(),
+  renderings: z.array(z.object({
+    label: z.string().min(1).max(16, 'a tab label fits one row: 16 characters at most'),
+    tex: z.string().min(1),
+    // How to read this rendering aloud (the card's "Read as" line).
+    say: z.string().min(1).optional(),
+  }).strict()).min(1),
+}).strict();
+
+export function validateFormula(where, data) {
+  const result = FormulaSchema.safeParse(data ?? {});
+  if (!result.success) throw new Error(`${where}: validation failed:\n${formatIssues(result.error.issues)}`);
+  return result.data;
+}

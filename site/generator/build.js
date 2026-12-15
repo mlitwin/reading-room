@@ -7,7 +7,7 @@ import matter from 'gray-matter';
 import MarkdownIt from 'markdown-it';
 import hljs from 'highlight.js';
 import katex from '@vscode/markdown-it-katex';
-import { validatePiece, validateNode, validateNotesJson, validateCollection } from './schema.js';
+import { validatePiece, validateNode, validateNotesJson, validateCollection, validateFormula } from './schema.js';
 import { buildGlossary } from './build-glossary.js';
 import { buildConcordance } from './build-concordance.js';
 import { buildGrammarPage } from './build-grammar-page.js';
@@ -15,7 +15,8 @@ import { buildMathPages } from './build-math-pages.js';
 import { buildReferenceGrammar } from './build-reference-grammar.js';
 import { indexReferenceGrammar } from './lib/reference-grammar.js';
 import { guideSections } from './lib/grammar-guide.js';
-import { katexOptions, failOnMathErrors } from './lib/math.js';
+import { katexOptions, failOnMathErrors, tapTaggedFormulas, renderingIndex } from './lib/math.js';
+import katexLib from 'katex';
 import { emitReferenceNotes } from './build-reference-notes.js';
 import { renderPronunciationSection } from './build-pronunciation-section.js';
 import { foldRedirects, renderLine, chapterFilename, citeSection } from './build-manuscript-md.js';
@@ -65,6 +66,7 @@ const md = new MarkdownIt({
 // parsing: see lib/math.js.
 md.use(katex.default ?? katex, katexOptions());
 failOnMathErrors(md);
+tapTaggedFormulas(md);
 
 // Inter-doc links + `note:` references. Iterates inline tokens and rewrites
 // link_open hrefs (and tags note: links via .meta so the renderer rules
@@ -580,6 +582,66 @@ async function loadSharedMathNotes() {
     };
   }
   return out;
+}
+
+// Formula cards: content/_language/math/formulas.json (§2.3 of the plan).
+// A formula tagged \fml{id}{…} opens its card: renderings as tabs, how to
+// read it aloud, its Formulary entry and the page that develops it. Loaded
+// once, each rendering pre-rendered.
+const FORMULAS_JSON = path.join(CONTENT_DIR, '_language', 'math', 'formulas.json');
+async function loadFormulas() {
+  if (!(await fileExists(FORMULAS_JSON))) return {};
+  const raw = JSON.parse(await fs.readFile(FORMULAS_JSON, 'utf8'));
+  const out = {};
+  for (const [id, f] of Object.entries(raw)) {
+    if (id.startsWith('_')) continue;
+    const where = `${FORMULAS_JSON}: formula "${id}"`;
+    validateFormula(where, f);
+    let defined = null;
+    if (f.defined) {
+      const abs = path.join(CONTENT_DIR, f.defined);
+      if (!(await fileExists(abs))) throw new Error(`${where}: defined page ${f.defined} does not exist.`);
+      defined = {
+        htmlPath: f.defined.replace(/\.md$/, '.html').replace(/(^|\/)\d+-/g, '$1').replace(/\/index\.html$/, '/index.html'),
+        title: (await readMarkdownFile(abs)).data.title ?? f.defined,
+      };
+    }
+    const renderings = f.renderings.map((r) => {
+      try {
+        return { ...r, html: katexLib.renderToString(r.tex, { ...katexOptions(), displayMode: true }) };
+      } catch (e) {
+        throw new Error(`${where}: rendering "${r.label}" does not parse: ${e.message}`);
+      }
+    });
+    out[id] = { ...f, id, renderings, defined };
+  }
+  return out;
+}
+
+// Set once by build(); renderPage reads it.
+let FORMULAS = {};
+
+// A formula's card, as a note source the popover opens (cards.js).
+function formulaCardHtml(f, here, notesDict) {
+  const tabs = f.renderings.length > 1
+    ? `<div class="fml-tabs" role="tablist" aria-label="Ways to write it">${f.renderings.map((r, i) =>
+      `<button class="fml-tab${i ? '' : ' active'}" type="button" role="tab" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-fml-tab="${i}">${escapeHtml(r.label)}</button>`).join('')}</div>`
+    : '';
+  const panels = f.renderings.map((r, i) =>
+    `<div class="fml-panel" role="tabpanel" aria-label="${escapeAttr(r.label)}" data-fml-panel="${i}"${i ? ' hidden' : ''}>${r.html}${
+      r.say ? `<p class="fml-say"><span class="fml-say-label">Read as</span> “${escapeHtml(r.say)}”</p>` : ''}</div>`).join('\n');
+  const entry = f.entry && notesDict?.[f.entry]
+    ? `See <button class="note-link" type="button" popovertarget="note-${escapeAttr(f.entry)}">${escapeHtml(notesDict[f.entry].title)}</button>.`
+    : '';
+  const developed = f.defined && f.defined.htmlPath !== here
+    ? `Developed in <a href="${escapeAttr(relativeFrom(here, f.defined.htmlPath))}">${escapeHtml(f.defined.title)}</a>.`
+    : '';
+  return `<aside hidden id="note-fml-${escapeAttr(f.id)}" class="note-popover-source fml-card" data-label="${escapeAttr(f.title)}">
+  <h3 class="note-title">${escapeHtml(f.title)}</h3>
+  ${tabs}
+  ${panels}
+  ${entry || developed ? `<p class="fml-see">${[entry, developed].filter(Boolean).join(' ')}</p>` : ''}
+</aside>`;
 }
 
 // The markdown before a notes page's first H2.
@@ -1344,8 +1406,22 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
     notesDict: notesDict || {},
     isNotesPage: !!isNotesPage,
     referencedNotes: new Set(),
+    // A tagged formula (\fml): which of its entry's renderings it shows.
+    formulaTab(id, body) {
+      const f = FORMULAS[id];
+      if (!f) throw new Error(`${node.absPath}: undefined formula "${id}". Add it to content/_language/math/formulas.json.`);
+      const i = renderingIndex(f, body);
+      if (i < 0) throw new Error(`${node.absPath}: formula "${id}" shows none of its renderings in formulas.json: $${body}$`);
+      return i;
+    },
   };
   let body = md.render(node.content, env);
+  // Each tagged formula's card, and the Formulary entry it links.
+  const formulaIds = [...(env.referencedFormulas ?? [])];
+  for (const id of formulaIds) {
+    const entry = FORMULAS[id].entry;
+    if (entry && notesDict?.[entry]) env.referencedNotes.add(entry);
+  }
 
   // Latin-passage cards: rewrite `<span data-lemma=...>` to popover buttons,
   // accumulate referenced lemmas, emit one `<aside popover>` per lemma below.
@@ -1396,6 +1472,10 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
 </aside>`;
     }).filter(Boolean).join('\n');
     if (popovers) body += `\n<div class="note-popovers">\n${popovers}\n</div>`;
+  }
+  if (formulaIds.length) {
+    const here = htmlPathFor(node);
+    body += `\n<div class="note-popovers formula-cards">\n${formulaIds.map((id) => formulaCardHtml(FORMULAS[id], here, notesDict)).join('\n')}\n</div>`;
   }
   // The single popover host — see popoverHostHtml. Every book page has one:
   // the reading bar's hub opens in it.
@@ -1853,6 +1933,7 @@ export async function build() {
   const grammarDict = grammar ? grammarNotesDict(grammar) : {};
   const indexEntries = [];
   const mathShared = await loadSharedMathNotes();
+  FORMULAS = await loadFormulas();
 
   const pageTpl = await fs.readFile(path.join(TEMPLATES_DIR, 'page.html'), 'utf8');
   const indexTpl = await fs.readFile(path.join(TEMPLATES_DIR, 'index.html'), 'utf8');

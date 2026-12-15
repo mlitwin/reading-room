@@ -26,7 +26,7 @@ Free fall is geodesic motion, and all bodies fall alike because no mass appears 
 The non-zero components of the [Riemann tensor](note:riemann-tensor), up to antisymmetry in the last pair, are
 $$R^i{}_{0j0} = \partial_j \Gamma^i{}_{00} = h^{ik}\, \partial_k \partial_j \Phi,$$
 the Newtonian tidal tensor, as in [geodesic deviation](../08-connection-and-curvature/05-geodesic-deviation.md). Its trace is the Ricci component $R_{00} = \nabla^2 \Phi$, so Poisson's equation becomes a geometric field equation:
-$$\boxed{\quad R_{\mu\nu} = 4\pi\rho\, \tau_\mu \tau_\nu. \quad}$$
+$$\fml{poisson-equation}{\boxed{\quad R_{\mu\nu} = 4\pi\rho\, \tau_\mu \tau_\nu. \quad}}$$
 Compare the trace-reversed [Einstein equations](note:einstein-equations) for slow matter, where $R_{00} \approx 4\pi\rho$ is the only significant component. Newton–Cartan theory is the $c \to \infty$ limit of general relativity taken *exactly*. In that limit the Lorentzian metric degenerates: $g_{\mu\nu}/c^2 \to -\tau_\mu\tau_\nu$, and $g^{\mu\nu} \to h^{\mu\nu}$.
 
 ## What it clarifies

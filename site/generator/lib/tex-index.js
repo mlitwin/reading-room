@@ -31,7 +31,7 @@ const INDEX_LETTERS = new Set([
 // Commands that take brace arguments (count), so `\frac{a}{b}` is one atom.
 const ARITY = {
   '\\frac': 2, '\\tfrac': 2, '\\dfrac': 2, '\\binom': 2, '\\stackrel': 2, '\\overset': 2, '\\underset': 2,
-  '\\htmlData': 2,
+  '\\htmlData': 2, '\\fml': 2,
   '\\sqrt': 1, '\\tens': 1, '\\boldsymbol': 1, '\\bm': 1, '\\mathbf': 1, '\\mathit': 1, '\\mathsf': 1,
   '\\mathsfit': 1, '\\mathcal': 1, '\\mathscr': 1, '\\mathbb': 1, '\\mathfrak': 1, '\\mathrm': 1,
   '\\operatorname': 1, '\\text': 1, '\\textbf': 1, '\\textit': 1, '\\mathring': 1,
@@ -300,7 +300,7 @@ export function lintFormula(tex) {
     if (n.k === 'cmd') {
       if (OPAQUE.has(n.v)) return [];
       if (n.v === '\\frac' || n.v === '\\tfrac' || n.v === '\\dfrac') return [...sum(n.args[0]), ...flip(sum(n.args[1]))];
-      if (n.v === '\\htmlData') return statements(n.args[1]);
+      if (n.v === '\\htmlData' || n.v === '\\fml') return statements(n.args[1]);
       // \boxed{…} and the like hold whole equations.
       return n.args.flatMap((a) => statements(a));
     }

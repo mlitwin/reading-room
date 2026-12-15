@@ -12,3 +12,66 @@
 }
 .math-entry { scroll-margin-top: 4rem; }
 .math-part + .math-part { margin-top: 3rem; }
+
+/* Tagged formulas (\fml): a button around KaTeX's output that opens the
+   formula card. A quiet dotted rule marks it at rest (only some formulas are
+   tappable); hover tints it, press tints it more, focus gets the ring. The
+   rule is a background, not a border, so nothing reflows. */
+.fml-link {
+  text-align: inherit;
+  border-radius: var(--radius-sm);
+  background-image: linear-gradient(to right, var(--muted) 40%, transparent 0);
+  background-size: 4px 1px;
+  background-position: 0 100%;
+  background-repeat: repeat-x;
+  transition: background-color 0.15s;
+}
+.fml-link.fml-block {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+.fml-link.fml-block .katex-display { margin: 0.6rem 0; }
+@media (hover: hover) {
+  .fml-link:hover { background-color: color-mix(in srgb, var(--accent) 8%, transparent); }
+}
+.fml-link:active { background-color: var(--tap-tint); }
+@media (prefers-reduced-motion: reduce) { .fml-link { transition: none; } }
+
+/* The formula card: the ways to write it as tabs (like the verb form tabs),
+   the open one shown below, then how to read it and where it lives. */
+.fml-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.6rem;
+  margin: 0.6rem 0 0.2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.fml-tab {
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 0.3rem 0.1rem 0.35rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+@media (hover: hover) { .fml-tab:hover { color: var(--fg); } }
+.fml-tab:focus-visible { outline-offset: -2px; }
+.fml-tab:active { background: var(--tap-tint); }
+.fml-tab.active {
+  color: var(--fg);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+.fml-panel .katex-display { margin: 0.9rem 0; }
+.fml-say, .fml-see {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.fml-say-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-right: 0.35rem;
+}

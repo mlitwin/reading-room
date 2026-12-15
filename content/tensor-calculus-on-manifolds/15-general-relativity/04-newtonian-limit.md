@@ -20,10 +20,10 @@ The Newtonian potential is a perturbation of the time-time component of the metr
 
 ## Field equations: Poisson's equation
 
-Write the Einstein equations (with $\Lambda = 0$) in trace-reversed form, $R_{\mu\nu} = 8\pi\bigl(T_{\mu\nu} - \tfrac12\, T\, g_{\mu\nu}\bigr)$. For slow matter, $T_{00} = \rho$ and $T = g^{\mu\nu}T_{\mu\nu} \approx -\rho$, so
+Write the Einstein equations (with $\Lambda = 0$) in trace-reversed form, $\fml{einstein-equations}{R_{\mu\nu} = 8\pi\bigl(T_{\mu\nu} - \tfrac12\, T\, g_{\mu\nu}\bigr)}$. For slow matter, $T_{00} = \rho$ and $T = g^{\mu\nu}T_{\mu\nu} \approx -\rho$, so
 $$R_{00} \approx 8\pi\bigl(\rho - \tfrac12\rho\bigr) = 4\pi\rho.$$
 To linear order in a static field, $R_{00} \approx \partial_i \Gamma^i{}_{00} = \nabla^2 \Phi$. Therefore
-$$\boxed{\quad \nabla^2 \Phi = 4\pi\rho \quad}$$
+$$\fml{poisson-equation}{\boxed{\quad \nabla^2 \Phi = 4\pi\rho \quad}}$$
 which is Poisson's equation, with $G$ restored as $4\pi G\rho$. The factor $8\pi$ in the [Einstein equations](note:einstein-equations) is fixed by exactly this match.
 
 ## Tides

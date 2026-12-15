@@ -9,7 +9,7 @@ Spacetime is a four-dimensional smooth manifold $M$ equipped with a Lorentzian m
 ## The equations
 
 The **Einstein field equations** are
-$$\boxed{\; G_{\mu\nu} + \Lambda\, g_{\mu\nu} = \frac{8\pi G}{c^4}\, T_{\mu\nu}, \;}$$
+$$\fml{einstein-equations}{\boxed{\; G_{\mu\nu} + \Lambda\, g_{\mu\nu} = \frac{8\pi G}{c^4}\, T_{\mu\nu}, \;}}$$
 where:
 
 - $G_{\mu\nu} = R_{\mu\nu} - \tfrac{1}{2}\, R\, g_{\mu\nu}$ is the **Einstein tensor** built from the [Ricci tensor](note:ricci-and-einstein-tensors) and scalar curvature of $\tens{g}$.

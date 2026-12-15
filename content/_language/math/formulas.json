@@ -1,0 +1,220 @@
+{
+  "_comment": "Formula cards (development/mathematical-physics-unification.md §2.3). A formula tagged \\fml{id}{…} in a text opens its card: the ways to write it (renderings, tabs in this order), how to read each one aloud, its Formulary entry and where it is developed. A tagged formula must contain one of its renderings as a statement (the build checks). Renderings follow the conventions in conventions.md unless their label says otherwise.",
+  "euler-lagrange": {
+    "title": "Euler–Lagrange equations",
+    "entry": "euler-lagrange-equations",
+    "defined": "tensor-calculus-on-manifolds/10-lagrangian-mechanics/03-action-and-euler-lagrange.md",
+    "renderings": [
+      {
+        "label": "Coordinates",
+        "tex": "\\frac{d}{dt}\\frac{\\partial L}{\\partial \\dot q^i} - \\frac{\\partial L}{\\partial q^i} = 0",
+        "say": "d by d t of partial L by partial q-dot i, minus partial L by partial q i, equals zero"
+      },
+      {
+        "label": "Variational",
+        "tex": "\\delta S[q] = 0",
+        "say": "delta S of q equals zero"
+      }
+    ]
+  },
+  "hamiltons-equations": {
+    "title": "Hamilton's equations",
+    "entry": "hamiltons-equations",
+    "defined": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/01-legendre-and-hamiltons-equations.md",
+    "renderings": [
+      {
+        "label": "Coordinates",
+        "tex": "\\dot q^i = \\frac{\\partial H}{\\partial p_i}, \\qquad \\dot p_i = -\\frac{\\partial H}{\\partial q^i}",
+        "say": "q-dot i equals partial H by partial p i; p-dot i equals minus partial H by partial q i"
+      },
+      {
+        "label": "Symplectic",
+        "tex": "\\iota_{\\tens{X}_H} \\tens{\\omega} = -dH",
+        "say": "X H into omega equals minus d H"
+      },
+      {
+        "label": "Poisson",
+        "tex": "\\dot f = \\{f, H\\}",
+        "say": "f-dot equals the Poisson bracket of f and H"
+      }
+    ]
+  },
+  "covariant-newton": {
+    "title": "Covariant Newton",
+    "defined": "tensor-calculus-on-manifolds/10-lagrangian-mechanics/04-covariant-newton.md",
+    "renderings": [
+      {
+        "label": "Index-free",
+        "tex": "\\nabla_{\\dot q}\\, \\dot q = -\\operatorname{grad} V",
+        "say": "nabla along q-dot of q-dot equals minus grad V"
+      },
+      {
+        "label": "Components",
+        "tex": "\\ddot q^l + \\Gamma^l{}_{jk}\\, \\dot q^j \\dot q^k = -g^{li}\\, \\partial_i V",
+        "say": "q-double-dot l plus Gamma l j k, q-dot j, q-dot k, equals minus g l i, partial i V"
+      },
+      {
+        "label": "Cartesian",
+        "tex": "m_A \\ddot{\\tens{r}}_A = -\\frac{\\partial V}{\\partial \\tens{r}_A}",
+        "say": "m A, r-double-dot A, equals minus partial V by partial r A"
+      }
+    ]
+  },
+  "noether-charge": {
+    "title": "Noether charge",
+    "entry": "noethers-theorem",
+    "defined": "tensor-calculus-on-manifolds/12-symmetry-and-noether/01-noethers-theorem.md",
+    "renderings": [
+      {
+        "label": "Coordinates",
+        "tex": "J_\\xi = p_i\\, \\xi^i - F",
+        "say": "J xi equals p i xi i, minus F"
+      },
+      {
+        "label": "Pairing",
+        "tex": "J_\\xi = \\langle p, \\tens{\\xi} \\rangle - F",
+        "say": "J xi equals p paired with xi, minus F"
+      },
+      {
+        "label": "Killing",
+        "tex": "J_\\xi = \\tens{g}(\\dot q, \\tens{\\xi})",
+        "say": "J xi equals g of q-dot and xi"
+      }
+    ]
+  },
+  "geodesic-equation": {
+    "title": "Geodesic equation",
+    "entry": "geodesic",
+    "defined": "tensor-calculus-on-manifolds/08-connection-and-curvature/02-covariant-derivative.md",
+    "renderings": [
+      {
+        "label": "Index-free",
+        "tex": "\\nabla_{\\dot\\gamma} \\dot\\gamma = 0",
+        "say": "nabla along gamma-dot of gamma-dot equals zero"
+      },
+      {
+        "label": "Components",
+        "tex": "\\ddot x^\\rho + \\Gamma^\\rho{}_{\\mu\\nu}\\, \\dot x^\\mu \\dot x^\\nu = 0",
+        "say": "x-double-dot rho plus Gamma rho mu nu, x-dot mu, x-dot nu, equals zero"
+      }
+    ]
+  },
+  "stokes": {
+    "title": "Stokes's theorem",
+    "entry": "stokess-theorem",
+    "defined": "tensor-calculus-on-manifolds/07-integration/03-stokes-theorem.md",
+    "renderings": [
+      {
+        "label": "Forms",
+        "tex": "\\int_M d\\tens{\\omega} = \\int_{\\partial M} \\tens{\\omega}",
+        "say": "the integral over M of d omega equals the integral over the boundary of M of omega"
+      },
+      {
+        "label": "Divergence",
+        "tex": "\\int_M (\\operatorname{div} \\tens{X})\\, \\mathrm{vol}_g = \\int_{\\partial M} \\iota_{\\tens{X}} \\mathrm{vol}_g",
+        "say": "the integral over M of div X, vol g, equals the integral over the boundary of X into vol g"
+      },
+      {
+        "label": "One variable",
+        "tex": "\\int_a^b f'\\, dx = f(b) - f(a)",
+        "say": "the integral from a to b of f-prime d x equals f of b minus f of a"
+      }
+    ]
+  },
+  "field-euler-lagrange": {
+    "title": "Field Euler–Lagrange equations",
+    "defined": "tensor-calculus-on-manifolds/14-fields-and-stress-energy/01-lagrangian-field-theory.md",
+    "renderings": [
+      {
+        "label": "Covariant",
+        "tex": "\\nabla_\\mu\\, \\frac{\\partial \\mathcal{L}}{\\partial(\\nabla_\\mu \\phi)} - \\frac{\\partial \\mathcal{L}}{\\partial \\phi} = 0",
+        "say": "nabla mu of partial script-L by partial nabla mu phi, minus partial script-L by partial phi, equals zero"
+      },
+      {
+        "label": "Flat",
+        "tex": "\\partial_\\mu \\frac{\\partial \\mathcal{L}}{\\partial(\\partial_\\mu \\phi)} - \\frac{\\partial \\mathcal{L}}{\\partial \\phi} = 0",
+        "say": "partial mu of partial script-L by partial partial mu phi, minus partial script-L by partial phi, equals zero"
+      }
+    ]
+  },
+  "einstein-equations": {
+    "title": "Einstein equations",
+    "entry": "einstein-equations",
+    "defined": "tensor-calculus-on-manifolds/15-general-relativity/01-einstein-equations.md",
+    "renderings": [
+      {
+        "label": "With G, c",
+        "tex": "G_{\\mu\\nu} + \\Lambda\\, g_{\\mu\\nu} = \\frac{8\\pi G}{c^4}\\, T_{\\mu\\nu}",
+        "say": "G mu nu plus Lambda g mu nu equals eight pi G over c to the fourth, T mu nu"
+      },
+      {
+        "label": "G = c = 1",
+        "tex": "G_{\\mu\\nu} + \\Lambda\\, g_{\\mu\\nu} = 8\\pi\\, T_{\\mu\\nu}",
+        "say": "G mu nu plus Lambda g mu nu equals eight pi T mu nu"
+      },
+      {
+        "label": "Index-free",
+        "tex": "\\tens{G} + \\Lambda\\, \\tens{g} = 8\\pi\\, \\tens{T}",
+        "say": "G plus Lambda g equals eight pi T"
+      },
+      {
+        "label": "Ricci",
+        "tex": "R_{\\mu\\nu} = 8\\pi\\bigl(T_{\\mu\\nu} - \\tfrac12\\, T\\, g_{\\mu\\nu}\\bigr)",
+        "say": "R mu nu equals eight pi times T mu nu minus a half T g mu nu"
+      }
+    ]
+  },
+  "schwarzschild-metric": {
+    "title": "Schwarzschild metric",
+    "defined": "tensor-calculus-on-manifolds/15-general-relativity/02-schwarzschild.md",
+    "renderings": [
+      {
+        "label": "G = c = 1",
+        "tex": "\\tens{g} = -\\left(1 - \\frac{2M}{r}\\right) dt^2 + \\left(1 - \\frac{2M}{r}\\right)^{-1} dr^2 + r^2\\, (d\\theta^2 + \\sin^2\\theta\\, d\\varphi^2)",
+        "say": "g equals minus one minus two M over r, d t squared, plus d r squared over one minus two M over r, plus r squared times the round metric"
+      },
+      {
+        "label": "With G, c",
+        "tex": "\\tens{g} = -\\left(1 - \\frac{2GM}{c^2 r}\\right) c^2\\, dt^2 + \\left(1 - \\frac{2GM}{c^2 r}\\right)^{-1} dr^2 + r^2\\, (d\\theta^2 + \\sin^2\\theta\\, d\\varphi^2)",
+        "say": "the same, with two M replaced by two G M over c squared, and d t by c d t"
+      }
+    ]
+  },
+  "poisson-equation": {
+    "title": "Poisson's equation (gravity)",
+    "defined": "tensor-calculus-on-manifolds/15-general-relativity/04-newtonian-limit.md",
+    "renderings": [
+      {
+        "label": "G = 1",
+        "tex": "\\nabla^2 \\Phi = 4\\pi\\rho",
+        "say": "the Laplacian of Phi equals four pi rho"
+      },
+      {
+        "label": "With G",
+        "tex": "\\nabla^2 \\Phi = 4\\pi G \\rho",
+        "say": "the Laplacian of Phi equals four pi G rho"
+      },
+      {
+        "label": "Newton–Cartan",
+        "tex": "R_{\\mu\\nu} = 4\\pi\\rho\\, \\tau_\\mu \\tau_\\nu",
+        "say": "R mu nu equals four pi rho, tau mu, tau nu"
+      }
+    ]
+  },
+  "euler-rigid-body": {
+    "title": "Euler's equations (rigid body)",
+    "defined": "tensor-calculus-on-manifolds/12-symmetry-and-noether/04-rigid-body.md",
+    "renderings": [
+      {
+        "label": "Body frame",
+        "tex": "\\dot{\\tens{\\Pi}} = \\tens{\\Pi} \\times \\tens{\\Omega}",
+        "say": "Pi-dot equals Pi cross Omega"
+      },
+      {
+        "label": "Principal axes",
+        "tex": "I_1 \\dot\\Omega_1 = (I_2 - I_3)\\, \\Omega_2 \\Omega_3",
+        "say": "I one, Omega-dot one, equals I two minus I three, times Omega two Omega three"
+      }
+    ]
+  }
+}

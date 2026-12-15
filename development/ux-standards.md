@@ -64,6 +64,7 @@ dense it is.
 | **Dotted underline**, accent | opens something here (a popover step) | note links, `ag:`/`ref:` links, "guide", panel titles |
 | **Quiet dotted underline**, own colour | opens something here, in a dense place | paradigm column heads and row labels, section values (VOICE: *active*), the part-of-speech chip, principal parts, inline glosses |
 | none | Latin words in a passage | the whole passage is tappable; see the principle above |
+| **Quiet dotted rule**, muted, drawn as a background | opens a formula card | a tagged formula (`\fml`): only some formulas are tappable, so it needs a mark; a background, not a border, so the line doesn't grow; hover tints it |
 | **Chevron row** | opens something below, in place (no popover step) | secondary-matter disclosures (see below) |
 
 Dotted marks are `text-decoration` underlines, never a `border-bottom`: a
@@ -123,6 +124,10 @@ Motion is brief and decorative only; `prefers-reduced-motion` turns it off.
 - Labels are the grammars' abbreviations **without periods** (as table labels
   are: PRES, 2 SG). The full name is the tooltip and accessible name, and
   heads the panel, linked to its grammar note.
+- **Formula tabs** (a formula card) are the ways to write the formula
+  (Index-free, Components, G = c = 1, …), in the order of `formulas.json`. The
+  card opens on the tab the tapped formula shows; each tab carries its own
+  "Read as" line. Same look as the form tabs.
 - Tabs fit one row at 360 px; they wrap, never scroll sideways.
 - Keyboard: roving tabindex; arrows, Home, End move between tabs.
 

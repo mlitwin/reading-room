@@ -9,7 +9,7 @@ $$\frac{d}{dt}\frac{\partial L}{\partial \dot q^i} = g_{ij}\, \ddot q^j + \parti
 Symmetrize the middle term in $j, k$ and raise the free index with $g^{li}$. The [Euler–Lagrange equations](note:euler-lagrange-equations) become
 $$\ddot q^l + \Gamma^l{}_{jk}\, \dot q^j \dot q^k = -g^{li}\, \partial_i V, \qquad \Gamma^l{}_{jk} = \tfrac12\, g^{li}\bigl(\partial_j g_{ki} + \partial_k g_{ij} - \partial_i g_{jk}\bigr).$$
 The coefficients are the [Christoffel symbols](note:covariant-derivative) of the kinetic metric, and the left side is the [covariant derivative](note:covariant-derivative) of the velocity along the path. In index-free form:
-$$\boxed{\quad \nabla_{\dot q}\, \dot q = -\operatorname{grad} V, \qquad \operatorname{grad} V = (dV)^\sharp. \quad}$$
+$$\fml{covariant-newton}{\boxed{\quad \nabla_{\dot q}\, \dot q = -\operatorname{grad} V, \qquad \operatorname{grad} V = (dV)^\sharp. \quad}}$$
 This is Newton's second law, mass × acceleration = force, written covariantly. The kinetic metric supplies both the mass (through $\flat$, $\sharp$) and the meaning of acceleration (through $\nabla$). The force 1-form $-dV$ is turned into a vector with $\sharp$. A non-conservative force 1-form $\tens{F}$ enters the same way: $\nabla_{\dot q}\dot q = \tens{F}^\sharp$.
 
 **Free motion is geodesic motion.** With $V = 0$ the equation is $\nabla_{\dot q}\dot q = 0$: free particles follow [geodesics](note:geodesic) of the kinetic metric, at constant speed since $T$ is conserved.

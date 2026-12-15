@@ -13,7 +13,7 @@ It is a **quasi-symmetry** if instead $\delta L = \tfrac{d}{dt} F(q, t)$ for som
 ## Noether's theorem
 
 For a (quasi-)symmetry with generator $\tens{\xi}$, the **Noether charge**
-$$\boxed{\quad J_\xi := p_i\, \xi^i - F, \qquad p_i = \frac{\partial L}{\partial \dot q^i} \quad}$$
+$$\fml{noether-charge}{\boxed{\quad J_\xi := p_i\, \xi^i - F, \qquad p_i = \frac{\partial L}{\partial \dot q^i} \quad}}$$
 is constant along every solution of the [Euler–Lagrange equations](note:euler-lagrange-equations) ($F = 0$ for a strict symmetry).
 
 *Proof.* By the chain rule,
