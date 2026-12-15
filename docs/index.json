@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T03:12:46.112Z",
+  "generated_at": "2026-12-15T03:15:17.035Z",
   "pieces": [
     {
       "slug": "quantum-mechanics",
@@ -114,6 +114,23 @@
                 "slug": "spin",
                 "title": "Spin",
                 "html_path": "quantum-mechanics/angular-momentum/spin.html"
+              }
+            ]
+          },
+          {
+            "slug": "hydrogen",
+            "title": "Hydrogen",
+            "html_path": "quantum-mechanics/hydrogen/index.html",
+            "items": [
+              {
+                "slug": "the-spectrum",
+                "title": "The spectrum",
+                "html_path": "quantum-mechanics/hydrogen/the-spectrum.html"
+              },
+              {
+                "slug": "hidden-symmetry",
+                "title": "The hidden symmetry",
+                "html_path": "quantum-mechanics/hydrogen/hidden-symmetry.html"
               }
             ]
           }

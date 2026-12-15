@@ -20,7 +20,7 @@ function lint(f) {
   if (!lintCache.has(f)) {
     let violations = [];
     if (!/<!--\s*math-lint:\s*off\b[^>]*-->/.test(f.text ?? '')) {
-      violations = lintFormula(f.tex).violations;
+      violations = lintFormula(f.tex, { labels: f.labels }).violations;
       if (/no sum/.test(f.text ?? '')) violations = violations.filter((v) => v.rule !== 'pair-position' && v.rule !== 'repeated');
     }
     lintCache.set(f, violations);

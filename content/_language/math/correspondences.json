@@ -131,6 +131,37 @@
       "quantum": "quantum-mechanics/05-angular-momentum/02-spin.md",
       "bridge": "e^{-2\\pi i S_Z/\\hbar} = -1",
       "text": "Half-integer spin, and a state that changes sign under a rotation by $2\\pi$, have no classical counterpart: they are representations of $SU(2)$ that are not representations of the rotation group."
+    },
+    {
+      "id": "kepler-hydrogen",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/12-symmetry-and-noether/03-examples.md",
+      "quantum": "quantum-mechanics/06-hydrogen/01-the-spectrum.md",
+      "bridge": "a = \\frac{e^2}{2\\lvert E\\rvert} \\;\\longmapsto\\; E_n = -\\frac{e^2}{2a_0\\, n^2}",
+      "text": "Kepler orbits of any negative energy become the levels $n = 1, 2, \\ldots$, whose sizes $n^2 a_0$ are Bohr's orbits; the energy depends on $n$ alone."
+    },
+    {
+      "id": "runge-lenz",
+      "kind": "quantizes",
+      "classical": "tensor-calculus-on-manifolds/12-symmetry-and-noether/03-examples.md",
+      "quantum": "quantum-mechanics/06-hydrogen/02-hidden-symmetry.md",
+      "bridge": "\\tens{p} \\times \\tens{L} \\;\\longmapsto\\; \\tfrac12\\bigl(\\tens{p} \\times \\tens{L} - \\tens{L} \\times \\tens{p}\\bigr)",
+      "text": "The Runge–Lenz vector, symmetrized, commutes with the hydrogen Hamiltonian; with $\\tens{L}$ it generates $SO(4)$, which explains the degeneracy in $\\ell$ as classical closure explains closed orbits."
+    },
+    {
+      "id": "precession-splitting",
+      "kind": "analogue",
+      "classical": "tensor-calculus-on-manifolds/15-general-relativity/02-schwarzschild.md",
+      "quantum": "quantum-mechanics/06-hydrogen/02-hidden-symmetry.md",
+      "bridge": "-\\frac{ML^2}{r^3} \\quad\\longleftrightarrow\\quad \\text{fine structure}",
+      "text": "A departure from $1/r$ turns the classical orbit's axis (perihelion precession) and splits the quantum levels of one $n$ (fine structure, then the Lamb shift): both measure the broken Runge–Lenz symmetry."
+    },
+    {
+      "id": "atomic-stability",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/06-hydrogen/01-the-spectrum.md",
+      "bridge": "E \\ge E_1 = -\\frac{e^2}{2a_0}",
+      "text": "A classical atom radiates and collapses: the Kepler energy has no lower bound. The quantum atom has a lowest level, kept up by the uncertainty relation."
     }
   ]
 }

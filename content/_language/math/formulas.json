@@ -414,5 +414,32 @@
         "say": "the Laplacian of Y ell m is minus ell times ell plus one, Y ell m"
       }
     ]
+  },
+  "hydrogen-energies": {
+    "title": "Hydrogen energies",
+    "defined": "quantum-mechanics/06-hydrogen/01-the-spectrum.md",
+    "renderings": [
+      {
+        "label": "Energies",
+        "tex": "E_n = -\\frac{\\mu e^4}{2\\hbar^2 n^2} = -\\frac{e^2}{2a_0\\, n^2}",
+        "say": "E n equals minus mu e to the fourth over two h-bar squared n squared"
+      }
+    ]
+  },
+  "runge-lenz": {
+    "title": "Runge–Lenz vector",
+    "defined": "quantum-mechanics/06-hydrogen/02-hidden-symmetry.md",
+    "renderings": [
+      {
+        "label": "Quantum",
+        "tex": "\\tens{A} = \\tfrac12\\, \\bigl(\\tens{p} \\times \\tens{L} - \\tens{L} \\times \\tens{p}\\bigr) - \\mu e^2\\, \\frac{\\tens{r}}{r}",
+        "say": "A equals half of p cross L minus L cross p, minus mu e squared r over r"
+      },
+      {
+        "label": "Classical",
+        "tex": "\\tens{A} = \\tens{p} \\times \\tens{L} - \\mu e^2\\, \\hat{\\tens{r}}",
+        "say": "A equals p cross L minus mu e squared r-hat"
+      }
+    ]
   }
 }

@@ -93,7 +93,9 @@ async function collectBooks(contentDir, out) {
     let front;
     try { front = matter(await fs.readFile(index, 'utf8')).data; } catch { continue; }
     if (!front.conventions) continue;
+    const start = out.length;
     for (const file of await walk(path.join(contentDir, entry.name))) await collectFile(file, entry.name, contentDir, out);
+    for (const f of out.slice(start)) f.labels = front.conventions.labels ?? [];
   }
   return out;
 }

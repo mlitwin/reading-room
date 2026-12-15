@@ -250,14 +250,14 @@ const isNumeric = (items) => items.every((n) => n.k === 'tok' && /^[0-9+\-.]$/.t
  * Lint one formula. Returns { violations: [{ rule, message }] } with rules
  * 'pair-position' (M3), 'repeated' (M3), 'balance' (M4), 'bold-indexed' (M5).
  */
-export function lintFormula(tex) {
+export function lintFormula(tex, { labels = [] } = {}) {
   const violations = [];
   const report = (rule, message) => violations.push({ rule, message });
   const tree = parse(tex);
   // A letter that also stands alone in the formula is a value, not an
   // index: the eigenvalue a in P(a) and P_a, the imaginary unit i. In tensor
   // notation an index letter never appears unscripted.
-  const values = new Set();
+  const values = new Set(labels);
   (function walk(items) {
     for (const n of items) {
       if (n.k === 'tok' && INDEX_LETTERS.has(n.v)) values.add(n.v);

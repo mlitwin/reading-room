@@ -25,12 +25,16 @@ const latinPronunciation = z.union([
 //               abraham-marsden: ω = dq ∧ dp, ι_{X_H}ω = +dH.
 //   units       per constant: 1 (set to one) or explicit; omit a constant
 //               the text doesn't use.
+//   labels      letters used as labels, not indices (quantum numbers).
 const unitSetting = z.union([z.literal(1), z.literal('explicit')]);
 const mathConventions = z.object({
   signature: z.enum(['mostly-plus', 'mostly-minus']).optional(),
   sign_class: z.string().regex(/^[+-]{3}$/, 'sign_class is three signs, e.g. "+++"').optional(),
   symplectic: z.enum(['arnold', 'abraham-marsden']).optional(),
   units: z.object({ c: unitSetting, G: unitSetting, hbar: unitSetting }).partial().strict().optional(),
+  // Letters this text uses as labels, not tensor indices (quantum numbers:
+  // the ℓ of Y_ℓ^m), as TeX ("\\ell"). The index lint treats them as values.
+  labels: z.array(z.string().min(1)).optional(),
 }).strict().refine(
   (c) => !(c.signature && c.sign_class) || (c.signature === 'mostly-plus') === (c.sign_class[0] === '+'),
   'signature and the first sign of sign_class disagree',

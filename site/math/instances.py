@@ -98,6 +98,8 @@ QM_CCR = f"{QM}/03-canonical-quantization/01-brackets-to-commutators.md"
 QM_LADDER = f"{QM}/04-harmonic-oscillator/01-ladder-operators.md"
 QM_ORBITAL = f"{QM}/05-angular-momentum/01-orbital-angular-momentum.md"
 QM_SPIN = f"{QM}/05-angular-momentum/02-spin.md"
+QM_H = f"{QM}/06-hydrogen/01-the-spectrum.md"
+QM_H2 = f"{QM}/06-hydrogen/02-hidden-symmetry.md"
 
 CHECKS = [
     # ── the round sphere, standard chart (ch. 8)
@@ -244,6 +246,13 @@ CHECKS = [
           lambda: PAULI["X"] * PAULI["Y"] - PAULI["Y"] * PAULI["X"], symbols=lambda: {"i": sp.I, "sigma_Z": PAULI["Z"]}),
     Check("qm-spin-2pi", QM_SPIN, "At $\\alpha = 2\\pi$ this is $", None,
           lambda: sp.simplify((-sp.I * 2 * sp.pi * PAULI["Z"] / 2).exp()[0, 0])),
+    Check("qm-hydrogen-ground-energy", QM_H, "= -\\frac{\\mu e^4}{2\\hbar^2 n^2} = ", None,
+          lambda: hydrogen_energy(1, 0), symbols=lambda: {"a_0": bohr_radius(), "n": 1}),
+    Check("qm-hydrogen-n2-energy", QM_H, "\\frac{\\mu e^4}{2\\hbar^2 n^2} = ", None,
+          lambda: hydrogen_energy(2, 1), symbols=lambda: {"a_0": bohr_radius(), "n": 2}),
+    Check("qm-hydrogen-mean-radius", QM_H, "$\\langle r\\rangle = ", None, lambda: hydrogen_mean_radius()),
+    Check("qm-runge-lenz-conserved", QM_H2, "$$\\tens{A} = \\tens{p} \\times \\tens{L} - \\mu e^2\\, \\hat{\\tens{r}}$$", "0",
+          lambda: runge_lenz_brackets(), note="the Poisson brackets of A's components with H, summed in absolute value"),
 
     # ── the Eisenhart lift (ch. 15)
     Check("eisenhart-null-is-action", CARTAN, "that is\n$$\\dot s = ", None, lambda: eisenhart_sdot(),
@@ -514,3 +523,40 @@ def sphere_L(which):
     if which == "squared":
         return sp.simplify(sum(L(a, L(a, _F)) for a in "XYZ"))
     return L(which, _F)
+
+
+# ── hydrogen
+
+_mu, _e = sp.symbols("mu e", positive=True)
+_r = sp.Symbol("r", positive=True)
+
+
+def bohr_radius():
+    return hbar ** 2 / (_mu * _e ** 2)
+
+
+def hydrogen_energy(n, l):
+    """E from H R = E R for the radial functions e^{-r/a0} (n = 1) and r e^{-r/2a0} (n = 2, l = 1)."""
+    a0 = bohr_radius()
+    R = sp.exp(-_r / a0) if n == 1 else _r * sp.exp(-_r / (2 * a0))
+    HR = (-hbar ** 2 / (2 * _mu) * sp.diff(_r ** 2 * sp.diff(R, _r), _r) / _r ** 2
+          + (hbar ** 2 * l * (l + 1) / (2 * _mu * _r ** 2) - _e ** 2 / _r) * R)
+    return sp.simplify(HR / R)
+
+
+def hydrogen_mean_radius():
+    a0 = sp.Symbol("a_0", positive=True)
+    psi2 = sp.exp(-2 * _r / a0) / (sp.pi * a0 ** 3)
+    return sp.simplify(sp.integrate(_r * psi2 * 4 * sp.pi * _r ** 2, (_r, 0, sp.oo)))
+
+
+def runge_lenz_brackets():
+    X = sp.symbols("x y z", real=True)
+    P = sp.symbols("p_x p_y p_z", real=True)
+    rr = sp.sqrt(sum(c ** 2 for c in X))
+    H = sum(p ** 2 for p in P) / (2 * _mu) - _e ** 2 / rr
+    pv, xv = sp.Matrix(P), sp.Matrix(X)
+    L = xv.cross(pv)
+    A = pv.cross(L) - _mu * _e ** 2 * xv / rr
+    pb = lambda f, g: sum(sp.diff(f, q) * sp.diff(g, p) - sp.diff(f, p) * sp.diff(g, q) for q, p in zip(X, P))
+    return sp.simplify(sum(abs(sp.simplify(pb(a, H))) for a in A))

@@ -450,6 +450,83 @@
         "title": "Orbital angular momentum",
         "html_path": "quantum-mechanics/angular-momentum/orbital-angular-momentum.html"
       },
+      "next": {
+        "title": "Hydrogen",
+        "html_path": "quantum-mechanics/hydrogen/index.html"
+      }
+    },
+    {
+      "slug": "hydrogen",
+      "title": "Hydrogen",
+      "html_path": "quantum-mechanics/hydrogen/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Spin",
+        "html_path": "quantum-mechanics/angular-momentum/spin.html"
+      },
+      "next": {
+        "title": "The spectrum",
+        "html_path": "quantum-mechanics/hydrogen/the-spectrum.html"
+      }
+    },
+    {
+      "slug": "the-spectrum",
+      "title": "The spectrum",
+      "html_path": "quantum-mechanics/hydrogen/the-spectrum.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "Hydrogen",
+          "html_path": "quantum-mechanics/hydrogen/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Hydrogen",
+        "html_path": "quantum-mechanics/hydrogen/index.html"
+      },
+      "next": {
+        "title": "The hidden symmetry",
+        "html_path": "quantum-mechanics/hydrogen/hidden-symmetry.html"
+      }
+    },
+    {
+      "slug": "hidden-symmetry",
+      "title": "The hidden symmetry",
+      "html_path": "quantum-mechanics/hydrogen/hidden-symmetry.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "Hydrogen",
+          "html_path": "quantum-mechanics/hydrogen/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The spectrum",
+        "html_path": "quantum-mechanics/hydrogen/the-spectrum.html"
+      },
       "next": null
     }
   ],
