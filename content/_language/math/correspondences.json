@@ -45,9 +45,9 @@
       "id": "hamilton-jacobi-phase",
       "kind": "limit",
       "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/03-hamilton-jacobi.md",
-      "quantum": "quantum-mechanics/02-dynamics/01-schrodinger-equation.md",
+      "quantum": "quantum-mechanics/07-classical-limit/02-wkb.md",
       "bridge": "\\psi \\approx a\\, e^{iS/\\hbar}",
-      "text": "For a wave function with slowly varying amplitude, the Schrödinger equation at leading order in $\\hbar$ is the Hamilton–Jacobi equation for the phase $S$. A stationary state's phase turns at the rate $E$, as $S = W - Et$ does."
+      "text": "For $\\psi = a\\, e^{iS/\\hbar}$, the Schrödinger equation at order $\\hbar^0$ is the Hamilton–Jacobi equation for the phase, and at order $\\hbar$ the continuity equation for $a^2$ along the classical motions."
     },
     {
       "id": "ehrenfest",
@@ -162,6 +162,28 @@
       "quantum": "quantum-mechanics/06-hydrogen/01-the-spectrum.md",
       "bridge": "E \\ge E_1 = -\\frac{e^2}{2a_0}",
       "text": "A classical atom radiates and collapses: the Kepler energy has no lower bound. The quantum atom has a lowest level, kept up by the uncertainty relation."
+    },
+    {
+      "id": "wigner-liouville",
+      "kind": "limit",
+      "classical": "tensor-calculus-on-manifolds/11-hamiltonian-mechanics/02-phase-space-and-symplectic-form.md",
+      "quantum": "quantum-mechanics/07-classical-limit/01-wigner-and-moyal.md",
+      "bridge": "\\partial_t W = \\{\\!\\{H, W\\}\\!\\} \\;\\longmapsto\\; \\partial_t \\rho = \\{H, \\rho\\}",
+      "text": "The Wigner function moves by the Moyal bracket, which is the Poisson bracket plus terms of order $\\hbar^2$: the Liouville equation in the limit, and exactly when $H$ is at most quadratic."
+    },
+    {
+      "id": "negative-wigner",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/07-classical-limit/01-wigner-and-moyal.md",
+      "bridge": "W_1(0, 0) = -\\frac{1}{\\pi\\hbar}",
+      "text": "A phase-space density is never negative; a Wigner function can be, wherever states interfere. Only Gaussian pure states avoid it."
+    },
+    {
+      "id": "tunnelling",
+      "kind": "breaks",
+      "quantum": "quantum-mechanics/07-classical-limit/02-wkb.md",
+      "bridge": "\\lvert\\psi\\rvert^2 \\sim \\exp\\Bigl(-\\frac{2}{\\hbar}\\int \\lvert p\\rvert\\, dx\\Bigr)",
+      "text": "A classical particle can't enter a region where $V > E$. A quantum one decays into it and can cross a barrier: tunnelling, with no classical counterpart."
     }
   ]
 }

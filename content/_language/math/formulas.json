@@ -441,5 +441,43 @@
         "say": "A equals p cross L minus mu e squared r-hat"
       }
     ]
+  },
+  "wigner-function": {
+    "title": "Wigner function",
+    "defined": "quantum-mechanics/07-classical-limit/01-wigner-and-moyal.md",
+    "renderings": [
+      {
+        "label": "Compact",
+        "tex": "W(q, p) = \\frac{1}{2\\pi\\hbar} \\int \\bar\\psi_+\\, \\psi_-\\, e^{ipy/\\hbar}\\, dy",
+        "say": "W of q and p is one over two pi h-bar times the integral of psi-bar plus, psi minus, e to the i p y over h-bar, where psi plus or minus is psi at q plus or minus y over two"
+      },
+      {
+        "label": "Written out",
+        "tex": "W(q, p) = \\frac{1}{2\\pi\\hbar} \\int \\bar\\psi\\bigl(q + \\tfrac{y}{2}\\bigr)\\, \\psi\\bigl(q - \\tfrac{y}{2}\\bigr)\\, e^{ipy/\\hbar}\\, dy",
+        "say": "W of q and p is one over two pi h-bar times the integral of psi-bar at q plus y over two, psi at q minus y over two, e to the i p y over h-bar"
+      }
+    ]
+  },
+  "wkb": {
+    "title": "WKB approximation",
+    "entry": "hamilton-jacobi-equation",
+    "defined": "quantum-mechanics/07-classical-limit/02-wkb.md",
+    "renderings": [
+      {
+        "label": "One dimension",
+        "tex": "\\psi(x) \\approx \\frac{C}{\\sqrt{p(x)}}\\, \\exp\\Bigl(\\pm\\frac{i}{\\hbar}\\int^x p\\, dx'\\Bigr)",
+        "say": "psi is about C over root p, times e to the plus or minus i over h-bar, integral of p"
+      },
+      {
+        "label": "Phase",
+        "tex": "\\psi \\approx a\\, e^{iS/\\hbar}",
+        "say": "psi is about a e to the i S over h-bar"
+      },
+      {
+        "label": "Quantization",
+        "tex": "\\oint p\\, dx = 2\\pi\\hbar\\, \\bigl(n + \\tfrac12\\bigr)",
+        "say": "the loop integral of p d x is two pi h-bar times n plus a half"
+      }
+    ]
   }
 }

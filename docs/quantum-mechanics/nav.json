@@ -527,6 +527,83 @@
         "title": "The spectrum",
         "html_path": "quantum-mechanics/hydrogen/the-spectrum.html"
       },
+      "next": {
+        "title": "Phase space and the classical limit",
+        "html_path": "quantum-mechanics/classical-limit/index.html"
+      }
+    },
+    {
+      "slug": "classical-limit",
+      "title": "Phase space and the classical limit",
+      "html_path": "quantum-mechanics/classical-limit/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The hidden symmetry",
+        "html_path": "quantum-mechanics/hydrogen/hidden-symmetry.html"
+      },
+      "next": {
+        "title": "The Wigner function and the Moyal bracket",
+        "html_path": "quantum-mechanics/classical-limit/wigner-and-moyal.html"
+      }
+    },
+    {
+      "slug": "wigner-and-moyal",
+      "title": "The Wigner function and the Moyal bracket",
+      "html_path": "quantum-mechanics/classical-limit/wigner-and-moyal.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "Phase space and the classical limit",
+          "html_path": "quantum-mechanics/classical-limit/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Phase space and the classical limit",
+        "html_path": "quantum-mechanics/classical-limit/index.html"
+      },
+      "next": {
+        "title": "WKB",
+        "html_path": "quantum-mechanics/classical-limit/wkb.html"
+      }
+    },
+    {
+      "slug": "wkb",
+      "title": "WKB",
+      "html_path": "quantum-mechanics/classical-limit/wkb.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "Phase space and the classical limit",
+          "html_path": "quantum-mechanics/classical-limit/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The Wigner function and the Moyal bracket",
+        "html_path": "quantum-mechanics/classical-limit/wigner-and-moyal.html"
+      },
       "next": null
     }
   ],

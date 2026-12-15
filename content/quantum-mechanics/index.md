@@ -32,5 +32,6 @@ This is a reference, not a textbook. It develops the basics of quantum mechanics
 4. [The harmonic oscillator](04-harmonic-oscillator/index.md): ladder operators, the spectrum, coherent states.
 5. [Angular momentum and spin](05-angular-momentum/index.md): the sphere's Killing fields as operators, spherical harmonics, spin and the double cover.
 6. [Hydrogen](06-hydrogen/index.md): the Coulomb spectrum, and the Runge–Lenz vector as the symmetry behind its degeneracy.
+7. [Phase space and the classical limit](07-classical-limit/index.md): the Wigner function, the Moyal bracket, WKB.
 
-Further chapters (phase space and the classical limit, symmetry, the path integral, relativistic wave equations) follow the plan in the repository's development notes.
+Further chapters (symmetry, the path integral, relativistic wave equations) follow the plan in the repository's development notes.

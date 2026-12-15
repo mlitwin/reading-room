@@ -100,6 +100,7 @@ QM_ORBITAL = f"{QM}/05-angular-momentum/01-orbital-angular-momentum.md"
 QM_SPIN = f"{QM}/05-angular-momentum/02-spin.md"
 QM_H = f"{QM}/06-hydrogen/01-the-spectrum.md"
 QM_H2 = f"{QM}/06-hydrogen/02-hidden-symmetry.md"
+QM_WIGNER = f"{QM}/07-classical-limit/01-wigner-and-moyal.md"
 
 CHECKS = [
     # ── the round sphere, standard chart (ch. 8)
@@ -253,6 +254,9 @@ CHECKS = [
     Check("qm-hydrogen-mean-radius", QM_H, "$\\langle r\\rangle = ", None, lambda: hydrogen_mean_radius()),
     Check("qm-runge-lenz-conserved", QM_H2, "$$\\tens{A} = \\tens{p} \\times \\tens{L} - \\mu e^2\\, \\hat{\\tens{r}}$$", "0",
           lambda: runge_lenz_brackets(), note="the Poisson brackets of A's components with H, summed in absolute value"),
+    Check("qm-wigner-ground", QM_WIGNER, "$$W_0(q, p) = ", None, lambda: wigner(0)),
+    Check("qm-wigner-first-excited-origin", QM_WIGNER, "the first excited state, $W_1(0, 0) = ", None,
+          lambda: sp.simplify(wigner(1).subs({sp.Symbol("q", real=True): 0, sp.Symbol("p", real=True): 0}))),
 
     # ── the Eisenhart lift (ch. 15)
     Check("eisenhart-null-is-action", CARTAN, "that is\n$$\\dot s = ", None, lambda: eisenhart_sdot(),
@@ -560,3 +564,14 @@ def runge_lenz_brackets():
     A = pv.cross(L) - _mu * _e ** 2 * xv / rr
     pb = lambda f, g: sum(sp.diff(f, q) * sp.diff(g, p) - sp.diff(f, p) * sp.diff(g, q) for q, p in zip(X, P))
     return sp.simplify(sum(abs(sp.simplify(pb(a, H))) for a in A))
+
+
+def wigner(n):
+    """W(q, p) = (1 / 2 pi hbar) int conj(psi(q + y/2)) psi(q - y/2) e^{ipy/hbar} dy for the oscillator's
+    psi_0 and psi_1 = sqrt(2) x / l0 psi_0 (real functions)."""
+    q, p_, y = sp.symbols("q p y", real=True)
+    l0 = sp.Symbol("ell_0", positive=True)
+    psi0 = lambda u: (sp.pi * l0 ** 2) ** sp.Rational(-1, 4) * sp.exp(-u ** 2 / (2 * l0 ** 2))
+    psi = psi0 if n == 0 else (lambda u: sp.sqrt(2) * u / l0 * psi0(u))
+    integrand = psi(q + y / 2) * psi(q - y / 2) * sp.exp(sp.I * p_ * y / hbar)
+    return sp.simplify(sp.integrate(integrand, (y, -sp.oo, sp.oo)) / (2 * sp.pi * hbar))

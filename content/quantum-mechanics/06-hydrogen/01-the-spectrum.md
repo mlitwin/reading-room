@@ -5,7 +5,7 @@ title: The spectrum
 ## Separation
 
 For $H = \frac{\hat p^2}{2\mu} - \frac{e^2}{r}$ the potential is rotation-invariant, so $H$ commutes with $L^2$ and $L_Z$ ([chapter 5](../05-angular-momentum/01-orbital-angular-momentum.md)), and eigenfunctions separate as $\psi = R(r)\, Y_\ell^m(\theta, \varphi)$. With $\hat p^2 = -\hbar^2\nabla^2$ and the Laplacian of flat space in spherical coordinates, whose angular part is $\Delta_{S^2}/r^2$, the radial equation is
-$$-\frac{\hbar^2}{2\mu}\, \frac{1}{r^2}\, \frac{d}{dr}\Bigl(r^2\, \frac{dR}{dr}\Bigr) + \Bigl(\frac{\hbar^2\, \ell(\ell + 1)}{2\mu r^2} - \frac{e^2}{r}\Bigr) R = E\, R.$$
+$$\begin{aligned} &-\frac{\hbar^2}{2\mu}\, \frac{1}{r^2}\, \frac{d}{dr}\Bigl(r^2\, \frac{dR}{dr}\Bigr) \\ &\quad + \Bigl(\frac{\hbar^2\, \ell(\ell + 1)}{2\mu r^2} - \frac{e^2}{r}\Bigr) R = E\, R. \end{aligned}$$
 The bracket is an effective potential: the Coulomb attraction plus the centrifugal barrier, as in the classical reduction of Kepler to one dimension, with $\lvert\tens{L}\rvert^2$ replaced by $\hbar^2\ell(\ell + 1)$.
 
 ## The energies

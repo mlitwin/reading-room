@@ -7,7 +7,7 @@ title: Orbital angular momentum
 A vector field acts on functions by differentiation, and $-i\hbar$ times a Killing field of the round sphere is self-adjoint on $L^2(S^2)$, because a Killing field preserves the area form. The three rotations of [chapter 12 of the tensor book](../../tensor-calculus-on-manifolds/12-symmetry-and-noether/02-symmetry-and-the-sphere.md) give
 $$L_Z = -i\hbar\, \partial_\varphi,$$
 $$L_X = i\hbar\, \bigl(\sin\varphi\, \partial_\theta + \cot\theta\cos\varphi\, \partial_\varphi\bigr),$$
-$$L_Y = i\hbar\, \bigl(-\cos\varphi\, \partial_\theta + \cot\theta\sin\varphi\, \partial_\varphi\bigr),$$
+$$L_Y = -i\hbar\, \bigl(\cos\varphi\, \partial_\theta - \cot\theta\sin\varphi\, \partial_\varphi\bigr),$$
 that is $L_a = -i\hbar\, \tens{\xi}_a$. They satisfy
 $$\fml{angular-momentum-algebra}{[L_X, L_Y] = i\hbar\, L_Z,}$$
 and cyclically, the [canonical quantization](../03-canonical-quantization/01-brackets-to-commutators.md) of $\{L_X, L_Y\} = L_Z$. Here Dirac's rule holds exactly: the components of $\tens{L}$ are quadratic in $q$ and $p$. No two components commute, so no state has two of them sharp (except $\tens{L} = 0$). Each commutes with
