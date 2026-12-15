@@ -64,7 +64,22 @@
 >   formula cards (hamilton-jacobi, minimal-coupling).
 >
 > Not taken from the investigations yet: the Noether study note (§6.1
-> item 4). Next: F (the quantum book), with H1 as its chapters land.
+> item 4).
+>
+> **F, chapters 1–4 done:** `content/quantum-mechanics`, the collection's
+> second work.
+> - The chapters: states and observables, dynamics, canonical
+>   quantization, the harmonic oscillator. Every page ends with a
+>   **Classically** paragraph, the static form of H1.
+> - Six formula cards and four Formulary entries; a Conventions section and
+>   a "Bras and kets" guide entry.
+> - The index lint learned quantum notation: exponents of e, labels that are
+>   values, chains of zeros.
+> - site/math has 9 QM checks (52 in all). One rule changed: a/bc reads as
+>   a/(bc).
+>
+> Next: H1 (correspondences as data, with disclosures on both books' pages),
+> then chapters 5–10.
 >
 > **Original status: proposal.** It extends the
 > Unified Latin Reading Plan (`Plans/unified-latin-reading-plan.md`, local) to the math and

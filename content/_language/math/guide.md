@@ -37,6 +37,20 @@ The two say the same thing. Each formula is given in whichever reads more clearl
 $$\tens{g}(\tens{v}, \tens{w}) = g_{\mu\nu}\, v^\mu w^\nu, \qquad \nabla_{\tens{X}} \tens{Y} = X^\mu\, \nabla_\mu Y^\nu\, \partial_\nu.$$
 Bold marks the index-free object and italic its components ([typefaces](conv:typefaces)). Where the [conventions](conv:indices) differ from another textbook's, the Conventions section says how to convert.
 
+## Bras and kets
+
+Quantum mechanics has two notations for the same vectors, as tensor calculus has index and index-free notation:
+
+| Dirac | Wave function | Said |
+|---|---|---|
+| $\lvert\psi\rangle$ | $\psi(x)$ | "ket psi" |
+| $\langle\phi\vert\psi\rangle$ | $\int \bar\phi(x)\, \psi(x)\, dx$ | "phi bracket psi", the inner product |
+| $\langle\phi\vert A\vert\psi\rangle$ | $\int \bar\phi(x)\, (A\psi)(x)\, dx$ | "phi A psi", a matrix element |
+| $\lvert a\rangle\langle b\rvert$ | the kernel $a(x)\, \bar b(x')$ | "ket a bra b", an operator |
+| $\langle x\vert\psi\rangle$ | $\psi(x)$ | the components in the position basis |
+
+A ket is a vector; a bra is the functional "inner product with it", so a bra followed by a ket closes into a number, a "bracket". Dirac notation says what is computed without choosing a basis; the wave function is the vector's components in the position basis, which is the right choice when the Hamiltonian is a differential operator.
+
 ## Greek alphabet
 
 | Letter | Name | Letter | Name | Letter | Name |

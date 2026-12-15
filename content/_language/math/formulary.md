@@ -427,3 +427,19 @@ a single first-order partial differential equation equivalent to [Hamilton's equ
 
 The electromagnetic potential $\tens{A}$, read as a rule for differentiating a charged field: $D_\mu\phi = \nabla_\mu\phi - \tfrac{iq}{\hbar} A_\mu \phi$. A gauge transformation $\tens{A} \to \tens{A} + d\chi$, $\phi \to e^{iq\chi/\hbar}\phi$ leaves the physics unchanged, and the field strength $\tens{F} = d\tens{A}$ is the connection's curvature, $[D_\mu, D_\nu]\phi = -\tfrac{iq}{\hbar} F_{\mu\nu}\phi$, as the [Riemann tensor](note:riemann-tensor) is the curvature of a [covariant derivative](note:covariant-derivative). For a particle the same coupling replaces $p_\mu$ by $p_\mu - qA_\mu$. Defined on [the gauge-connection page](../../tensor-calculus-on-manifolds/14-fields-and-stress-energy/03-gauge-connection.md).
 
+## Hilbert space
+
+A complex vector space with an inner product $\langle\phi\vert\psi\rangle$ (antilinear in the first slot, [by convention](conv:quantum-mechanics)) that is complete in the norm $\lVert\psi\rVert = \sqrt{\langle\psi\vert\psi\rangle}$. The states of a quantum system are its unit vectors up to phase: $\mathbb{C}^2$ for a spin $\tfrac12$, $L^2(\mathbb{R}^n)$ for a particle. Every continuous linear functional is a bra $\langle\phi\rvert$ (Riesz), the Hilbert-space version of the [musical isomorphism](note:musical-isomorphism). Defined on [Hilbert space and Dirac notation](../../quantum-mechanics/01-states-and-observables/01-hilbert-space.md).
+
+## Self-adjoint operator
+
+An operator with $A^\dagger = A$, where $\langle\phi\vert A\psi\rangle = \langle A^\dagger\phi\vert\psi\rangle$: the quantum observables. Its spectrum is real, and the spectral theorem writes it as $A = \sum_a a\, P_a$ over its eigenspaces. Measuring it gives $a$ with probability $\langle\psi\vert P_a\vert\psi\rangle$ (the Born rule). For unbounded operators such as $\hat q$ and $\hat p$, self-adjointness includes a condition on domains. Defined on [Observables and measurement](../../quantum-mechanics/01-states-and-observables/02-observables-and-measurement.md).
+
+## Unitary operator
+
+An operator with $U^\dagger U = U U^\dagger = 1$: it preserves every inner product, hence every probability. Time evolution is a one-parameter unitary group $U(t) = e^{-iHt/\hbar}$, and by Stone's theorem every such group has a self-adjoint generator. The quantum counterpart of a canonical transformation. Defined on [Hilbert space and Dirac notation](../../quantum-mechanics/01-states-and-observables/01-hilbert-space.md).
+
+## Commutator
+
+$[A, B] = AB - BA$. It is bilinear, antisymmetric, satisfies the Jacobi identity and is a derivation in each slot, like the [Poisson bracket](note:poisson-bracket), and canonical quantization sends $\{f, g\}$ to $\tfrac{1}{i\hbar}[\hat f, \hat g]$. Observables can be sharp together exactly when they commute; otherwise $\sigma_A\sigma_B \ge \tfrac12\lvert\langle[A, B]\rangle\rvert$. Defined on [From brackets to commutators](../../quantum-mechanics/03-canonical-quantization/01-brackets-to-commutators.md).
+

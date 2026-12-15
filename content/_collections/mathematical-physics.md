@@ -1,10 +1,9 @@
 ---
 title: Mathematical Physics
-summary: Geometry, mechanics and gravity in one tensor language, with one shared notation.
+summary: Geometry, mechanics and gravity in one tensor language, and quantum mechanics beside the classical, with one shared notation.
 # Works in reading order (book slugs); each names this collection in its
-# index.md front matter (`collection: mathematical-physics`). The quantum
-# book joins here (development/mathematical-physics-unification.md).
-works: [tensor-calculus-on-manifolds]
+# index.md front matter (`collection: mathematical-physics`).
+works: [tensor-calculus-on-manifolds, quantum-mechanics]
 # Each text states the sign and unit conventions its formulas assume.
 requires: [conventions]
 study:

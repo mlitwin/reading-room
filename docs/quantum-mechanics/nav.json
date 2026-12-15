@@ -1,0 +1,445 @@
+{
+  "pages": [
+    {
+      "slug": "quantum-mechanics",
+      "title": "Quantum Mechanics — the Basics, beside the Classical",
+      "html_path": "quantum-mechanics/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        }
+      ],
+      "prev": null,
+      "next": {
+        "title": "States and observables",
+        "html_path": "quantum-mechanics/states-and-observables/index.html"
+      }
+    },
+    {
+      "slug": "states-and-observables",
+      "title": "States and observables",
+      "html_path": "quantum-mechanics/states-and-observables/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Quantum Mechanics — the Basics, beside the Classical",
+        "html_path": "quantum-mechanics/index.html"
+      },
+      "next": {
+        "title": "Hilbert space and Dirac notation",
+        "html_path": "quantum-mechanics/states-and-observables/hilbert-space.html"
+      }
+    },
+    {
+      "slug": "hilbert-space",
+      "title": "Hilbert space and Dirac notation",
+      "html_path": "quantum-mechanics/states-and-observables/hilbert-space.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "States and observables",
+          "html_path": "quantum-mechanics/states-and-observables/index.html"
+        }
+      ],
+      "prev": {
+        "title": "States and observables",
+        "html_path": "quantum-mechanics/states-and-observables/index.html"
+      },
+      "next": {
+        "title": "Observables and measurement",
+        "html_path": "quantum-mechanics/states-and-observables/observables-and-measurement.html"
+      }
+    },
+    {
+      "slug": "observables-and-measurement",
+      "title": "Observables and measurement",
+      "html_path": "quantum-mechanics/states-and-observables/observables-and-measurement.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "States and observables",
+          "html_path": "quantum-mechanics/states-and-observables/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Hilbert space and Dirac notation",
+        "html_path": "quantum-mechanics/states-and-observables/hilbert-space.html"
+      },
+      "next": {
+        "title": "The uncertainty relation",
+        "html_path": "quantum-mechanics/states-and-observables/uncertainty.html"
+      }
+    },
+    {
+      "slug": "uncertainty",
+      "title": "The uncertainty relation",
+      "html_path": "quantum-mechanics/states-and-observables/uncertainty.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "States and observables",
+          "html_path": "quantum-mechanics/states-and-observables/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Observables and measurement",
+        "html_path": "quantum-mechanics/states-and-observables/observables-and-measurement.html"
+      },
+      "next": {
+        "title": "Dynamics",
+        "html_path": "quantum-mechanics/dynamics/index.html"
+      }
+    },
+    {
+      "slug": "dynamics",
+      "title": "Dynamics",
+      "html_path": "quantum-mechanics/dynamics/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The uncertainty relation",
+        "html_path": "quantum-mechanics/states-and-observables/uncertainty.html"
+      },
+      "next": {
+        "title": "The Schrödinger equation",
+        "html_path": "quantum-mechanics/dynamics/schrodinger-equation.html"
+      }
+    },
+    {
+      "slug": "schrodinger-equation",
+      "title": "The Schrödinger equation",
+      "html_path": "quantum-mechanics/dynamics/schrodinger-equation.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "Dynamics",
+          "html_path": "quantum-mechanics/dynamics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Dynamics",
+        "html_path": "quantum-mechanics/dynamics/index.html"
+      },
+      "next": {
+        "title": "Pictures",
+        "html_path": "quantum-mechanics/dynamics/pictures.html"
+      }
+    },
+    {
+      "slug": "pictures",
+      "title": "Pictures",
+      "html_path": "quantum-mechanics/dynamics/pictures.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "Dynamics",
+          "html_path": "quantum-mechanics/dynamics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The Schrödinger equation",
+        "html_path": "quantum-mechanics/dynamics/schrodinger-equation.html"
+      },
+      "next": {
+        "title": "The free particle",
+        "html_path": "quantum-mechanics/dynamics/free-particle.html"
+      }
+    },
+    {
+      "slug": "free-particle",
+      "title": "The free particle",
+      "html_path": "quantum-mechanics/dynamics/free-particle.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "Dynamics",
+          "html_path": "quantum-mechanics/dynamics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Pictures",
+        "html_path": "quantum-mechanics/dynamics/pictures.html"
+      },
+      "next": {
+        "title": "Canonical quantization",
+        "html_path": "quantum-mechanics/canonical-quantization/index.html"
+      }
+    },
+    {
+      "slug": "canonical-quantization",
+      "title": "Canonical quantization",
+      "html_path": "quantum-mechanics/canonical-quantization/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The free particle",
+        "html_path": "quantum-mechanics/dynamics/free-particle.html"
+      },
+      "next": {
+        "title": "From brackets to commutators",
+        "html_path": "quantum-mechanics/canonical-quantization/brackets-to-commutators.html"
+      }
+    },
+    {
+      "slug": "brackets-to-commutators",
+      "title": "From brackets to commutators",
+      "html_path": "quantum-mechanics/canonical-quantization/brackets-to-commutators.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "Canonical quantization",
+          "html_path": "quantum-mechanics/canonical-quantization/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Canonical quantization",
+        "html_path": "quantum-mechanics/canonical-quantization/index.html"
+      },
+      "next": {
+        "title": "What quantization cannot do",
+        "html_path": "quantum-mechanics/canonical-quantization/what-quantization-cannot-do.html"
+      }
+    },
+    {
+      "slug": "what-quantization-cannot-do",
+      "title": "What quantization cannot do",
+      "html_path": "quantum-mechanics/canonical-quantization/what-quantization-cannot-do.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "Canonical quantization",
+          "html_path": "quantum-mechanics/canonical-quantization/index.html"
+        }
+      ],
+      "prev": {
+        "title": "From brackets to commutators",
+        "html_path": "quantum-mechanics/canonical-quantization/brackets-to-commutators.html"
+      },
+      "next": {
+        "title": "The harmonic oscillator",
+        "html_path": "quantum-mechanics/harmonic-oscillator/index.html"
+      }
+    },
+    {
+      "slug": "harmonic-oscillator",
+      "title": "The harmonic oscillator",
+      "html_path": "quantum-mechanics/harmonic-oscillator/index.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        }
+      ],
+      "prev": {
+        "title": "What quantization cannot do",
+        "html_path": "quantum-mechanics/canonical-quantization/what-quantization-cannot-do.html"
+      },
+      "next": {
+        "title": "Ladder operators and the spectrum",
+        "html_path": "quantum-mechanics/harmonic-oscillator/ladder-operators.html"
+      }
+    },
+    {
+      "slug": "ladder-operators",
+      "title": "Ladder operators and the spectrum",
+      "html_path": "quantum-mechanics/harmonic-oscillator/ladder-operators.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "The harmonic oscillator",
+          "html_path": "quantum-mechanics/harmonic-oscillator/index.html"
+        }
+      ],
+      "prev": {
+        "title": "The harmonic oscillator",
+        "html_path": "quantum-mechanics/harmonic-oscillator/index.html"
+      },
+      "next": {
+        "title": "Coherent states",
+        "html_path": "quantum-mechanics/harmonic-oscillator/coherent-states.html"
+      }
+    },
+    {
+      "slug": "coherent-states",
+      "title": "Coherent states",
+      "html_path": "quantum-mechanics/harmonic-oscillator/coherent-states.html",
+      "breadcrumbs": [
+        {
+          "title": "Library",
+          "html_path": "index.html"
+        },
+        {
+          "title": "Quantum Mechanics — the Basics, beside the Classical",
+          "html_path": "quantum-mechanics/index.html"
+        },
+        {
+          "title": "The harmonic oscillator",
+          "html_path": "quantum-mechanics/harmonic-oscillator/index.html"
+        }
+      ],
+      "prev": {
+        "title": "Ladder operators and the spectrum",
+        "html_path": "quantum-mechanics/harmonic-oscillator/ladder-operators.html"
+      },
+      "next": null
+    }
+  ],
+  "uses_latin": false,
+  "collection": {
+    "id": "mathematical-physics",
+    "html_path": "mathematical-physics/index.html",
+    "title": "Mathematical Physics",
+    "summary": "Geometry, mechanics and gravity in one tensor language, and quantum mechanics beside the classical, with one shared notation.",
+    "intro_html": "<p>Mathematics for physics, read as one body of work. The texts share one notation and one set of conventions, stated once and linked wherever a formula depends on them.</p>",
+    "works": [
+      {
+        "slug": "tensor-calculus-on-manifolds",
+        "title": "Tensor Calculus on Manifolds — Geometry, Mechanics, and Gravity",
+        "short_title": "Tensor Calculus",
+        "author": "Matthew Litwin",
+        "summary": "A reference that develops the calculus of smooth manifolds from scratch and carries one tensor formulation from classical mechanics through to general relativity. Part I builds manifolds, tensors and the metric, with the sphere as a running example. Part II is calculus on a manifold with a metric — flows, forms, integration, the Levi-Civita connection and curvature — marking what holds without one. Part III is Lagrangian and Hamiltonian mechanics with kinetic energy as the metric, so Newton's law is covariant and symmetries are Killing fields. Part IV reaches special relativity, field theory and the stress–energy tensor, the Einstein equations, Schwarzschild, Einstein–Cartan, the Newtonian limit and Newton–Cartan gravity.",
+        "html_path": "tensor-calculus-on-manifolds/index.html"
+      },
+      {
+        "slug": "quantum-mechanics",
+        "title": "Quantum Mechanics — the Basics, beside the Classical",
+        "short_title": "Quantum Mechanics",
+        "author": "Matthew Litwin",
+        "summary": "A reference for the basics of quantum mechanics written beside its classical counterpart. States and observables, dynamics, canonical quantization, the harmonic oscillator, and onward, each structure set next to the Hamiltonian mechanics of the tensor book, with the places where the correspondence breaks.",
+        "html_path": "quantum-mechanics/index.html"
+      }
+    ],
+    "study": [
+      {
+        "title": "Formulary",
+        "html_path": "_language/math/formulary/index.html"
+      },
+      {
+        "title": "Notation",
+        "html_path": "_language/math/notation/index.html"
+      }
+    ],
+    "menu": [
+      {
+        "title": "Texts",
+        "items": [
+          {
+            "works": "all"
+          }
+        ]
+      },
+      {
+        "title": "Notation",
+        "items": [
+          {
+            "page": "_language/math/formulary/index.html",
+            "title": "Formulary",
+            "desc": "every shared concept and formula"
+          },
+          {
+            "page": "_language/math/notation/index.html",
+            "title": "Notation and conventions",
+            "desc": "reading formulas; signs and units, with other books'"
+          },
+          {
+            "guide": "greek-alphabet",
+            "title": "Greek alphabet",
+            "desc": "the letters and their names"
+          }
+        ]
+      }
+    ]
+  }
+}

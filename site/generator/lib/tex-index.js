@@ -47,7 +47,9 @@ const OPAQUE = new Set(['\\xrightarrow', '\\xleftarrow', '\\text', '\\textbf', '
 // indices (the Lorentz transformation Λ^μ_ν).
 const DEGREE_BASES = new Set(['\\Omega', '\\Lambda', '\\mathbb', '\\mathfrak', '\\mathscr', 'H', 'C', 'Z', 'B']);
 // Bases whose scripts are limits or ranges, never indices: ∫_a^b, lim_{t→0}.
-const LIMIT_BASES = new Set(['\\int', '\\oint', '\\iint', '\\iiint', '\\lim', '\\limsup', '\\liminf', '\\max',
+// (e is a basis vector, e_i or the frame e^a, unless its superscript holds
+// more than index letters: then it is an exponent, e^{iφ}.)
+const LIMIT_BASES = new Set(['\\exp', '\\int', '\\oint', '\\iint', '\\iiint', '\\lim', '\\limsup', '\\liminf', '\\max',
   '\\min', '\\sup', '\\inf', '\\bigcup', '\\bigcap', '\\bigoplus', '\\bigotimes', '\\bigwedge']);
 // Spacing commands, dropped by the tokenizer.
 const SPACING = new Set(['\\,', '\\;', '\\!', '\\:', '\\ ', '~']);
@@ -251,6 +253,20 @@ const isNumeric = (items) => items.every((n) => n.k === 'tok' && /^[0-9+\-.]$/.t
 export function lintFormula(tex) {
   const violations = [];
   const report = (rule, message) => violations.push({ rule, message });
+  const tree = parse(tex);
+  // A letter that also stands alone in the formula is a value, not an
+  // index: the eigenvalue a in P(a) and P_a, the imaginary unit i. In tensor
+  // notation an index letter never appears unscripted.
+  const values = new Set();
+  (function walk(items) {
+    for (const n of items) {
+      if (n.k === 'tok' && INDEX_LETTERS.has(n.v)) values.add(n.v);
+      else if (n.k === 'group') walk(n.items);
+      else if (n.k === 'cmd') n.args.forEach(walk);
+      else if (n.k === 'atom') walk([n.base]);
+    }
+  })(tree);
+  const indexOf = (x) => !values.has(x.letter.replace(/['_].*$/, ''));
 
   // The free indices of a sum: each term's must agree.
   function sum(items) {
@@ -319,6 +335,7 @@ export function lintFormula(tex) {
     const degree = DEGREE_BASES.has(baseName) && !(baseName === '\\mathbb' && texOf(b.args[0]) === 'I');
     const indices = [];
     const read = (s, pos) => {
+      if (b.k === 'tok' && b.v === 'e' && pos === 'up' && s.some((m) => !(m.k === 'tok' && INDEX_LETTERS.has(m.v)))) return [];
       if (degree && s.every((m) => m.k === 'tok' && /^[A-Za-z0-9+\-]$/.test(m.v))) return [];
       const pure = scriptIndices(s, pos);
       if (pure) return pure;
@@ -328,8 +345,8 @@ export function lintFormula(tex) {
       const flipped = pos === 'down' ? inner : flip(inner);
       return b.k === 'tok' && b.v === '\\partial' ? flip(flipped) : flipped;
     };
-    for (const s of n.sup) indices.push(...read(s, 'up'));
-    for (const s of n.sub) indices.push(...read(s, 'down'));
+    for (const s of n.sup) indices.push(...read(s, 'up').filter(indexOf));
+    for (const s of n.sub) indices.push(...read(s, 'down').filter(indexOf));
     // One index on a bold object labels a member of a family (𝒗_1, 𝑿_i, the
     // frame 𝒆^a); two or more are components, which are written in italic.
     if (indices.length > 1 && b.k === 'cmd' && b.v === '\\tens') {
@@ -371,13 +388,15 @@ export function lintFormula(tex) {
         if (n.k === 'tok' && (RELATIONS.has(n.v) || ARROWS.has(n.v))) { sides.push([]); compared.push(RELATIONS.has(n.v)); }
         else sides[sides.length - 1].push(n);
       }
+      // A chain with a zero in it (a = b = 0) says every side is zero.
+      const chainIsZero = sides.some((side) => isZero(side));
       let prev = null;
       sides.forEach((side, i) => {
         side = side.filter((n, j) => !(isPunct(n) && j === side.length - 1));
         if (!side.length) { prev = null; return; }
         const free = sum(side);
         const wild = isZero(side) || isComponents(side);
-        if (compare && prev && compared[i] && !wild && !prev.wild && sig(free) !== sig(prev.free)) {
+        if (compare && !chainIsZero && prev && compared[i] && !wild && !prev.wild && sig(free) !== sig(prev.free)) {
           report('balance', `sides carry different free indices: {${sig(prev.free)}} vs {${sig(free)}}`);
         }
         prev = { free, wild };
@@ -387,7 +406,7 @@ export function lintFormula(tex) {
     return last;
   }
 
-  statements(parse(tex));
+  statements(tree);
   if (ELLIPSIS.test(tex)) violations.splice(0, violations.length, ...violations.filter((v) => v.rule !== 'balance'));
   // "(no sum)" is the standard way to say a repeated index is not summed.
   if (/\\text\{[^}]*no sum[^}]*\}/.test(tex)) return { violations: violations.filter((v) => v.rule !== 'pair-position' && v.rule !== 'repeated') };

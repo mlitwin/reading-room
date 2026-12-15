@@ -91,6 +91,11 @@ RIGID = f"{BOOK}/12-symmetry-and-noether/04-rigid-body.md"
 HJ = f"{BOOK}/11-hamiltonian-mechanics/03-hamilton-jacobi.md"
 GAUGE = f"{BOOK}/14-fields-and-stress-energy/03-gauge-connection.md"
 MINK = f"{BOOK}/13-special-relativity/01-minkowski-spacetime.md"
+QM = "quantum-mechanics"
+QM_UNCERT = f"{QM}/01-states-and-observables/03-uncertainty.md"
+QM_FREE = f"{QM}/02-dynamics/03-free-particle.md"
+QM_CCR = f"{QM}/03-canonical-quantization/01-brackets-to-commutators.md"
+QM_LADDER = f"{QM}/04-harmonic-oscillator/01-ladder-operators.md"
 
 CHECKS = [
     # ── the round sphere, standard chart (ch. 8)
@@ -208,6 +213,21 @@ CHECKS = [
     # ── the gauge connection (ch. 14): [D_mu, D_nu] phi = -(iq/hbar) F_mu nu phi, for mu = t, nu = x
     Check("gauge-commutator", GAUGE, "$$[D_\\mu, D_\\nu]\\, \\phi = ", None, lambda: gauge_commutator(),
           symbols=lambda: gauge_symbols()),
+
+    # ── quantum mechanics: the Gaussian, the free particle, canonical quantization, the oscillator
+    Check("qm-gaussian-sigma-p", QM_UNCERT, "with $\\sigma_q = \\sigma$ and $\\sigma_p = ", None,
+          lambda: gaussian_sigma_p()),
+    Check("qm-free-spreading", QM_FREE, "width\n$$\\sigma(t) = ", None, lambda: free_spreading()),
+    Check("qm-translation", QM_CCR, "\\hat q\\, e^{ia\\hat p/\\hbar} = ", None, lambda: translation_conjugate(),
+          symbols={"hat_q": x}),
+    Check("qm-weyl", QM_CCR, "e^{ia\\hat p/\\hbar}\\, e^{ib\\hat q/\\hbar} = e^{iab/\\hbar}", "0", lambda: weyl_residual(),
+          note="left side minus right side, applied to a test function"),
+    Check("qm-ladder-commutator", QM_LADDER, "$$[a, a^\\dagger] = ", None, lambda: ladder("commutator")),
+    Check("qm-ladder-hamiltonian", QM_LADDER, "H = \\hbar\\omega\\bigl(a^\\dagger a + \\tfrac12\\bigr).$$", "0",
+          lambda: ladder("hamiltonian"), note="H minus hbar omega (a-dagger a + 1/2), applied to a test function"),
+    Check("qm-ground-sigma-q", QM_LADDER, "with $\\sigma_q = ", None, lambda: ground_widths()[0]),
+    Check("qm-ground-sigma-p", QM_LADDER, "and $\\sigma_p = ", None, lambda: ground_widths()[1]),
+    Check("qm-bohr-sommerfeld", QM_LADDER, "$\\oint p\\, dq = ", None, lambda: oscillator_orbit_area()),
 
     # ── the Eisenhart lift (ch. 15)
     Check("eisenhart-null-is-action", CARTAN, "that is\n$$\\dot s = ", None, lambda: eisenhart_sdot(),
@@ -381,3 +401,72 @@ def eisenhart_gauge():
     g_in_new = J.T * g_old * J
     g_expected = eisenhart_metric([a + sp.diff(F, qq) for a, qq in zip(A, _Q)], V - sp.diff(F, t), None)
     return sp.simplify(sum(abs(e) for e in (g_in_new - g_expected)))
+
+
+# ── quantum mechanics helpers. Operators act on a test function f(x).
+
+hbar = sp.Symbol("hbar", positive=True)
+_f = sp.Function("f")(x)
+
+
+def _p(g):
+    return -sp.I * hbar * sp.diff(g, x)
+
+
+def gaussian_sigma_p():
+    """sigma_p of psi = (2 pi sigma^2)^(-1/4) exp(-x^2/4 sigma^2): <p^2> = hbar^2 int |psi'|^2."""
+    sigma = sp.Symbol("sigma", positive=True)
+    psi = (2 * sp.pi * sigma ** 2) ** sp.Rational(-1, 4) * sp.exp(-x ** 2 / (4 * sigma ** 2))
+    xr = sp.Symbol("x", real=True)
+    psi = psi.subs(x, xr)
+    return sp.sqrt(sp.integrate(hbar ** 2 * sp.diff(psi, xr) ** 2, (xr, -sp.oo, sp.oo)))
+
+
+def free_spreading():
+    """From Heisenberg's equations, x(t) = x + p t/m: <x^2>(t) = <x^2> + t <xp + px>/m + t^2 <p^2>/m^2,
+    and a real Gaussian at rest has <xp + px> = 0."""
+    sigma, tt = sp.Symbol("sigma", positive=True), sp.Symbol("t", positive=True)
+    return sp.sqrt(sigma ** 2 + (tt * gaussian_sigma_p() / m) ** 2)
+
+
+def translation_conjugate():
+    """e^{-iap/hbar} q e^{iap/hbar} on f: e^{iap/hbar} f(x) = f(x + a)."""
+    a = sp.Symbol("a")
+    shifted = _f.subs(x, x + a)            # e^{iap/hbar} f
+    g = x * shifted                        # q e^{iap/hbar} f
+    back = g.subs(x, x - a)                # e^{-iap/hbar} (...)
+    return sp.simplify(back / _f)
+
+
+def weyl_residual():
+    a, b = sp.symbols("a b")
+    E_q = lambda g: sp.exp(sp.I * b * x / hbar) * g          # e^{ibq/hbar}
+    E_p = lambda g: g.subs(x, x + a)                          # e^{iap/hbar}
+    return sp.simplify(E_p(E_q(_f)) - sp.exp(sp.I * a * b / hbar) * E_q(E_p(_f)))
+
+
+def ladder(which):
+    w = sp.Symbol("omega", positive=True)
+    c = sp.sqrt(m * w / (2 * hbar))
+    a_ = lambda g: c * (x * g + sp.I * _p(g) / (m * w))
+    ad = lambda g: c * (x * g - sp.I * _p(g) / (m * w))
+    if which == "commutator":
+        return sp.simplify((a_(ad(_f)) - ad(a_(_f))) / _f)
+    H = _p(_p(_f)) / (2 * m) + m * w ** 2 * x ** 2 * _f / 2
+    return sp.simplify(H - hbar * w * (ad(a_(_f)) + _f / 2))
+
+
+def ground_widths():
+    w = sp.Symbol("omega", positive=True)
+    xr = sp.Symbol("x", real=True)
+    l0 = sp.Symbol("ell_0", positive=True)
+    psi = (sp.pi * l0 ** 2) ** sp.Rational(-1, 4) * sp.exp(-xr ** 2 / (2 * l0 ** 2))
+    sq = sp.sqrt(sp.integrate(xr ** 2 * psi ** 2, (xr, -sp.oo, sp.oo)))
+    sp_ = sp.sqrt(sp.integrate(hbar ** 2 * sp.diff(psi, xr) ** 2, (xr, -sp.oo, sp.oo)))
+    return sp.simplify(sq), sp.simplify(sp_)
+
+
+def oscillator_orbit_area():
+    """The area of the orbit p^2/2m + m w^2 q^2/2 = E, an ellipse with semi-axes sqrt(2mE) and sqrt(2E/m w^2)."""
+    w, E = sp.Symbol("omega", positive=True), sp.Symbol("E", positive=True)
+    return sp.simplify(sp.pi * sp.sqrt(2 * m * E) * sp.sqrt(2 * E / (m * w ** 2)))

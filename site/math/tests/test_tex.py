@@ -27,6 +27,12 @@ class TexTests(unittest.TestCase):
         self.eq(r"\tfrac12 x", x_half := sp.Symbol("x") / 2)
         self.eq(r"\frac{1}{2} x", x_half)
 
+    def test_slash_takes_the_juxtaposed_product(self):
+        hbar, sigma = sp.symbols("hbar sigma")
+        self.eq(r"\hbar / 2\sigma", hbar / (2 * sigma))
+        self.eq(r"1/r", 1 / r)
+        self.eq(r"2\pi E/\omega", 2 * sp.pi * sp.Symbol("E") / sp.Symbol("omega"))
+
     def test_names(self):
         self.eq(r"\dot\varphi^2", sp.Symbol("dot_varphi") ** 2)
         self.eq(r"h_{00}", sp.Symbol("h_00"))

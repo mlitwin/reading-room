@@ -101,3 +101,13 @@ Special relativity sets $c = 1$ and gravity sets $G = 1$ unless the constants ar
 - **The differential stays italic:** $d$, as in $dx$ and $d\tens{\omega}$.
 
 **Elsewhere.** The bold register follows Misner–Thorne–Wheeler, who set index-free vectors and tensors in bold (and 1-forms with a tilde, $\tilde\sigma$). The ISO 80000-2 typography standard sets vectors in bold italic, tensors in bold sans-serif italic, and the differential $\mathrm{d}$ upright. The pound sign £ for the Lie derivative is MTW's; most texts write $\mathcal{L}_{\tens{X}}$, which here is kept for Lagrangian densities.
+
+## Quantum mechanics
+
+- **Inner product.** $\langle \phi | \psi \rangle$ is antilinear in its first slot and linear in its second, so $\langle \phi | c\psi \rangle = c \langle \phi | \psi \rangle$ and $\langle c\phi | \psi \rangle = \bar c \langle \phi | \psi \rangle$. On wave functions, $\langle \phi | \psi \rangle = \int \bar\phi\, \psi\, dx$.
+- **Planck's constant.** $\hbar$ is kept explicit ([units](conv:units)).
+- **Dynamics.** $i\hbar\, \partial_t |\psi\rangle = H |\psi\rangle$, so $U(t) = e^{-iHt/\hbar}$, and in the Heisenberg picture $\dot A = \tfrac{1}{i\hbar}[A, H]$. With the [Poisson bracket](conv:symplectic-form) $\{f, g\}$ of the tensor book, the correspondence is $\{f, g\} \mapsto \tfrac{1}{i\hbar}[\hat f, \hat g]$, and $\{q, p\} = 1$ becomes $[\hat q, \hat p] = i\hbar$.
+- **Fourier transform.** $\tilde\psi(p) = (2\pi\hbar)^{-1/2} \int e^{-ipx/\hbar}\, \psi(x)\, dx$, unitary, so $\langle x | p \rangle = (2\pi\hbar)^{-1/2}\, e^{ipx/\hbar}$.
+
+**Elsewhere.** Mathematicians usually make the inner product linear in its *first* slot; Dirac's notation, and physics generally, make it linear in the second. Many texts set $\hbar = 1$, and some put the factor $(2\pi\hbar)^{-1}$ of the Fourier pair entirely on one side.
+

@@ -105,8 +105,13 @@ class Parser:
                 self.take()
                 e = e * self.power()
             elif t == "/":
+                # Physics reads a/bc as a/(bc): the divisor is every factor
+                # juxtaposed after the slash.
                 self.take()
-                e = e / self.power()
+                d = self.power()
+                while self.peek() is not None and self.peek() not in ("+", "-", ")", "}", "]", "=", ",", "/", r"\cdot", r"\times"):
+                    d = d * self.power()
+                e = e / d
             elif t is not None and t not in ("+", "-", ")", "}", "]", "=", ","):
                 e = e * self.power()
             else:

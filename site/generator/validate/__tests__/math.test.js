@@ -70,3 +70,10 @@ test('M13: a baselined anchor that disappears is an error; M14: a new one is a w
   assert.equal(inv('M13').severity, 'error');
   assert.equal(inv('M14').severity, 'warning');
 });
+
+test('quantum notation: exponents, labels that are values, zero chains', () => {
+  clean('e^{i\\varphi}\\sin\\theta');                       // an exponent, not an index
+  flags('e^a = e_a', 'balance');                              // basis vectors keep their indices
+  clean('P(a) = \\langle\\psi\\vert P_a\\vert\\psi\\rangle');  // a is a value: it stands alone in P(a)
+  clean('[\\hat q^i, \\hat q^j] = [\\hat p_i, \\hat p_j] = 0'); // a chain of zeros compares nothing
+});

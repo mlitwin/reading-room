@@ -260,5 +260,121 @@
         "say": "D mu phi equals nabla mu phi minus i q over h-bar, A mu phi"
       }
     ]
+  },
+  "schrodinger-equation": {
+    "title": "Schrödinger equation",
+    "entry": "unitary-operator",
+    "defined": "quantum-mechanics/02-dynamics/01-schrodinger-equation.md",
+    "renderings": [
+      {
+        "label": "Dirac",
+        "tex": "i\\hbar\\, \\frac{d}{dt} \\lvert\\psi(t)\\rangle = H\\, \\lvert\\psi(t)\\rangle",
+        "say": "i h-bar d by d t of ket psi equals H ket psi"
+      },
+      {
+        "label": "Wave function",
+        "tex": "i\\hbar\\, \\frac{\\partial \\psi}{\\partial t} = -\\frac{\\hbar^2}{2m}\\, \\frac{\\partial^2 \\psi}{\\partial x^2} + V(x)\\, \\psi",
+        "say": "i h-bar partial psi by partial t equals minus h-bar squared over two m, second derivative of psi, plus V psi"
+      },
+      {
+        "label": "Unitary",
+        "tex": "\\lvert\\psi(t)\\rangle = e^{-iHt/\\hbar}\\, \\lvert\\psi(0)\\rangle",
+        "say": "ket psi at t equals e to the minus i H t over h-bar, ket psi at zero"
+      }
+    ]
+  },
+  "heisenberg-equation": {
+    "title": "Heisenberg equation",
+    "entry": "commutator",
+    "defined": "quantum-mechanics/02-dynamics/02-pictures.md",
+    "renderings": [
+      {
+        "label": "General",
+        "tex": "\\frac{dA_H}{dt} = \\frac{1}{i\\hbar}\\, [A_H, H] + \\Bigl(\\frac{\\partial A}{\\partial t}\\Bigr)_H",
+        "say": "d A by d t equals one over i h-bar, commutator of A and H, plus the explicit time derivative"
+      },
+      {
+        "label": "No explicit t",
+        "tex": "\\frac{dA_H}{dt} = \\frac{1}{i\\hbar}\\, [A_H, H]",
+        "say": "d A by d t equals one over i h-bar times the commutator of A and H"
+      }
+    ]
+  },
+  "born-rule": {
+    "title": "Born rule",
+    "entry": "self-adjoint-operator",
+    "defined": "quantum-mechanics/01-states-and-observables/02-observables-and-measurement.md",
+    "renderings": [
+      {
+        "label": "Projector",
+        "tex": "P(a) = \\langle\\psi\\vert P_a\\vert\\psi\\rangle = \\lVert P_a\\psi\\rVert^2",
+        "say": "the probability of a is psi P a psi, the squared norm of P a psi"
+      },
+      {
+        "label": "Eigenvector",
+        "tex": "P(a) = \\lvert\\langle a\\vert\\psi\\rangle\\rvert^2",
+        "say": "the probability of a is the squared modulus of a bracket psi"
+      },
+      {
+        "label": "Density",
+        "tex": "\\rho(x) = \\lvert\\psi(x)\\rvert^2",
+        "say": "the position density is the squared modulus of psi of x"
+      }
+    ]
+  },
+  "uncertainty": {
+    "title": "Uncertainty relation",
+    "entry": "commutator",
+    "defined": "quantum-mechanics/01-states-and-observables/03-uncertainty.md",
+    "renderings": [
+      {
+        "label": "Robertson",
+        "tex": "\\sigma_A\\, \\sigma_B \\ge \\tfrac12\\, \\bigl\\lvert \\langle [A, B] \\rangle_\\psi \\bigr\\rvert",
+        "say": "sigma A sigma B is at least half the modulus of the expected commutator"
+      },
+      {
+        "label": "Heisenberg",
+        "tex": "\\sigma_q\\, \\sigma_p \\ge \\frac{\\hbar}{2}",
+        "say": "sigma q sigma p is at least h-bar over two"
+      }
+    ]
+  },
+  "canonical-quantization": {
+    "title": "Canonical quantization",
+    "entry": "commutator",
+    "defined": "quantum-mechanics/03-canonical-quantization/01-brackets-to-commutators.md",
+    "renderings": [
+      {
+        "label": "Dirac's rule",
+        "tex": "\\{f, g\\} \\;\\longmapsto\\; \\frac{1}{i\\hbar}\\, [\\hat f, \\hat g]",
+        "say": "the Poisson bracket of f and g becomes one over i h-bar times the commutator"
+      },
+      {
+        "label": "Commutators",
+        "tex": "[\\hat q^i, \\hat p_j] = i\\hbar\\, \\delta^i_j",
+        "say": "the commutator of q i and p j is i h-bar delta i j"
+      },
+      {
+        "label": "Weyl",
+        "tex": "e^{ia\\hat p/\\hbar}\\, e^{ib\\hat q/\\hbar} = e^{iab/\\hbar}\\, e^{ib\\hat q/\\hbar}\\, e^{ia\\hat p/\\hbar}",
+        "say": "the translations commute up to the phase e to the i a b over h-bar"
+      }
+    ]
+  },
+  "oscillator-spectrum": {
+    "title": "Oscillator spectrum",
+    "defined": "quantum-mechanics/04-harmonic-oscillator/01-ladder-operators.md",
+    "renderings": [
+      {
+        "label": "Energies",
+        "tex": "E_n = \\hbar\\omega\\bigl(n + \\tfrac12\\bigr)",
+        "say": "E n equals h-bar omega times n plus a half"
+      },
+      {
+        "label": "Hamiltonian",
+        "tex": "H = \\hbar\\omega\\bigl(a^\\dagger a + \\tfrac12\\bigr)",
+        "say": "H equals h-bar omega times a-dagger a plus a half"
+      }
+    ]
   }
 }

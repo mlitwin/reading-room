@@ -1875,7 +1875,7 @@
     "id": "mathematical-physics",
     "html_path": "mathematical-physics/index.html",
     "title": "Mathematical Physics",
-    "summary": "Geometry, mechanics and gravity in one tensor language, with one shared notation.",
+    "summary": "Geometry, mechanics and gravity in one tensor language, and quantum mechanics beside the classical, with one shared notation.",
     "intro_html": "<p>Mathematics for physics, read as one body of work. The texts share one notation and one set of conventions, stated once and linked wherever a formula depends on them.</p>",
     "works": [
       {
@@ -1885,6 +1885,14 @@
         "author": "Matthew Litwin",
         "summary": "A reference that develops the calculus of smooth manifolds from scratch and carries one tensor formulation from classical mechanics through to general relativity. Part I builds manifolds, tensors and the metric, with the sphere as a running example. Part II is calculus on a manifold with a metric — flows, forms, integration, the Levi-Civita connection and curvature — marking what holds without one. Part III is Lagrangian and Hamiltonian mechanics with kinetic energy as the metric, so Newton's law is covariant and symmetries are Killing fields. Part IV reaches special relativity, field theory and the stress–energy tensor, the Einstein equations, Schwarzschild, Einstein–Cartan, the Newtonian limit and Newton–Cartan gravity.",
         "html_path": "tensor-calculus-on-manifolds/index.html"
+      },
+      {
+        "slug": "quantum-mechanics",
+        "title": "Quantum Mechanics — the Basics, beside the Classical",
+        "short_title": "Quantum Mechanics",
+        "author": "Matthew Litwin",
+        "summary": "A reference for the basics of quantum mechanics written beside its classical counterpart. States and observables, dynamics, canonical quantization, the harmonic oscillator, and onward, each structure set next to the Hamiltonian mechanics of the tensor book, with the places where the correspondence breaks.",
+        "html_path": "quantum-mechanics/index.html"
       }
     ],
     "study": [
