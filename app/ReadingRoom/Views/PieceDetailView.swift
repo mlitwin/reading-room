@@ -64,6 +64,13 @@ struct PieceDetailView: View {
     var collection: PieceCollection? = nil
     /// Replaces this piece with another work of the collection (LibraryView).
     var openWork: ((Piece) -> Void)? = nil
+    /// Opens another work over this one, from a link ("Read in …" in a
+    /// preview): Back returns to this reader where it was. The second argument
+    /// is this work's name, for the Back label.
+    var followWork: ((Piece, String) -> Void)? = nil
+    /// Set when this reader was opened by following a link from another work:
+    /// that work's name, shown on the leading Back chevron.
+    var returnLabel: String? = nil
     /// Opens a study page of the collection (the Formulary) over this book;
     /// Back returns here.
     var openStudyPage: ((Piece) -> Void)? = nil
@@ -240,6 +247,8 @@ struct PieceDetailView: View {
             // On an off-book page reached by a link out of the text, one back
             // control returns to the reading spot (cards.js restores the popover
             // from #g=). Otherwise the title menu is the way out of a book.
+            // A work opened from a link in another work returns to it (the
+            // reader underneath, still at its place): the same single chevron.
             ToolbarItem(placement: .topBarLeading) {
                 if piece.isBook && !state.isPopoverOpen && isOnReferenceExcursion {
                     Button {
@@ -250,6 +259,17 @@ struct PieceDetailView: View {
                             Text("Reading")
                         }
                     }
+                } else if piece.isBook && !state.isPopoverOpen, let returnLabel {
+                    Button {
+                        dismiss()
+                    } label: {
+                        HStack(spacing: 4) {
+                            Image(systemName: "chevron.backward")
+                            Text(returnLabel).lineLimit(1)
+                        }
+                        .frame(maxWidth: 110, alignment: .leading)
+                    }
+                    .accessibilityLabel("Back to \(returnLabel)")
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {
@@ -403,9 +423,10 @@ struct PieceDetailView: View {
     }
 
     // A link into another work of the collection opens that work at the
-    // linked page (and line), replacing this one.
+    // linked page (and line): over this one, with Back, where the library
+    // allows it; otherwise replacing this one.
     private func installOpenOtherWork() {
-        guard let collection, let openWork else { return }
+        guard let collection, followWork != nil || openWork != nil else { return }
         state.openOtherWork = { htmlPath, fragment in
             let slug = htmlPath.split(separator: "/").first.map(String.init) ?? ""
             guard slug != piece.slug,
@@ -413,7 +434,11 @@ struct PieceDetailView: View {
                   let other = library.piece(atHtmlPath: work.htmlPath) else { return false }
             ReadingPositionStore.save(ReadingPosition(htmlPath: htmlPath, scrollY: 0), forSlug: other.slug)
             PendingAnchor.set(htmlPath: htmlPath, fragment: fragment)
-            openWork(other)
+            if let followWork {
+                followWork(other, piece.shortTitle ?? piece.title)
+            } else {
+                openWork?(other)
+            }
             return true
         }
     }

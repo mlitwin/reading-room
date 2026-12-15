@@ -6,6 +6,10 @@
 /* Inline note link — a button styled like a slightly-different link, with
    a dotted underline so the reader can tell it's a supplement rather than
    a navigation link. */
+/* Punctuation kept with a link (keepPunctuationWithLinks in build.js). */
+.nobr { white-space: nowrap; }
+.nobr > .note-link { white-space: normal; }
+
 .note-link {
   color: var(--accent);
   text-decoration: underline dotted;

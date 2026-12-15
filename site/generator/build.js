@@ -1570,6 +1570,16 @@ function passageSourceHtml(passage, here, vocabDict, referencedLemmas) {
 </aside>`;
 }
 
+// A link opening something in place is a <button>, which the browser lays out
+// as an inline-block: a line may break between it and the punctuation
+// touching it, stranding "(" at the end of a line or ")" at the start of
+// the next. Keep that punctuation with the link (the link's own words still
+// wrap: .nobr > .note-link in 04-popover.css).
+function keepPunctuationWithLinks(html) {
+  return html.replace(/([(\[“‘]?)(<button class="note-link[^"]*"[^>]*>(?:(?!<\/?button)[\s\S])*<\/button>)([)\]”’.,;:!?]*)/g,
+    (all, open, button, close) => (open || close ? `<span class="nobr">${open}${button}${close}</span>` : all));
+}
+
 // ── Cross references: links into another work (development/ux-standards.md)
 // A relative link from one work's page to another work's page doesn't leave
 // the text: it opens a preview of the section it names (#anchor, a ## heading
@@ -1784,6 +1794,8 @@ function renderPage(pageTpl, { node, navPages, isStandaloneLeaf, notesDict, isNo
       }
     }
   }
+
+  body = keepPunctuationWithLinks(body);
 
   // Latin-passage cards: rewrite `<span data-lemma=...>` to popover buttons,
   // accumulate referenced lemmas, emit one `<aside popover>` per lemma below.

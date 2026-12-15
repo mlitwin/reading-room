@@ -218,4 +218,36 @@ final class ReaderTopBarUITests: XCTestCase {
         let heading = app.webViews.firstMatch.staticTexts["Greek alphabet"].firstMatch
         XCTAssertTrue(heading.waitForExistence(timeout: 10), "the notation page is showing")
     }
+
+    /// A link into another work previews its section in the popover; "Read
+    /// in …" opens that work over this one, and Back returns here.
+    func testReadInAnotherWorkHasBack() {
+        let app = XCUIApplication()
+        app.launch()
+        openTensors(app)
+        openTitleMenu(app, "Tensor Calculus")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Quantum Mechanics'")).firstMatch.tap()
+        XCTAssertTrue(app.navigationBars.buttons["Quantum Mechanics"].waitForExistence(timeout: 8), "in the quantum book")
+        // The reader settles before the Contents button answers.
+        sleep(3)
+        let chapter = app.buttons["States and observables"].firstMatch
+        for _ in 0..<2 where !chapter.exists {
+            app.navigationBars.buttons["Contents"].firstMatch.tap()
+            _ = chapter.waitForExistence(timeout: 5)
+        }
+        XCTAssertTrue(chapter.exists, "the contents list the chapter")
+        chapter.tap()
+        let link = app.webViews.firstMatch.buttons["Koopman"].firstMatch
+        XCTAssertTrue(link.waitForExistence(timeout: 10), "the chapter's Koopman link")
+        link.tap()
+        let go = app.webViews.firstMatch.links["Read in Tensor Calculus on Manifolds →"].firstMatch
+        XCTAssertTrue(go.waitForExistence(timeout: 5), "the preview offers Read in …")
+        go.tap()
+        let back = app.navigationBars.buttons["Back to Quantum Mechanics"]
+        XCTAssertTrue(back.waitForExistence(timeout: 10), "the other work opens with Back")
+        XCTAssertTrue(app.navigationBars.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Tensor Calculus'")).firstMatch.exists)
+        back.tap()
+        XCTAssertTrue(app.navigationBars.buttons["Quantum Mechanics"].waitForExistence(timeout: 8), "back in the quantum book")
+        XCTAssertTrue(app.webViews.firstMatch.buttons["Koopman"].firstMatch.waitForExistence(timeout: 5), "at the same page")
+    }
 }

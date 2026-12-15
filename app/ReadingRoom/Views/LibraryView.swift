@@ -186,29 +186,45 @@ struct LibraryView: View {
                 }
             }
             .navigationDestination(for: Piece.self) { piece in
-                PieceDetailView(
-                    piece: piece,
-                    collection: library.collection(of: piece),
-                    openWork: openInPlace,
-                    openStudyPage: { path.append($0) },
-                    goToLibrary: { path = NavigationPath() },
-                    goToCollection: { collection in
-                        var p = NavigationPath()
-                        p.append(collection)
-                        path = p
-                    }
-                )
-                // One reader per book: switching works replaces the last path
-                // element, and without this SwiftUI reuses the reader — and its
-                // state (pager, nav, current page) — for the new book, so the
-                // title changed but the pages stayed the old book's.
-                .id(piece.slug)
+                reader(piece)
+            }
+            .navigationDestination(for: FollowedWork.self) { followed in
+                reader(followed.piece, returnLabel: followed.from)
             }
             .navigationDestination(for: PieceCollection.self) { collection in
                 CollectionView(collection: collection)
             }
         }
     }
+
+    private func reader(_ piece: Piece, returnLabel: String? = nil) -> some View {
+        PieceDetailView(
+            piece: piece,
+            collection: library.collection(of: piece),
+            openWork: openInPlace,
+            followWork: { other, from in path.append(FollowedWork(piece: other, from: from)) },
+            returnLabel: returnLabel,
+            openStudyPage: { path.append($0) },
+            goToLibrary: { path = NavigationPath() },
+            goToCollection: { collection in
+                var p = NavigationPath()
+                p.append(collection)
+                path = p
+            }
+        )
+        // One reader per book: switching works replaces the last path
+        // element, and without this SwiftUI reuses the reader — and its
+        // state (pager, nav, current page) — for the new book, so the
+        // title changed but the pages stayed the old book's.
+        .id(piece.slug)
+    }
+}
+
+/// A work opened from a link in another work ("Read in …"): pushed over the
+/// reader it came from, whose name labels the Back chevron.
+struct FollowedWork: Hashable {
+    let piece: Piece
+    let from: String
 }
 
 private struct CollectionRow: View {
